@@ -657,6 +657,7 @@ pre {
 .rj-search-field {
   position: relative;
   flex: 1 1 200px;
+  min-width: 0;
   display: flex;
   align-items: center;
   background: var(--mb-surface);
@@ -717,7 +718,9 @@ pre {
 }
 .rj-search-field input {
   flex: 1;
+  width: 0;
   min-width: 0;
+  padding-right: 52px;
   height: 42px;
   border: 0;
   background: transparent;
@@ -731,9 +734,14 @@ pre {
 .rj-search-field input::-webkit-search-cancel-button {
   -webkit-appearance: none;
 }
+/* Clear overlays the field so it never changes the toolbar's width */
 .rj-search-clear {
-  min-height: 44px;
-  padding: 0 10px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 0;
+  padding: 0 12px;
   border-radius: 6px;
   font: 500 13px var(--mb-mono);
   color: var(--mb-muted);

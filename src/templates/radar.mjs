@@ -357,7 +357,7 @@ export function renderRadarPage() {
         <div class="rj-search-field">
           <label class="sr-only" for="radar-search">Search models, tools, or use cases</label>
           ${SEARCH_ICON_SVG}
-          <input id="radar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search models or use cases…"/>
+          <input id="radar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search models…"/>
           <button type="button" id="radar-search-clear" class="rj-search-clear" hidden aria-label="Clear search">Clear</button>
         </div>
 

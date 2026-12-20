@@ -102,6 +102,13 @@ async function check(width, colorScheme) {
       [...document.querySelectorAll('.rj-toolbar > *')].map((el) => Math.round(el.getBoundingClientRect().top)),
     )
     assert.equal(new Set(tops).size, 1, `toolbar must be one row at ${width}px: ${tops}`)
+    await loc('#radar-search').fill('gemini')
+    await loc('#radar-search').blur()
+    const searchTops = await page.evaluate(() =>
+      [...document.querySelectorAll('.rj-toolbar > *')].map((el) => Math.round(el.getBoundingClientRect().top)),
+    )
+    assert.equal(new Set(searchTops).size, 1, `toolbar must stay one row while searching at ${width}px: ${searchTops}`)
+    await loc('#radar-search-clear').click()
     await page.setViewportSize({ width: 1440, height: 900 })
     const svgBottom = await loc('.rj-radar-svg').evaluate((el) => el.getBoundingClientRect().bottom)
     assert.ok(svgBottom <= 900, `radar chart must be fully above the fold at 1440x900 (bottom ${svgBottom})`)
