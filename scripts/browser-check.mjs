@@ -83,11 +83,13 @@ async function check(width, colorScheme) {
       assert.ok((await loc('#maelstrom-system1-bot-eval-win_rate [data-chart-readout]').textContent()).includes('52.8%'))
 
       await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-latency_p95"]').click()
+      await page.evaluate(() => window.scrollTo(0, 0))
       await capture('maelstrom-latency')
       await loc('#maelstrom-system1-bot-eval-latency_p95 [data-inspect-row]').nth(1).click()
       assert.ok((await loc('#maelstrom-system1-bot-eval-latency_p95 [data-chart-readout]').textContent()).includes('722 ms'))
 
       await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-blunders"]').click()
+      await page.evaluate(() => window.scrollTo(0, 0))
       await capture('maelstrom-blunders')
       assert.equal(await loc('#maelstrom-system1-bot-eval-blunders .tax-row').count(), 6)
       await loc('#maelstrom-system1-bot-eval-blunders [data-tax-arm="2"]').click()

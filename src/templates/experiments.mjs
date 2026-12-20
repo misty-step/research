@@ -81,9 +81,7 @@ function renderRangePlot(e, key, metric, compact) {
 
   const legend = compact
     ? ''
-    : `<div class="range-legend" aria-hidden="true"><span><i class="range-mark-low"></i>Median (p50)</span><span><i class="range-mark-high"></i>95th percentile (p95)</span>${
-        thresh !== null ? `<span><i class="range-mark-bar"></i>${esc(metric.threshold_label || `${thresh} ${metric.unit}`)}</span>` : ''
-      }</div>`
+    : `<div class="range-legend" aria-hidden="true"><span><i class="range-mark-low"></i>Median (p50)</span><span><i class="range-mark-high"></i>95th percentile (p95)</span></div>`
 
   const rows = e.series
     .map((row, i) => {

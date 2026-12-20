@@ -36,9 +36,9 @@
       "ci_low_field": "win_ci_low",
       "ci_high_field": "win_ci_high",
       "inspect": {
-        "Gemini 2": "Gemini 2 (google/gemini-decision-2): 21W–15L (58.3%, +8.3pp vs Control) · Wilson 95% CI 42.2%–72.9% · sign-test p = 0.453 (5 losses flipped to wins, 2 wins flipped to losses, 29 unchanged) · $0.00168/game.",
-        "Liquid": "Liquid (liquid/d1.3-ultra): 19W–17L (52.8%, +2.8pp vs Control) · Wilson 95% CI 37.0%–68.0% · sign-test p = 1.000 (5 losses flipped to wins, 4 wins flipped to losses, 27 unchanged) · $0.00089/game.",
-        "Control": "Control (deterministic stepBellBot): 18W–18L (50.0% exact mirrored baseline) · Wilson 95% CI 34.5%–65.5% · 0 API calls · $0.00000/game."
+        "Gemini 2": "Gemini 2 won 21 of 36 games (58.3%, +8.3pp vs Control; Wilson 95% CI 42.2%–72.9%, p = 0.453) at $0.00168/game.",
+        "Liquid": "Liquid won 19 of 36 games (52.8%, +2.8pp vs Control; Wilson 95% CI 37.0%–68.0%, p = 1.000) at $0.00089/game.",
+        "Control": "Control (built-in rule bot) won 18 of 36 games (50.0% mirrored baseline; Wilson 95% CI 34.5%–65.5%) with 0 API calls."
       }
     },
     "latency_p95": {
@@ -56,9 +56,9 @@
       "threshold": 400,
       "threshold_label": "400 ms bar",
       "inspect": {
-        "Gemini 2": "Gemini 2 (n = 282 bot turns): p50 221 ms / p95 578 ms (+178 ms over 400 ms bar; mean 250 ms) · Turns w/ call: 290 / 618 ms · Per-call HTTP: 159 / 353 ms (503 calls) · Mean added: 2.62 s/game.",
-        "Liquid": "Liquid (n = 331 bot turns): p50 250 ms / p95 722 ms (+322 ms over 400 ms bar; mean 329 ms) · Turns w/ call: 458 / 733 ms · Per-call HTTP: 238 / 286 ms (608 calls) · Mean added: 4.15 s/game.",
-        "Control": "Control (n = 296 bot turns): p50 0 ms / p95 0 ms (deterministic engine, passes <400 ms bar with 0 API calls and 0.00 s added per game)."
+        "Gemini 2": "Gemini 2 added 221 ms median and 578 ms at the 95th percentile (+178 ms over the 400 ms bar; 282 bot turns, 2.62 s/game).",
+        "Liquid": "Liquid added 250 ms median and 722 ms at the 95th percentile (+322 ms over the 400 ms bar; 331 bot turns, 4.15 s/game).",
+        "Control": "Control runs locally with 0 ms added latency across all 296 active bot turns and 0 API calls."
       }
     },
     "blunders": {
@@ -72,22 +72,22 @@
         {
           "key": "suicidal_free_loss_attack",
           "label": "Suicidal 0-for-1 attack",
-          "detail": "Attacked into an untapped blocker that killed the attacker for free (Control 1, Liquid 3, Gemini 2 3). Example: Gemini 2 g29-first (The Copper Canopy, T11) sent Lantern Moth (2/2) into a larger untapped blocker."
+          "detail": "Attacked into an untapped blocker for a free loss (Control 1, Liquid 3, Gemini 2 3). Example: Gemini 2 sent a 2/2 attacker into a larger blocker in The Copper Canopy."
         },
         {
           "key": "extreme_mulligan_blunder",
           "label": "Extreme mulligan error",
-          "detail": "Kept a 0- or 7-land hand or mulliganed a balanced 3–4 land hand with early plays (Control 0, Liquid 1, Gemini 2 2). Example: both Liquid and Gemini 2 mulliganed a balanced 4-land opener in g04-second (Under the Eternal Sky)."
+          "detail": "Kept a 0- or 7-land hand or threw away a balanced 3–4 land opener (Control 0, Liquid 1, Gemini 2 2). Both AI models mulliganed a balanced 4-land hand in Under the Eternal Sky."
         },
         {
           "key": "missed_lethal_attack",
           "label": "Missed lethal attack",
-          "detail": "Passed up a guaranteed lethal attack on board (Control 0, Liquid 0, Gemini 2 1). Example: Gemini 2 g33-first (Sunken Cadence, T15) dealt 1 damage when 5 unblockable lethal damage was available against 4 life."
+          "detail": "Passed up a guaranteed winning attack on board (Control 0, Liquid 0, Gemini 2 1). Gemini 2 dealt 1 damage when 5 unblockable damage would have won in Sunken Cadence."
         },
         {
           "key": "lethal_non_block",
           "label": "Failed to block lethal",
-          "detail": "Took lethal combat damage when a surviving block existed (Control 1, Liquid 0, Gemini 2 0). Example: Control g32-second (Saltglass Reach, T13) took 13 lethal damage at 11 life."
+          "detail": "Took lethal combat damage when a surviving block existed (Control 1, Liquid 0, Gemini 2 0), occurring once for Control in Saltglass Reach."
         },
         {
           "key": "missed_lethal_burn",
@@ -177,7 +177,7 @@
   ],
   "synthesis": {
     "heading": "Why the verdict is HOLD",
-    "lead": "Keep deterministic stepBellBot live. Both models logged zero illegal moves and zero fallbacks for $0.092 total, yet failed two live-wiring gates.",
+    "lead": "Keep Maelstrom’s built-in rule bot (stepBellBot) live. Both AI decision models ran with zero illegal moves and zero fallbacks for $0.092 total, yet missed two release bars.",
     "items": [
       {
         "label": "Win rate",
