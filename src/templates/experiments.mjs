@@ -13,6 +13,27 @@ function metricPrice(e, row, style) {
   return `<b>$${row.cost.toFixed(4)}</b>`
 }
 
+function formatArtifactLabel(link) {
+  const gh = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([a-f0-9]{7,40})\/(.+)$/.exec(link)
+  if (gh) {
+    const [, repo, sha, path] = gh
+    const file = path.split('/').pop() || path
+    return `${repo}@${sha.slice(0, 8)} · ${file}`
+  }
+  return link.replace(/^https:\/\//, '')
+}
+
+function renderArtifactLinks(links, json) {
+  const external = links.filter((link) => link !== json)
+  if (!external.length) return ''
+  return `<div class="artifact-links" aria-label="Source artifacts">${external
+    .map(
+      (link) =>
+        `<a class="artifact-link" href="${esc(link)}" title="${esc(link)}">${esc(formatArtifactLabel(link))}</a>`,
+    )
+    .join('')}</div>`
+}
+
 function renderCiPlot(e, key, metric, compact) {
   const [min, max] = metric.domain || [0, 100]
   const span = max - min || 1
@@ -360,10 +381,7 @@ export function renderExperiment(e) {
       <details><summary>Raw Ledger</summary>
         <div class="actions"><a download href="${json}">Download JSON</a><button data-copy aria-live="polite">Copy JSON</button><a href="${json}">View JSON</a></div>
         <pre id="raw-ledger-json" tabindex="0" aria-label="Experiment JSON">${JSON.stringify(e, null, 2).replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</pre>
-        ${e.artifact_links
-          .filter((link) => link !== json)
-          .map((link) => `<a href="${esc(link)}">${esc(link)}</a>`)
-          .join('')}
+        ${renderArtifactLinks(e.artifact_links, json)}
       </details>
       <a class="return" href="/">All experiments</a>
     </article>`,

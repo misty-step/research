@@ -101,6 +101,14 @@ async function check(width, colorScheme) {
     }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
     assert.equal(await loc('details[open]').count(), 2)
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `${e.slug} (${width} ${colorScheme}) horizontal overflow with details open`,
+    )
+    if (e.slug === 'maelstrom-system1-bot-eval' && width === 390) {
+      await loc('details').last().scrollIntoViewIfNeeded()
+      await capture('maelstrom-ledger-open')
+    }
     await loc('[data-copy]').click()
     assert.deepEqual(JSON.parse(await page.evaluate(() => navigator.clipboard.readText())), e)
     const download = page.waitForEvent('download')

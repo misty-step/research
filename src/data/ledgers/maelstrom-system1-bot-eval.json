@@ -184,14 +184,14 @@
         "status": "Inconclusive",
         "tone": "hold",
         "metric_key": "win_rate",
-        "body": "google/gemini-decision-2 hit 58.3% (+8.3pp, Wilson 95% CI 42.2%–72.9%, p = 0.453) at $0.00168/game; liquid/d1.3-ultra hit 52.8% (37.0%–68.0%, p = 1.000) at $0.00089/game. Neither clears 50.0% Control."
+        "body": "google/gemini-decision-2 hit 58.3% (+8.3pp, Wilson 95% CI 42.2%–72.9%, p = 0.453) at $0.00168/game; liquid/d1.3-ultra hit 52.8% (37.0%–68.0%, p = 1.000) at $0.00089/game. Neither 95% confidence interval excludes the 50.0% Control baseline."
       },
       {
         "label": "Turn latency",
         "status": "Missed <400 ms p95",
         "tone": "refuted",
         "metric_key": "latency_p95",
-        "body": "Medians stayed under 400 ms (221 ms Gemini 2, 250 ms Liquid), but p95 hit 578 ms and 722 ms versus 0 ms Control on multi-call turns."
+        "body": "Across all active bot turns (n = 282 Gemini 2, 331 Liquid), medians stayed under 400 ms (221 ms and 250 ms), but p95 reached 578 ms and 722 ms versus 0 ms for Control."
       },
       {
         "label": "Obvious blunders",
