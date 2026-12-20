@@ -41,13 +41,61 @@
         "required": ["label", "unit", "digits", "style"],
         "properties": {
           "label": { "$ref": "#/definitions/text" },
+          "short": { "$ref": "#/definitions/text" },
+          "caption_note": { "$ref": "#/definitions/text" },
           "unit": { "type": "string" },
           "digits": { "type": "integer", "minimum": 0, "maximum": 8 },
-          "style": { "enum": ["bar", "dots", "strip", "units"] },
-          "total": { "type": "integer", "minimum": 1, "maximum": 1000 }
+          "style": { "enum": ["bar", "dots", "strip", "units", "ci", "range", "taxonomy"] },
+          "total": { "type": "integer", "minimum": 1, "maximum": 1000 },
+          "domain": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          },
+          "reference": { "type": "number" },
+          "reference_label": { "$ref": "#/definitions/text" },
+          "threshold": { "type": "number" },
+          "threshold_label": { "$ref": "#/definitions/text" },
+          "ci_low_field": { "$ref": "#/definitions/text" },
+          "ci_high_field": { "$ref": "#/definitions/text" },
+          "low_field": { "$ref": "#/definitions/text" },
+          "inspect": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/definitions/text" }
+          },
+          "categories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["key", "label", "detail"],
+              "properties": {
+                "key": { "$ref": "#/definitions/text" },
+                "label": { "$ref": "#/definitions/text" },
+                "detail": { "$ref": "#/definitions/text" }
+              }
+            }
+          }
         },
-        "if": { "properties": { "style": { "enum": ["dots", "strip", "units"] } } },
-        "then": { "required": ["total"] }
+        "allOf": [
+          {
+            "if": { "properties": { "style": { "enum": ["dots", "strip", "units"] } } },
+            "then": { "required": ["total"] }
+          },
+          {
+            "if": { "properties": { "style": { "const": "ci" } } },
+            "then": { "required": ["ci_low_field", "ci_high_field"] }
+          },
+          {
+            "if": { "properties": { "style": { "const": "range" } } },
+            "then": { "required": ["low_field"] }
+          },
+          {
+            "if": { "properties": { "style": { "const": "taxonomy" } } },
+            "then": { "required": ["categories"] }
+          }
+        ]
       }
     },
     "series": {
@@ -62,6 +110,63 @@
           "highlight": { "type": "boolean" }
         },
         "additionalProperties": { "type": "number", "minimum": 0 }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "required": ["heading", "lead", "items"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "lead": { "$ref": "#/definitions/text" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "status", "tone", "body"],
+            "properties": {
+              "label": { "$ref": "#/definitions/text" },
+              "status": { "$ref": "#/definitions/text" },
+              "tone": { "enum": ["supported", "inconclusive", "refuted", "baseline", "hold"] },
+              "metric_key": { "$ref": "#/definitions/text" },
+              "body": { "$ref": "#/definitions/text" }
+            }
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": ["heading", "facts"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "$ref": "#/definitions/text" },
+              "value": { "$ref": "#/definitions/text" },
+              "mono": { "type": "boolean" },
+              "break_all": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "required": ["heading", "commands"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "note": { "$ref": "#/definitions/text" },
+        "commands": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
       }
     },
     "trials": { "type": "array", "items": { "type": "object" } },

@@ -15,7 +15,7 @@ const DIST = join(ROOT, 'dist')
 
 test('build generates all routes, ledgers, fonts, and strict headers cleanly', () => {
   const res = build()
-  assert.equal(res.experiments, 4)
+  assert.equal(res.experiments, 5)
   for (const file of [
     'index.html',
     '404.html',
@@ -99,6 +99,69 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   )
   assert.equal(drift.verdict, 'Baseline only')
   assert.equal(drift.trials.length, 0)
+
+  const maelstrom = experiments.find((e) => e.slug === 'maelstrom-system1-bot-eval')
+  assert.ok(maelstrom, 'missing maelstrom-system1-bot-eval ledger')
+  assert.equal(maelstrom.verdict, 'HOLD')
+  assert.equal(maelstrom.sample_size, 36)
+  assert.equal(maelstrom.trials.length, 108)
+  const ms = maelstrom.source.summary
+  assert.equal(ms.seed, 20261220)
+  assert.equal(ms.gamesPerArm, 36)
+  assert.equal(ms.verdict.recommendation, 'HOLD')
+  assert.equal(ms.verdict.latencyBarMs, 400)
+  assert.equal(ms.receiptAudit.totalLiveReceipts, 1111)
+  assert.equal(ms.receiptAudit.uniqueRequestIds, 1111)
+  assert.equal(ms.receiptAudit.allZeroOutputTokens, true)
+  assert.equal(ms.receiptAudit.totalFallbackCalls, 0)
+  assert.equal(ms.receiptAudit.totalCostUsd, 0.092422662)
+  assert.equal(
+    ms.receiptAudit.rawGamesSha256,
+    'a8a93b3567ef9d8c284985132e8b4b239f9115f8ae236124c80fe62230bb2ec9',
+  )
+  const gemini = maelstrom.series.find((r) => r.model === 'google/gemini-decision-2')
+  const liquid = maelstrom.series.find((r) => r.model === 'liquid/d1.3-ultra')
+  const control = maelstrom.series.find((r) => r.label === 'Control')
+  assert.equal(gemini.win_rate, 58.33)
+  assert.equal(gemini.win_ci_low, 42.2)
+  assert.equal(gemini.win_ci_high, 72.86)
+  assert.equal(gemini.latency_p50, 220.98)
+  assert.equal(gemini.latency_p95, 578.19)
+  assert.equal(gemini.blunders, 6)
+  assert.equal(gemini.cost_per_game, 0.0016761)
+  assert.equal(liquid.win_rate, 52.78)
+  assert.equal(liquid.win_ci_low, 37.01)
+  assert.equal(liquid.win_ci_high, 68.01)
+  assert.equal(liquid.latency_p50, 250.25)
+  assert.equal(liquid.latency_p95, 722.32)
+  assert.equal(liquid.blunders, 4)
+  assert.equal(liquid.cost_per_game, 0.0008912)
+  assert.equal(control.win_rate, 50)
+  assert.equal(control.win_ci_low, 34.47)
+  assert.equal(control.win_ci_high, 65.53)
+  assert.equal(control.latency_p50, 0)
+  assert.equal(control.latency_p95, 0)
+  assert.equal(control.blunders, 2)
+  assert.equal(control.cost_per_game, 0)
+  // Verify sanitized trials match aggregate counts per arm (zero leaked requestIds)
+  assert.ok(!JSON.stringify(maelstrom.trials).includes('requestId'))
+  for (const [armId, expected] of [
+    ['A', ms.arms.A],
+    ['B', ms.arms.B],
+    ['C', ms.arms.C],
+  ]) {
+    const armTrials = maelstrom.trials.filter((t) => t.armId === armId)
+    assert.equal(armTrials.length, 36)
+    assert.equal(armTrials.filter((t) => t.passed).length, expected.winStats.wins)
+    assert.equal(
+      armTrials.reduce((sum, t) => sum + t.blunderCount, 0),
+      expected.blundersTotal,
+    )
+    assert.equal(
+      armTrials.reduce((sum, t) => sum + t.liveApiCalls, 0),
+      expected.liveApiCalls,
+    )
+  }
 })
 
 test('RADAR identifies primary and fallback routes with valid domains, rings, and evidence', () => {
@@ -171,7 +234,7 @@ test('RADAR identifies primary and fallback routes with valid domains, rings, an
 
   for (const e of experiments) {
     const html = readFileSync(join(DIST, 'experiments', `${e.slug}.html`), 'utf8')
-    assert.match(html, /class="verdict verdict-(supported|inconclusive|refuted|baseline)"/)
+    assert.match(html, /class="verdict verdict-(supported|inconclusive|refuted|baseline|hold)"/)
   }
 })
 
