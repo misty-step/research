@@ -160,10 +160,10 @@ function renderRadarSvg(items) {
   const ringLabels = RADAR_RINGS.map((ring) => {
     const y = CY - RING_RADII[ring.id].labelR
     const short = ring.id === 'adopt' ? 'Adopt' : ring.id === 'value' ? 'Value' : ring.id === 'trial' ? 'Trial' : 'Retire'
-    const w = short.length * 5.6 + 10
+    const w = short.length * 6.1 + 10
     return `<g class="rj-svg-ring-label" data-svg-ring="${ring.id}" role="button" tabindex="0" aria-label="Filter adoption ring: ${escapeHtml(ring.label)}">
-      <rect x="${(CX - w / 2).toFixed(1)}" y="${(y - 6.5).toFixed(1)}" width="${w.toFixed(1)}" height="13" rx="3"/>
-      <text x="${CX}" y="${(y + 3).toFixed(1)}" text-anchor="middle">${short}</text>
+      <rect x="${(CX - w / 2).toFixed(1)}" y="${(y - 7).toFixed(1)}" width="${w.toFixed(1)}" height="14" rx="3"/>
+      <text x="${CX}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${short}</text>
     </g>`
   }).join('\n')
 
@@ -369,10 +369,10 @@ export function renderRadarPage() {
           ).join('\n          ')}
         </div>
 
-        <label class="rj-select">
-          <span class="rj-select-label">Domain</span>
+        <label class="rj-select rj-select-domain">
+          <span class="sr-only">Capability domain</span>
           <select id="radar-domain-select">
-            <option value="all">All</option>
+            <option value="all">All domains</option>
             ${RADAR_DOMAINS.map(
               (domain) => `<option value="${escapeHtml(domain.id)}">${escapeHtml(domain.label)} </option>`,
             ).join('\n            ')}
@@ -380,7 +380,7 @@ export function renderRadarPage() {
         </label>
 
         <label class="rj-select">
-          <span class="rj-select-label">Order</span>
+          <span class="sr-only">Order entries</span>
           <select id="radar-sort-select">
             <option value="default">By domain</option>
             <option value="cost">Cheapest first</option>
@@ -388,6 +388,8 @@ export function renderRadarPage() {
             <option value="accuracy">Best score first</option>
           </select>
         </label>
+
+        <button type="button" class="rj-filter-tab rj-models-toggle" id="radar-models-toggle" aria-pressed="false" title="Hide studio standards and show evaluated models only"><i class="rj-legend-dot" aria-hidden="true"></i>Models only</button>
       </section>
 
       <section class="rj-radar-overview" aria-label="Radar chart and ring legend">

@@ -196,6 +196,45 @@ async function check(width, colorScheme) {
   assert.ok(await loc('#entry-gemini-transcribe-live-1').isVisible())
   assert.equal(await loc('#entry-liquid-d1-3-ultra').isVisible(), false)
 
+  // 6b. Models-only toggle hides studio standards and dims their blips
+  await loc('#radar-domain-select').selectOption('all')
+  await loc('#radar-models-toggle').click()
+  assert.equal(await loc('#radar-models-toggle').getAttribute('aria-pressed'), 'true')
+  assert.equal(await loc('[data-radar-entry][data-tier="studio"]:not([hidden])').count(), 0)
+  assert.ok((await loc('[data-radar-entry][data-tier="eval"]:not([hidden])').count()) > 0)
+  assert.equal(await loc('[data-blip-id][data-tier="studio"]:not(.is-dimmed)').count(), 0)
+  await loc('#radar-models-toggle').click()
+
+  // 6c. Closed selects show their full value; chart labels stay readable
+  await loc('#radar-domain-select').selectOption('infrastructure-auth')
+  await loc('#radar-sort-select').selectOption('accuracy')
+  for (const sel of ['#radar-domain-select', '#radar-sort-select']) {
+    const fits = await loc(sel).evaluate((el) => {
+      const probe = document.createElement('span')
+      probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${getComputedStyle(el).font}`
+      probe.textContent = el.selectedOptions[0].text
+      document.body.append(probe)
+      const s = getComputedStyle(el)
+      const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)
+      const need = probe.getBoundingClientRect().width
+      probe.remove()
+      return need <= room + 0.5
+    })
+    assert.ok(fits, `${sel} value is cut off at ${width}px`)
+  }
+  await loc('#radar-sort-select').selectOption('default')
+  await loc('#radar-domain-select').selectOption('speech-audio')
+  const minLabelPx = await page.evaluate(() => {
+    const scale = document.querySelector('.rj-radar-svg').getBoundingClientRect().width / 540
+    return Math.min(
+      ...[...document.querySelectorAll('.rj-svg-domain-label, .rj-svg-ring-label text')].map((t) => {
+        const ringScale = parseFloat(getComputedStyle(t.closest('.rj-svg-ring-label') || t).scale) || 1
+        return parseFloat(getComputedStyle(t).fontSize) * scale * ringScale
+      }),
+    )
+  })
+  assert.ok(minLabelPx >= 9.5, `chart labels render at ${minLabelPx.toFixed(1)}px at ${width}px`)
+
   // 7. Live search & empty state + reset
   await loc('#radar-search').fill('deepseek')
   assert.ok(await loc('#radar-empty-state').isVisible(), 'deepseek inside speech-audio domain should show empty state')

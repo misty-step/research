@@ -10,6 +10,7 @@ function initRadar() {
   const sortSelect = document.getElementById('radar-sort-select')
   const ringGroup = document.getElementById('radar-ring-group')
   const domainSelect = document.getElementById('radar-domain-select')
+  const modelsToggle = document.getElementById('radar-models-toggle')
   const statusText = document.getElementById('radar-status-text')
   const inlineReset = document.getElementById('radar-inline-reset')
   const emptyState = document.getElementById('radar-empty-state')
@@ -52,6 +53,7 @@ function initRadar() {
     })
     if (domainSelect) domainSelect.value = state.domain
     if (sortSelect) sortSelect.value = state.sort
+    modelsToggle?.setAttribute('aria-pressed', String(state.modelsOnly))
     if (searchInput && searchInput.value !== state.query) {
       searchInput.value = state.query
     }
@@ -329,6 +331,11 @@ function initRadar() {
 
   domainSelect?.addEventListener('change', () => {
     state.domain = domainSelect.value
+    apply()
+  })
+
+  modelsToggle?.addEventListener('click', () => {
+    state.modelsOnly = !state.modelsOnly
     apply()
   })
 
