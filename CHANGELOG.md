@@ -1,5 +1,11 @@
 # Releases
 
+## v2.3.0 · 2026-12-20
+
+Published the 36-game mirrored Maelstrom bot benchmark with an explicit HOLD verdict: Google's Gemini Decision 2 won 58.3% of games (Wilson 95% CI 42.2%–72.9%, p = 0.453) at $0.00168/game and Liquid d1.3-ultra won 52.8% (37.0%–68.0%) at $0.00089/game with zero illegal moves and zero fallbacks, yet both models missed the 400 ms 95th-percentile turn-latency bar (578 ms and 722 ms vs 0 ms) and made 2–3× more tactical blunders (6 and 4 vs 2). Readers can inspect the interactive Wilson confidence intervals, latency threshold chart, six-category blunder taxonomy, live $0.09242 OpenRouter receipt, and copyable audit commands in Light or Dark mode across desktop and phone.
+
+Technical: added `src/data/ledgers/maelstrom-system1-bot-eval.json` verbatim from `misty-step/maelstrom@1f714584` (`evals/bot-bench/results/summary.json`, `raw-games.json` SHA-256 `a8a93b35...`, 108 sanitized per-game trials); extended `experiment.schema.json` and `checkExperiment()` with invariant-checked `ci`, `range`, and `taxonomy` chart styles plus optional `synthesis`, `receipt`, and `reproduction` sections; added bordered `.verdict-hold` styling, wrapping `.artifact-links` in Raw Ledger, `data-copy-target` / `[data-switch-metric]` / `[data-inspect-row]` / `[data-tax-arm]` interactions in `chrome.mjs`, and expanded-`<details>` 390px overflow guards in `scripts/browser-check.mjs`.
+
 ## v2.2.0 · 2026-12-20
 
 Radar is written in title case everywhere. Search, adoption rings, domain, order and a new Models only toggle share one toolbar row, so the full chart and ring legend fit on a laptop's first screen. Chart dots no longer overlap. Multi-model cards such as Flat-Rate Trio copy from an anchored ID pill, and the Copied confirmation never moves the layout. On phones the menus show their full values and chart labels are easier to read.
