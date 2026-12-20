@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Experiment",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "date",
+    "hypothesis",
+    "verdict",
+    "takeaway",
+    "sample_size",
+    "sample_unit",
+    "controls",
+    "method",
+    "metrics",
+    "series",
+    "artifact_links"
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "notes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } }
+  },
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "$ref": "#/definitions/text" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "hypothesis": { "$ref": "#/definitions/text" },
+    "verdict": { "$ref": "#/definitions/text" },
+    "takeaway": { "type": "string", "pattern": "^\\S+(\\s+\\S+){0,17}$" },
+    "sample_size": { "type": "integer", "minimum": 1 },
+    "sample_unit": { "$ref": "#/definitions/text" },
+    "controls": { "$ref": "#/definitions/notes" },
+    "method": { "$ref": "#/definitions/notes" },
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z_0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "unit", "digits", "style"],
+        "properties": {
+          "label": { "$ref": "#/definitions/text" },
+          "unit": { "type": "string" },
+          "digits": { "type": "integer", "minimum": 0, "maximum": 8 },
+          "style": { "enum": ["bar", "dots", "strip", "units"] },
+          "total": { "type": "integer", "minimum": 1, "maximum": 1000 }
+        },
+        "if": { "properties": { "style": { "enum": ["dots", "strip", "units"] } } },
+        "then": { "required": ["total"] }
+      }
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": { "$ref": "#/definitions/text" },
+          "model": { "type": "string" },
+          "highlight": { "type": "boolean" }
+        },
+        "additionalProperties": { "type": "number", "minimum": 0 }
+      }
+    },
+    "trials": { "type": "array", "items": { "type": "object" } },
+    "artifact_links": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^(/[^/]|https://)" }
+    }
+  }
+}

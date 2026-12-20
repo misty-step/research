@@ -115,14 +115,14 @@ function initRadar() {
       state.tier === 'all'
         ? 'all tiers'
         : state.tier === 'eval'
-          ? 'Tier 2 · Experimental / Eval-Backed'
-          : 'Tier 1 · House / Ergonomic'
+          ? 'models'
+          : 'studio tools'
     const catLabel = state.category === 'All' ? 'all categories' : state.category
     const sortLabel =
       state.sort === 'default'
         ? 'editorial order'
         : state.sort === 'cost'
-          ? 'lowest measured cost first'
+          ? 'lowest measured cost per 1,000 tasks first'
           : state.sort === 'latency'
             ? 'lowest median latency first'
             : 'highest measured score first'

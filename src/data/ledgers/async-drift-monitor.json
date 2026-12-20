@@ -1,0 +1,65 @@
+{
+  "slug": "async-drift-monitor",
+  "title": "Async drift monitor",
+  "date": "2026-12-19",
+  "hypothesis": "Monitoring builds after 15 minutes can reduce wasted work without stopping healthy runs.",
+  "verdict": "Baseline only",
+  "takeaway": "14 of 61 long builds failed. Whether monitoring saves time remains untested.",
+  "sample_size": 89,
+  "sample_unit": "builds",
+  "controls": [
+    "Observational baseline only. No builds were assigned to monitoring or a control group.",
+    "Long means strictly over 15 minutes. A failed build does not necessarily indicate drift."
+  ],
+  "method": [
+    "Count completed builds with traces in the December 19 snapshot. Of 89 builds, 61 exceeded 15 minutes; 14 of those failed.",
+    "The source reports aggregate counts, not individual outcomes for short builds. No time savings or false stops have been measured.",
+    "Next test: replay historical runs, then observe 20 long builds without intervening before comparing active monitoring with observation alone."
+  ],
+  "metrics": {
+    "count": {
+      "label": "Completed builds · long means over 15 minutes",
+      "unit": "",
+      "digits": 0,
+      "style": "units",
+      "total": 89,
+      "short": "Count"
+    },
+    "share": {
+      "label": "Share of all builds",
+      "unit": "%",
+      "digits": 1,
+      "style": "bar",
+      "short": "Share"
+    }
+  },
+  "series": [
+    {
+      "label": "Long · failed",
+      "count": 14,
+      "share": 15.7,
+      "highlight": true
+    },
+    {
+      "label": "Long · other",
+      "count": 47,
+      "share": 52.8,
+      "highlight": false
+    },
+    {
+      "label": "15 min or less",
+      "count": 28,
+      "share": 31.5,
+      "highlight": false
+    }
+  ],
+  "trials": [],
+  "artifact_links": [
+    "/experiments/async-drift-monitor.json"
+  ],
+  "source": {
+    "reference": "Async drift monitor experiment specification · empirical baseline",
+    "long": 61,
+    "failed_long": 14
+  }
+}

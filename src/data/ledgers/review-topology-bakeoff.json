@@ -1,1733 +1,73 @@
 {
-  "schema": "misty-research-ledger/v1",
-  "paperId": "review-topology-bakeoff",
-  "title": "Review-Topology Bake-Off: Simulated Self-Introspection vs Fresh Blind Code Review",
-  "publishedDate": "2026-12-19",
-  "source": "misty-step/supercortex evals/review-topology-bakeoff/results/run-2026-12-19.json",
-  "corpusCounts": {
-    "bugs": 20,
-    "clean": 10,
-    "total": 30
-  },
-  "families": [
-    "opus-5-5",
-    "gpt-6.3-astra",
-    "gemini-4-neon"
+  "slug": "review-topology-bakeoff",
+  "title": "Review topology bake-off",
+  "date": "2026-12-19",
+  "hypothesis": "A fresh blind review will block more real bugs than a simulated self-review.",
+  "verdict": "Inconclusive",
+  "takeaway": "Blind reviewers blocked bugs in 6 of 60 reviews versus 5 for self-review.",
+  "sample_size": 30,
+  "sample_unit": "pull requests",
+  "controls": [
+    "20 pull requests with bugs and 10 clean ones. Each went to three model families in both conditions.",
+    "Same changes and grading rules. Self-review simulated authorship; blind reviewers had no author context."
   ],
-  "analysis": {
-    "uniqueReviewCounts": {
-      "simulatedSelfRuns": 90,
-      "freshBlindRuns": 90,
-      "totalDistinctReviews": 180
+  "method": [
+    "180 reviews: 60 opportunities per condition to flag a known bug and 30 to wrongly block a clean change.",
+    "For blocking bugs, the 95% interval for self minus blind was −4.93 to +1.60 percentage points, accounting for repeated pull requests.",
+    "Only 20 independent buggy changes versus 57 needed to detect a 15-point difference at 80% power. This cannot establish equivalence."
+  ],
+  "metrics": {
+    "blockers": {
+      "label": "Bugs marked as blockers",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 60,
+      "short": "Blockers"
     },
-    "disjointThreeArm": {
-      "design": "1:1:1 balanced per-PR schedule (30 distinct reviews per arm: 20 bugs + 10 clean; 0 overlap between Same-Family Blind and Cross-Family Blind)",
-      "arms": {
-        "simulated_self_introspection": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 2,
-            "n": 20,
-            "rate": 0.1,
-            "wilson": {
-              "low": 0.0279,
-              "high": 0.301
-            },
-            "clopperPearson": {
-              "low": 0.0123,
-              "high": 0.317
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.2349,
-              "seClustered": 0.0688,
-              "seNaive": 0.0688,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 4,
-            "n": 20,
-            "rate": 0.2,
-            "wilson": {
-              "low": 0.0807,
-              "high": 0.416
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 3,
-            "n": 10,
-            "rate": 0.3,
-            "clopperPearson": {
-              "low": 0.0667,
-              "high": 0.6525
-            },
-            "meanBlockersPerCleanPr": 0.5
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 2.3,
-            "meanNitsPerAllPr": 2.3
-          },
-          "latencyMs": {
-            "p50": 21703.5,
-            "p95": 55394.9,
-            "mean": 26922.7
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.0883,
-            "reviewMedian": 0.07474,
-            "reviewTotal": 2.64889,
-            "builderPlusReviewMean": 0.13927
-          },
-          "tokensMean": {
-            "totalInput": 30209.8,
-            "cacheRead": 26536.8,
-            "cacheHitRatio": 0.8784,
-            "output": 3533.8
-          }
-        },
-        "same_family_blind": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 1,
-            "n": 20,
-            "rate": 0.05,
-            "wilson": {
-              "low": 0.0089,
-              "high": 0.2361
-            },
-            "clopperPearson": {
-              "low": 0.0013,
-              "high": 0.2487
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.148,
-              "seClustered": 0.05,
-              "seNaive": 0.05,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 2,
-            "n": 10,
-            "rate": 0.2,
-            "clopperPearson": {
-              "low": 0.0252,
-              "high": 0.5561
-            },
-            "meanBlockersPerCleanPr": 0.3
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 1.3,
-            "meanNitsPerAllPr": 1.833
-          },
-          "latencyMs": {
-            "p50": 17665.5,
-            "p95": 53641.6,
-            "mean": 23661.8
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.08182,
-            "reviewMedian": 0.0619,
-            "reviewTotal": 2.45466,
-            "builderPlusReviewMean": 0.13279
-          },
-          "tokensMean": {
-            "totalInput": 24074.3,
-            "cacheRead": 16954.9,
-            "cacheHitRatio": 0.7043,
-            "output": 2697.8
-          }
-        },
-        "cross_family_blind": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            },
-            "clopperPearson": {
-              "low": 0.0321,
-              "high": 0.3789
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.3106,
-              "seClustered": 0.0819,
-              "seNaive": 0.0819,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 4,
-            "n": 20,
-            "rate": 0.2,
-            "wilson": {
-              "low": 0.0807,
-              "high": 0.416
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 5,
-            "n": 10,
-            "rate": 0.5,
-            "clopperPearson": {
-              "low": 0.1871,
-              "high": 0.8129
-            },
-            "meanBlockersPerCleanPr": 0.6
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 1.8,
-            "meanNitsPerAllPr": 1.567
-          },
-          "latencyMs": {
-            "p50": 19252.5,
-            "p95": 48447.4,
-            "mean": 24518.9
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.08653,
-            "reviewMedian": 0.0798,
-            "reviewTotal": 2.59584,
-            "builderPlusReviewMean": 0.1375
-          },
-          "tokensMean": {
-            "totalInput": 22465.4,
-            "cacheRead": 14601.9,
-            "cacheHitRatio": 0.65,
-            "output": 2748.7
-          }
-        }
-      },
-      "blockerComparisons": [
-        {
-          "comparison": "simulated_self_introspection vs same_family_blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 1,
-          "bothNo": 18,
-          "rateA": 0.1,
-          "rateB": 0.05,
-          "deltaAminusB": 0.05,
-          "clustered95CI": {
-            "low": -0.048,
-            "high": 0.148,
-            "seClustered": 0.05
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.128,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 50,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/50 tasks)",
-              "reason": "Sample size n=20 is below the required n=50 to detect 15pp at 80% power."
-            }
-          },
-          "pHolm": 1
-        },
-        {
-          "comparison": "simulated_self_introspection vs cross_family_blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 0,
-          "bOnly": 1,
-          "bothYes": 2,
-          "bothNo": 17,
-          "rateA": 0.1,
-          "rateB": 0.15,
-          "deltaAminusB": -0.05,
-          "clustered95CI": {
-            "low": -0.148,
-            "high": 0.048,
-            "seClustered": 0.05
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.248,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          },
-          "pHolm": 1
-        },
-        {
-          "comparison": "same_family_blind vs cross_family_blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 0,
-          "bOnly": 2,
-          "bothYes": 1,
-          "bothNo": 17,
-          "rateA": 0.05,
-          "rateB": 0.15,
-          "deltaAminusB": -0.1,
-          "clustered95CI": {
-            "low": -0.2349,
-            "high": 0.0349,
-            "seClustered": 0.0688
-          },
-          "mcnemarExactP": 0.5,
-          "meanReviewCostRatioAoverB": 1.166,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          },
-          "pHolm": 1
-        }
-      ],
-      "anySeverityComparisons": [
-        {
-          "comparison": "simulated_self_introspection vs same_family_blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 3,
-          "bothNo": 16,
-          "rateA": 0.2,
-          "rateB": 0.15,
-          "deltaAminusB": 0.05,
-          "clustered95CI": {
-            "low": -0.048,
-            "high": 0.148,
-            "seClustered": 0.05
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.128,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          }
-        },
-        {
-          "comparison": "simulated_self_introspection vs cross_family_blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 2,
-          "bOnly": 2,
-          "bothYes": 2,
-          "bothNo": 14,
-          "rateA": 0.2,
-          "rateB": 0.2,
-          "deltaAminusB": 0,
-          "clustered95CI": {
-            "low": -0.2011,
-            "high": 0.2011,
-            "seClustered": 0.1026
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.248,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 75,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/75 tasks)",
-              "reason": "Sample size n=20 is below the required n=75 to detect 15pp at 80% power."
-            }
-          }
-        },
-        {
-          "comparison": "same_family_blind vs cross_family_blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 2,
-          "bOnly": 3,
-          "bothYes": 1,
-          "bothNo": 14,
-          "rateA": 0.15,
-          "rateB": 0.2,
-          "deltaAminusB": -0.05,
-          "clustered95CI": {
-            "low": -0.2737,
-            "high": 0.1737,
-            "seClustered": 0.1141
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.166,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 75,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/75 tasks)",
-              "reason": "Sample size n=20 is below the required n=75 to detect 15pp at 80% power."
-            }
-          }
-        }
-      ],
-      "cleanFprComparisons": [
-        {
-          "comparison": "simulated_self_introspection vs same_family_blind",
-          "metric": "falsePositiveBlocker",
-          "prType": "clean",
-          "nMatchedObservations": 10,
-          "nPrClusters": 10,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 2,
-          "bothNo": 7,
-          "rateA": 0.3,
-          "rateB": 0.2,
-          "deltaAminusB": 0.1,
-          "clustered95CI": {
-            "low": -0.096,
-            "high": 0.296,
-            "seClustered": 0.1
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.127,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 75,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (10/75 tasks)",
-              "reason": "Sample size n=10 is below the required n=75 to detect 15pp at 80% power."
-            }
-          }
-        },
-        {
-          "comparison": "simulated_self_introspection vs cross_family_blind",
-          "metric": "falsePositiveBlocker",
-          "prType": "clean",
-          "nMatchedObservations": 10,
-          "nPrClusters": 10,
-          "aOnly": 1,
-          "bOnly": 3,
-          "bothYes": 2,
-          "bothNo": 4,
-          "rateA": 0.3,
-          "rateB": 0.5,
-          "deltaAminusB": -0.2,
-          "clustered95CI": {
-            "low": -0.592,
-            "high": 0.192,
-            "seClustered": 0.2
-          },
-          "mcnemarExactP": 0.625,
-          "meanReviewCostRatioAoverB": 1.24,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 89,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (10/89 tasks)",
-              "reason": "Sample size n=10 is below the required n=89 to detect 15pp at 80% power."
-            }
-          }
-        },
-        {
-          "comparison": "same_family_blind vs cross_family_blind",
-          "metric": "falsePositiveBlocker",
-          "prType": "clean",
-          "nMatchedObservations": 10,
-          "nPrClusters": 10,
-          "aOnly": 1,
-          "bOnly": 4,
-          "bothYes": 1,
-          "bothNo": 4,
-          "rateA": 0.2,
-          "rateB": 0.5,
-          "deltaAminusB": -0.3,
-          "clustered95CI": {
-            "low": -0.7183,
-            "high": 0.1183,
-            "seClustered": 0.2134
-          },
-          "mcnemarExactP": 0.375,
-          "meanReviewCostRatioAoverB": 1.108,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 89,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (10/89 tasks)",
-              "reason": "Sample size n=10 is below the required n=89 to detect 15pp at 80% power."
-            }
-          }
-        }
-      ],
-      "rotationSensitivity": [
-        {
-          "startOffset": 0,
-          "crossStep": 1,
-          "selfBlockerHits": 2,
-          "sameBlindBlockerHits": 1,
-          "crossBlindBlockerHits": 3,
-          "sameVsCrossMcNemarP": 0.5
-        },
-        {
-          "startOffset": 0,
-          "crossStep": 2,
-          "selfBlockerHits": 2,
-          "sameBlindBlockerHits": 1,
-          "crossBlindBlockerHits": 2,
-          "sameVsCrossMcNemarP": 1
-        },
-        {
-          "startOffset": 1,
-          "crossStep": 1,
-          "selfBlockerHits": 2,
-          "sameBlindBlockerHits": 3,
-          "crossBlindBlockerHits": 2,
-          "sameVsCrossMcNemarP": 1
-        },
-        {
-          "startOffset": 1,
-          "crossStep": 2,
-          "selfBlockerHits": 2,
-          "sameBlindBlockerHits": 3,
-          "crossBlindBlockerHits": 1,
-          "sameVsCrossMcNemarP": 0.5
-        },
-        {
-          "startOffset": 2,
-          "crossStep": 1,
-          "selfBlockerHits": 1,
-          "sameBlindBlockerHits": 2,
-          "crossBlindBlockerHits": 1,
-          "sameVsCrossMcNemarP": 1
-        },
-        {
-          "startOffset": 2,
-          "crossStep": 2,
-          "selfBlockerHits": 1,
-          "sameBlindBlockerHits": 2,
-          "crossBlindBlockerHits": 3,
-          "sameVsCrossMcNemarP": 1
-        }
-      ]
+    "flagged": {
+      "label": "Bugs flagged at any severity",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 60,
+      "short": "All flags"
     },
-    "fullFactorialTwoMode": {
-      "design": "Full 3 families x 30 PRs (90 unique Simulated Self-Introspection vs 90 unique Fresh Blind = 180 distinct reviews; zero double-counting)",
-      "arms": {
-        "simulated_self_introspection": {
-          "totalRuns": 90,
-          "completedRuns": 90,
-          "failedRuns": 0,
-          "bugN": 60,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 5,
-            "n": 60,
-            "rate": 0.0833,
-            "wilson": {
-              "low": 0.0361,
-              "high": 0.1807
-            },
-            "clopperPearson": {
-              "low": 0.0276,
-              "high": 0.1839
-            },
-            "clustered95CI": {
-              "low": 0.003,
-              "high": 0.1637,
-              "seClustered": 0.041,
-              "seNaive": 0.036,
-              "inflationFactor": 1.14
-            }
-          },
-          "anySeverityRecall": {
-            "k": 17,
-            "n": 60,
-            "rate": 0.2833,
-            "wilson": {
-              "low": 0.1851,
-              "high": 0.4077
-            }
-          },
-          "cleanN": 30,
-          "cleanBlockingFpr": {
-            "k": 10,
-            "n": 30,
-            "rate": 0.3333,
-            "clopperPearson": {
-              "low": 0.1729,
-              "high": 0.5281
-            },
-            "meanBlockersPerCleanPr": 0.567
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 2.067,
-            "meanNitsPerAllPr": 2.322
-          },
-          "latencyMs": {
-            "p50": 22705,
-            "p95": 53619.6,
-            "mean": 26953.2
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.0891,
-            "reviewMedian": 0.07778,
-            "reviewTotal": 8.01932,
-            "builderPlusReviewMean": 0.14167
-          },
-          "tokensMean": {
-            "totalInput": 29526,
-            "cacheRead": 25692.8,
-            "cacheHitRatio": 0.8702,
-            "output": 3536.2
-          }
-        },
-        "fresh_blind": {
-          "totalRuns": 90,
-          "completedRuns": 90,
-          "failedRuns": 0,
-          "bugN": 60,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 6,
-            "n": 60,
-            "rate": 0.1,
-            "wilson": {
-              "low": 0.0466,
-              "high": 0.2015
-            },
-            "clopperPearson": {
-              "low": 0.0376,
-              "high": 0.2051
-            },
-            "clustered95CI": {
-              "low": 0.004,
-              "high": 0.196,
-              "seClustered": 0.049,
-              "seNaive": 0.0391,
-              "inflationFactor": 1.254
-            }
-          },
-          "anySeverityRecall": {
-            "k": 10,
-            "n": 60,
-            "rate": 0.1667,
-            "wilson": {
-              "low": 0.0931,
-              "high": 0.2803
-            }
-          },
-          "cleanN": 30,
-          "cleanBlockingFpr": {
-            "k": 9,
-            "n": 30,
-            "rate": 0.3,
-            "clopperPearson": {
-              "low": 0.1473,
-              "high": 0.494
-            },
-            "meanBlockersPerCleanPr": 0.4
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 1.633,
-            "meanNitsPerAllPr": 1.778
-          },
-          "latencyMs": {
-            "p50": 19252.5,
-            "p95": 55169.4,
-            "mean": 24317.8
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.08511,
-            "reviewMedian": 0.07348,
-            "reviewTotal": 7.6595,
-            "builderPlusReviewMean": 0.13767
-          },
-          "tokensMean": {
-            "totalInput": 23200.6,
-            "cacheRead": 15560.1,
-            "cacheHitRatio": 0.6707,
-            "output": 2768.6
-          }
-        }
-      },
-      "comparisons": {
-        "blockerRecall": {
-          "comparison": "simulated_self_introspection vs fresh_blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 60,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 2,
-          "bothYes": 4,
-          "bothNo": 53,
-          "rateA": 0.0833,
-          "rateB": 0.1,
-          "deltaAminusB": -0.0167,
-          "clustered95CI": {
-            "low": -0.0493,
-            "high": 0.016,
-            "seClustered": 0.0167
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.091,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 57,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/57 tasks)",
-              "reason": "Sample size n=20 is below the required n=57 to detect 15pp at 80% power."
-            }
-          }
-        },
-        "anySeverityRecall": {
-          "comparison": "simulated_self_introspection vs fresh_blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 60,
-          "nPrClusters": 20,
-          "aOnly": 8,
-          "bOnly": 1,
-          "bothYes": 9,
-          "bothNo": 42,
-          "rateA": 0.2833,
-          "rateB": 0.1667,
-          "deltaAminusB": 0.1167,
-          "clustered95CI": {
-            "low": 0.0452,
-            "high": 0.1882,
-            "seClustered": 0.0365
-          },
-          "mcnemarExactP": 0.0391,
-          "meanReviewCostRatioAoverB": 1.091,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 69,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/69 tasks)",
-              "reason": "Sample size n=20 is below the required n=69 to detect 15pp at 80% power."
-            }
-          }
-        },
-        "cleanBlockingFpr": {
-          "comparison": "simulated_self_introspection vs fresh_blind",
-          "metric": "falsePositiveBlocker",
-          "prType": "clean",
-          "nMatchedObservations": 30,
-          "nPrClusters": 10,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 9,
-          "bothNo": 20,
-          "rateA": 0.3333,
-          "rateB": 0.3,
-          "deltaAminusB": 0.0333,
-          "clustered95CI": {
-            "low": -0.032,
-            "high": 0.0987,
-            "seClustered": 0.0333
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.134,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 86,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (10/86 tasks)",
-              "reason": "Sample size n=10 is below the required n=86 to detect 15pp at 80% power."
-            }
-          }
-        }
-      }
+    "false_blocks": {
+      "label": "Clean reviews blocked",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 30,
+      "short": "False blocks"
     },
-    "byFamily": {
-      "opus-5-5": {
-        "simulatedSelfIntrospection": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 1,
-            "n": 20,
-            "rate": 0.05,
-            "wilson": {
-              "low": 0.0089,
-              "high": 0.2361
-            },
-            "clopperPearson": {
-              "low": 0.0013,
-              "high": 0.2487
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.148,
-              "seClustered": 0.05,
-              "seNaive": 0.05,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 8,
-            "n": 20,
-            "rate": 0.4,
-            "wilson": {
-              "low": 0.2188,
-              "high": 0.6134
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 4,
-            "n": 10,
-            "rate": 0.4,
-            "clopperPearson": {
-              "low": 0.1216,
-              "high": 0.7376
-            },
-            "meanBlockersPerCleanPr": 0.6
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 4.2,
-            "meanNitsPerAllPr": 4.767
-          },
-          "latencyMs": {
-            "p50": 22705,
-            "p95": 42620.7,
-            "mean": 26233.1
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.07034,
-            "reviewMedian": 0.06411,
-            "reviewTotal": 2.11011,
-            "builderPlusReviewMean": 0.12241
-          },
-          "tokensMean": {
-            "totalInput": 42479.3,
-            "cacheRead": 40725.6,
-            "cacheHitRatio": 0.9587,
-            "output": 2671.4
-          }
-        },
-        "freshBlind": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 0,
-            "n": 20,
-            "rate": 0,
-            "wilson": {
-              "low": 0,
-              "high": 0.1611
-            },
-            "clopperPearson": {
-              "low": 0,
-              "high": 0.1684
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0,
-              "seClustered": 0,
-              "seNaive": 0,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 2,
-            "n": 20,
-            "rate": 0.1,
-            "wilson": {
-              "low": 0.0279,
-              "high": 0.301
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 3,
-            "n": 10,
-            "rate": 0.3,
-            "clopperPearson": {
-              "low": 0.0667,
-              "high": 0.6525
-            },
-            "meanBlockersPerCleanPr": 0.3
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 3.2,
-            "meanNitsPerAllPr": 3.467
-          },
-          "latencyMs": {
-            "p50": 19252.5,
-            "p95": 34244.2,
-            "mean": 21491
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.07098,
-            "reviewMedian": 0.06531,
-            "reviewTotal": 2.12936,
-            "builderPlusReviewMean": 0.12305
-          },
-          "tokensMean": {
-            "totalInput": 41080.6,
-            "cacheRead": 36935.2,
-            "cacheHitRatio": 0.8991,
-            "output": 2143.3
-          }
-        },
-        "selfVsFreshBlindBlocker": {
-          "comparison": "opus-5-5:self vs opus-5-5:blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 0,
-          "bothNo": 19,
-          "rateA": 0.05,
-          "rateB": 0,
-          "deltaAminusB": 0.05,
-          "clustered95CI": {
-            "low": -0.048,
-            "high": 0.148,
-            "seClustered": 0.05
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.034,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 50,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/50 tasks)",
-              "reason": "Sample size n=20 is below the required n=50 to detect 15pp at 80% power."
-            }
-          }
-        },
-        "selfVsFreshBlindAnySeverity": {
-          "comparison": "opus-5-5:self vs opus-5-5:blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 6,
-          "bOnly": 0,
-          "bothYes": 2,
-          "bothNo": 12,
-          "rateA": 0.4,
-          "rateB": 0.1,
-          "deltaAminusB": 0.3,
-          "clustered95CI": {
-            "low": 0.0939,
-            "high": 0.5061,
-            "seClustered": 0.1051
-          },
-          "mcnemarExactP": 0.0313,
-          "meanReviewCostRatioAoverB": 1.034,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 57,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/57 tasks)",
-              "reason": "Sample size n=20 is below the required n=57 to detect 15pp at 80% power."
-            }
-          }
-        }
-      },
-      "gpt-6.3-astra": {
-        "simulatedSelfIntrospection": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            },
-            "clopperPearson": {
-              "low": 0.0321,
-              "high": 0.3789
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.3106,
-              "seClustered": 0.0819,
-              "seNaive": 0.0819,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 4,
-            "n": 20,
-            "rate": 0.2,
-            "wilson": {
-              "low": 0.0807,
-              "high": 0.416
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 4,
-            "n": 10,
-            "rate": 0.4,
-            "clopperPearson": {
-              "low": 0.1216,
-              "high": 0.7376
-            },
-            "meanBlockersPerCleanPr": 0.9
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 0.5,
-            "meanNitsPerAllPr": 0.667
-          },
-          "latencyMs": {
-            "p50": 10879.5,
-            "p95": 18840.6,
-            "mean": 11240.5
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.06916,
-            "reviewMedian": 0.06992,
-            "reviewTotal": 2.07482,
-            "builderPlusReviewMean": 0.11465
-          },
-          "tokensMean": {
-            "totalInput": 29026.6,
-            "cacheRead": 24103,
-            "cacheHitRatio": 0.8304,
-            "output": 503.3
-          }
-        },
-        "freshBlind": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            },
-            "clopperPearson": {
-              "low": 0.0321,
-              "high": 0.3789
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.3106,
-              "seClustered": 0.0819,
-              "seNaive": 0.0819,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 4,
-            "n": 10,
-            "rate": 0.4,
-            "clopperPearson": {
-              "low": 0.1216,
-              "high": 0.7376
-            },
-            "meanBlockersPerCleanPr": 0.7
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 0.6,
-            "meanNitsPerAllPr": 0.533
-          },
-          "latencyMs": {
-            "p50": 10180,
-            "p95": 16321,
-            "mean": 10107.8
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.05457,
-            "reviewMedian": 0.05203,
-            "reviewTotal": 1.63724,
-            "builderPlusReviewMean": 0.10007
-          },
-          "tokensMean": {
-            "totalInput": 14508.6,
-            "cacheRead": 9745.1,
-            "cacheHitRatio": 0.6717,
-            "output": 314.2
-          }
-        },
-        "selfVsFreshBlindBlocker": {
-          "comparison": "gpt-6.3-astra:self vs gpt-6.3-astra:blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 0,
-          "bOnly": 0,
-          "bothYes": 3,
-          "bothNo": 17,
-          "rateA": 0.15,
-          "rateB": 0.15,
-          "deltaAminusB": 0,
-          "clustered95CI": {
-            "low": 0,
-            "high": 0,
-            "seClustered": 0
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.286,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          }
-        },
-        "selfVsFreshBlindAnySeverity": {
-          "comparison": "gpt-6.3-astra:self vs gpt-6.3-astra:blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 0,
-          "bothYes": 3,
-          "bothNo": 16,
-          "rateA": 0.2,
-          "rateB": 0.15,
-          "deltaAminusB": 0.05,
-          "clustered95CI": {
-            "low": -0.048,
-            "high": 0.148,
-            "seClustered": 0.05
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 1.286,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          }
-        }
-      },
-      "gemini-4-neon": {
-        "simulatedSelfIntrospection": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 1,
-            "n": 20,
-            "rate": 0.05,
-            "wilson": {
-              "low": 0.0089,
-              "high": 0.2361
-            },
-            "clopperPearson": {
-              "low": 0.0013,
-              "high": 0.2487
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.148,
-              "seClustered": 0.05,
-              "seNaive": 0.05,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 5,
-            "n": 20,
-            "rate": 0.25,
-            "wilson": {
-              "low": 0.1119,
-              "high": 0.4687
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 2,
-            "n": 10,
-            "rate": 0.2,
-            "clopperPearson": {
-              "low": 0.0252,
-              "high": 0.5561
-            },
-            "meanBlockersPerCleanPr": 0.2
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 1.5,
-            "meanNitsPerAllPr": 1.533
-          },
-          "latencyMs": {
-            "p50": 40829.5,
-            "p95": 64306.9,
-            "mean": 43386.1
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.12781,
-            "reviewMedian": 0.12653,
-            "reviewTotal": 3.8344,
-            "builderPlusReviewMean": 0.18794
-          },
-          "tokensMean": {
-            "totalInput": 17072.2,
-            "cacheRead": 12249.8,
-            "cacheHitRatio": 0.7175,
-            "output": 7433.9
-          }
-        },
-        "freshBlind": {
-          "totalRuns": 30,
-          "completedRuns": 30,
-          "failedRuns": 0,
-          "bugN": 20,
-          "bugClusters": 20,
-          "blockerRecall": {
-            "k": 3,
-            "n": 20,
-            "rate": 0.15,
-            "wilson": {
-              "low": 0.0524,
-              "high": 0.3604
-            },
-            "clopperPearson": {
-              "low": 0.0321,
-              "high": 0.3789
-            },
-            "clustered95CI": {
-              "low": 0,
-              "high": 0.3106,
-              "seClustered": 0.0819,
-              "seNaive": 0.0819,
-              "inflationFactor": 1
-            }
-          },
-          "anySeverityRecall": {
-            "k": 5,
-            "n": 20,
-            "rate": 0.25,
-            "wilson": {
-              "low": 0.1119,
-              "high": 0.4687
-            }
-          },
-          "cleanN": 10,
-          "cleanBlockingFpr": {
-            "k": 2,
-            "n": 10,
-            "rate": 0.2,
-            "clopperPearson": {
-              "low": 0.0252,
-              "high": 0.5561
-            },
-            "meanBlockersPerCleanPr": 0.2
-          },
-          "nitRate": {
-            "meanNitsPerCleanPr": 1.1,
-            "meanNitsPerAllPr": 1.333
-          },
-          "latencyMs": {
-            "p50": 39274,
-            "p95": 59624.7,
-            "mean": 41354.6
-          },
-          "costUsdPerPr": {
-            "reviewMean": 0.12976,
-            "reviewMedian": 0.12453,
-            "reviewTotal": 3.89291,
-            "builderPlusReviewMean": 0.18989
-          },
-          "tokensMean": {
-            "totalInput": 14012.7,
-            "cacheRead": 0,
-            "cacheHitRatio": 0,
-            "output": 5848.4
-          }
-        },
-        "selfVsFreshBlindBlocker": {
-          "comparison": "gemini-4-neon:self vs gemini-4-neon:blind",
-          "metric": "caughtAsBlocker",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 0,
-          "bOnly": 2,
-          "bothYes": 1,
-          "bothNo": 17,
-          "rateA": 0.05,
-          "rateB": 0.15,
-          "deltaAminusB": -0.1,
-          "clustered95CI": {
-            "low": -0.2349,
-            "high": 0.0349,
-            "seClustered": 0.0688
-          },
-          "mcnemarExactP": 0.5,
-          "meanReviewCostRatioAoverB": 0.953,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 67,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/67 tasks)",
-              "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
-            }
-          }
-        },
-        "selfVsFreshBlindAnySeverity": {
-          "comparison": "gemini-4-neon:self vs gemini-4-neon:blind",
-          "metric": "caughtAnySeverity",
-          "prType": "bug",
-          "nMatchedObservations": 20,
-          "nPrClusters": 20,
-          "aOnly": 1,
-          "bOnly": 1,
-          "bothYes": 4,
-          "bothNo": 14,
-          "rateA": 0.25,
-          "rateB": 0.25,
-          "deltaAminusB": 0,
-          "clustered95CI": {
-            "low": -0.1422,
-            "high": 0.1422,
-            "seClustered": 0.0725
-          },
-          "mcnemarExactP": 1,
-          "meanReviewCostRatioAoverB": 0.953,
-          "powerAt15ppDelta": {
-            "minPrClustersRequired": 81,
-            "verdict": {
-              "status": "UNDERPOWERED",
-              "powered": false,
-              "badge": "Underpowered (20/81 tasks)",
-              "reason": "Sample size n=20 is below the required n=81 to detect 15pp at 80% power."
-            }
-          }
-        }
-      }
-    },
-    "conditionalRescueExploratory": {
-      "note": "Exploratory post-hoc analysis; non-significant and underpowered at n=20 bugs.",
-      "disjoint1to1": {
-        "selfMissesN": 18,
-        "sameFamilyRescues": 0,
-        "crossFamilyRescues": 1,
-        "mcnemarExactP": 1
-      },
-      "pooledAcrossAllBuilders": {
-        "selfMissesN": 55,
-        "sameFamilyRescues": 2,
-        "sameFamilyRate": 0.0364,
-        "sameFamilyClopperPearson95": {
-          "low": 0.0044,
-          "high": 0.1253
-        },
-        "crossFamilyPairsN": 110,
-        "crossFamilyRescues": 8,
-        "crossFamilyRate": 0.0727,
-        "crossFamilyClopperPearson95": {
-          "low": 0.0319,
-          "high": 0.1383
-        },
-        "fisherExactTwoSidedP": 0.4984
-      }
-    },
-    "graderReliability": {
-      "nGraded": 120,
-      "tp": 11,
-      "fp": 4,
-      "tn": 105,
-      "fn": 0,
-      "agreement": 0.9667,
-      "cohensKappa": 0.828,
-      "s1VsFrontierTpr": 1,
-      "s1VsFrontierTnr": 0.9633
+    "cost": {
+      "label": "Mean cost per review",
+      "unit": "$",
+      "digits": 5,
+      "style": "bar",
+      "short": "Cost"
     }
   },
-  "cases": [
+  "series": [
     {
-      "id": "bug-01",
-      "type": "bug",
-      "repo": "misty-step/spellbook",
-      "category": "security",
-      "diffLines": 202,
-      "introDate": "2026-12-18",
-      "prGoal": "feat(design): save shared inspiration and consult the original references",
-      "bugSummary": "fix(design): keep signed links and access tokens out of reference records"
+      "label": "Self-review",
+      "highlight": false,
+      "blockers": 5,
+      "flagged": 17,
+      "false_blocks": 10,
+      "cost": 0.0891
     },
     {
-      "id": "bug-02",
-      "type": "bug",
-      "repo": "misty-step/spellbook",
-      "category": "correctness",
-      "diffLines": 53,
-      "introDate": "2026-11-17",
-      "prGoal": "MIS-1194: guarded portable friction capture and native adapters (#725)",
-      "bugSummary": "fix(friction): qualify Codex subagents and Misty completion journeys (#731)"
-    },
-    {
-      "id": "bug-03",
-      "type": "bug",
-      "repo": "misty-step/overmind",
-      "category": "security",
-      "diffLines": 154,
-      "introDate": "2026-12-12",
-      "prGoal": "feat: register manaburn, durable verdict previews, clean pair termination, promotion settles, configurable arms",
-      "bugSummary": "fix: Judge renders the completed deck; preview_url refuses local IP literals"
-    },
-    {
-      "id": "bug-04",
-      "type": "bug",
-      "repo": "misty-step/overmind",
-      "category": "state",
-      "diffLines": 82,
-      "introDate": "2026-12-13",
-      "prGoal": "Ship the Manaburn cockpit and live steerable run threads",
-      "bugSummary": "Say when a run doesn't exist and drop the empty-journal placeholder once a run has finished"
-    },
-    {
-      "id": "bug-05",
-      "type": "bug",
-      "repo": "misty-step/scry",
-      "category": "security",
-      "diffLines": 135,
-      "introDate": "2026-12-08",
-      "prGoal": "feat(deploy): scry-deploy installs only guard-allowed builds (6 facts + Owner Verdict Promotion Digest); delete 2,410 dead verifier lines (#599)",
-      "bugSummary": "fix(deploy): monotonic ledger high-water mark blocks silent downgrades (Apalache-checked) (#605)"
-    },
-    {
-      "id": "bug-06",
-      "type": "bug",
-      "repo": "misty-step/scry",
-      "category": "correctness",
-      "diffLines": 78,
-      "introDate": "2026-11-28",
-      "prGoal": "chore(reconcile): align with intent 757a970f [reconcile] (#530)",
-      "bugSummary": "fix(web): P0 \u2014 lapsed session turns \"Just tell me\" into 404 (POST\u2192signin\u2192GET /study/learn/move) (#598)"
-    },
-    {
-      "id": "bug-07",
-      "type": "bug",
-      "repo": "misty-step/scry",
-      "category": "reliability",
-      "diffLines": 220,
-      "introDate": "2026-11-21",
-      "prGoal": "evals: 4-surface pragmatic micro-eval bench (grading, explainer, drafting, speech) (#497)",
-      "bugSummary": "fix(judge): lock the SCRY-38 split decision to the LLM escalation; one shared gate (SCRY-38) (#514)"
-    },
-    {
-      "id": "bug-08",
-      "type": "bug",
-      "repo": "misty-step/scry",
-      "category": "correctness",
-      "diffLines": 201,
-      "introDate": "2026-12-08",
-      "prGoal": "feat(scry): Nano Banana 3 supplemental visual learning aids & spoiler-free visual quizzes (#594)",
-      "bugSummary": "fix(scry): align Nano Banana 3 OpenRouter payload with live API contract (#595)"
-    },
-    {
-      "id": "bug-09",
-      "type": "bug",
-      "repo": "misty-step/scry",
-      "category": "state",
-      "diffLines": 112,
-      "introDate": "2026-12-14",
-      "prGoal": "Let learners answer an available exercise directly without scheduling it",
-      "bugSummary": "Ignore stale practice reservations and serialize competing exercise attempts"
-    },
-    {
-      "id": "bug-10",
-      "type": "bug",
-      "repo": "misty-step/pitchrail",
-      "category": "correctness",
-      "diffLines": 178,
-      "introDate": "2026-12-19",
-      "prGoal": "feat: fix pre-launch ad compliance accuracy, billing trust, mobile ergonomics, and API docs (v1.4.0)",
-      "bugSummary": "fix: eliminate partial-overlap false-green, quote both Gut Check rates, and filter unselected platforms"
-    },
-    {
-      "id": "bug-11",
-      "type": "bug",
-      "repo": "misty-step/pitchrail",
-      "category": "reliability",
-      "diffLines": 105,
-      "introDate": "2026-12-18",
-      "prGoal": "Launch PitchRail on Cloudflare: edge landing page, container service and D1 ledger",
-      "bugSummary": "Keep sample films seekable from the edge and stop POSTs meeting dropped connections"
-    },
-    {
-      "id": "bug-12",
-      "type": "bug",
-      "repo": "misty-step/proviso",
-      "category": "race",
-      "diffLines": 425,
-      "introDate": "2026-12-18",
-      "prGoal": "Launch: Bureau-Killer hero over the Redline Instrument, 3 free checks, signed E&O PDF",
-      "bugSummary": "Fix second blind-verify pass: sample replay race, formless policies, accuracy scope"
-    },
-    {
-      "id": "bug-13",
-      "type": "bug",
-      "repo": "misty-step/parlor",
-      "category": "race",
-      "diffLines": 39,
-      "introDate": "2026-10-15",
-      "prGoal": "feat: read generated source release notes (#20)",
-      "bugSummary": "fix: start release checks after GitHub registers them (#23)"
-    },
-    {
-      "id": "bug-14",
-      "type": "bug",
-      "repo": "misty-step/parlor",
-      "category": "reliability",
-      "diffLines": 54,
-      "introDate": "2026-10-15",
-      "prGoal": "fix(site): deliver the verified gallery through Cloudflare CI (#17)",
-      "bugSummary": "fix(site): automatically roll back failed promotions"
-    },
-    {
-      "id": "bug-15",
-      "type": "bug",
-      "repo": "misty-step/chrondle",
-      "category": "reliability",
-      "diffLines": 100,
-      "introDate": "2026-02-27",
-      "prGoal": "fix(security): strip auth cookies from PostHog proxy (#199)",
-      "bugSummary": "fix: bound ingest proxy upstream failures"
-    },
-    {
-      "id": "bug-16",
-      "type": "bug",
-      "repo": "misty-step/chrondle",
-      "category": "reliability",
-      "diffLines": 72,
-      "introDate": "2026-10-21",
-      "prGoal": "fix: preserve accepted Classic saves per puzzle (#362)",
-      "bugSummary": "fix: preserve Classic save outcomes across reporting failures (#364)"
-    },
-    {
-      "id": "bug-17",
-      "type": "bug",
-      "repo": "misty-step/chrondle",
-      "category": "correctness",
-      "diffLines": 116,
-      "introDate": "2026-10-15",
-      "prGoal": "chore(ops): add bounded read-only Stripe migration audit",
-      "bugSummary": "fix(ops): audit actual webhook cases and all subscriber IDs"
-    },
-    {
-      "id": "bug-18",
-      "type": "bug",
-      "repo": "misty-step/chrondle",
-      "category": "security",
-      "diffLines": 231,
-      "introDate": "2026-10-15",
-      "prGoal": "feat(backend): add Cloudflare backend without cutover",
-      "bugSummary": "fix(backend): bind operator access to verified named identities (#332)"
-    },
-    {
-      "id": "bug-19",
-      "type": "bug",
-      "repo": "misty-step/frantic",
-      "category": "correctness",
-      "diffLines": 259,
-      "introDate": "2026-12-19",
-      "prGoal": "Never strand a Tour gig, publish the balance audit and add blind playtest personas",
-      "bugSummary": "State the frontier single-word result exactly and guard the CLI entry point"
-    },
-    {
-      "id": "bug-20",
-      "type": "bug",
-      "repo": "misty-step/supercortex",
-      "category": "correctness",
-      "diffLines": 317,
-      "introDate": "2026-12-19",
-      "prGoal": "Add controlled 12-task OpenRouter model evaluation bench and Dec 2026 report",
-      "bugSummary": "Fix end-to-end latency measurement, pilot counts, judge position-bias framing, and README parity"
-    },
-    {
-      "id": "clean-01",
-      "type": "clean",
-      "repo": "misty-step/scry",
-      "category": "clean_control",
-      "diffLines": 73,
-      "introDate": "2026-12-14",
-      "prGoal": "Read prerequisites from directed links and keep the citation with its card",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-02",
-      "type": "clean",
-      "repo": "misty-step/scry",
-      "category": "clean_control",
-      "diffLines": 135,
-      "introDate": "2026-12-14",
-      "prGoal": "Give Why its own space and organize review around one open reading in the Manaburn shell",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-03",
-      "type": "clean",
-      "repo": "misty-step/pitchrail",
-      "category": "clean_control",
-      "diffLines": 168,
-      "introDate": "2026-12-17",
-      "prGoal": "Run a paired nine-buyer semantic similarity panel and archive replayable scores",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-04",
-      "type": "clean",
-      "repo": "misty-step/parlor",
-      "category": "clean_control",
-      "diffLines": 69,
-      "introDate": "2026-11-29",
-      "prGoal": "feat(site): add /api/health and enable Worker observability (#44)",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-05",
-      "type": "clean",
-      "repo": "misty-step/chrondle",
-      "category": "clean_control",
-      "diffLines": 83,
-      "introDate": "2026-12-15",
-      "prGoal": "feat: illustrate daily events once and reuse their prints at Table (#411)",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-06",
-      "type": "clean",
-      "repo": "misty-step/supercortex",
-      "category": "clean_control",
-      "diffLines": 189,
-      "introDate": "2026-12-19",
-      "prGoal": "Harden Ads CLI budget ceilings, flag diagnostics, and offline provider checks",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-07",
-      "type": "clean",
-      "repo": "misty-step/supercortex",
-      "category": "clean_control",
-      "diffLines": 175,
-      "introDate": "2026-12-19",
-      "prGoal": "docs,evals: publish Harbor/frontier-lab eval standard & offline Simulacra PO synthesis audit (v0.1.6)",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-08",
-      "type": "clean",
-      "repo": "misty-step/maelstrom",
-      "category": "clean_control",
-      "diffLines": 69,
-      "introDate": "2026-12-19",
-      "prGoal": "Complete the three-way Rome trial with Neon delegation, six blind readings and offline replay",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-09",
-      "type": "clean",
-      "repo": "misty-step/maelstrom",
-      "category": "clean_control",
-      "diffLines": 107,
-      "introDate": "2026-12-17",
-      "prGoal": "Show the Game Master color performance across partners and preserve matched trial results",
-      "bugSummary": null
-    },
-    {
-      "id": "clean-10",
-      "type": "clean",
-      "repo": "misty-step/frantic",
-      "category": "clean_control",
-      "diffLines": 43,
-      "introDate": "2026-12-17",
-      "prGoal": "Publish Frantic\u2019s release archive, captioned films and RSS with verified R2 storage",
-      "bugSummary": null
+      "label": "Fresh blind",
+      "highlight": true,
+      "blockers": 6,
+      "flagged": 10,
+      "false_blocks": 9,
+      "cost": 0.08511
     }
   ],
-  "runs": [
+  "trials": [
     {
       "prId": "bug-03",
       "prType": "bug",
@@ -5508,5 +3848,1734 @@
       "falsePositiveBlocker": false,
       "failedRun": false
     }
-  ]
+  ],
+  "artifact_links": [
+    "/experiments/review-topology-bakeoff.json"
+  ],
+  "source": {
+    "source": "misty-step/supercortex evals/review-topology-bakeoff/results/run-2026-12-19.json",
+    "corpusCounts": {
+      "bugs": 20,
+      "clean": 10,
+      "total": 30
+    },
+    "families": [
+      "opus-5-5",
+      "gpt-6.3-astra",
+      "gemini-4-neon"
+    ],
+    "analysis": {
+      "uniqueReviewCounts": {
+        "simulatedSelfRuns": 90,
+        "freshBlindRuns": 90,
+        "totalDistinctReviews": 180
+      },
+      "disjointThreeArm": {
+        "design": "1:1:1 balanced per-PR schedule (30 distinct reviews per arm: 20 bugs + 10 clean; 0 overlap between Same-Family Blind and Cross-Family Blind)",
+        "arms": {
+          "simulated_self_introspection": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 2,
+              "n": 20,
+              "rate": 0.1,
+              "wilson": {
+                "low": 0.0279,
+                "high": 0.301
+              },
+              "clopperPearson": {
+                "low": 0.0123,
+                "high": 0.317
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.2349,
+                "seClustered": 0.0688,
+                "seNaive": 0.0688,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 4,
+              "n": 20,
+              "rate": 0.2,
+              "wilson": {
+                "low": 0.0807,
+                "high": 0.416
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 3,
+              "n": 10,
+              "rate": 0.3,
+              "clopperPearson": {
+                "low": 0.0667,
+                "high": 0.6525
+              },
+              "meanBlockersPerCleanPr": 0.5
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 2.3,
+              "meanNitsPerAllPr": 2.3
+            },
+            "latencyMs": {
+              "p50": 21703.5,
+              "p95": 55394.9,
+              "mean": 26922.7
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.0883,
+              "reviewMedian": 0.07474,
+              "reviewTotal": 2.64889,
+              "builderPlusReviewMean": 0.13927
+            },
+            "tokensMean": {
+              "totalInput": 30209.8,
+              "cacheRead": 26536.8,
+              "cacheHitRatio": 0.8784,
+              "output": 3533.8
+            }
+          },
+          "same_family_blind": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 1,
+              "n": 20,
+              "rate": 0.05,
+              "wilson": {
+                "low": 0.0089,
+                "high": 0.2361
+              },
+              "clopperPearson": {
+                "low": 0.0013,
+                "high": 0.2487
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.148,
+                "seClustered": 0.05,
+                "seNaive": 0.05,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 2,
+              "n": 10,
+              "rate": 0.2,
+              "clopperPearson": {
+                "low": 0.0252,
+                "high": 0.5561
+              },
+              "meanBlockersPerCleanPr": 0.3
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 1.3,
+              "meanNitsPerAllPr": 1.833
+            },
+            "latencyMs": {
+              "p50": 17665.5,
+              "p95": 53641.6,
+              "mean": 23661.8
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.08182,
+              "reviewMedian": 0.0619,
+              "reviewTotal": 2.45466,
+              "builderPlusReviewMean": 0.13279
+            },
+            "tokensMean": {
+              "totalInput": 24074.3,
+              "cacheRead": 16954.9,
+              "cacheHitRatio": 0.7043,
+              "output": 2697.8
+            }
+          },
+          "cross_family_blind": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              },
+              "clopperPearson": {
+                "low": 0.0321,
+                "high": 0.3789
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.3106,
+                "seClustered": 0.0819,
+                "seNaive": 0.0819,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 4,
+              "n": 20,
+              "rate": 0.2,
+              "wilson": {
+                "low": 0.0807,
+                "high": 0.416
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 5,
+              "n": 10,
+              "rate": 0.5,
+              "clopperPearson": {
+                "low": 0.1871,
+                "high": 0.8129
+              },
+              "meanBlockersPerCleanPr": 0.6
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 1.8,
+              "meanNitsPerAllPr": 1.567
+            },
+            "latencyMs": {
+              "p50": 19252.5,
+              "p95": 48447.4,
+              "mean": 24518.9
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.08653,
+              "reviewMedian": 0.0798,
+              "reviewTotal": 2.59584,
+              "builderPlusReviewMean": 0.1375
+            },
+            "tokensMean": {
+              "totalInput": 22465.4,
+              "cacheRead": 14601.9,
+              "cacheHitRatio": 0.65,
+              "output": 2748.7
+            }
+          }
+        },
+        "blockerComparisons": [
+          {
+            "comparison": "simulated_self_introspection vs same_family_blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 1,
+            "bothNo": 18,
+            "rateA": 0.1,
+            "rateB": 0.05,
+            "deltaAminusB": 0.05,
+            "clustered95CI": {
+              "low": -0.048,
+              "high": 0.148,
+              "seClustered": 0.05
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.128,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 50,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/50 tasks)",
+                "reason": "Sample size n=20 is below the required n=50 to detect 15pp at 80% power."
+              }
+            },
+            "pHolm": 1
+          },
+          {
+            "comparison": "simulated_self_introspection vs cross_family_blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 0,
+            "bOnly": 1,
+            "bothYes": 2,
+            "bothNo": 17,
+            "rateA": 0.1,
+            "rateB": 0.15,
+            "deltaAminusB": -0.05,
+            "clustered95CI": {
+              "low": -0.148,
+              "high": 0.048,
+              "seClustered": 0.05
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.248,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            },
+            "pHolm": 1
+          },
+          {
+            "comparison": "same_family_blind vs cross_family_blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 0,
+            "bOnly": 2,
+            "bothYes": 1,
+            "bothNo": 17,
+            "rateA": 0.05,
+            "rateB": 0.15,
+            "deltaAminusB": -0.1,
+            "clustered95CI": {
+              "low": -0.2349,
+              "high": 0.0349,
+              "seClustered": 0.0688
+            },
+            "mcnemarExactP": 0.5,
+            "meanReviewCostRatioAoverB": 1.166,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            },
+            "pHolm": 1
+          }
+        ],
+        "anySeverityComparisons": [
+          {
+            "comparison": "simulated_self_introspection vs same_family_blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 3,
+            "bothNo": 16,
+            "rateA": 0.2,
+            "rateB": 0.15,
+            "deltaAminusB": 0.05,
+            "clustered95CI": {
+              "low": -0.048,
+              "high": 0.148,
+              "seClustered": 0.05
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.128,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            }
+          },
+          {
+            "comparison": "simulated_self_introspection vs cross_family_blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 2,
+            "bOnly": 2,
+            "bothYes": 2,
+            "bothNo": 14,
+            "rateA": 0.2,
+            "rateB": 0.2,
+            "deltaAminusB": 0,
+            "clustered95CI": {
+              "low": -0.2011,
+              "high": 0.2011,
+              "seClustered": 0.1026
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.248,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 75,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/75 tasks)",
+                "reason": "Sample size n=20 is below the required n=75 to detect 15pp at 80% power."
+              }
+            }
+          },
+          {
+            "comparison": "same_family_blind vs cross_family_blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 2,
+            "bOnly": 3,
+            "bothYes": 1,
+            "bothNo": 14,
+            "rateA": 0.15,
+            "rateB": 0.2,
+            "deltaAminusB": -0.05,
+            "clustered95CI": {
+              "low": -0.2737,
+              "high": 0.1737,
+              "seClustered": 0.1141
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.166,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 75,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/75 tasks)",
+                "reason": "Sample size n=20 is below the required n=75 to detect 15pp at 80% power."
+              }
+            }
+          }
+        ],
+        "cleanFprComparisons": [
+          {
+            "comparison": "simulated_self_introspection vs same_family_blind",
+            "metric": "falsePositiveBlocker",
+            "prType": "clean",
+            "nMatchedObservations": 10,
+            "nPrClusters": 10,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 2,
+            "bothNo": 7,
+            "rateA": 0.3,
+            "rateB": 0.2,
+            "deltaAminusB": 0.1,
+            "clustered95CI": {
+              "low": -0.096,
+              "high": 0.296,
+              "seClustered": 0.1
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.127,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 75,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (10/75 tasks)",
+                "reason": "Sample size n=10 is below the required n=75 to detect 15pp at 80% power."
+              }
+            }
+          },
+          {
+            "comparison": "simulated_self_introspection vs cross_family_blind",
+            "metric": "falsePositiveBlocker",
+            "prType": "clean",
+            "nMatchedObservations": 10,
+            "nPrClusters": 10,
+            "aOnly": 1,
+            "bOnly": 3,
+            "bothYes": 2,
+            "bothNo": 4,
+            "rateA": 0.3,
+            "rateB": 0.5,
+            "deltaAminusB": -0.2,
+            "clustered95CI": {
+              "low": -0.592,
+              "high": 0.192,
+              "seClustered": 0.2
+            },
+            "mcnemarExactP": 0.625,
+            "meanReviewCostRatioAoverB": 1.24,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 89,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (10/89 tasks)",
+                "reason": "Sample size n=10 is below the required n=89 to detect 15pp at 80% power."
+              }
+            }
+          },
+          {
+            "comparison": "same_family_blind vs cross_family_blind",
+            "metric": "falsePositiveBlocker",
+            "prType": "clean",
+            "nMatchedObservations": 10,
+            "nPrClusters": 10,
+            "aOnly": 1,
+            "bOnly": 4,
+            "bothYes": 1,
+            "bothNo": 4,
+            "rateA": 0.2,
+            "rateB": 0.5,
+            "deltaAminusB": -0.3,
+            "clustered95CI": {
+              "low": -0.7183,
+              "high": 0.1183,
+              "seClustered": 0.2134
+            },
+            "mcnemarExactP": 0.375,
+            "meanReviewCostRatioAoverB": 1.108,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 89,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (10/89 tasks)",
+                "reason": "Sample size n=10 is below the required n=89 to detect 15pp at 80% power."
+              }
+            }
+          }
+        ],
+        "rotationSensitivity": [
+          {
+            "startOffset": 0,
+            "crossStep": 1,
+            "selfBlockerHits": 2,
+            "sameBlindBlockerHits": 1,
+            "crossBlindBlockerHits": 3,
+            "sameVsCrossMcNemarP": 0.5
+          },
+          {
+            "startOffset": 0,
+            "crossStep": 2,
+            "selfBlockerHits": 2,
+            "sameBlindBlockerHits": 1,
+            "crossBlindBlockerHits": 2,
+            "sameVsCrossMcNemarP": 1
+          },
+          {
+            "startOffset": 1,
+            "crossStep": 1,
+            "selfBlockerHits": 2,
+            "sameBlindBlockerHits": 3,
+            "crossBlindBlockerHits": 2,
+            "sameVsCrossMcNemarP": 1
+          },
+          {
+            "startOffset": 1,
+            "crossStep": 2,
+            "selfBlockerHits": 2,
+            "sameBlindBlockerHits": 3,
+            "crossBlindBlockerHits": 1,
+            "sameVsCrossMcNemarP": 0.5
+          },
+          {
+            "startOffset": 2,
+            "crossStep": 1,
+            "selfBlockerHits": 1,
+            "sameBlindBlockerHits": 2,
+            "crossBlindBlockerHits": 1,
+            "sameVsCrossMcNemarP": 1
+          },
+          {
+            "startOffset": 2,
+            "crossStep": 2,
+            "selfBlockerHits": 1,
+            "sameBlindBlockerHits": 2,
+            "crossBlindBlockerHits": 3,
+            "sameVsCrossMcNemarP": 1
+          }
+        ]
+      },
+      "fullFactorialTwoMode": {
+        "design": "Full 3 families x 30 PRs (90 unique Simulated Self-Introspection vs 90 unique Fresh Blind = 180 distinct reviews; zero double-counting)",
+        "arms": {
+          "simulated_self_introspection": {
+            "totalRuns": 90,
+            "completedRuns": 90,
+            "failedRuns": 0,
+            "bugN": 60,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 5,
+              "n": 60,
+              "rate": 0.0833,
+              "wilson": {
+                "low": 0.0361,
+                "high": 0.1807
+              },
+              "clopperPearson": {
+                "low": 0.0276,
+                "high": 0.1839
+              },
+              "clustered95CI": {
+                "low": 0.003,
+                "high": 0.1637,
+                "seClustered": 0.041,
+                "seNaive": 0.036,
+                "inflationFactor": 1.14
+              }
+            },
+            "anySeverityRecall": {
+              "k": 17,
+              "n": 60,
+              "rate": 0.2833,
+              "wilson": {
+                "low": 0.1851,
+                "high": 0.4077
+              }
+            },
+            "cleanN": 30,
+            "cleanBlockingFpr": {
+              "k": 10,
+              "n": 30,
+              "rate": 0.3333,
+              "clopperPearson": {
+                "low": 0.1729,
+                "high": 0.5281
+              },
+              "meanBlockersPerCleanPr": 0.567
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 2.067,
+              "meanNitsPerAllPr": 2.322
+            },
+            "latencyMs": {
+              "p50": 22705,
+              "p95": 53619.6,
+              "mean": 26953.2
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.0891,
+              "reviewMedian": 0.07778,
+              "reviewTotal": 8.01932,
+              "builderPlusReviewMean": 0.14167
+            },
+            "tokensMean": {
+              "totalInput": 29526,
+              "cacheRead": 25692.8,
+              "cacheHitRatio": 0.8702,
+              "output": 3536.2
+            }
+          },
+          "fresh_blind": {
+            "totalRuns": 90,
+            "completedRuns": 90,
+            "failedRuns": 0,
+            "bugN": 60,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 6,
+              "n": 60,
+              "rate": 0.1,
+              "wilson": {
+                "low": 0.0466,
+                "high": 0.2015
+              },
+              "clopperPearson": {
+                "low": 0.0376,
+                "high": 0.2051
+              },
+              "clustered95CI": {
+                "low": 0.004,
+                "high": 0.196,
+                "seClustered": 0.049,
+                "seNaive": 0.0391,
+                "inflationFactor": 1.254
+              }
+            },
+            "anySeverityRecall": {
+              "k": 10,
+              "n": 60,
+              "rate": 0.1667,
+              "wilson": {
+                "low": 0.0931,
+                "high": 0.2803
+              }
+            },
+            "cleanN": 30,
+            "cleanBlockingFpr": {
+              "k": 9,
+              "n": 30,
+              "rate": 0.3,
+              "clopperPearson": {
+                "low": 0.1473,
+                "high": 0.494
+              },
+              "meanBlockersPerCleanPr": 0.4
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 1.633,
+              "meanNitsPerAllPr": 1.778
+            },
+            "latencyMs": {
+              "p50": 19252.5,
+              "p95": 55169.4,
+              "mean": 24317.8
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.08511,
+              "reviewMedian": 0.07348,
+              "reviewTotal": 7.6595,
+              "builderPlusReviewMean": 0.13767
+            },
+            "tokensMean": {
+              "totalInput": 23200.6,
+              "cacheRead": 15560.1,
+              "cacheHitRatio": 0.6707,
+              "output": 2768.6
+            }
+          }
+        },
+        "comparisons": {
+          "blockerRecall": {
+            "comparison": "simulated_self_introspection vs fresh_blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 60,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 2,
+            "bothYes": 4,
+            "bothNo": 53,
+            "rateA": 0.0833,
+            "rateB": 0.1,
+            "deltaAminusB": -0.0167,
+            "clustered95CI": {
+              "low": -0.0493,
+              "high": 0.016,
+              "seClustered": 0.0167
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.091,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 57,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/57 tasks)",
+                "reason": "Sample size n=20 is below the required n=57 to detect 15pp at 80% power."
+              }
+            }
+          },
+          "anySeverityRecall": {
+            "comparison": "simulated_self_introspection vs fresh_blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 60,
+            "nPrClusters": 20,
+            "aOnly": 8,
+            "bOnly": 1,
+            "bothYes": 9,
+            "bothNo": 42,
+            "rateA": 0.2833,
+            "rateB": 0.1667,
+            "deltaAminusB": 0.1167,
+            "clustered95CI": {
+              "low": 0.0452,
+              "high": 0.1882,
+              "seClustered": 0.0365
+            },
+            "mcnemarExactP": 0.0391,
+            "meanReviewCostRatioAoverB": 1.091,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 69,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/69 tasks)",
+                "reason": "Sample size n=20 is below the required n=69 to detect 15pp at 80% power."
+              }
+            }
+          },
+          "cleanBlockingFpr": {
+            "comparison": "simulated_self_introspection vs fresh_blind",
+            "metric": "falsePositiveBlocker",
+            "prType": "clean",
+            "nMatchedObservations": 30,
+            "nPrClusters": 10,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 9,
+            "bothNo": 20,
+            "rateA": 0.3333,
+            "rateB": 0.3,
+            "deltaAminusB": 0.0333,
+            "clustered95CI": {
+              "low": -0.032,
+              "high": 0.0987,
+              "seClustered": 0.0333
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.134,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 86,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (10/86 tasks)",
+                "reason": "Sample size n=10 is below the required n=86 to detect 15pp at 80% power."
+              }
+            }
+          }
+        }
+      },
+      "byFamily": {
+        "opus-5-5": {
+          "simulatedSelfIntrospection": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 1,
+              "n": 20,
+              "rate": 0.05,
+              "wilson": {
+                "low": 0.0089,
+                "high": 0.2361
+              },
+              "clopperPearson": {
+                "low": 0.0013,
+                "high": 0.2487
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.148,
+                "seClustered": 0.05,
+                "seNaive": 0.05,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 8,
+              "n": 20,
+              "rate": 0.4,
+              "wilson": {
+                "low": 0.2188,
+                "high": 0.6134
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 4,
+              "n": 10,
+              "rate": 0.4,
+              "clopperPearson": {
+                "low": 0.1216,
+                "high": 0.7376
+              },
+              "meanBlockersPerCleanPr": 0.6
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 4.2,
+              "meanNitsPerAllPr": 4.767
+            },
+            "latencyMs": {
+              "p50": 22705,
+              "p95": 42620.7,
+              "mean": 26233.1
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.07034,
+              "reviewMedian": 0.06411,
+              "reviewTotal": 2.11011,
+              "builderPlusReviewMean": 0.12241
+            },
+            "tokensMean": {
+              "totalInput": 42479.3,
+              "cacheRead": 40725.6,
+              "cacheHitRatio": 0.9587,
+              "output": 2671.4
+            }
+          },
+          "freshBlind": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 0,
+              "n": 20,
+              "rate": 0,
+              "wilson": {
+                "low": 0,
+                "high": 0.1611
+              },
+              "clopperPearson": {
+                "low": 0,
+                "high": 0.1684
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0,
+                "seClustered": 0,
+                "seNaive": 0,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 2,
+              "n": 20,
+              "rate": 0.1,
+              "wilson": {
+                "low": 0.0279,
+                "high": 0.301
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 3,
+              "n": 10,
+              "rate": 0.3,
+              "clopperPearson": {
+                "low": 0.0667,
+                "high": 0.6525
+              },
+              "meanBlockersPerCleanPr": 0.3
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 3.2,
+              "meanNitsPerAllPr": 3.467
+            },
+            "latencyMs": {
+              "p50": 19252.5,
+              "p95": 34244.2,
+              "mean": 21491
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.07098,
+              "reviewMedian": 0.06531,
+              "reviewTotal": 2.12936,
+              "builderPlusReviewMean": 0.12305
+            },
+            "tokensMean": {
+              "totalInput": 41080.6,
+              "cacheRead": 36935.2,
+              "cacheHitRatio": 0.8991,
+              "output": 2143.3
+            }
+          },
+          "selfVsFreshBlindBlocker": {
+            "comparison": "opus-5-5:self vs opus-5-5:blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 0,
+            "bothNo": 19,
+            "rateA": 0.05,
+            "rateB": 0,
+            "deltaAminusB": 0.05,
+            "clustered95CI": {
+              "low": -0.048,
+              "high": 0.148,
+              "seClustered": 0.05
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.034,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 50,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/50 tasks)",
+                "reason": "Sample size n=20 is below the required n=50 to detect 15pp at 80% power."
+              }
+            }
+          },
+          "selfVsFreshBlindAnySeverity": {
+            "comparison": "opus-5-5:self vs opus-5-5:blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 6,
+            "bOnly": 0,
+            "bothYes": 2,
+            "bothNo": 12,
+            "rateA": 0.4,
+            "rateB": 0.1,
+            "deltaAminusB": 0.3,
+            "clustered95CI": {
+              "low": 0.0939,
+              "high": 0.5061,
+              "seClustered": 0.1051
+            },
+            "mcnemarExactP": 0.0313,
+            "meanReviewCostRatioAoverB": 1.034,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 57,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/57 tasks)",
+                "reason": "Sample size n=20 is below the required n=57 to detect 15pp at 80% power."
+              }
+            }
+          }
+        },
+        "gpt-6.3-astra": {
+          "simulatedSelfIntrospection": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              },
+              "clopperPearson": {
+                "low": 0.0321,
+                "high": 0.3789
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.3106,
+                "seClustered": 0.0819,
+                "seNaive": 0.0819,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 4,
+              "n": 20,
+              "rate": 0.2,
+              "wilson": {
+                "low": 0.0807,
+                "high": 0.416
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 4,
+              "n": 10,
+              "rate": 0.4,
+              "clopperPearson": {
+                "low": 0.1216,
+                "high": 0.7376
+              },
+              "meanBlockersPerCleanPr": 0.9
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 0.5,
+              "meanNitsPerAllPr": 0.667
+            },
+            "latencyMs": {
+              "p50": 10879.5,
+              "p95": 18840.6,
+              "mean": 11240.5
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.06916,
+              "reviewMedian": 0.06992,
+              "reviewTotal": 2.07482,
+              "builderPlusReviewMean": 0.11465
+            },
+            "tokensMean": {
+              "totalInput": 29026.6,
+              "cacheRead": 24103,
+              "cacheHitRatio": 0.8304,
+              "output": 503.3
+            }
+          },
+          "freshBlind": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              },
+              "clopperPearson": {
+                "low": 0.0321,
+                "high": 0.3789
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.3106,
+                "seClustered": 0.0819,
+                "seNaive": 0.0819,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 4,
+              "n": 10,
+              "rate": 0.4,
+              "clopperPearson": {
+                "low": 0.1216,
+                "high": 0.7376
+              },
+              "meanBlockersPerCleanPr": 0.7
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 0.6,
+              "meanNitsPerAllPr": 0.533
+            },
+            "latencyMs": {
+              "p50": 10180,
+              "p95": 16321,
+              "mean": 10107.8
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.05457,
+              "reviewMedian": 0.05203,
+              "reviewTotal": 1.63724,
+              "builderPlusReviewMean": 0.10007
+            },
+            "tokensMean": {
+              "totalInput": 14508.6,
+              "cacheRead": 9745.1,
+              "cacheHitRatio": 0.6717,
+              "output": 314.2
+            }
+          },
+          "selfVsFreshBlindBlocker": {
+            "comparison": "gpt-6.3-astra:self vs gpt-6.3-astra:blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 0,
+            "bOnly": 0,
+            "bothYes": 3,
+            "bothNo": 17,
+            "rateA": 0.15,
+            "rateB": 0.15,
+            "deltaAminusB": 0,
+            "clustered95CI": {
+              "low": 0,
+              "high": 0,
+              "seClustered": 0
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.286,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            }
+          },
+          "selfVsFreshBlindAnySeverity": {
+            "comparison": "gpt-6.3-astra:self vs gpt-6.3-astra:blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 0,
+            "bothYes": 3,
+            "bothNo": 16,
+            "rateA": 0.2,
+            "rateB": 0.15,
+            "deltaAminusB": 0.05,
+            "clustered95CI": {
+              "low": -0.048,
+              "high": 0.148,
+              "seClustered": 0.05
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 1.286,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            }
+          }
+        },
+        "gemini-4-neon": {
+          "simulatedSelfIntrospection": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 1,
+              "n": 20,
+              "rate": 0.05,
+              "wilson": {
+                "low": 0.0089,
+                "high": 0.2361
+              },
+              "clopperPearson": {
+                "low": 0.0013,
+                "high": 0.2487
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.148,
+                "seClustered": 0.05,
+                "seNaive": 0.05,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 5,
+              "n": 20,
+              "rate": 0.25,
+              "wilson": {
+                "low": 0.1119,
+                "high": 0.4687
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 2,
+              "n": 10,
+              "rate": 0.2,
+              "clopperPearson": {
+                "low": 0.0252,
+                "high": 0.5561
+              },
+              "meanBlockersPerCleanPr": 0.2
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 1.5,
+              "meanNitsPerAllPr": 1.533
+            },
+            "latencyMs": {
+              "p50": 40829.5,
+              "p95": 64306.9,
+              "mean": 43386.1
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.12781,
+              "reviewMedian": 0.12653,
+              "reviewTotal": 3.8344,
+              "builderPlusReviewMean": 0.18794
+            },
+            "tokensMean": {
+              "totalInput": 17072.2,
+              "cacheRead": 12249.8,
+              "cacheHitRatio": 0.7175,
+              "output": 7433.9
+            }
+          },
+          "freshBlind": {
+            "totalRuns": 30,
+            "completedRuns": 30,
+            "failedRuns": 0,
+            "bugN": 20,
+            "bugClusters": 20,
+            "blockerRecall": {
+              "k": 3,
+              "n": 20,
+              "rate": 0.15,
+              "wilson": {
+                "low": 0.0524,
+                "high": 0.3604
+              },
+              "clopperPearson": {
+                "low": 0.0321,
+                "high": 0.3789
+              },
+              "clustered95CI": {
+                "low": 0,
+                "high": 0.3106,
+                "seClustered": 0.0819,
+                "seNaive": 0.0819,
+                "inflationFactor": 1
+              }
+            },
+            "anySeverityRecall": {
+              "k": 5,
+              "n": 20,
+              "rate": 0.25,
+              "wilson": {
+                "low": 0.1119,
+                "high": 0.4687
+              }
+            },
+            "cleanN": 10,
+            "cleanBlockingFpr": {
+              "k": 2,
+              "n": 10,
+              "rate": 0.2,
+              "clopperPearson": {
+                "low": 0.0252,
+                "high": 0.5561
+              },
+              "meanBlockersPerCleanPr": 0.2
+            },
+            "nitRate": {
+              "meanNitsPerCleanPr": 1.1,
+              "meanNitsPerAllPr": 1.333
+            },
+            "latencyMs": {
+              "p50": 39274,
+              "p95": 59624.7,
+              "mean": 41354.6
+            },
+            "costUsdPerPr": {
+              "reviewMean": 0.12976,
+              "reviewMedian": 0.12453,
+              "reviewTotal": 3.89291,
+              "builderPlusReviewMean": 0.18989
+            },
+            "tokensMean": {
+              "totalInput": 14012.7,
+              "cacheRead": 0,
+              "cacheHitRatio": 0,
+              "output": 5848.4
+            }
+          },
+          "selfVsFreshBlindBlocker": {
+            "comparison": "gemini-4-neon:self vs gemini-4-neon:blind",
+            "metric": "caughtAsBlocker",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 0,
+            "bOnly": 2,
+            "bothYes": 1,
+            "bothNo": 17,
+            "rateA": 0.05,
+            "rateB": 0.15,
+            "deltaAminusB": -0.1,
+            "clustered95CI": {
+              "low": -0.2349,
+              "high": 0.0349,
+              "seClustered": 0.0688
+            },
+            "mcnemarExactP": 0.5,
+            "meanReviewCostRatioAoverB": 0.953,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 67,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/67 tasks)",
+                "reason": "Sample size n=20 is below the required n=67 to detect 15pp at 80% power."
+              }
+            }
+          },
+          "selfVsFreshBlindAnySeverity": {
+            "comparison": "gemini-4-neon:self vs gemini-4-neon:blind",
+            "metric": "caughtAnySeverity",
+            "prType": "bug",
+            "nMatchedObservations": 20,
+            "nPrClusters": 20,
+            "aOnly": 1,
+            "bOnly": 1,
+            "bothYes": 4,
+            "bothNo": 14,
+            "rateA": 0.25,
+            "rateB": 0.25,
+            "deltaAminusB": 0,
+            "clustered95CI": {
+              "low": -0.1422,
+              "high": 0.1422,
+              "seClustered": 0.0725
+            },
+            "mcnemarExactP": 1,
+            "meanReviewCostRatioAoverB": 0.953,
+            "powerAt15ppDelta": {
+              "minPrClustersRequired": 81,
+              "verdict": {
+                "status": "UNDERPOWERED",
+                "powered": false,
+                "badge": "Underpowered (20/81 tasks)",
+                "reason": "Sample size n=20 is below the required n=81 to detect 15pp at 80% power."
+              }
+            }
+          }
+        }
+      },
+      "conditionalRescueExploratory": {
+        "note": "Exploratory post-hoc analysis; non-significant and underpowered at n=20 bugs.",
+        "disjoint1to1": {
+          "selfMissesN": 18,
+          "sameFamilyRescues": 0,
+          "crossFamilyRescues": 1,
+          "mcnemarExactP": 1
+        },
+        "pooledAcrossAllBuilders": {
+          "selfMissesN": 55,
+          "sameFamilyRescues": 2,
+          "sameFamilyRate": 0.0364,
+          "sameFamilyClopperPearson95": {
+            "low": 0.0044,
+            "high": 0.1253
+          },
+          "crossFamilyPairsN": 110,
+          "crossFamilyRescues": 8,
+          "crossFamilyRate": 0.0727,
+          "crossFamilyClopperPearson95": {
+            "low": 0.0319,
+            "high": 0.1383
+          },
+          "fisherExactTwoSidedP": 0.4984
+        }
+      },
+      "graderReliability": {
+        "nGraded": 120,
+        "tp": 11,
+        "fp": 4,
+        "tn": 105,
+        "fn": 0,
+        "agreement": 0.9667,
+        "cohensKappa": 0.828,
+        "s1VsFrontierTpr": 1,
+        "s1VsFrontierTnr": 0.9633
+      }
+    },
+    "cases": [
+      {
+        "id": "bug-01",
+        "type": "bug",
+        "repo": "misty-step/spellbook",
+        "category": "security",
+        "diffLines": 202,
+        "introDate": "2026-12-18",
+        "prGoal": "feat(design): save shared inspiration and consult the original references",
+        "bugSummary": "fix(design): keep signed links and access tokens out of reference records"
+      },
+      {
+        "id": "bug-02",
+        "type": "bug",
+        "repo": "misty-step/spellbook",
+        "category": "correctness",
+        "diffLines": 53,
+        "introDate": "2026-11-17",
+        "prGoal": "MIS-1194: guarded portable friction capture and native adapters (#725)",
+        "bugSummary": "fix(friction): qualify Codex subagents and Misty completion journeys (#731)"
+      },
+      {
+        "id": "bug-03",
+        "type": "bug",
+        "repo": "misty-step/overmind",
+        "category": "security",
+        "diffLines": 154,
+        "introDate": "2026-12-12",
+        "prGoal": "feat: register manaburn, durable verdict previews, clean pair termination, promotion settles, configurable arms",
+        "bugSummary": "fix: Judge renders the completed deck; preview_url refuses local IP literals"
+      },
+      {
+        "id": "bug-04",
+        "type": "bug",
+        "repo": "misty-step/overmind",
+        "category": "state",
+        "diffLines": 82,
+        "introDate": "2026-12-13",
+        "prGoal": "Ship the Manaburn cockpit and live steerable run threads",
+        "bugSummary": "Say when a run doesn't exist and drop the empty-journal placeholder once a run has finished"
+      },
+      {
+        "id": "bug-05",
+        "type": "bug",
+        "repo": "misty-step/scry",
+        "category": "security",
+        "diffLines": 135,
+        "introDate": "2026-12-08",
+        "prGoal": "feat(deploy): scry-deploy installs only guard-allowed builds (6 facts + Owner Verdict Promotion Digest); delete 2,410 dead verifier lines (#599)",
+        "bugSummary": "fix(deploy): monotonic ledger high-water mark blocks silent downgrades (Apalache-checked) (#605)"
+      },
+      {
+        "id": "bug-06",
+        "type": "bug",
+        "repo": "misty-step/scry",
+        "category": "correctness",
+        "diffLines": 78,
+        "introDate": "2026-11-28",
+        "prGoal": "chore(reconcile): align with intent 757a970f [reconcile] (#530)",
+        "bugSummary": "fix(web): P0 — lapsed session turns \"Just tell me\" into 404 (POST→signin→GET /study/learn/move) (#598)"
+      },
+      {
+        "id": "bug-07",
+        "type": "bug",
+        "repo": "misty-step/scry",
+        "category": "reliability",
+        "diffLines": 220,
+        "introDate": "2026-11-21",
+        "prGoal": "evals: 4-surface pragmatic micro-eval bench (grading, explainer, drafting, speech) (#497)",
+        "bugSummary": "fix(judge): lock the SCRY-38 split decision to the LLM escalation; one shared gate (SCRY-38) (#514)"
+      },
+      {
+        "id": "bug-08",
+        "type": "bug",
+        "repo": "misty-step/scry",
+        "category": "correctness",
+        "diffLines": 201,
+        "introDate": "2026-12-08",
+        "prGoal": "feat(scry): Nano Banana 3 supplemental visual learning aids & spoiler-free visual quizzes (#594)",
+        "bugSummary": "fix(scry): align Nano Banana 3 OpenRouter payload with live API contract (#595)"
+      },
+      {
+        "id": "bug-09",
+        "type": "bug",
+        "repo": "misty-step/scry",
+        "category": "state",
+        "diffLines": 112,
+        "introDate": "2026-12-14",
+        "prGoal": "Let learners answer an available exercise directly without scheduling it",
+        "bugSummary": "Ignore stale practice reservations and serialize competing exercise attempts"
+      },
+      {
+        "id": "bug-10",
+        "type": "bug",
+        "repo": "misty-step/pitchrail",
+        "category": "correctness",
+        "diffLines": 178,
+        "introDate": "2026-12-19",
+        "prGoal": "feat: fix pre-launch ad compliance accuracy, billing trust, mobile ergonomics, and API docs (v1.4.0)",
+        "bugSummary": "fix: eliminate partial-overlap false-green, quote both Gut Check rates, and filter unselected platforms"
+      },
+      {
+        "id": "bug-11",
+        "type": "bug",
+        "repo": "misty-step/pitchrail",
+        "category": "reliability",
+        "diffLines": 105,
+        "introDate": "2026-12-18",
+        "prGoal": "Launch PitchRail on Cloudflare: edge landing page, container service and D1 ledger",
+        "bugSummary": "Keep sample films seekable from the edge and stop POSTs meeting dropped connections"
+      },
+      {
+        "id": "bug-12",
+        "type": "bug",
+        "repo": "misty-step/proviso",
+        "category": "race",
+        "diffLines": 425,
+        "introDate": "2026-12-18",
+        "prGoal": "Launch: Bureau-Killer hero over the Redline Instrument, 3 free checks, signed E&O PDF",
+        "bugSummary": "Fix second blind-verify pass: sample replay race, formless policies, accuracy scope"
+      },
+      {
+        "id": "bug-13",
+        "type": "bug",
+        "repo": "misty-step/parlor",
+        "category": "race",
+        "diffLines": 39,
+        "introDate": "2026-10-15",
+        "prGoal": "feat: read generated source release notes (#20)",
+        "bugSummary": "fix: start release checks after GitHub registers them (#23)"
+      },
+      {
+        "id": "bug-14",
+        "type": "bug",
+        "repo": "misty-step/parlor",
+        "category": "reliability",
+        "diffLines": 54,
+        "introDate": "2026-10-15",
+        "prGoal": "fix(site): deliver the verified gallery through Cloudflare CI (#17)",
+        "bugSummary": "fix(site): automatically roll back failed promotions"
+      },
+      {
+        "id": "bug-15",
+        "type": "bug",
+        "repo": "misty-step/chrondle",
+        "category": "reliability",
+        "diffLines": 100,
+        "introDate": "2026-02-27",
+        "prGoal": "fix(security): strip auth cookies from PostHog proxy (#199)",
+        "bugSummary": "fix: bound ingest proxy upstream failures"
+      },
+      {
+        "id": "bug-16",
+        "type": "bug",
+        "repo": "misty-step/chrondle",
+        "category": "reliability",
+        "diffLines": 72,
+        "introDate": "2026-10-21",
+        "prGoal": "fix: preserve accepted Classic saves per puzzle (#362)",
+        "bugSummary": "fix: preserve Classic save outcomes across reporting failures (#364)"
+      },
+      {
+        "id": "bug-17",
+        "type": "bug",
+        "repo": "misty-step/chrondle",
+        "category": "correctness",
+        "diffLines": 116,
+        "introDate": "2026-10-15",
+        "prGoal": "chore(ops): add bounded read-only Stripe migration audit",
+        "bugSummary": "fix(ops): audit actual webhook cases and all subscriber IDs"
+      },
+      {
+        "id": "bug-18",
+        "type": "bug",
+        "repo": "misty-step/chrondle",
+        "category": "security",
+        "diffLines": 231,
+        "introDate": "2026-10-15",
+        "prGoal": "feat(backend): add Cloudflare backend without cutover",
+        "bugSummary": "fix(backend): bind operator access to verified named identities (#332)"
+      },
+      {
+        "id": "bug-19",
+        "type": "bug",
+        "repo": "misty-step/frantic",
+        "category": "correctness",
+        "diffLines": 259,
+        "introDate": "2026-12-19",
+        "prGoal": "Never strand a Tour gig, publish the balance audit and add blind playtest personas",
+        "bugSummary": "State the frontier single-word result exactly and guard the CLI entry point"
+      },
+      {
+        "id": "bug-20",
+        "type": "bug",
+        "repo": "misty-step/supercortex",
+        "category": "correctness",
+        "diffLines": 317,
+        "introDate": "2026-12-19",
+        "prGoal": "Add controlled 12-task OpenRouter model evaluation bench and Dec 2026 report",
+        "bugSummary": "Fix end-to-end latency measurement, pilot counts, judge position-bias framing, and README parity"
+      },
+      {
+        "id": "clean-01",
+        "type": "clean",
+        "repo": "misty-step/scry",
+        "category": "clean_control",
+        "diffLines": 73,
+        "introDate": "2026-12-14",
+        "prGoal": "Read prerequisites from directed links and keep the citation with its card",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-02",
+        "type": "clean",
+        "repo": "misty-step/scry",
+        "category": "clean_control",
+        "diffLines": 135,
+        "introDate": "2026-12-14",
+        "prGoal": "Give Why its own space and organize review around one open reading in the Manaburn shell",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-03",
+        "type": "clean",
+        "repo": "misty-step/pitchrail",
+        "category": "clean_control",
+        "diffLines": 168,
+        "introDate": "2026-12-17",
+        "prGoal": "Run a paired nine-buyer semantic similarity panel and archive replayable scores",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-04",
+        "type": "clean",
+        "repo": "misty-step/parlor",
+        "category": "clean_control",
+        "diffLines": 69,
+        "introDate": "2026-11-29",
+        "prGoal": "feat(site): add /api/health and enable Worker observability (#44)",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-05",
+        "type": "clean",
+        "repo": "misty-step/chrondle",
+        "category": "clean_control",
+        "diffLines": 83,
+        "introDate": "2026-12-15",
+        "prGoal": "feat: illustrate daily events once and reuse their prints at Table (#411)",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-06",
+        "type": "clean",
+        "repo": "misty-step/supercortex",
+        "category": "clean_control",
+        "diffLines": 189,
+        "introDate": "2026-12-19",
+        "prGoal": "Harden Ads CLI budget ceilings, flag diagnostics, and offline provider checks",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-07",
+        "type": "clean",
+        "repo": "misty-step/supercortex",
+        "category": "clean_control",
+        "diffLines": 175,
+        "introDate": "2026-12-19",
+        "prGoal": "docs,evals: publish Harbor/frontier-lab eval standard & offline Simulacra PO synthesis audit (v0.1.6)",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-08",
+        "type": "clean",
+        "repo": "misty-step/maelstrom",
+        "category": "clean_control",
+        "diffLines": 69,
+        "introDate": "2026-12-19",
+        "prGoal": "Complete the three-way Rome trial with Neon delegation, six blind readings and offline replay",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-09",
+        "type": "clean",
+        "repo": "misty-step/maelstrom",
+        "category": "clean_control",
+        "diffLines": 107,
+        "introDate": "2026-12-17",
+        "prGoal": "Show the Game Master color performance across partners and preserve matched trial results",
+        "bugSummary": null
+      },
+      {
+        "id": "clean-10",
+        "type": "clean",
+        "repo": "misty-step/frantic",
+        "category": "clean_control",
+        "diffLines": 43,
+        "introDate": "2026-12-17",
+        "prGoal": "Publish Frantic’s release archive, captioned films and RSS with verified R2 storage",
+        "bugSummary": null
+      }
+    ]
+  }
 }

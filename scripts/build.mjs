@@ -1,18 +1,17 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PAPERS, getPapersIndexPayload } from '../src/data/papers.mjs'
+import { experiments } from '../src/data/experiments.mjs'
 import { getRadarPayload } from '../src/data/radar.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
-import { renderHomePage } from '../src/templates/home.mjs'
-import { renderPaperPage } from '../src/templates/paper.mjs'
+import { renderHomePage } from '../src/templates/experiments.mjs'
+import { renderExperiment } from '../src/templates/experiments.mjs'
 import { renderRadarPage } from '../src/templates/radar.mjs'
 import { render404Page, renderPrivacyPage, renderTermsPage } from '../src/templates/legal.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const DIST = join(ROOT, 'dist')
 const MANABURN_SRC = join(ROOT, 'node_modules', '@misty-step', 'manaburn', 'src')
-const LEDGER_SRC = join(ROOT, 'src', 'data', 'ledgers')
 
 function writeOut(relPath, content) {
   const full = join(DIST, relPath)
@@ -27,45 +26,40 @@ export function build() {
   // 1. Copy @misty-step/manaburn upstream assets cleanly (zero forks/patches)
   const mbOut = join(DIST, 'assets', 'manaburn')
   mkdirSync(mbOut, { recursive: true })
-  for (const file of ['manaburn.css', 'primitives.css', 'feedback.css', 'theme.mjs', 'theme-init.js']) {
+  for (const file of [
+    'manaburn.css',
+    'primitives.css',
+    'mark.svg',
+    'mark-dark.svg',
+    'theme.mjs',
+    'theme-init.js',
+  ]) {
     cpSync(join(MANABURN_SRC, file), join(mbOut, file))
   }
   cpSync(join(MANABURN_SRC, 'fonts'), join(mbOut, 'fonts'), { recursive: true })
 
-  // 2. Copy journal styles, client ESM modules, and favicon
-  cpSync(join(ROOT, 'src', 'styles', 'journal.css'), join(DIST, 'assets', 'journal.css'))
+  // 2. Copy research styles, client ESM modules, and favicon
+  cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
-
-  const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none">
-  <rect x="2" y="2" width="24" height="24" rx="6" fill="#ECE7DB" stroke="#1B1A16" stroke-width="1.6"/>
-  <line x1="6.5" y1="14" x2="21.5" y2="14" stroke="#1B1A16" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="9.5" y1="9.5" x2="7.5" y2="18.5" stroke="#1B1A16" stroke-width="1.6" stroke-linecap="round"/>
-  <line x1="20.5" y1="9.5" x2="18.5" y2="18.5" stroke="#1B1A16" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="14" cy="14" r="3" fill="#D23F1E"/>
-</svg>`
-  writeOut('assets/favicon.svg', faviconSvg)
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
   writeOut('index.html', renderHomePage())
-  for (const paper of PAPERS) {
-    writeOut(`papers/${paper.slug}/index.html`, renderPaperPage(paper))
+  for (const e of experiments) {
+    writeOut(`experiments/${e.slug}.html`, renderExperiment(e))
   }
-  writeOut('radar/index.html', renderRadarPage())
-  writeOut('privacy/index.html', renderPrivacyPage())
-  writeOut('terms/index.html', renderTermsPage())
+  writeOut('radar.html', renderRadarPage())
+  writeOut('privacy.html', renderPrivacyPage())
+  writeOut('terms.html', renderTermsPage())
   writeOut('404.html', render404Page())
 
-  // 4. Generate route-driven agent discovery & machine-queryable JSON/CSV APIs
+  // 4. Generate route-driven agent discovery & machine-queryable JSON APIs
   writeOut('llms.txt', generateLlmsTxt())
   writeOut('openapi.json', JSON.stringify(generateOpenApiJson(), null, 2) + '\n')
-  writeOut('api/papers.json', JSON.stringify(getPapersIndexPayload(), null, 2) + '\n')
+  cpSync(join(ROOT, 'src/data/experiment.schema.json'), join(DIST, 'experiment.schema.json'))
   writeOut('api/radar.json', JSON.stringify(getRadarPayload(), null, 2) + '\n')
 
-  for (const paper of PAPERS) {
-    const jsonRaw = readFileSync(join(LEDGER_SRC, `${paper.slug}.json`), 'utf8')
-    const csvRaw = readFileSync(join(LEDGER_SRC, `${paper.slug}.csv`), 'utf8')
-    writeOut(`api/papers/${paper.slug}.json`, jsonRaw)
-    writeOut(`api/papers/${paper.slug}.csv`, csvRaw)
+  for (const e of experiments) {
+    writeOut(`experiments/${e.slug}.json`, JSON.stringify(e, null, 2) + '\n')
   }
 
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
@@ -100,12 +94,12 @@ export function build() {
   writeOut('_headers', headers)
 
   return {
-    papers: PAPERS.length,
+    experiments: experiments.length,
     dist: DIST,
   }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const res = build()
-  console.log(`Built Misty Step Science Journal (${res.papers} papers) -> ${res.dist}`)
+  console.log(`Built Misty Step Research (${res.experiments} experiments) -> ${res.dist}`)
 }

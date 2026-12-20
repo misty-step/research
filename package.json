@@ -1,7 +1,7 @@
 {
   "name": "misty-step-research",
-  "version": "1.0.0",
-  "description": "Misty Step Science Journal — publication-grade interactive visualizations, statistical rigor, and machine-queryable ledgers for controlled AI & software-factory experiments.",
+  "version": "2.0.0",
+  "description": "Visual experiments and model recommendations from Misty Step",
   "type": "module",
   "license": "MIT",
   "private": true,
@@ -17,6 +17,7 @@
     "@misty-step/manaburn": "github:misty-step/manaburn#master"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "playwright-core": "^1.52.0",
     "wrangler": "^4.16.1"
   }

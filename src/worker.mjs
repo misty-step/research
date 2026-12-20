@@ -1,5 +1,5 @@
 /**
- * Misty Step Science Journal — Cloudflare Worker Entry
+ * Misty Step Research — Cloudflare Worker Entry
  * Serves /api/health dynamically with release SHA and enforces clean headers
  * across route-generated /llms.txt, /openapi.json, /api/* ledgers, and static assets.
  */
@@ -52,13 +52,13 @@ export default {
 
     const assetResponse = await env.ASSETS.fetch(request)
 
-    if (pathname.startsWith('/api/') && assetResponse.status === 404) {
+    if ((pathname.startsWith('/api/') || pathname.endsWith('.json')) && assetResponse.status === 404) {
       return Response.json(
         {
           ok: false,
           error: 'not_found',
           path: pathname,
-          index: '/api/papers.json',
+          index: '/llms.txt',
         },
         {
           status: 404,

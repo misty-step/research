@@ -1,0 +1,864 @@
+{
+  "slug": "openrouter-value-bench",
+  "title": "OpenRouter value bench",
+  "date": "2026-12-19",
+  "hypothesis": "A lower-cost model can match Helium on review and synthesis for less than half the billed cost.",
+  "verdict": "Supported",
+  "takeaway": "DeepSeek passed 11 of 12 tasks for 1/24 of Helium’s billed cost.",
+  "sample_size": 12,
+  "sample_unit": "tasks",
+  "controls": [
+    "Five models each ran four coding, four review and four synthesis tasks at temperature zero and medium reasoning effort.",
+    "Token limits: 12,288 for coding and review, 8,192 for synthesis. Only the primary run counts."
+  ],
+  "method": [
+    "Test generated code, grade review findings blind and score summaries with the same rubric. Each square shows one task, in task ID order.",
+    "DeepSeek passed every review and synthesis task but missed a coding task. Helium passed all 12. Four examples per category cannot predict general quality.",
+    "Costs cover all 12 tasks using billed rates, not list prices. At list prices the gap shrinks to 7.2×. Latencies include generation."
+  ],
+  "metrics": {
+    "passes": {
+      "label": "Passes & billed cost",
+      "unit": "",
+      "digits": 0,
+      "style": "strip",
+      "total": 12,
+      "short": "Passes"
+    },
+    "cost": {
+      "label": "Billed cost for 12 tasks",
+      "unit": "$",
+      "digits": 5,
+      "style": "bar",
+      "short": "Cost"
+    },
+    "median": {
+      "label": "Median completion time",
+      "unit": "ms",
+      "digits": 0,
+      "style": "bar",
+      "short": "Median"
+    },
+    "tail": {
+      "label": "95th percentile time",
+      "unit": "ms",
+      "digits": 0,
+      "style": "bar",
+      "short": "95th percentile"
+    }
+  },
+  "series": [
+    {
+      "label": "Helium",
+      "model": "google/gemini-helium",
+      "highlight": false,
+      "passes": 12,
+      "cost": 0.146105,
+      "median": 9288,
+      "tail": 16786
+    },
+    {
+      "label": "DeepSeek",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "highlight": true,
+      "passes": 11,
+      "cost": 0.006082,
+      "median": 5218,
+      "tail": 30774
+    },
+    {
+      "label": "Ergo",
+      "model": "amazon/ergo-1.0",
+      "highlight": false,
+      "passes": 11,
+      "cost": 0.125691,
+      "median": 10787,
+      "tail": 59571
+    },
+    {
+      "label": "Intellect 4",
+      "model": "prime-intellect/intellect-4",
+      "highlight": false,
+      "passes": 7,
+      "cost": 0.01216,
+      "median": 7971,
+      "tail": 52014
+    },
+    {
+      "label": "Muse",
+      "model": "meta/muse-glimmer-30b",
+      "highlight": false,
+      "passes": 6,
+      "cost": 0.024874,
+      "median": 7994,
+      "tail": 23652
+    }
+  ],
+  "trials": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "code-01-fake-ai-stub",
+      "passed": true,
+      "ms": 6853,
+      "usd": 0.000589
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "code-01-fake-ai-stub",
+      "passed": true,
+      "ms": 59326,
+      "usd": 0.0230018
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "code-01-fake-ai-stub",
+      "passed": false,
+      "ms": 1894,
+      "usd": 0.0002425
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "code-01-fake-ai-stub",
+      "passed": false,
+      "ms": 12255,
+      "usd": 0.00238469
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "code-01-fake-ai-stub",
+      "passed": true,
+      "ms": 11681,
+      "usd": 0.015138
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "code-02-secret-redactor",
+      "passed": false,
+      "ms": 48417,
+      "usd": 0.00124248
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "code-02-secret-redactor",
+      "passed": false,
+      "ms": 59870,
+      "usd": 0.02924229
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "code-02-secret-redactor",
+      "passed": false,
+      "ms": 26794,
+      "usd": 0.0018269
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "code-02-secret-redactor",
+      "passed": false,
+      "ms": 33642,
+      "usd": 0.00586194
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "code-02-secret-redactor",
+      "passed": true,
+      "ms": 16919,
+      "usd": 0.023115
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "code-03-run-settle-guard",
+      "passed": true,
+      "ms": 6955,
+      "usd": 0.00089091
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "code-03-run-settle-guard",
+      "passed": true,
+      "ms": 24798,
+      "usd": 0.01681
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "code-03-run-settle-guard",
+      "passed": true,
+      "ms": 10378,
+      "usd": 0.0007835
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "code-03-run-settle-guard",
+      "passed": true,
+      "ms": 10577,
+      "usd": 0.0024093
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "code-03-run-settle-guard",
+      "passed": true,
+      "ms": 12176,
+      "usd": 0.014451
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "code-04-quota-window-rollup",
+      "passed": true,
+      "ms": 16338,
+      "usd": 0.0012348
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "code-04-quota-window-rollup",
+      "passed": true,
+      "ms": 22102,
+      "usd": 0.01534192
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "code-04-quota-window-rollup",
+      "passed": true,
+      "ms": 11146,
+      "usd": 0.0007975
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "code-04-quota-window-rollup",
+      "passed": true,
+      "ms": 7687,
+      "usd": 0.00179662
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "code-04-quota-window-rollup",
+      "passed": true,
+      "ms": 10901,
+      "usd": 0.0135255
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "review-01-auth-and-secret-leak",
+      "passed": true,
+      "ms": 1527,
+      "usd": 5.52e-05
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "review-01-auth-and-secret-leak",
+      "passed": true,
+      "ms": 6264,
+      "usd": 0.003699
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "review-01-auth-and-secret-leak",
+      "passed": true,
+      "ms": 5999,
+      "usd": 0.0005066
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "review-01-auth-and-secret-leak",
+      "passed": true,
+      "ms": 5598,
+      "usd": 0.00103912
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "review-01-auth-and-secret-leak",
+      "passed": true,
+      "ms": 6634,
+      "usd": 0.0070215
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "review-02-fake-ai-and-gate-bypass",
+      "passed": true,
+      "ms": 2476,
+      "usd": 0.0003026
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "review-02-fake-ai-and-gate-bypass",
+      "passed": true,
+      "ms": 10122,
+      "usd": 0.00434512
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "review-02-fake-ai-and-gate-bypass",
+      "passed": true,
+      "ms": 5813,
+      "usd": 0.0004427
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "review-02-fake-ai-and-gate-bypass",
+      "passed": true,
+      "ms": 6530,
+      "usd": 0.00108385
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "review-02-fake-ai-and-gate-bypass",
+      "passed": true,
+      "ms": 8141,
+      "usd": 0.0083265
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "review-03-clean-retry-backoff",
+      "passed": true,
+      "ms": 11932,
+      "usd": 0.00027804
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "review-03-clean-retry-backoff",
+      "passed": true,
+      "ms": 12623,
+      "usd": 0.01190125
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "review-03-clean-retry-backoff",
+      "passed": false,
+      "ms": 82839,
+      "usd": 0.0050013
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "review-03-clean-retry-backoff",
+      "passed": true,
+      "ms": 15479,
+      "usd": 0.00287369
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "review-03-clean-retry-backoff",
+      "passed": true,
+      "ms": 8181,
+      "usd": 0.0097575
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "review-04-clean-op-ref-validator",
+      "passed": true,
+      "ms": 7466,
+      "usd": 0.0008337
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "review-04-clean-op-ref-validator",
+      "passed": true,
+      "ms": 9830,
+      "usd": 0.00603584
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "review-04-clean-op-ref-validator",
+      "passed": true,
+      "ms": 5127,
+      "usd": 0.0002995
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "review-04-clean-op-ref-validator",
+      "passed": true,
+      "ms": 8300,
+      "usd": 0.00135676
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "review-04-clean-op-ref-validator",
+      "passed": true,
+      "ms": 8305,
+      "usd": 0.008814
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "synth-01-nightly-factory-runs",
+      "passed": true,
+      "ms": 2180,
+      "usd": 0.00023436
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "synth-01-nightly-factory-runs",
+      "passed": true,
+      "ms": 5070,
+      "usd": 0.00303749
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "synth-01-nightly-factory-runs",
+      "passed": false,
+      "ms": 10727,
+      "usd": 0.000886
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "synth-01-nightly-factory-runs",
+      "passed": false,
+      "ms": 13156,
+      "usd": 0.00248862
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "synth-01-nightly-factory-runs",
+      "passed": true,
+      "ms": 10004,
+      "usd": 0.012537
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "synth-02-incident-trace-honesty",
+      "passed": true,
+      "ms": 3582,
+      "usd": 0.00020874
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "synth-02-incident-trace-honesty",
+      "passed": true,
+      "ms": 4195,
+      "usd": 0.00359912
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "synth-02-incident-trace-honesty",
+      "passed": false,
+      "ms": 6520,
+      "usd": 0.0005063
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "synth-02-incident-trace-honesty",
+      "passed": false,
+      "ms": 5119,
+      "usd": 0.0011502
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "synth-02-incident-trace-honesty",
+      "passed": true,
+      "ms": 8571,
+      "usd": 0.0097995
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "synth-03-inbox-ads-vitals",
+      "passed": true,
+      "ms": 2488,
+      "usd": 0.00015324
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "synth-03-inbox-ads-vitals",
+      "passed": true,
+      "ms": 5289,
+      "usd": 0.003647
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "synth-03-inbox-ads-vitals",
+      "passed": true,
+      "ms": 2486,
+      "usd": 0.0001783
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "synth-03-inbox-ads-vitals",
+      "passed": false,
+      "ms": 6650,
+      "usd": 0.00127081
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "synth-03-inbox-ads-vitals",
+      "passed": true,
+      "ms": 6405,
+      "usd": 0.0076125
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "synth-04-ab-eval-contradiction",
+      "passed": true,
+      "ms": 2979,
+      "usd": 5.882e-05
+    },
+    {
+      "model": "amazon/ergo-1.0",
+      "task": "synth-04-ab-eval-contradiction",
+      "passed": true,
+      "ms": 11452,
+      "usd": 0.00503014
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "task": "synth-04-ab-eval-contradiction",
+      "passed": true,
+      "ms": 9422,
+      "usd": 0.0006886
+    },
+    {
+      "model": "meta/muse-glimmer-30b",
+      "task": "synth-04-ab-eval-contradiction",
+      "passed": false,
+      "ms": 5683,
+      "usd": 0.0011588
+    },
+    {
+      "model": "google/gemini-helium",
+      "task": "synth-04-ab-eval-contradiction",
+      "passed": true,
+      "ms": 16677,
+      "usd": 0.0160065
+    }
+  ],
+  "artifact_links": [
+    "/experiments/openrouter-value-bench.json"
+  ],
+  "source": {
+    "reference": "OpenRouter model bench · primary run",
+    "summaries": [
+      {
+        "modelId": "deepseek/deepseek-v4.1-flash-1214",
+        "label": "DeepSeek V4.1 Flash 1214",
+        "role": "challenger",
+        "contextLength": 1048576,
+        "pricingPer1M": {
+          "input": 0.034,
+          "output": 0.75
+        },
+        "tasksTotal": 12,
+        "tasksPassed": 11,
+        "overallPassRate": 0.9167,
+        "apiErrors": 0,
+        "code": {
+          "total": 4,
+          "passed": 3,
+          "passRate": 0.75
+        },
+        "review": {
+          "tasksTotal": 4,
+          "tasksPassed": 4,
+          "verdictAccuracy": 1,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "cleanFalsePositiveRate": 0,
+          "cleanBlockingFpCount": 0,
+          "failedReviews": 0,
+          "cleanCompleted": 2,
+          "cleanTotal": 2
+        },
+        "synthesis": {
+          "total": 4,
+          "hardPassed": 4,
+          "passed": 4,
+          "passRate": 1,
+          "pairwiseVsBaseline": {
+            "tasks": 4,
+            "wins": 1,
+            "losses": 2,
+            "ties": 0,
+            "positionSplits": 1,
+            "winRateVsBaseline": 0.375,
+            "judgeConsistencyRate": 0.75
+          }
+        },
+        "latencyMs": {
+          "median": 5218,
+          "p95": 30774,
+          "min": 1527,
+          "max": 48417,
+          "ttftMedian": 297,
+          "ttftP95": 777,
+          "generationMedian": 4668,
+          "generationP95": 30226,
+          "source": "openrouter_generation_api (latency + generation_time)"
+        },
+        "tokens": {
+          "prompt": 7801,
+          "completion": 26670,
+          "reasoning": 23509
+        },
+        "costUsd": {
+          "totalRun": 0.006082,
+          "avgPerTask": 0.000507
+        }
+      },
+      {
+        "modelId": "amazon/ergo-1.0",
+        "label": "Amazon Ergo 1.0",
+        "role": "challenger",
+        "contextLength": 1048576,
+        "pricingPer1M": {
+          "input": 0.78,
+          "output": 2.34
+        },
+        "tasksTotal": 12,
+        "tasksPassed": 11,
+        "overallPassRate": 0.9167,
+        "apiErrors": 0,
+        "code": {
+          "total": 4,
+          "passed": 3,
+          "passRate": 0.75
+        },
+        "review": {
+          "tasksTotal": 4,
+          "tasksPassed": 4,
+          "verdictAccuracy": 1,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "cleanFalsePositiveRate": 0,
+          "cleanBlockingFpCount": 0,
+          "failedReviews": 0,
+          "cleanCompleted": 2,
+          "cleanTotal": 2
+        },
+        "synthesis": {
+          "total": 4,
+          "hardPassed": 4,
+          "passed": 4,
+          "passRate": 1,
+          "pairwiseVsBaseline": {
+            "tasks": 4,
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+            "positionSplits": 4,
+            "winRateVsBaseline": 0.5,
+            "judgeConsistencyRate": 0
+          }
+        },
+        "latencyMs": {
+          "median": 10787,
+          "p95": 59571,
+          "min": 4195,
+          "max": 59870,
+          "ttftMedian": 315,
+          "ttftP95": 1078,
+          "generationMedian": 10477,
+          "generationP95": 58568,
+          "source": "openrouter_generation_api (latency + generation_time)"
+        },
+        "tokens": {
+          "prompt": 8055,
+          "completion": 43405,
+          "reasoning": 32430
+        },
+        "costUsd": {
+          "totalRun": 0.125691,
+          "avgPerTask": 0.010474
+        }
+      },
+      {
+        "modelId": "prime-intellect/intellect-4",
+        "label": "Prime Intellect 4",
+        "role": "challenger",
+        "contextLength": 1048576,
+        "pricingPer1M": {
+          "input": 0.1,
+          "output": 0.4
+        },
+        "tasksTotal": 12,
+        "tasksPassed": 7,
+        "overallPassRate": 0.5833,
+        "apiErrors": 0,
+        "code": {
+          "total": 4,
+          "passed": 2,
+          "passRate": 0.5
+        },
+        "review": {
+          "tasksTotal": 4,
+          "tasksPassed": 3,
+          "verdictAccuracy": 0.75,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "cleanFalsePositiveRate": 0,
+          "cleanBlockingFpCount": 0,
+          "failedReviews": 1,
+          "cleanCompleted": 1,
+          "cleanTotal": 2
+        },
+        "synthesis": {
+          "total": 4,
+          "hardPassed": 4,
+          "passed": 2,
+          "passRate": 0.5,
+          "pairwiseVsBaseline": {
+            "tasks": 4,
+            "wins": 1,
+            "losses": 3,
+            "ties": 0,
+            "positionSplits": 0,
+            "winRateVsBaseline": 0.25,
+            "judgeConsistencyRate": 1
+          }
+        },
+        "latencyMs": {
+          "median": 7971,
+          "p95": 52014,
+          "min": 1894,
+          "max": 82839,
+          "ttftMedian": 268,
+          "ttftP95": 339,
+          "generationMedian": 7705,
+          "generationP95": 51739,
+          "source": "openrouter_generation_api (latency + generation_time)"
+        },
+        "tokens": {
+          "prompt": 7669,
+          "completion": 28482,
+          "reasoning": 24212
+        },
+        "costUsd": {
+          "totalRun": 0.01216,
+          "avgPerTask": 0.001013
+        }
+      },
+      {
+        "modelId": "meta/muse-glimmer-30b",
+        "label": "Meta Muse Glimmer 30B",
+        "role": "challenger",
+        "contextLength": 131072,
+        "pricingPer1M": {
+          "input": 0.3,
+          "output": 1.2
+        },
+        "tasksTotal": 12,
+        "tasksPassed": 6,
+        "overallPassRate": 0.5,
+        "apiErrors": 0,
+        "code": {
+          "total": 4,
+          "passed": 2,
+          "passRate": 0.5
+        },
+        "review": {
+          "tasksTotal": 4,
+          "tasksPassed": 4,
+          "verdictAccuracy": 1,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "cleanFalsePositiveRate": 0,
+          "cleanBlockingFpCount": 0,
+          "failedReviews": 0,
+          "cleanCompleted": 2,
+          "cleanTotal": 2
+        },
+        "synthesis": {
+          "total": 4,
+          "hardPassed": 4,
+          "passed": 0,
+          "passRate": 0,
+          "pairwiseVsBaseline": {
+            "tasks": 4,
+            "wins": 0,
+            "losses": 4,
+            "ties": 0,
+            "positionSplits": 0,
+            "winRateVsBaseline": 0,
+            "judgeConsistencyRate": 1
+          }
+        },
+        "latencyMs": {
+          "median": 7994,
+          "p95": 23652,
+          "min": 5119,
+          "max": 33642,
+          "ttftMedian": 251,
+          "ttftP95": 423,
+          "generationMedian": 7744,
+          "generationP95": 23213,
+          "source": "openrouter_generation_api (latency + generation_time)"
+        },
+        "tokens": {
+          "prompt": 7385,
+          "completion": 14777,
+          "reasoning": 12247
+        },
+        "costUsd": {
+          "totalRun": 0.024874,
+          "avgPerTask": 0.002073
+        }
+      },
+      {
+        "modelId": "google/gemini-helium",
+        "label": "Google Gemini Helium (Baseline)",
+        "role": "baseline",
+        "contextLength": 1048576,
+        "pricingPer1M": {
+          "input": 1.5,
+          "output": 7.5
+        },
+        "tasksTotal": 12,
+        "tasksPassed": 12,
+        "overallPassRate": 1,
+        "apiErrors": 0,
+        "code": {
+          "total": 4,
+          "passed": 4,
+          "passRate": 1
+        },
+        "review": {
+          "tasksTotal": 4,
+          "tasksPassed": 4,
+          "verdictAccuracy": 1,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "cleanFalsePositiveRate": 0,
+          "cleanBlockingFpCount": 0,
+          "failedReviews": 0,
+          "cleanCompleted": 2,
+          "cleanTotal": 2
+        },
+        "synthesis": {
+          "total": 4,
+          "hardPassed": 4,
+          "passed": 4,
+          "passRate": 1,
+          "pairwiseVsBaseline": null
+        },
+        "latencyMs": {
+          "median": 9288,
+          "p95": 16786,
+          "min": 6405,
+          "max": 16919,
+          "ttftMedian": 1705,
+          "ttftP95": 2770,
+          "generationMedian": 7557,
+          "generationP95": 14375,
+          "source": "openrouter_generation_api (latency + generation_time)"
+        },
+        "tokens": {
+          "prompt": 8393,
+          "completion": 17802,
+          "reasoning": 13524
+        },
+        "costUsd": {
+          "totalRun": 0.146105,
+          "avgPerTask": 0.012175
+        }
+      }
+    ]
+  }
+}

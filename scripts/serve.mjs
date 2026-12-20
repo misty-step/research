@@ -68,15 +68,20 @@ export function startServer({ port = PORT, host = HOST } = {}) {
 
     if (existsSync(filePath) && statSync(filePath).isDirectory()) {
       filePath = join(filePath, 'index.html')
-    } else if (!existsSync(filePath) && existsSync(`${filePath}/index.html`)) {
-      filePath = `${filePath}/index.html`
+    } else if (existsSync(`${filePath}.html`)) {
+      filePath += '.html'
     }
 
     if (existsSync(filePath) && statSync(filePath).isFile()) {
       const ext = extname(filePath)
       const contentType = MIME[ext] || 'application/octet-stream'
       const headers = { ...baseHeaders, 'Content-Type': contentType }
-      if (pathname.startsWith('/api/') || pathname === '/llms.txt' || pathname === '/openapi.json') {
+      if (
+        pathname.startsWith('/api/') ||
+        pathname.endsWith('.json') ||
+        pathname === '/llms.txt' ||
+        pathname === '/openapi.json'
+      ) {
         headers['Access-Control-Allow-Origin'] = '*'
       }
       res.writeHead(200, headers)
@@ -84,14 +89,14 @@ export function startServer({ port = PORT, host = HOST } = {}) {
       return
     }
 
-    if (pathname.startsWith('/api/')) {
+    if (pathname.startsWith('/api/') || pathname.endsWith('.json')) {
       res.writeHead(404, {
         ...baseHeaders,
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
         'Access-Control-Allow-Origin': '*',
       })
-      res.end(JSON.stringify({ ok: false, error: 'not_found', path: pathname, index: '/api/papers.json' }))
+      res.end(JSON.stringify({ ok: false, error: 'not_found', path: pathname, index: '/llms.txt' }))
       return
     }
 
@@ -108,6 +113,6 @@ export function startServer({ port = PORT, host = HOST } = {}) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   startServer().then((srv) => {
     const addr = srv.address()
-    console.log(`Misty Step Science Journal preview listening at http://${HOST}:${addr.port}`)
+    console.log(`Misty Step Research preview listening at http://${HOST}:${addr.port}`)
   })
 }

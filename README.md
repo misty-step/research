@@ -1,29 +1,17 @@
-# Misty Step Science Journal (`research.mistystep.io`)
+# Misty Step Research
 
-Publication-grade interactive scientific journal and live technology RADAR for Misty Step’s controlled AI, evaluation statistics, and software-factory experiments — built on `@misty-step/manaburn` with zero external font or chart-library dependencies, MIT open data, and first-class human + autonomous-agent queryability.
+Read [the experiments](https://research.mistystep.io) or use [/llms.txt](https://research.mistystep.io/llms.txt) to discover the same results as JSON. The index and experiment workbench are static. RADAR records studio recommendations and their evidence; the Worker adds release health.
 
-## Live Surfaces & Endpoints
+## Add a result
 
-- `/` — Journal front page with all 4 published empirical papers, miniature real-data spark proofs, Two-Tier RADAR preview, and open-data links
-- `/papers/review-topology-bakeoff` — **Paper 01:** 30-PR, 180-review topology bake-off (`κ = 0.828`) with interactive CI forest plots, downgrade split, cost/token anatomy, and 180-review outcome ledger
-- `/papers/decision-model-bakeoff` — **Paper 02:** 720-request, 6-model System 1 decision-model bake-off (`$0.068` spend) with interactive Pareto frontier scatter and Holm-corrected 6×6 McNemar matrix
-- `/papers/spellbook-anti-slop-ablation` — **Paper 03:** Spellbook anti-slop experiment & SHA-pinned Moneyball Stats ablation (`37/50 → 46/50`, `817 → 548` tokens) with live Rogo semantic spacing explorer
-- `/papers/moku-go-coach-eval` — **Paper 04:** Moku 52-position Go coach eval (`0` fabrications across 207 usable turns) with Newcombe-Wilson & clustered CI plots, slice explorer, and power sizing curves
-- `/radar` — Live Two-Tier RADAR separating **Tier 1 · House & Ergonomic Defaults** from **Tier 2 · Experimental & Eval-Backed Picks** with sortable cost, latency, and accuracy tables linked to papers
-- `/privacy` & `/terms` — Standalone HTTP 200 plain-English Privacy Policy and Terms of Service
-- `/llms.txt`, `/openapi.json`, `/api/papers.json`, `/api/radar.json`, `/api/papers/<slug>.{json,csv}`, `/api/health` — Route-generated agent discovery, raw ledgers, and release health
+Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/experiment.schema.json). The build discovers it automatically. No route registration, client adapter or separately maintained summary is needed.
 
-## Development
+- State the unit of analysis in `sample_unit`. Keep the takeaway to 18 words. Label observational data as such. Include limitations in the method.
+- Each entry in `metrics` names a numeric property of every series row. The first is the index comparison. Use `bar` for amounts, `dots` for a count out of a fixed total, `units` for parts of one total or `strip` for actual ordered task outcomes. Strips require trials with model, task and boolean passed. Include a short switch label if the metric name is long.
+- Include links to public artifacts. Only publish sanitized trial fields; never include private traces, prompts, credentials or provider session identifiers.
+- The December 19 decision and review records retain their original per-call data and statistical analyses. Value results use the primary OpenRouter run, not the pilot. Async monitoring uses the 89-build observational baseline, not proposed treatment outcomes. RADAR reflects the December 20 Supercortex snapshot; refresh the registry when recommendations change.
+- The earlier design and Go datasets remain in the v1 Git history. Version 2 serves the four studies specified in the current intent.
 
-```sh
-npm install
-npm run build
-npm test
-npm run preview
-npm run check:browser
-npm run deploy
-```
+## Local development
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision. See [DESIGN.md](DESIGN.md) and [LICENSE](LICENSE).

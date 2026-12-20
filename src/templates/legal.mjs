@@ -1,28 +1,28 @@
-import { JOURNAL_META } from '../data/papers.mjs'
+const META = { contact: "hello@mistystep.io", repo: "https://github.com/misty-step/research" }
 import { renderPage, escapeHtml } from './layout.mjs'
 
 export function renderPrivacyPage() {
   const bodyHtml = `
     <div class="rj-container-narrow">
       <nav class="rj-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Journal</a>
+        <a href="/">Experiments</a>
         <span aria-hidden="true">/</span>
         <span>Privacy Policy</span>
       </nav>
       <section class="rj-hero">
-        <h1 class="rj-paper-hero-title">Privacy Policy</h1>
+        <h1 class="rj-experiment-hero-title">Privacy Policy</h1>
         <p class="rj-hero-lead">Plain-English disclosure of what research.mistystep.io collects (almost nothing) and how to contact Misty Step.</p>
         <div class="rj-ledger-strip">
           <span class="rj-ledger-fact"><strong>Operator</strong> Misty Step</span>
           <span class="rj-ledger-fact"><strong>Effective</strong> December 20, 2026</span>
-          <span class="rj-ledger-fact"><strong>Contact</strong> ${escapeHtml(JOURNAL_META.contact)}</span>
+          <span class="rj-ledger-fact"><strong>Contact</strong> ${escapeHtml(META.contact)}</span>
         </div>
       </section>
 
       <div class="rj-legal-doc">
         <section>
           <h2>1. Zero Accounts, Zero Tracking Pixels</h2>
-          <p>Misty Step Science Journal (<code>research.mistystep.io</code>) is an open-access scientific publication. You can read every paper, use every interactive chart, browse RADAR, and download all JSON and CSV raw ledgers without creating an account, signing in, or providing personal information.</p>
+          <p>Misty Step Research (<code>research.mistystep.io</code>) is an open-access scientific publication. You can read every experiment, use every interactive chart, browse RADAR, and download all JSON raw ledgers without creating an account, signing in, or providing personal information.</p>
           <p>This site does not load third-party advertising networks, Meta Pixel, Google Ads tags, or cross-site tracking cookies. All fonts are self-hosted directly on this domain.</p>
         </section>
 
@@ -43,7 +43,7 @@ export function renderPrivacyPage() {
 
         <section>
           <h2>5. Requests &amp; Data Deletion</h2>
-          <p>If you email us or have any privacy question or deletion request, contact <a href="mailto:${escapeHtml(JOURNAL_META.contact)}">${escapeHtml(JOURNAL_META.contact)}</a> with the subject line <strong>Data Deletion Request</strong>. Misty Step responds to and completes verified deletion requests within 30 days.</p>
+          <p>If you email us or have any privacy question or deletion request, contact <a href="mailto:${escapeHtml(META.contact)}">${escapeHtml(META.contact)}</a> with the subject line <strong>Data Deletion Request</strong>. Misty Step responds to and completes verified deletion requests within 30 days.</p>
         </section>
 
         <section>
@@ -55,7 +55,7 @@ export function renderPrivacyPage() {
   `
   return renderPage({
     title: 'Privacy Policy',
-    description: 'Plain-English Privacy Policy for Misty Step Science Journal (research.mistystep.io).',
+    description: 'Plain-English Privacy Policy for Misty Step Research (research.mistystep.io).',
     canonicalPath: '/privacy',
     activeNav: '',
     bodyHtml,
@@ -67,12 +67,12 @@ export function renderTermsPage() {
   const bodyHtml = `
     <div class="rj-container-narrow">
       <nav class="rj-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Journal</a>
+        <a href="/">Experiments</a>
         <span aria-hidden="true">/</span>
         <span>Terms of Service</span>
       </nav>
       <section class="rj-hero">
-        <h1 class="rj-paper-hero-title">Terms of Service</h1>
+        <h1 class="rj-experiment-hero-title">Terms of Service</h1>
         <p class="rj-hero-lead">Clear terms for reading, citing, and reusing open research published on research.mistystep.io.</p>
         <div class="rj-ledger-strip">
           <span class="rj-ledger-fact"><strong>Operator</strong> Misty Step</span>
@@ -89,7 +89,7 @@ export function renderTermsPage() {
 
         <section>
           <h2>2. Open-Source Code &amp; Published Data (MIT License)</h2>
-          <p>The source code, interactive visualizations, published prose, and downloadable JSON/CSV empirical ledgers in <a href="${escapeHtml(JOURNAL_META.repo)}" target="_blank" rel="noopener noreferrer">misty-step/research</a> are released under the MIT License. You may copy, cite, transform, and reuse them freely provided you retain the copyright and MIT license notice. Misty Step retains trademark rights in the Misty Step name and studio marks.</p>
+          <p>The source code, interactive visualizations, published prose, and downloadable JSON empirical ledgers in <a href="${escapeHtml(META.repo)}" target="_blank" rel="noopener noreferrer">misty-step/research</a> are released under the MIT License. You may copy, cite, transform, and reuse them freely provided you retain the copyright and MIT license notice. Misty Step retains trademark rights in the Misty Step name and studio marks.</p>
         </section>
 
         <section>
@@ -99,7 +99,7 @@ export function renderTermsPage() {
 
         <section>
           <h2>4. Scientific &amp; Research Disclaimer (“AS IS”)</h2>
-          <p>All experiments, model scores, cost measurements, and RADAR picks reflect controlled measurements taken on the dates and model snapshots stated in each paper. AI model behavior, vendor pricing, and API contracts change over time. Content is provided “AS IS” for research and engineering reference without warranties of merchantability, fitness for a particular purpose, or ongoing third-party model performance.</p>
+          <p>All experiments, model scores, cost measurements, and RADAR picks reflect measurements taken on the dates and model snapshots stated in each experiment. AI model behavior, vendor pricing, and API contracts change over time. Content is provided “AS IS” for research and engineering reference without warranties of merchantability, fitness for a particular purpose, or ongoing third-party model performance.</p>
         </section>
 
         <section>
@@ -109,7 +109,7 @@ export function renderTermsPage() {
 
         <section>
           <h2>6. Governing Law &amp; Contact</h2>
-          <p>These terms are governed by the laws of the State of Tennessee, USA, without regard to conflict-of-law rules. Questions may be sent to <a href="mailto:${escapeHtml(JOURNAL_META.contact)}">${escapeHtml(JOURNAL_META.contact)}</a>.</p>
+          <p>These terms are governed by the laws of the State of Tennessee, USA, without regard to conflict-of-law rules. Questions may be sent to <a href="mailto:${escapeHtml(META.contact)}">${escapeHtml(META.contact)}</a>.</p>
         </section>
       </div>
     </div>
@@ -129,9 +129,9 @@ export function render404Page() {
     <div class="rj-container-narrow">
       <section class="rj-404">
         <h1 class="rj-hero-title">This citation did not <em>resolve.</em></h1>
-        <p class="rj-hero-lead">The page or ledger path you requested is not in the current issue of Misty Step Science Journal.</p>
+        <p class="rj-hero-lead">The page or ledger path you requested is not on Misty Step Research.</p>
         <div class="rj-btn-row">
-          <a class="rj-pill" href="/">Return to Journal</a>
+          <a class="rj-pill" href="/">Return to Experiments</a>
           <a class="rj-pill rj-pill-secondary" href="/radar">Open RADAR</a>
           <a class="rj-pill rj-pill-secondary rj-pill-mono" href="/llms.txt">Inspect llms.txt</a>
         </div>
@@ -140,7 +140,7 @@ export function render404Page() {
   `
   return renderPage({
     title: 'Not Found',
-    description: 'Page not found on Misty Step Science Journal.',
+    description: 'Page not found on Misty Step Research.',
     canonicalPath: '/404',
     activeNav: '',
     bodyHtml,
