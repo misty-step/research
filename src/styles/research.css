@@ -927,33 +927,38 @@ pre {
   cursor: pointer;
   transition: opacity var(--mb-tint-time) var(--mb-ease-out);
 }
-.rj-svg-blip circle,
+.rj-svg-blip .rj-blip-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.rj-svg-blip circle:not(.rj-blip-hit),
 .rj-svg-blip rect {
   stroke: var(--mb-surface);
   stroke-width: 1.5;
   transition: transform var(--mb-tint-time) var(--mb-ease-out), stroke-width var(--mb-tint-time) var(--mb-ease-out);
 }
-.rj-blip-adopt circle,
+.rj-blip-adopt circle:not(.rj-blip-hit),
 .rj-blip-adopt rect {
   fill: var(--ring-adopt);
 }
-.rj-blip-value circle,
+.rj-blip-value circle:not(.rj-blip-hit),
 .rj-blip-value rect {
   fill: var(--ring-value);
 }
-.rj-blip-trial circle,
+.rj-blip-trial circle:not(.rj-blip-hit),
 .rj-blip-trial rect {
   fill: var(--ring-trial);
 }
-.rj-blip-retire circle,
+.rj-blip-retire circle:not(.rj-blip-hit),
 .rj-blip-retire rect {
   fill: var(--mb-surface);
   stroke: var(--ring-retire);
   stroke-width: 2;
 }
-.rj-svg-blip.is-hovered circle,
+.rj-svg-blip.is-hovered circle:not(.rj-blip-hit),
 .rj-svg-blip.is-hovered rect,
-.rj-svg-blip:focus-visible circle,
+.rj-svg-blip:focus-visible circle:not(.rj-blip-hit),
 .rj-svg-blip:focus-visible rect {
   stroke: var(--mb-ink);
   stroke-width: 2.2;
@@ -1105,9 +1110,15 @@ pre {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 24px;
+  min-height: 44px;
   font: var(--mono);
   color: var(--mb-ink);
+}
+#radar-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .rj-inline-reset {
   min-height: 44px;

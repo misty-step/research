@@ -139,8 +139,15 @@ async function check(width, colorScheme) {
   await firstGuidance.click()
   assert.ok(await loc('#entry-gemini-transcribe-live-1 .rj-guidance-body').isVisible())
 
-  // 6. Interactive SVG ring & domain click filtering
+  // 6. Interactive SVG blip hover (zero layout shift) + ring & domain click filtering
   await page.evaluate(() => window.scrollTo(0, 0))
+  const overviewBefore = await loc('.rj-radar-overview').boundingBox()
+  await loc('[data-blip-id="deepseek-v4-1-flash"]').hover()
+  assert.ok((await loc('#radar-status-text').textContent()).includes('deepseek/deepseek-v4.1-flash-1214'))
+  const overviewAfter = await loc('.rj-radar-overview').boundingBox()
+  assert.equal(Math.round(overviewAfter.height), Math.round(overviewBefore.height), 'blip hover must not shift overview layout')
+  await page.mouse.move(2, 2)
+
   await loc('.rj-svg-ring-label[data-svg-ring="value"]').click()
   assert.equal(await loc('#radar-ring-group [data-ring-filter="value"]').getAttribute('aria-pressed'), 'true')
   assert.ok(await loc('#entry-deepseek-v4-1-flash').isVisible())

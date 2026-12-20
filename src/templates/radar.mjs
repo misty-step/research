@@ -186,6 +186,7 @@ function renderRadarSvg(items) {
           : `<rect x="${(pt.x - 4.1).toFixed(2)}" y="${(pt.y - 4.1).toFixed(2)}" width="8.2" height="8.2" rx="1.4" transform="rotate(45 ${pt.x} ${pt.y})"/>`
       return `<g class="rj-svg-blip rj-blip-${item.ring}" data-blip-id="${escapeHtml(item.id)}" data-domain="${escapeHtml(item.domainId)}" data-ring="${escapeHtml(item.ring)}" data-tier="${escapeHtml(item.tier)}" data-pick="${escapeHtml(item.pick)}" data-ring-label="${escapeHtml(item.ringLabel)}" data-problem="${escapeHtml(item.problemClass)}" data-signal="${escapeHtml(signal)}" role="button" tabindex="0" aria-label="${escapeHtml(label)}">
         <title>${escapeHtml(label)}</title>
+        <circle class="rj-blip-hit" cx="${pt.x}" cy="${pt.y}" r="10"/>
         ${shape}
       </g>`
     })
