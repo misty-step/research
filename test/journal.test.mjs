@@ -185,6 +185,11 @@ test('anti-slop and legal compliance checks on rendered HTML', () => {
     assert.ok(!html.includes('<select'), `${f} must not use a <select> theme picker`)
     assert.ok(html.includes('theme-init.js'), `${f} must include zero-FOUC theme-init.js`)
     assert.ok(html.includes('href="/privacy"') && html.includes('href="/terms"'), `${f} must link /privacy and /terms`)
+    // Strip embedded JSON script tags before checking reader-facing HTML copy for unexplained insider shorthand
+    const visibleHtml = html.replace(/<script[^>]*type="application\/json"[^>]*>[\s\S]*?<\/script>/g, '')
+    for (const jargon of ['owner_action', 'inj-scry-03', 'Cold-Reader', '↔ agy', 'Scry']) {
+      assert.ok(!visibleHtml.includes(jargon), `${f} leaked unexplained insider jargon: "${jargon}"`)
+    }
   }
 
   const privacyHtml = readFileSync(join(DIST, 'privacy/index.html'), 'utf8')

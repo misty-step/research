@@ -17,7 +17,7 @@ export function renderRadarPage() {
 
   const desktopRows = RADAR_ITEMS.map(
     (item) => `
-      <tr data-radar-row data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort}" data-latency="${item.latencySort}" data-accuracy="${item.accuracySort}">
+      <tr data-radar-row data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort ?? ''}" data-latency="${item.latencySort ?? ''}" data-accuracy="${item.accuracySort ?? ''}">
         <td>
           <div class="rj-tier-pick">${escapeHtml(item.pick)}</div>
           <div class="rj-spark-label">${escapeHtml(item.snapshot)}</div>
@@ -50,7 +50,7 @@ export function renderRadarPage() {
 
   const mobileCards = RADAR_ITEMS.map(
     (item) => `
-      <article class="rj-radar-card" data-radar-card data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort}" data-latency="${item.latencySort}" data-accuracy="${item.accuracySort}">
+      <article class="rj-radar-card" data-radar-card data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort ?? ''}" data-latency="${item.latencySort ?? ''}" data-accuracy="${item.accuracySort ?? ''}">
         <div class="rj-paper-top">
           <span class="rj-tag rj-tag-${item.tier === 'house' ? 'baseline' : 'neutral'}">${item.tier === 'house' ? 'Tier 1 · House' : 'Tier 2 · Eval'}</span>
           <span class="rj-tag rj-tag-${escapeHtml(item.statusTone)}">${escapeHtml(item.status)}</span>
@@ -161,14 +161,14 @@ export function renderRadarPage() {
               <span class="rj-hyp-title">Retired: google/gemini-decision-1 → replaced by google/gemini-decision-2</span>
               <span class="rj-tag rj-tag-signal">Retired 2026-12-19</span>
             </div>
-            <p class="rj-hyp-ev">At the identical $0.10/M list price, Decision 2 cut Cold-Reader screenshot Brier error by 72% (0.0224 vs 0.0787), cut Visual-Craft Brier error by 67% (0.0237 vs 0.0724), lowered median text latency 25% (124 ms vs 165 ms), and removed Decision 1’s Scry false auto-accept on g13. See <a href="/papers/decision-model-bakeoff">Paper 02</a>.</p>
+            <p class="rj-hyp-ev">At the identical $0.10/M list price, Decision 2 cut First-Time Reader Clarity screenshot Brier error by 72% (0.0224 vs 0.0787), cut Visual Craft Brier error by 67% (0.0237 vs 0.0724), lowered median text latency 25% (124 ms vs 165 ms), and eliminated Decision 1’s false auto-accept on short-answer recall grading. See <a href="/papers/decision-model-bakeoff">Paper 02</a>.</p>
           </div>
           <div class="rj-hyp-card">
             <div class="rj-hyp-head">
               <span class="rj-hyp-title">Demoted to Fallback Only: cloudflare/clef-2</span>
               <span class="rj-tag rj-tag-caution">Transport Fallback Only</span>
             </div>
-            <p class="rj-hyp-ev">Despite hitting the lowest median text latency (116 ms), clef-2 billed 7.2× more than liquid/d1.3-ultra ($0.1341 vs $0.0185/1k), failed linear separation on priority owner_action triage (0.9619 AUROC), and was the only evaluated model to flip on an adversarial prompt injection (1/16). Never cascade calibrated threshold bands across models. See <a href="/papers/decision-model-bakeoff">Paper 02</a>.</p>
+            <p class="rj-hyp-ev">Despite hitting the lowest median text latency (116 ms), clef-2 billed 7.2× more than liquid/d1.3-ultra ($0.1341 vs $0.0185/1k), failed linear separation on needs-human-action triage (0.9619 AUROC), and was the only evaluated model to flip on an adversarial prompt injection (1/16). Never cascade calibrated threshold bands across models. See <a href="/papers/decision-model-bakeoff">Paper 02</a>.</p>
           </div>
           <div class="rj-hyp-card">
             <div class="rj-hyp-head">

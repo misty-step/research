@@ -61,19 +61,25 @@ function initRadar() {
     }
   }
 
+  function parseMetric(val) {
+    if (val === undefined || val === null || val === '') return null
+    const n = Number(val)
+    return Number.isFinite(n) ? n : null
+  }
+
   function sortItems(items) {
     const arr = [...items]
     if (state.sort === 'default') return arr
-    if (state.sort === 'cost') {
-      return arr.sort((a, b) => Number(a.dataset.cost) - Number(b.dataset.cost))
-    }
-    if (state.sort === 'latency') {
-      return arr.sort((a, b) => Number(a.dataset.latency) - Number(b.dataset.latency))
-    }
-    if (state.sort === 'accuracy') {
-      return arr.sort((a, b) => Number(b.dataset.accuracy) - Number(a.dataset.accuracy))
-    }
-    return arr
+    const key = state.sort
+    const desc = key === 'accuracy'
+    return arr.sort((a, b) => {
+      const av = parseMetric(a.dataset[key])
+      const bv = parseMetric(b.dataset[key])
+      if (av === null && bv === null) return 0
+      if (av === null) return 1
+      if (bv === null) return -1
+      return desc ? bv - av : av - bv
+    })
   }
 
   function apply({ updateUrl = true } = {}) {

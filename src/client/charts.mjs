@@ -1,6 +1,7 @@
 /**
- * Misty Step Science Journal — Interactive SVG Figures & Empirical Explorers
- * Zero external chart libraries; adapts natively to Light/Dark via CSS tokens.
+ * Misty Step Science Journal — Interactive SVG & Responsive Mobile Evidence Plates
+ * Zero external chart libraries; adapts natively to Light/Dark via CSS tokens
+ * and renders crisp first-glance native layouts at both 1280px desktop and 390px phone.
  */
 
 function esc(str) {
@@ -13,6 +14,11 @@ function esc(str) {
 
 function pct(v, d = 1) {
   return `${(v * 100).toFixed(d)}%`
+}
+
+function isCompact(el) {
+  const w = el?.clientWidth || window.innerWidth
+  return w < 520
 }
 
 function bindSegment(selector, onChange) {
@@ -34,6 +40,16 @@ function setInspector(id, title, detail) {
   if (!el) return
   el.innerHTML = `<span class="rj-inspector-title">${esc(title)}</span><span class="rj-inspector-detail">${esc(detail)}</span>`
 }
+
+const rerenderHooks = []
+let lastCompactState = window.innerWidth < 600
+window.addEventListener('resize', () => {
+  const nowCompact = window.innerWidth < 600
+  if (nowCompact !== lastCompactState) {
+    lastCompactState = nowCompact
+    for (const fn of rerenderHooks) fn()
+  }
+})
 
 /* =========================================================================
  * PAPER 01 — Review-Topology Bake-Off
@@ -133,49 +149,6 @@ function initPaper01(data) {
           ? 'Any-Severity Recall (includes non-blocking nits)'
           : 'Clean-PR False Blocker Rate (lower is better)'
 
-    const W = 760
-    const rowH = 54
-    const padL = 216
-    const padR = 136
-    const padT = 34
-    const padB = 34
-    const H = padT + rows.length * rowH + padB
-    const plotW = W - padL - padR
-    const xOf = (v) => padL + v * plotW
-
-    const ticks = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
-    const gridSvg = ticks
-      .map((t) => {
-        const x = xOf(t)
-        return `<line class="rj-grid-line" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
-          <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${Math.round(t * 100)}%</text>`
-      })
-      .join('')
-
-    const rowsSvg = rows
-      .map((r, i) => {
-        const y = padT + i * rowH + rowH / 2
-        const x1 = xOf(r.low)
-        const x2 = xOf(r.high)
-        const xm = xOf(r.rate)
-        return `<g class="p1-f-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;" aria-label="${esc(r.label)}: ${pct(r.rate)}, 95% CI ${pct(r.low)} to ${pct(r.high)}">
-          <rect x="0" y="${y - 20}" width="${W}" height="40" rx="6" fill="transparent"/>
-          <text x="${padL - 14}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
-          <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${r.color}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${r.color}" stroke-width="2"/>
-          <line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${r.color}" stroke-width="2"/>
-          <circle cx="${xm}" cy="${y}" r="6" fill="${r.color}"/>
-          <text x="${W - padR + 14}" y="${y + 4}" font-size="12" font-weight="500">${pct(r.rate)} (${r.k}/${r.n})</text>
-        </g>`
-      })
-      .join('')
-
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Confidence interval forest plot for ${esc(metricLabel)}">
-      <text class="rj-axis-text" x="${padL}" y="16">${esc(metricLabel)} · horizontal whiskers show 95% CI</text>
-      ${gridSvg}
-      ${rowsSvg}
-    </svg>`
-
     const describe = (r) => {
       setInspector(
         'p1-forest-inspector',
@@ -184,6 +157,77 @@ function initPaper01(data) {
       )
     }
     describe(rows[0])
+
+    if (isCompact(stage)) {
+      const cards = rows
+        .map((r, i) => {
+          const x1 = 8 + r.low * 284
+          const x2 = 8 + r.high * 284
+          const xm = 8 + r.rate * 284
+          return `<button type="button" class="rj-mchart-row p1-f-row" data-idx="${i}">
+            <div class="rj-mchart-row-head">
+              <span class="rj-mchart-label">${esc(r.label)}</span>
+              <span class="rj-mchart-val">${pct(r.rate)} (${r.k}/${r.n})</span>
+            </div>
+            <svg class="rj-mchart-ci-svg" viewBox="0 0 300 28" aria-hidden="true">
+              <line x1="8" y1="14" x2="292" y2="14" stroke="var(--mb-line)" stroke-width="1"/>
+              <line x1="${x1}" y1="14" x2="${x2}" y2="14" stroke="${r.color}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="${x1}" y1="8" x2="${x1}" y2="20" stroke="${r.color}" stroke-width="2"/>
+              <line x1="${x2}" y1="8" x2="${x2}" y2="20" stroke="${r.color}" stroke-width="2"/>
+              <circle cx="${xm}" cy="14" r="5.5" fill="${r.color}"/>
+            </svg>
+            <div class="rj-mchart-sub">95% CI [${pct(r.low)}, ${pct(r.high)}] · $${r.cost.toFixed(4)}/PR · p50 ${r.p50.toFixed(1)}s</div>
+          </button>`
+        })
+        .join('')
+      stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Confidence interval forest plot for ${esc(metricLabel)}">
+        <div class="rj-mchart-note">${esc(metricLabel)} · Scale 0% to 100% (horizontal whiskers = 95% CI)</div>
+        ${cards}
+      </div>`
+    } else {
+      const W = 760
+      const rowH = 54
+      const padL = 216
+      const padR = 136
+      const padT = 34
+      const padB = 34
+      const H = padT + rows.length * rowH + padB
+      const plotW = W - padL - padR
+      const xOf = (v) => padL + v * plotW
+
+      const ticks = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
+      const gridSvg = ticks
+        .map((t) => {
+          const x = xOf(t)
+          return `<line class="rj-grid-line" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
+            <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${Math.round(t * 100)}%</text>`
+        })
+        .join('')
+
+      const rowsSvg = rows
+        .map((r, i) => {
+          const y = padT + i * rowH + rowH / 2
+          const x1 = xOf(r.low)
+          const x2 = xOf(r.high)
+          const xm = xOf(r.rate)
+          return `<g class="p1-f-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;" aria-label="${esc(r.label)}: ${pct(r.rate)}, 95% CI ${pct(r.low)} to ${pct(r.high)}">
+            <rect x="0" y="${y - 20}" width="${W}" height="40" rx="6" fill="transparent"/>
+            <text x="${padL - 14}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
+            <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${r.color}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${r.color}" stroke-width="2"/>
+            <line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${r.color}" stroke-width="2"/>
+            <circle cx="${xm}" cy="${y}" r="6" fill="${r.color}"/>
+            <text x="${W - padR + 14}" y="${y + 4}" font-size="12" font-weight="500">${pct(r.rate)} (${r.k}/${r.n})</text>
+          </g>`
+        })
+        .join('')
+
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Confidence interval forest plot for ${esc(metricLabel)}">
+        <text class="rj-axis-text" x="${padL}" y="16">${esc(metricLabel)} · horizontal whiskers show 95% CI</text>
+        ${gridSvg}
+        ${rowsSvg}
+      </svg>`
+    }
 
     stage.querySelectorAll('.p1-f-row').forEach((g) => {
       const idx = Number(g.dataset.idx)
@@ -196,12 +240,8 @@ function initPaper01(data) {
   function renderMechanism() {
     const stage = document.getElementById('p1-mech-stage')
     if (!stage) return
-    const W = 760
-    const H = 240
 
     if (state.mech === 'downgrade') {
-      // Self: 17 spotted -> 5 blocked (29.4%), 12 downgraded to nit (70.6%)
-      // Blind: 10 spotted -> 6 blocked (60.0%), 4 downgraded to nit (40.0%)
       const items = [
         {
           label: 'Simulated Self-Review',
@@ -220,31 +260,64 @@ function initPaper01(data) {
           detail: '6 of 10 spotted bugs (60.0%) held as hard merge blockers; only 40.0% downgraded to non-blocking nits — blocking more bugs overall (6 vs 5).',
         },
       ]
-      const padL = 210
-      const barMax = 420
-      const maxTotal = 20
-      const rows = items
-        .map((it, i) => {
-          const y = 52 + i * 86
-          const wBlock = (it.blocked / maxTotal) * barMax
-          const wNit = (it.nit / maxTotal) * barMax
-          return `<g class="p1-m-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-            <text x="${padL - 14}" y="${y + 12}" text-anchor="end" font-size="13" font-weight="500">${esc(it.label)}</text>
-            <text class="rj-axis-text" x="${padL - 14}" y="${y + 28}" text-anchor="end">${esc(it.sub)}</text>
-            <rect x="${padL}" y="${y}" width="${wBlock}" height="32" rx="4" fill="var(--rj-pass)"/>
-            <rect x="${padL + wBlock + 3}" y="${y}" width="${wNit}" height="32" rx="4" fill="var(--rj-signal)"/>
-            <text x="${padL + wBlock / 2}" y="${y + 20}" text-anchor="middle" font-size="11" fill="#fff">${it.blocked} blocked</text>
-            <text x="${padL + wBlock + 3 + wNit / 2}" y="${y + 20}" text-anchor="middle" font-size="11" fill="#fff">${it.nit} nit (${Math.round((it.nit / it.total) * 100)}%)</text>
-          </g>`
-        })
-        .join('')
-
-      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Self-review bug-to-nit downgrade comparison">
-        <text class="rj-axis-text" x="${padL}" y="22">Green = Hard Merge Blocker · Vermilion = Downgraded to Non-Blocking Nit (ships immediately)</text>
-        ${rows}
-      </svg>`
-
       setInspector('p1-mech-inspector', 'Severity-Downgrade Bias (70.6% vs 40.0%)', items[0].detail)
+
+      if (isCompact(stage)) {
+        const cards = items
+          .map((it, i) => {
+            const pBlock = (it.blocked / 20) * 100
+            const pNit = (it.nit / 20) * 100
+            return `<button type="button" class="rj-mchart-row p1-m-row" data-idx="${i}">
+              <div class="rj-mchart-row-head">
+                <span class="rj-mchart-label">${esc(it.label)}</span>
+                <span class="rj-mchart-val">${it.blocked} blocked · ${it.nit} nit (${Math.round((it.nit / it.total) * 100)}%)</span>
+              </div>
+              <div class="rj-mchart-track">
+                <span class="rj-mchart-fill" style="width:${pBlock}%;background:var(--rj-pass);"></span>
+                <span class="rj-mchart-fill" style="width:${pNit}%;background:var(--rj-signal);"></span>
+              </div>
+              <div class="rj-mchart-sub">${esc(it.sub)}</div>
+            </button>`
+          })
+          .join('')
+        stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Self-review bug-to-nit downgrade comparison">
+          <div class="rj-mchart-legend">
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-pass);"></span>Blocked (merge halted)</span>
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-signal);"></span>Downgraded to non-blocking nit</span>
+          </div>
+          ${cards}
+        </div>`
+      } else {
+        const W = 760
+        const H = 246
+        const padL = 210
+        const barMax = 440
+        const maxTotal = 20
+        const rows = items
+          .map((it, i) => {
+            const y = 60 + i * 86
+            const wBlock = (it.blocked / maxTotal) * barMax
+            const wNit = (it.nit / maxTotal) * barMax
+            return `<g class="p1-m-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+              <text x="${padL - 14}" y="${y + 12}" text-anchor="end" font-size="13" font-weight="500">${esc(it.label)}</text>
+              <text class="rj-axis-text" x="${padL - 14}" y="${y + 28}" text-anchor="end">${esc(it.sub)}</text>
+              <rect x="${padL}" y="${y}" width="${wBlock}" height="34" rx="4" fill="var(--rj-pass)"/>
+              <rect x="${padL + wBlock + 4}" y="${y}" width="${wNit}" height="34" rx="4" fill="var(--rj-signal)"/>
+              <text class="rj-bar-label-light" x="${padL + wBlock / 2}" y="${y + 21}" text-anchor="middle" font-size="11.5">${it.blocked} blocked</text>
+              <text class="rj-bar-label-light" x="${padL + wBlock + 4 + wNit / 2}" y="${y + 21}" text-anchor="middle" font-size="11.5">${it.nit} nit (${Math.round((it.nit / it.total) * 100)}%)</text>
+            </g>`
+          })
+          .join('')
+
+        stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Self-review bug-to-nit downgrade comparison">
+          <rect x="${padL}" y="12" width="12" height="12" rx="2" fill="var(--rj-pass)"/>
+          <text class="rj-axis-text" x="${padL + 18}" y="22">Blocked (merge halted)</text>
+          <rect x="${padL + 196}" y="12" width="12" height="12" rx="2" fill="var(--rj-signal)"/>
+          <text class="rj-axis-text" x="${padL + 214}" y="22">Downgraded to non-blocking nit</text>
+          ${rows}
+        </svg>`
+      }
+
       stage.querySelectorAll('.p1-m-row').forEach((g) => {
         const it = items[Number(g.dataset.idx)]
         const show = () => setInspector('p1-mech-inspector', `${it.label} (${it.blocked} blocked / ${it.nit} nit)`, it.detail)
@@ -263,33 +336,63 @@ function initPaper01(data) {
       { fam: 'gemini-4-neon', selfCost: f['gemini-4-neon'].simulatedSelfIntrospection.costUsdPerPr.reviewMean, blindCost: f['gemini-4-neon'].freshBlind.costUsdPerPr.reviewMean, selfTok: 7434, blindTok: 5848 },
       { fam: 'All 3 Pooled (90 vs 90)', selfCost: 0.0891, blindCost: 0.0851, selfTok: 3536, blindTok: 2769 },
     ]
-    const padL = 200
-    const maxC = 0.15
-    const barW = 420
-    const rows = pairs
-      .map((p, i) => {
-        const y = 38 + i * 50
-        const ws = (p.selfCost / maxC) * barW
-        const wb = (p.blindCost / maxC) * barW
-        return `<g class="p1-c-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-          <text x="${padL - 12}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="500">${esc(p.fam)}</text>
-          <rect x="${padL}" y="${y}" width="${ws}" height="14" rx="2" fill="var(--rj-signal)"/>
-          <text x="${padL + ws + 8}" y="${y + 11}" font-size="11">$${p.selfCost.toFixed(4)} (${p.selfTok.toLocaleString()} out tok)</text>
-          <rect x="${padL}" y="${y + 17}" width="${wb}" height="14" rx="2" fill="var(--rj-baseline)"/>
-          <text x="${padL + wb + 8}" y="${y + 28}" font-size="11" class="rj-axis-text">$${p.blindCost.toFixed(4)} (${p.blindTok.toLocaleString()} out tok)</text>
-        </g>`
-      })
-      .join('')
-
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} 252" role="img" aria-label="Review cost per PR across model families">
-      <text class="rj-axis-text" x="${padL}" y="18">Vermilion = Simulated Self-Review (87% cache, +28% out tok) · Blue = Fresh Blind Review</text>
-      ${rows}
-    </svg>`
     setInspector(
       'p1-mech-inspector',
       'No Cost Halving: $0.0891 Self vs $0.0851 Blind (1.05×)',
       'Output & thinking tokens cost 5× uncached input (100× cache reads). Turn-2 rationale reconciliation added +28% output tokens (3,536 vs 2,769), wiping out prompt-cache savings.',
     )
+
+    if (isCompact(stage)) {
+      const maxC = 0.15
+      const cards = pairs
+        .map(
+          (p, i) => `<button type="button" class="rj-mchart-row p1-c-row" data-idx="${i}">
+            <div class="rj-mchart-row-head">
+              <span class="rj-mchart-label">${esc(p.fam)}</span>
+              <span class="rj-mchart-val">$${p.selfCost.toFixed(4)} vs $${p.blindCost.toFixed(4)}</span>
+            </div>
+            <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(p.selfCost / maxC) * 100}%;background:var(--rj-signal);"></span></div>
+            <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(p.blindCost / maxC) * 100}%;background:var(--rj-baseline);"></span></div>
+            <div class="rj-mchart-sub">Self: ${p.selfTok.toLocaleString()} out tok · Blind: ${p.blindTok.toLocaleString()} out tok</div>
+          </button>`,
+        )
+        .join('')
+      stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Review cost per PR across model families">
+        <div class="rj-mchart-legend">
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-signal);"></span>Simulated Self (+28% out tok)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-baseline);"></span>Fresh Blind Review</span>
+        </div>
+        ${cards}
+      </div>`
+    } else {
+      const W = 760
+      const padL = 200
+      const maxC = 0.15
+      const barW = 390
+      const rows = pairs
+        .map((p, i) => {
+          const y = 44 + i * 50
+          const ws = (p.selfCost / maxC) * barW
+          const wb = (p.blindCost / maxC) * barW
+          return `<g class="p1-c-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <text x="${padL - 12}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="500">${esc(p.fam)}</text>
+            <rect x="${padL}" y="${y}" width="${ws}" height="14" rx="2" fill="var(--rj-signal)"/>
+            <text x="${padL + ws + 8}" y="${y + 11}" font-size="11">$${p.selfCost.toFixed(4)} (${p.selfTok.toLocaleString()} out tok)</text>
+            <rect x="${padL}" y="${y + 17}" width="${wb}" height="14" rx="2" fill="var(--rj-baseline)"/>
+            <text x="${padL + wb + 8}" y="${y + 28}" font-size="11" class="rj-axis-text">$${p.blindCost.toFixed(4)} (${p.blindTok.toLocaleString()} out tok)</text>
+          </g>`
+        })
+        .join('')
+
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} 256" role="img" aria-label="Review cost per PR across model families">
+        <rect x="${padL}" y="10" width="12" height="12" rx="2" fill="var(--rj-signal)"/>
+        <text class="rj-axis-text" x="${padL + 18}" y="20">Simulated Self (87% cache, +28% out tok)</text>
+        <rect x="${padL + 310}" y="10" width="12" height="12" rx="2" fill="var(--rj-baseline)"/>
+        <text class="rj-axis-text" x="${padL + 328}" y="20">Fresh Blind Review</text>
+        ${rows}
+      </svg>`
+    }
+
     stage.querySelectorAll('.p1-c-row').forEach((g) => {
       const p = pairs[Number(g.dataset.idx)]
       const show = () =>
@@ -410,6 +513,10 @@ function initPaper01(data) {
   renderForest()
   renderMechanism()
   renderMatrix()
+  rerenderHooks.push(() => {
+    renderForest()
+    renderMechanism()
+  })
 }
 
 /* =========================================================================
@@ -428,6 +535,15 @@ function initPaper02(data) {
     'cloudflare/clef-2': 'clef-2 (fallback)',
   }
 
+  const compactTags = {
+    'liquid/d1.3-ultra': 'd1.3',
+    'typesafe/jev-1.16': 'j1.16',
+    'google/gemini-decision-2': 'gem2',
+    'google/gemini-decision-1': 'gem1',
+    'typesafe/jev-1.14': 'j1.14',
+    'cloudflare/clef-2': 'clef2',
+  }
+
   const colors = {
     'liquid/d1.3-ultra': 'var(--rj-pass)',
     'typesafe/jev-1.16': 'var(--rj-baseline)',
@@ -438,12 +554,12 @@ function initPaper02(data) {
   }
 
   const roles = {
-    'liquid/d1.3-ultra': 'Overmind text default · strict output_tokens = 0 · 2.5× cheaper than Gemini 2 on text.',
-    'typesafe/jev-1.16': 'Scry recall specialist · 29/29 (27 auto @ 100%) · best Brier (0.0164), but non-zero output_tokens & tall-PNG HTTP 400.',
-    'google/gemini-decision-2': 'Multimodal winner · cuts Cold-Reader Brier 72% & Visual Brier 67% · sole native MP3 (p=0.981) & PDF (p=0.998) passer.',
+    'liquid/d1.3-ultra': 'Text triage default · strict output_tokens = 0 · 2.5× cheaper than Gemini 2 on text.',
+    'typesafe/jev-1.16': 'Short-answer recall specialist · 29/29 (27 auto @ 100%) · best Brier (0.0164), but non-zero output_tokens & tall-PNG HTTP 400.',
+    'google/gemini-decision-2': 'Multimodal winner · cuts Reader Clarity Brier 72% & Visual Craft Brier 67% · sole native MP3 (p=0.981) & PDF (p=0.998) passer.',
     'google/gemini-decision-1': 'Retired 2026-12-19 · strictly dominated by Gemini Decision 2 at the same $0.10/M price point.',
     'typesafe/jev-1.14': 'Legacy model · significantly beaten by Liquid (+9.3pp, p_Holm=0.0146) and jev-1.16 (+8.5pp, p_Holm=0.0273).',
-    'cloudflare/clef-2': 'Fallback only · fastest text p50 (116ms) but 7.2× pricier than Liquid & only model to flip on prompt injection (1/16).',
+    'cloudflare/clef-2': 'Fallback only · fastest text p50 (116ms) but 7.2× pricier than Liquid & only model to flip on an adversarial prompt injection (1/16).',
   }
 
   function renderPareto() {
@@ -474,62 +590,64 @@ function initPaper02(data) {
       return { model: m, x, y, s, p: modalityProbes[m] }
     })
 
-    // Compute Pareto frontier
     const frontier = pts
       .filter((a) => !pts.some((b) => b !== a && b.x <= a.x && (higherBetter ? b.y >= a.y : b.y <= a.y) && (b.x < a.x || (higherBetter ? b.y > a.y : b.y < a.y))))
       .sort((a, b) => a.x - b.x)
 
-    const W = 760
-    const H = 330
-    const padL = 76
-    const padR = 165
-    const padT = 36
-    const padB = 48
-    const plotW = W - padL - padR
-    const plotH = H - padT - padB
+    const xLabel =
+      state.xKey === 'cost'
+        ? isImgY
+          ? 'Image Cost ($/1k calls)'
+          : 'Text Cost ($/1k calls)'
+        : isImgY
+          ? 'Image Latency p50 (ms)'
+          : 'Text Latency p50 (ms)'
+    const yLabel =
+      state.yKey === 'overallBrier'
+        ? 'Overall Brier Error (lower = better)'
+        : state.yKey === 'visualBrier'
+          ? 'Visual Craft Brier (lower = better)'
+          : state.yKey === 'coldBrier'
+            ? 'Reader Clarity Brier (lower = better)'
+            : 'Macro AUROC (higher = better)'
 
     const xVals = pts.map((p) => p.x)
     const yVals = pts.map((p) => p.y)
     const xMin = 0
-    const xMax = Math.max(...xVals) * 1.14
+    const xMax = Math.max(...xVals) * 1.15
     const yMin = higherBetter ? Math.min(0.99, Math.min(...yVals) - 0.002) : 0
-    const yMax = higherBetter ? 1.001 : Math.max(...yVals) * 1.15
+    const yMax = higherBetter ? 1.001 : Math.max(...yVals) * 1.16
+
+    const compact = isCompact(stage)
+    const W = compact ? 310 : 760
+    const H = compact ? 236 : 330
+    const padL = compact ? 48 : 76
+    const padR = compact ? 16 : 165
+    const padT = compact ? 24 : 36
+    const padB = compact ? 42 : 48
+    const plotW = W - padL - padR
+    const plotH = H - padT - padB
 
     const sx = (v) => padL + ((v - xMin) / (xMax - xMin || 1)) * plotW
     const sy = (v) => padT + plotH - ((v - yMin) / (yMax - yMin || 1)) * plotH
 
-    const xLabel =
-      state.xKey === 'cost'
-        ? isImgY
-          ? 'Billed Image Cost ($ / 1,000 calls) — lower is cheaper'
-          : 'Billed Text Cost ($ / 1,000 calls) — lower is cheaper'
-        : isImgY
-          ? 'Median Image Latency (ms) — lower is faster'
-          : 'Median Text Latency (ms) — lower is faster'
-    const yLabel =
-      state.yKey === 'overallBrier'
-        ? 'Overall Brier Error (lower is better)'
-        : state.yKey === 'visualBrier'
-          ? 'Visual-Craft Brier Error (lower is better)'
-          : state.yKey === 'coldBrier'
-            ? 'Cold-Reader Brier Error (lower is better)'
-            : 'Macro AUROC (higher is better)'
-
-    // Gridlines
     const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => yMin + t * (yMax - yMin))
-    const xTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => xMin + t * (xMax - xMin))
+    const xTicks = compact
+      ? [0, 0.5, 1].map((t) => xMin + t * (xMax - xMin))
+      : [0, 0.25, 0.5, 0.75, 1].map((t) => xMin + t * (xMax - xMin))
+
     const grid = [
       ...yTicks.map((v) => {
         const y = sy(v)
-        const fmt = higherBetter ? v.toFixed(3) : v.toFixed(3)
+        const fmt = v.toFixed(3)
         return `<line class="rj-grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/>
-          <text class="rj-axis-text" x="${padL - 10}" y="${y + 4}" text-anchor="end">${fmt}</text>`
+          <text class="rj-axis-text" x="${padL - 8}" y="${y + 4}" text-anchor="end">${fmt}</text>`
       }),
       ...xTicks.map((v) => {
         const x = sx(v)
-        const fmt = state.xKey === 'cost' ? `$${v.toFixed(3)}` : `${Math.round(v)}ms`
+        const fmt = state.xKey === 'cost' ? `$${v.toFixed(2)}` : `${Math.round(v)}ms`
         return `<line class="rj-grid-line" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"/>
-          <text class="rj-axis-text" x="${x}" y="${H - padB + 18}" text-anchor="middle">${fmt}</text>`
+          <text class="rj-axis-text" x="${x}" y="${H - padB + 16}" text-anchor="middle">${fmt}</text>`
       }),
     ].join('')
 
@@ -538,39 +656,60 @@ function initPaper02(data) {
         ? `<path d="${frontier.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--rj-pass)" stroke-width="1.8" stroke-dasharray="5 4"/>`
         : ''
 
-    // Avoid label collisions vertically by nudging sorted positions
     const positioned = pts
       .map((pt) => ({ ...pt, px: sx(pt.x), py: sy(pt.y), ly: sy(pt.y) }))
       .sort((a, b) => a.py - b.py)
+    const minSep = compact ? 15 : 18
+    const nearX = compact ? 75 : 120
     for (let i = 1; i < positioned.length; i++) {
-      if (Math.abs(positioned[i].ly - positioned[i - 1].ly) < 18 && Math.abs(positioned[i].px - positioned[i - 1].px) < 120) {
-        positioned[i].ly = positioned[i - 1].ly + 18
+      if (Math.abs(positioned[i].ly - positioned[i - 1].ly) < minSep && Math.abs(positioned[i].px - positioned[i - 1].px) < nearX) {
+        positioned[i].ly = Math.min(H - padB - 6, positioned[i - 1].ly + minSep)
       }
     }
 
     const nodes = positioned
       .map((pt, i) => {
         const onFront = frontier.some((f) => f.model === pt.model)
-        const r = onFront ? 7.5 : 5.5
+        const r = onFront ? (compact ? 6 : 7.5) : compact ? 4.5 : 5.5
         const color = colors[pt.model] || 'var(--mb-ink)'
-        const isLowerLeftWinner = pt.model === 'typesafe/jev-1.16' && state.yKey === 'visualBrier'
-        const lblX = isLowerLeftWinner ? pt.px + 10 : pt.px + 12
-        const lblY = isLowerLeftWinner ? pt.ly - 10 : pt.ly + 4
+        const label = compact ? compactTags[pt.model] : shortNames[pt.model]
+        const flipLeft = compact && pt.px > W - padR - 52
+        const lblX = flipLeft ? pt.px - 9 : pt.px + (compact ? 9 : 12)
+        const anchor = flipLeft ? 'end' : 'start'
+        const lblY = pt.ly + 4
         return `<g class="p2-node" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;" aria-label="${esc(pt.model)}">
-          <circle cx="${pt.px}" cy="${pt.py}" r="${r + 4}" fill="transparent"/>
+          <circle cx="${pt.px}" cy="${pt.py}" r="${r + 5}" fill="transparent"/>
           <circle cx="${pt.px}" cy="${pt.py}" r="${r}" fill="${color}" stroke="var(--mb-canvas)" stroke-width="2"/>
-          <text x="${lblX}" y="${lblY}" font-size="11.5" font-weight="${onFront ? '600' : '400'}">${esc(shortNames[pt.model])}</text>
+          <text x="${lblX}" y="${lblY}" text-anchor="${anchor}" font-size="${compact ? '10.5' : '11.5'}" font-weight="${onFront ? '600' : '400'}">${esc(label)}</text>
         </g>`
       })
       .join('')
 
+    const legendHtml = compact
+      ? `<div class="rj-mchart" style="margin-top:10px;gap:6px;">
+          <div class="rj-mchart-note">Tap any point or model row below to inspect its contract:</div>
+          ${positioned
+            .map((pt, i) => {
+              const xStr = state.xKey === 'cost' ? `$${pt.x.toFixed(4)}/1k` : `${Math.round(pt.x)} ms`
+              const yStr = higherBetter ? `AUROC ${pt.y.toFixed(4)}` : `Brier ${pt.y.toFixed(4)}`
+              return `<button type="button" class="rj-mchart-row p2-node" data-idx="${i}" style="padding:8px 10px;">
+                <div class="rj-mchart-row-head">
+                  <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:${colors[pt.model]};border-radius:999px;"></span><strong style="font-size:0.78rem;">${esc(shortNames[pt.model])}</strong></span>
+                  <span class="rj-mchart-val" style="font-size:0.75rem;">${xStr} · ${yStr}</span>
+                </div>
+              </button>`
+            })
+            .join('')}
+        </div>`
+      : ''
+
     stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto scatter plot of ${esc(xLabel)} versus ${esc(yLabel)}">
-      <text class="rj-axis-text" x="${padL}" y="18">${esc(yLabel)} · dashed line = empirical Pareto frontier</text>
+      <text class="rj-axis-text" x="${padL}" y="${compact ? 14 : 18}">${esc(yLabel)}${compact ? '' : ' · dashed line = Pareto frontier'}</text>
       ${grid}
       ${frontierPath}
       ${nodes}
-      <text class="rj-axis-text" x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle">${esc(xLabel)}</text>
-    </svg>`
+      <text class="rj-axis-text" x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle">${esc(xLabel)}</text>
+    </svg>${legendHtml}`
 
     const describe = (pt) => {
       const s = pt.s
@@ -595,6 +734,7 @@ function initPaper02(data) {
   function renderMcNemar() {
     const wrap = document.getElementById('p2-mcnemar-stage')
     if (!wrap) return
+    const compact = isCompact(wrap)
     const order = [
       'liquid/d1.3-ultra',
       'typesafe/jev-1.16',
@@ -623,16 +763,18 @@ function initPaper02(data) {
       })
     }
 
-    const tiny = {
-      'liquid/d1.3-ultra': 'd1.3-ultra',
-      'typesafe/jev-1.16': 'jev-1.16',
-      'google/gemini-decision-2': 'gemini-2',
-      'google/gemini-decision-1': 'gemini-1',
-      'cloudflare/clef-2': 'clef-2',
-      'typesafe/jev-1.14': 'jev-1.14',
-    }
+    const labels = compact
+      ? compactTags
+      : {
+          'liquid/d1.3-ultra': 'd1.3-ultra',
+          'typesafe/jev-1.16': 'jev-1.16',
+          'google/gemini-decision-2': 'gemini-2',
+          'google/gemini-decision-1': 'gemini-1',
+          'cloudflare/clef-2': 'clef-2',
+          'typesafe/jev-1.14': 'jev-1.14',
+        }
 
-    const head = `<thead><tr><th>Row minus Column (n = 118)</th>${order.map((m) => `<th>${esc(tiny[m])}</th>`).join('')}</tr></thead>`
+    const head = `<thead><tr><th>${compact ? 'Row−Col' : 'Row minus Column (n = 118)'}</th>${order.map((m) => `<th>${esc(labels[m])}</th>`).join('')}</tr></thead>`
     const body = order
       .map((rowM) => {
         const tds = order
@@ -641,15 +783,15 @@ function initPaper02(data) {
             const d = pairMap.get(`${rowM}|${colM}`)
             if (!d) return '<td>—</td>'
             const sign = d.delta > 0 ? '+' : ''
-            const pp = `${sign}${(d.delta * 100).toFixed(1)}pp`
+            const pp = compact ? `${sign}${(d.delta * 100).toFixed(1)}` : `${sign}${(d.delta * 100).toFixed(1)}pp`
             let cls = 'rj-cell-miss'
             if (d.pHolm < 0.05) cls = d.delta > 0 ? 'rj-cell-sig' : 'rj-cell-fp'
             else if (d.p < 0.05) cls = 'rj-cell-nit'
-            const star = d.pHolm < 0.05 ? ' *' : ''
-            return `<td><button type="button" class="rj-matrix-btn ${cls}" data-r="${esc(rowM)}" data-c="${esc(colM)}">${pp}${star}<br><span style="font-size:10px;opacity:0.85;">${d.rowOnly}–${d.colOnly}</span></button></td>`
+            const star = d.pHolm < 0.05 ? '*' : ''
+            return `<td><button type="button" class="rj-matrix-btn ${cls}" data-r="${esc(rowM)}" data-c="${esc(colM)}">${pp}${star}<br><span style="font-size:${compact ? '9px' : '10px'};opacity:0.85;">${d.rowOnly}–${d.colOnly}</span></button></td>`
           })
           .join('')
-        return `<tr><td><strong>${esc(tiny[rowM])}</strong></td>${tds}</tr>`
+        return `<tr><td><strong>${esc(labels[rowM])}</strong></td>${tds}</tr>`
       })
       .join('')
 
@@ -687,6 +829,10 @@ function initPaper02(data) {
 
   renderPareto()
   renderMcNemar()
+  rerenderHooks.push(() => {
+    renderPareto()
+    renderMcNemar()
+  })
 }
 
 /* =========================================================================
@@ -741,7 +887,7 @@ function initPaper03(data) {
           antiSlop: a.aggregates.s2MeanAntiSlop,
           utility: a.aggregates.s2MeanUtility,
           rank: a.aggregates.s2AvgRank,
-          note: `${a.guidanceO200kTokens} o200k tokens · S2 avg ${a.aggregates.s2MeanOverall.toFixed(2)}/10 · S1 ${a.aggregates.s1MeanPGood.toFixed(3)} · Anti-Slop ${a.aggregates.s2MeanAntiSlop.toFixed(2)} · Operator Utility ${a.aggregates.s2MeanUtility.toFixed(2)} · Off-scale ${a.aggregates.avgOffScaleSpacingPct}%.`,
+          note: `${a.guidanceO200kTokens} tokens · Blind critic avg ${a.aggregates.s2MeanOverall.toFixed(2)}/10 · Classifier ${a.aggregates.s1MeanPGood.toFixed(3)} · Anti-Slop ${a.aggregates.s2MeanAntiSlop.toFixed(2)} · Operator Utility ${a.aggregates.s2MeanUtility.toFixed(2)} · Off-scale ${a.aggregates.avgOffScaleSpacingPct}%.`,
           color: armColors[a.armId],
         }
       }
@@ -757,67 +903,111 @@ function initPaper03(data) {
         antiSlop: sp.s2AntiSlopRestraint,
         utility: sp.s2OperatorUtility,
         rank: sp.s2Rank,
-        note: `Rank #${sp.s2Rank} (${sp.blindLabel}) · ${a.guidanceO200kTokens} tok · S2 ${sp.s2Overall.toFixed(1)}/10 · S1 ${sp.s1MeanPGood.toFixed(3)} · Off-scale ${sp.offScaleSpacingPct}% · ${sp.verdictOneLiner}`,
+        note: `Rank #${sp.s2Rank} (${sp.blindLabel}) · ${a.guidanceO200kTokens} tokens · Blind ${sp.s2Overall.toFixed(1)}/10 · Classifier ${sp.s1MeanPGood.toFixed(3)} · Off-scale ${sp.offScaleSpacingPct}% · ${sp.verdictOneLiner}`,
         color: armColors[a.armId],
       }
     })
 
-    const W = 820
-    const padL = 236
-    const padR = 165
-    const padT = 36
-    const padB = 34
-    const rowH = 56
-    const H = padT + rows.length * rowH + padB
-    const plotW = W - padL - padR
+    const cfg =
+      state.armMetric === 's2'
+        ? { max: 10, get: (r) => r.s2, fmt: (r) => `${r.s2.toFixed(1)} / 10${state.domain !== 'all' ? ` (#${r.rank})` : ''}`, caption: 'Blind Critic Score (0–10, higher is better)' }
+        : state.armMetric === 's1'
+          ? { max: 1, get: (r) => r.s1, fmt: (r) => `${r.s1.toFixed(3)} p_good`, caption: 'Automated Visual Classifier p_good (higher is better)' }
+          : { max: 100, get: (r) => r.offscale, fmt: (r) => `${r.offscale}% off-scale`, caption: 'Off-Scale Layout Spacing % (lower is cleaner)' }
 
-    let titleText = ''
-    let barsSvg = ''
-
-    if (state.armMetric === 'tradeoff') {
-      titleText = `${domainTitles[state.domain]} · Vermilion = Anti-Slop Restraint (0–10) · Blue = Operator Utility (0–10)`
-      barsSvg = rows
-        .map((r, i) => {
-          const y = padT + i * rowH + 6
-          const wA = (r.antiSlop / 10) * plotW
-          const wU = (r.utility / 10) * plotW
-          return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-            <text x="${padL - 12}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
-            <text class="rj-axis-text" x="${padL - 12}" y="${y + 33}" text-anchor="end">${r.tokens} tok</text>
-            <rect x="${padL}" y="${y + 4}" width="${wA}" height="13" rx="2" fill="var(--rj-signal)"/>
-            <text x="${padL + wA + 8}" y="${y + 15}" font-size="11">${r.antiSlop.toFixed(1)} anti-slop</text>
-            <rect x="${padL}" y="${y + 20}" width="${wU}" height="13" rx="2" fill="var(--rj-baseline)"/>
-            <text x="${padL + wU + 8}" y="${y + 31}" font-size="11" class="rj-axis-text">${r.utility.toFixed(1)} utility</text>
-          </g>`
-        })
-        .join('')
+    if (isCompact(stage)) {
+      if (state.armMetric === 'tradeoff') {
+        const cards = rows
+          .map(
+            (r, i) => `<button type="button" class="rj-mchart-row p3-4-row" data-idx="${i}">
+              <div class="rj-mchart-row-head">
+                <span class="rj-mchart-label">${esc(r.label)}</span>
+                <span class="rj-mchart-val">${r.antiSlop.toFixed(1)} / ${r.utility.toFixed(1)}</span>
+              </div>
+              <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(r.antiSlop / 10) * 100}%;background:var(--rj-signal);"></span></div>
+              <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(r.utility / 10) * 100}%;background:var(--rj-baseline);"></span></div>
+              <div class="rj-mchart-sub">${r.tokens.toLocaleString()} tokens · Anti-Slop ${r.antiSlop.toFixed(1)} · Utility ${r.utility.toFixed(1)}</div>
+            </button>`,
+          )
+          .join('')
+        stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="4-arm utility versus anti-slop chart">
+          <div class="rj-mchart-legend">
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-signal);"></span>Anti-Slop Restraint (0–10)</span>
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-baseline);"></span>Operator Utility (0–10)</span>
+          </div>
+          ${cards}
+        </div>`
+      } else {
+        const cards = rows
+          .map((r, i) => {
+            const pctW = Math.max(2, (cfg.get(r) / cfg.max) * 100)
+            return `<button type="button" class="rj-mchart-row p3-4-row" data-idx="${i}">
+              <div class="rj-mchart-row-head">
+                <span class="rj-mchart-label">${esc(r.label)}</span>
+                <span class="rj-mchart-val">${esc(cfg.fmt(r))}</span>
+              </div>
+              <div class="rj-mchart-track"><span class="rj-mchart-fill" style="width:${pctW}%;background:${r.color};"></span></div>
+              <div class="rj-mchart-sub">${r.tokens.toLocaleString()} prompt tokens</div>
+            </button>`
+          })
+          .join('')
+        stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="4-arm blind anti-slop experiment chart">
+          <div class="rj-mchart-note">${esc(domainTitles[state.domain])} · ${esc(cfg.caption)}</div>
+          ${cards}
+        </div>`
+      }
     } else {
-      const cfg =
-        state.armMetric === 's2'
-          ? { max: 10, get: (r) => r.s2, fmt: (r) => `${r.s2.toFixed(1)} / 10${state.domain !== 'all' ? ` (#${r.rank})` : ''}`, caption: 'Blind System 2 Composite Score (0–10, higher is better)' }
-          : state.armMetric === 's1'
-            ? { max: 1, get: (r) => r.s1, fmt: (r) => `${r.s1.toFixed(3)} p_good`, caption: 'System 1 Calibrated Design-Slop p_good (higher is better)' }
-            : { max: 100, get: (r) => r.offscale, fmt: (r) => `${r.offscale}% off-scale`, caption: 'Measured DOM Off-Scale Spacing % (lower is cleaner; Arm D = 0%)' }
-      titleText = `${domainTitles[state.domain]} · ${cfg.caption}`
-      barsSvg = rows
-        .map((r, i) => {
-          const y = padT + i * rowH + 10
-          const val = cfg.get(r)
-          const w = Math.max(4, (val / cfg.max) * plotW)
-          return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-            <text x="${padL - 12}" y="${y + 14}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
-            <text class="rj-axis-text" x="${padL - 12}" y="${y + 29}" text-anchor="end">${r.tokens.toLocaleString()} tokens</text>
-            <rect x="${padL}" y="${y + 4}" width="${w}" height="24" rx="3" fill="${r.color}"/>
-            <text x="${padL + w + 10}" y="${y + 20}" font-size="12" font-weight="500">${esc(cfg.fmt(r))}</text>
-          </g>`
-        })
-        .join('')
-    }
+      const W = 820
+      const padL = 236
+      const padR = 165
+      const padT = 36
+      const padB = 34
+      const rowH = 56
+      const H = padT + rows.length * rowH + padB
+      const plotW = W - padL - padR
 
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="4-arm blind anti-slop experiment chart">
-      <text class="rj-axis-text" x="${padL}" y="18">${esc(titleText)}</text>
-      ${barsSvg}
-    </svg>`
+      let titleText = ''
+      let barsSvg = ''
+
+      if (state.armMetric === 'tradeoff') {
+        titleText = `${domainTitles[state.domain]} · Vermilion = Anti-Slop Restraint (0–10) · Blue = Operator Utility (0–10)`
+        barsSvg = rows
+          .map((r, i) => {
+            const y = padT + i * rowH + 6
+            const wA = (r.antiSlop / 10) * plotW
+            const wU = (r.utility / 10) * plotW
+            return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+              <text x="${padL - 12}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
+              <text class="rj-axis-text" x="${padL - 12}" y="${y + 33}" text-anchor="end">${r.tokens} tokens</text>
+              <rect x="${padL}" y="${y + 4}" width="${wA}" height="13" rx="2" fill="var(--rj-signal)"/>
+              <text x="${padL + wA + 8}" y="${y + 15}" font-size="11">${r.antiSlop.toFixed(1)} anti-slop</text>
+              <rect x="${padL}" y="${y + 20}" width="${wU}" height="13" rx="2" fill="var(--rj-baseline)"/>
+              <text x="${padL + wU + 8}" y="${y + 31}" font-size="11" class="rj-axis-text">${r.utility.toFixed(1)} utility</text>
+            </g>`
+          })
+          .join('')
+      } else {
+        titleText = `${domainTitles[state.domain]} · ${cfg.caption}`
+        barsSvg = rows
+          .map((r, i) => {
+            const y = padT + i * rowH + 10
+            const val = cfg.get(r)
+            const w = Math.max(4, (val / cfg.max) * plotW)
+            return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+              <text x="${padL - 12}" y="${y + 14}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
+              <text class="rj-axis-text" x="${padL - 12}" y="${y + 29}" text-anchor="end">${r.tokens.toLocaleString()} tokens</text>
+              <rect x="${padL}" y="${y + 4}" width="${w}" height="24" rx="3" fill="${r.color}"/>
+              <text x="${padL + w + 10}" y="${y + 20}" font-size="12" font-weight="500">${esc(cfg.fmt(r))}</text>
+            </g>`
+          })
+          .join('')
+      }
+
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="4-arm blind anti-slop experiment chart">
+        <text class="rj-axis-text" x="${padL}" y="18">${esc(titleText)}</text>
+        ${barsSvg}
+      </svg>`
+    }
 
     const show = (r) => setInspector('p3-fourarm-inspector', `${r.label} (${domainTitles[state.domain]})`, r.note)
     show(state.domain === 'moneyball' ? rows[1] : rows[3])
@@ -833,49 +1023,9 @@ function initPaper03(data) {
   function renderAblation() {
     const stage = document.getElementById('p3-ablation-stage')
     if (!stage) return
-    const W = 760
 
     if (state.view === 'scores') {
       const rows = matchedAblation.criteria
-      const rowH = 52
-      const padL = 228
-      const padR = 110
-      const padT = 34
-      const padB = 34
-      const H = padT + rows.length * rowH + padB
-      const plotW = W - padL - padR
-      const xOf = (v) => padL + (v / 10) * plotW
-
-      const grid = [0, 2, 4, 6, 8, 10]
-        .map((t) => {
-          const x = xOf(t)
-          return `<line class="rj-grid-line" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
-            <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${t}/10</text>`
-        })
-        .join('')
-
-      const items = rows
-        .map((r, i) => {
-          const y = padT + i * rowH + rowH / 2
-          const xb = xOf(r.beforeScore)
-          const xa = xOf(r.afterScore)
-          return `<g class="p3-s-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-            <rect x="0" y="${y - 20}" width="${W}" height="40" fill="transparent"/>
-            <text x="${padL - 14}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="500">${esc(r.criterion)}</text>
-            <line x1="${xb}" y1="${y}" x2="${xa}" y2="${y}" stroke="${r.delta > 0 ? 'var(--rj-signal)' : 'var(--rj-baseline)'}" stroke-width="3"/>
-            <circle cx="${xb}" cy="${y}" r="6" fill="var(--rj-baseline)"/>
-            <circle cx="${xa}" cy="${y}" r="7" fill="var(--rj-signal)"/>
-            <text x="${W - padR + 14}" y="${y + 4}" font-size="12" font-weight="500">${r.beforeScore} → ${r.afterScore} (${r.delta >= 0 ? '+' : ''}${r.delta})</text>
-          </g>`
-        })
-        .join('')
-
-      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Before vs after blind craft rubric scores">
-        <text class="rj-axis-text" x="${padL}" y="18">Blue = Before (37/50, 817 tok) · Vermilion = After Semantic Spacing Rebuild (46/50, 548 tok)</text>
-        ${grid}
-        ${items}
-      </svg>`
-
       const show = (r) =>
         setInspector(
           'p3-ablation-inspector',
@@ -883,6 +1033,75 @@ function initPaper03(data) {
           `Before: ${r.beforeNote} | After: ${r.afterNote}`,
         )
       show(rows[4])
+
+      if (isCompact(stage)) {
+        const cards = rows
+          .map((r, i) => {
+            const xb = 8 + (r.beforeScore / 10) * 284
+            const xa = 8 + (r.afterScore / 10) * 284
+            return `<button type="button" class="rj-mchart-row p3-s-row" data-idx="${i}">
+              <div class="rj-mchart-row-head">
+                <span class="rj-mchart-label">${esc(r.criterion)}</span>
+                <span class="rj-mchart-val">${r.beforeScore} → ${r.afterScore} (${r.delta >= 0 ? '+' : ''}${r.delta})</span>
+              </div>
+              <svg class="rj-mchart-ci-svg" viewBox="0 0 300 26" aria-hidden="true">
+                <line x1="8" y1="13" x2="292" y2="13" stroke="var(--mb-line)" stroke-width="1"/>
+                <line x1="${xb}" y1="13" x2="${xa}" y2="13" stroke="${r.delta > 0 ? 'var(--rj-signal)' : 'var(--rj-baseline)'}" stroke-width="3"/>
+                <circle cx="${xb}" cy="13" r="5" fill="var(--rj-baseline)"/>
+                <circle cx="${xa}" cy="13" r="6" fill="var(--rj-signal)"/>
+              </svg>
+            </button>`
+          })
+          .join('')
+        stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Before vs after blind craft rubric scores">
+          <div class="rj-mchart-legend">
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-baseline);border-radius:999px;"></span>Before (37/50, 817 tok)</span>
+            <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-signal);border-radius:999px;"></span>After Rebuild (46/50, 548 tok)</span>
+          </div>
+          ${cards}
+        </div>`
+      } else {
+        const W = 760
+        const rowH = 52
+        const padL = 228
+        const padR = 110
+        const padT = 34
+        const padB = 34
+        const H = padT + rows.length * rowH + padB
+        const plotW = W - padL - padR
+        const xOf = (v) => padL + (v / 10) * plotW
+
+        const grid = [0, 2, 4, 6, 8, 10]
+          .map((t) => {
+            const x = xOf(t)
+            return `<line class="rj-grid-line" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
+              <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${t}/10</text>`
+          })
+          .join('')
+
+        const items = rows
+          .map((r, i) => {
+            const y = padT + i * rowH + rowH / 2
+            const xb = xOf(r.beforeScore)
+            const xa = xOf(r.afterScore)
+            return `<g class="p3-s-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+              <rect x="0" y="${y - 20}" width="${W}" height="40" fill="transparent"/>
+              <text x="${padL - 14}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="500">${esc(r.criterion)}</text>
+              <line x1="${xb}" y1="${y}" x2="${xa}" y2="${y}" stroke="${r.delta > 0 ? 'var(--rj-signal)' : 'var(--rj-baseline)'}" stroke-width="3"/>
+              <circle cx="${xb}" cy="${y}" r="6" fill="var(--rj-baseline)"/>
+              <circle cx="${xa}" cy="${y}" r="7" fill="var(--rj-signal)"/>
+              <text x="${W - padR + 14}" y="${y + 4}" font-size="12" font-weight="500">${r.beforeScore} → ${r.afterScore} (${r.delta >= 0 ? '+' : ''}${r.delta})</text>
+            </g>`
+          })
+          .join('')
+
+        stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Before vs after blind craft rubric scores">
+          <text class="rj-axis-text" x="${padL}" y="18">Blue = Before (37/50, 817 tok) · Vermilion = After Semantic Spacing Rebuild (46/50, 548 tok)</text>
+          ${grid}
+          ${items}
+        </svg>`
+      }
+
       stage.querySelectorAll('.p3-s-row').forEach((g) => {
         const r = rows[Number(g.dataset.idx)]
         g.addEventListener('click', () => show(r))
@@ -894,38 +1113,62 @@ function initPaper03(data) {
 
     // Token subtraction bars
     const rows = matchedAblation.tokenBudgetsO200k
-    const rowH = 56
-    const padL = 290
-    const padR = 100
-    const padT = 34
-    const padB = 26
-    const H = padT + rows.length * rowH + padB
-    const plotW = W - padL - padR
     const maxTok = Math.max(...rows.map((r) => r.before))
-    const wOf = (v) => (v / maxTok) * plotW
+    if (isCompact(stage)) {
+      const cards = rows
+        .map(
+          (r) => `<div class="rj-mchart-row" style="cursor:default;">
+            <div class="rj-mchart-row-head">
+              <span class="rj-mchart-label">${esc(r.scope)}</span>
+              <span class="rj-mchart-val">${r.after.toLocaleString()} (${r.pctChange.toFixed(1)}%)</span>
+            </div>
+            <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(r.before / maxTok) * 100}%;background:var(--rj-baseline);opacity:0.55;"></span></div>
+            <div class="rj-mchart-track" style="height:12px;"><span class="rj-mchart-fill" style="width:${(r.after / maxTok) * 100}%;background:var(--rj-pass);"></span></div>
+            <div class="rj-mchart-sub">Before: ${r.before.toLocaleString()} → After: ${r.after.toLocaleString()} tokens</div>
+          </div>`,
+        )
+        .join('')
+      stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Prompt token budget compression">
+        <div class="rj-mchart-legend">
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-baseline);opacity:0.65;"></span>Before (466e6b5)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-pass);"></span>After Subtraction (d7008d1)</span>
+        </div>
+        ${cards}
+      </div>`
+    } else {
+      const W = 760
+      const rowH = 56
+      const padL = 290
+      const padR = 110
+      const padT = 34
+      const padB = 26
+      const H = padT + rows.length * rowH + padB
+      const plotW = W - padL - padR
+      const wOf = (v) => (v / maxTok) * plotW
 
-    const items = rows
-      .map((r, i) => {
-        const y = padT + i * rowH
-        return `<g class="p3-t-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-          <text x="${padL - 12}" y="${y + 22}" text-anchor="end" font-size="11.5" font-weight="500">${esc(r.scope)}</text>
-          <rect x="${padL}" y="${y + 4}" width="${wOf(r.before)}" height="14" rx="2" fill="var(--rj-baseline)" opacity="0.55"/>
-          <text x="${padL + wOf(r.before) + 8}" y="${y + 15}" font-size="11" class="rj-axis-text">${r.before.toLocaleString()}</text>
-          <rect x="${padL}" y="${y + 21}" width="${wOf(r.after)}" height="14" rx="2" fill="var(--rj-pass)"/>
-          <text x="${padL + wOf(r.after) + 8}" y="${y + 32}" font-size="11" font-weight="500">${r.after.toLocaleString()} (${r.pctChange.toFixed(1)}%)</text>
-        </g>`
-      })
-      .join('')
+      const items = rows
+        .map((r, i) => {
+          const y = padT + i * rowH
+          return `<g class="p3-t-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <text x="${padL - 12}" y="${y + 22}" text-anchor="end" font-size="11.5" font-weight="500">${esc(r.scope)}</text>
+            <rect x="${padL}" y="${y + 4}" width="${wOf(r.before)}" height="14" rx="2" fill="var(--rj-baseline)" opacity="0.55"/>
+            <text x="${padL + wOf(r.before) + 8}" y="${y + 15}" font-size="11" class="rj-axis-text">${r.before.toLocaleString()}</text>
+            <rect x="${padL}" y="${y + 21}" width="${wOf(r.after)}" height="14" rx="2" fill="var(--rj-pass)"/>
+            <text x="${padL + wOf(r.after) + 8}" y="${y + 32}" font-size="11" font-weight="500">${r.after.toLocaleString()} (${r.pctChange.toFixed(1)}%)</text>
+          </g>`
+        })
+        .join('')
 
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Prompt token budget compression in o200k_base tokens">
-      <text class="rj-axis-text" x="${padL}" y="18">o200k_base token counts · Blue = Before (466e6b5) · Green = After Subtraction (d7008d1)</text>
-      ${items}
-    </svg>`
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Prompt token budget compression">
+        <text class="rj-axis-text" x="${padL}" y="18">Prompt tokens (GPT-4o tokenizer) · Blue = Before · Green = After Subtraction</text>
+        ${items}
+      </svg>`
+    }
 
     setInspector(
       'p3-ablation-inspector',
       'Shorter Prompt, Stronger Craft: 817 → 548 Entry Tokens (−32.9%)',
-      'Cutting negative prohibition prose removed 269 tokens from SKILL.md and 517 tokens across design Markdown while lifting total blind score +9 points (37/50 → 46/50).',
+      'Cutting negative prohibition prose removed 269 tokens from the main design skill and 517 tokens across design Markdown while lifting total blind score +9 points (37/50 → 46/50).',
     )
   }
 
@@ -1031,6 +1274,10 @@ function initPaper03(data) {
   renderFourArm()
   renderAblation()
   renderSandbox()
+  rerenderHooks.push(() => {
+    renderFourArm()
+    renderAblation()
+  })
 }
 
 /* =========================================================================
@@ -1058,7 +1305,7 @@ function initPaper04(data) {
         color: 'var(--rj-pass)',
       },
       {
-        label: 'Control Reliability (pass²)',
+        label: 'Two-Run Consistency (pass²)',
         sub: 'Newcombe-Wilson · ±5pp band',
         delta: summary.controlReliabilityComparison.delta,
         low: summary.controlReliabilityComparison.pairedWilsonCI.low,
@@ -1075,7 +1322,7 @@ function initPaper04(data) {
         delta: summary.pedagogy.delta,
         low: summary.pedagogy.pairedClustered.ciLow,
         high: summary.pedagogy.pairedClustered.ciHigh,
-        margin: 0.10,
+        margin: 0.1,
         badge: 'UNDERPOWERED (51/306)',
         p: summary.pedagogy.exactMcNemar.pValue,
         reason: summary.pedagogy.verdict.reason,
@@ -1083,55 +1330,89 @@ function initPaper04(data) {
       },
     ]
 
-    const W = 820
-    const rowH = 74
-    const padL = 232
-    const padR = 196
-    const padT = 38
-    const padB = 38
-    const H = padT + gates.length * rowH + padB
-    const plotW = W - padL - padR
     const minX = -0.45
     const maxX = 0.25
-    const xOf = (v) => padL + ((v - minX) / (maxX - minX)) * plotW
 
-    const ticks = [-0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2]
-    const grid = ticks
-      .map((t) => {
-        const x = xOf(t)
-        const cls = t === 0 ? 'rj-zero-line' : 'rj-grid-line'
-        return `<line class="${cls}" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
-          <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${t > 0 ? '+' : ''}${Math.round(t * 100)}pp</text>`
-      })
-      .join('')
+    if (isCompact(stage)) {
+      const mx = (v) => 8 + ((v - minX) / (maxX - minX)) * 284
+      const xZero = mx(0)
+      const cards = gates
+        .map((g, i) => {
+          const m1 = mx(-g.margin)
+          const m2 = mx(g.margin)
+          const c1 = mx(g.low)
+          const c2 = mx(g.high)
+          const xm = mx(g.delta)
+          return `<button type="button" class="rj-mchart-row p4-g-row" data-idx="${i}">
+            <div class="rj-mchart-row-head">
+              <span class="rj-mchart-label">${esc(g.label)}</span>
+              <span class="rj-mchart-val">Δ ${g.delta >= 0 ? '+' : ''}${(g.delta * 100).toFixed(1)}pp</span>
+            </div>
+            <svg class="rj-mchart-ci-svg" viewBox="0 0 300 30" aria-hidden="true">
+              <rect x="${m1}" y="4" width="${m2 - m1}" height="22" rx="3" fill="var(--rj-baseline-soft)"/>
+              <line x1="${xZero}" y1="2" x2="${xZero}" y2="28" stroke="var(--rj-rule-strong)" stroke-dasharray="3 2"/>
+              <line x1="${c1}" y1="15" x2="${c2}" y2="15" stroke="${g.color}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="${c1}" y1="9" x2="${c1}" y2="21" stroke="${g.color}" stroke-width="2"/>
+              <line x1="${c2}" y1="9" x2="${c2}" y2="21" stroke="${g.color}" stroke-width="2"/>
+              <circle cx="${xm}" cy="15" r="5.5" fill="${g.color}"/>
+            </svg>
+            <div class="rj-mchart-sub">${esc(g.badge)} · 95% CI [${(g.low * 100).toFixed(1)}pp, ${(g.high * 100).toFixed(1)}pp]</div>
+          </button>`
+        })
+        .join('')
+      stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Paired Newcombe-Wilson and clustered confidence intervals">
+        <div class="rj-mchart-note">Scale −45pp (favors Helium) to +25pp (favors Neon) · Shaded band = equivalence margin</div>
+        ${cards}
+      </div>`
+    } else {
+      const W = 820
+      const rowH = 74
+      const padL = 232
+      const padR = 196
+      const padT = 38
+      const padB = 38
+      const H = padT + gates.length * rowH + padB
+      const plotW = W - padL - padR
+      const xOf = (v) => padL + ((v - minX) / (maxX - minX)) * plotW
 
-    const rows = gates
-      .map((g, i) => {
-        const y = padT + i * rowH + rowH / 2
-        const m1 = xOf(-g.margin)
-        const m2 = xOf(g.margin)
-        const c1 = xOf(g.low)
-        const c2 = xOf(g.high)
-        const xm = xOf(g.delta)
-        return `<g class="p4-g-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-          <rect x="${m1}" y="${y - 18}" width="${m2 - m1}" height="36" rx="3" fill="var(--rj-baseline-soft)"/>
-          <text x="${padL - 14}" y="${y - 2}" text-anchor="end" font-size="12" font-weight="500">${esc(g.label)}</text>
-          <text class="rj-axis-text" x="${padL - 14}" y="${y + 14}" text-anchor="end">${esc(g.sub)}</text>
-          <line x1="${c1}" y1="${y}" x2="${c2}" y2="${y}" stroke="${g.color}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${c1}" y1="${y - 6}" x2="${c1}" y2="${y + 6}" stroke="${g.color}" stroke-width="2"/>
-          <line x1="${c2}" y1="${y - 6}" x2="${c2}" y2="${y + 6}" stroke="${g.color}" stroke-width="2"/>
-          <circle cx="${xm}" cy="${y}" r="6" fill="${g.color}"/>
-          <text x="${W - padR + 14}" y="${y - 2}" font-size="11.5" font-weight="500">Δ ${g.delta >= 0 ? '+' : ''}${(g.delta * 100).toFixed(1)}pp</text>
-          <text class="rj-axis-text" x="${W - padR + 14}" y="${y + 14}">${esc(g.badge)}</text>
-        </g>`
-      })
-      .join('')
+      const ticks = [-0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2]
+      const grid = ticks
+        .map((t) => {
+          const x = xOf(t)
+          const cls = t === 0 ? 'rj-zero-line' : 'rj-grid-line'
+          return `<line class="${cls}" x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}"/>
+            <text class="rj-axis-text" x="${x}" y="${H - 12}" text-anchor="middle">${t > 0 ? '+' : ''}${Math.round(t * 100)}pp</text>`
+        })
+        .join('')
 
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Paired Newcombe-Wilson and clustered confidence intervals with equivalence margins">
-      <text class="rj-axis-text" x="${padL}" y="18">Negative favors Helium · Shaded = equivalence margin · Positive favors Neon</text>
-      ${grid}
-      ${rows}
-    </svg>`
+      const rows = gates
+        .map((g, i) => {
+          const y = padT + i * rowH + rowH / 2
+          const m1 = xOf(-g.margin)
+          const m2 = xOf(g.margin)
+          const c1 = xOf(g.low)
+          const c2 = xOf(g.high)
+          const xm = xOf(g.delta)
+          return `<g class="p4-g-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <rect x="${m1}" y="${y - 18}" width="${m2 - m1}" height="36" rx="3" fill="var(--rj-baseline-soft)"/>
+            <text x="${padL - 14}" y="${y - 2}" text-anchor="end" font-size="12" font-weight="500">${esc(g.label)}</text>
+            <text class="rj-axis-text" x="${padL - 14}" y="${y + 14}" text-anchor="end">${esc(g.sub)}</text>
+            <line x1="${c1}" y1="${y}" x2="${c2}" y2="${y}" stroke="${g.color}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="${c1}" y1="${y - 6}" x2="${c1}" y2="${y + 6}" stroke="${g.color}" stroke-width="2"/>
+            <line x1="${c2}" y1="${y - 6}" x2="${c2}" y2="${y + 6}" stroke="${g.color}" stroke-width="2"/>
+            <circle cx="${xm}" cy="${y}" r="6" fill="${g.color}"/>
+            <text x="${W - padR + 14}" y="${y - 2}" font-size="11.5" font-weight="500">Δ ${g.delta >= 0 ? '+' : ''}${(g.delta * 100).toFixed(1)}pp</text>
+            <text class="rj-axis-text" x="${W - padR + 14}" y="${y + 14}">${esc(g.badge)}</text>
+          </g>`
+        })
+        .join('')
+
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Paired Newcombe-Wilson and clustered confidence intervals with equivalence margins">
+        <text class="rj-axis-text" x="${padL}" y="18">Negative favors Helium · Shaded = equivalence margin · Positive favors Neon</text>
+        ${grid}
+        ${rows}
+      </svg>`
+    }
 
     stage.querySelectorAll('.p4-g-row').forEach((el) => {
       const g = gates[Number(el.dataset.idx)]
@@ -1151,39 +1432,75 @@ function initPaper04(data) {
     const stage = document.getElementById('p4-slice-stage')
     if (!stage) return
     const items = state.sliceMode === 'category' ? summary.byCategory : summary.byBoardSize
-    const W = 820
-    const rowH = 44
-    const padL = 180
-    const padR = 148
-    const padT = 36
-    const padB = 22
-    const H = padT + items.length * rowH + padB
-    const barMax = W - padL - padR
     const maxN = Math.max(...items.map((x) => x.n))
 
-    const rows = items
-      .map((it, i) => {
-        const y = padT + i * rowH + 8
-        const u = barMax / maxN
-        const wH = it.baselineWins * u
-        const wN = it.challengerWins * u
-        const wT = it.genuineTies * u
-        const wS = it.inconclusiveSplits * u
-        return `<g class="p4-s-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
-          <text x="${padL - 12}" y="${y + 16}" text-anchor="end" font-size="12" font-weight="500">${esc(it.key)} (n=${it.n})</text>
-          <rect x="${padL}" y="${y}" width="${wH}" height="22" rx="2" fill="var(--rj-pass)"/>
-          <rect x="${padL + wH}" y="${y}" width="${wN}" height="22" fill="var(--rj-signal)"/>
-          <rect x="${padL + wH + wN}" y="${y}" width="${wT}" height="22" fill="var(--rj-baseline)" opacity="0.45"/>
-          <rect x="${padL + wH + wN + wT}" y="${y}" width="${wS}" height="22" rx="2" fill="var(--rj-caution)"/>
-          <text x="${W - padR + 12}" y="${y + 15}" font-size="11.5">${it.baselineWins}H · ${it.challengerWins}N · ${it.genuineTies}T · ${it.inconclusiveSplits}S</text>
-        </g>`
-      })
-      .join('')
+    if (isCompact(stage)) {
+      const cards = items
+        .map(
+          (it, i) => `<button type="button" class="rj-mchart-row p4-s-row" data-idx="${i}">
+            <div class="rj-mchart-row-head">
+              <span class="rj-mchart-label">${esc(it.key)} (n=${it.n})</span>
+              <span class="rj-mchart-val">${it.baselineWins}H · ${it.challengerWins}N · ${it.genuineTies}T · ${it.inconclusiveSplits}S</span>
+            </div>
+            <div class="rj-mchart-track">
+              ${it.baselineWins > 0 ? `<span class="rj-mchart-fill" style="width:${(it.baselineWins / maxN) * 100}%;background:var(--rj-pass);"></span>` : ''}
+              ${it.challengerWins > 0 ? `<span class="rj-mchart-fill" style="width:${(it.challengerWins / maxN) * 100}%;background:var(--rj-signal);"></span>` : ''}
+              ${it.genuineTies > 0 ? `<span class="rj-mchart-fill" style="width:${(it.genuineTies / maxN) * 100}%;background:var(--rj-baseline);opacity:0.45;"></span>` : ''}
+              ${it.inconclusiveSplits > 0 ? `<span class="rj-mchart-fill" style="width:${(it.inconclusiveSplits / maxN) * 100}%;background:var(--rj-caution);"></span>` : ''}
+            </div>
+          </button>`,
+        )
+        .join('')
+      stage.innerHTML = `<div class="rj-mchart" role="img" aria-label="Blind swapped-order outcomes by slice">
+        <div class="rj-mchart-legend">
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-pass);"></span>Helium (H)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-signal);"></span>Neon (N)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-baseline);opacity:0.55;"></span>Tie (T)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-swatch" style="background:var(--rj-caution);"></span>Split (S)</span>
+        </div>
+        ${cards}
+      </div>`
+    } else {
+      const W = 820
+      const rowH = 44
+      const padL = 180
+      const padR = 148
+      const padT = 38
+      const padB = 22
+      const H = padT + items.length * rowH + padB
+      const barMax = W - padL - padR
 
-    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Blind swapped-order outcomes by slice">
-      <text class="rj-axis-text" x="${padL}" y="18">Green: Helium win · Vermilion: Neon win · Blue: Tie · Ochre: Split</text>
-      ${rows}
-    </svg>`
+      const rows = items
+        .map((it, i) => {
+          const y = padT + i * rowH + 8
+          const u = barMax / maxN
+          const wH = it.baselineWins * u
+          const wN = it.challengerWins * u
+          const wT = it.genuineTies * u
+          const wS = it.inconclusiveSplits * u
+          return `<g class="p4-s-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <text x="${padL - 12}" y="${y + 16}" text-anchor="end" font-size="12" font-weight="500">${esc(it.key)} (n=${it.n})</text>
+            <rect x="${padL}" y="${y}" width="${wH}" height="22" rx="2" fill="var(--rj-pass)"/>
+            <rect x="${padL + wH}" y="${y}" width="${wN}" height="22" fill="var(--rj-signal)"/>
+            <rect x="${padL + wH + wN}" y="${y}" width="${wT}" height="22" fill="var(--rj-baseline)" opacity="0.45"/>
+            <rect x="${padL + wH + wN + wT}" y="${y}" width="${wS}" height="22" rx="2" fill="var(--rj-caution)"/>
+            <text x="${W - padR + 12}" y="${y + 15}" font-size="11.5">${it.baselineWins}H · ${it.challengerWins}N · ${it.genuineTies}T · ${it.inconclusiveSplits}S</text>
+          </g>`
+        })
+        .join('')
+
+      stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Blind swapped-order outcomes by slice">
+        <rect x="${padL}" y="8" width="11" height="11" rx="2" fill="var(--rj-pass)"/>
+        <text class="rj-axis-text" x="${padL + 16}" y="18">Helium win</text>
+        <rect x="${padL + 114}" y="8" width="11" height="11" rx="2" fill="var(--rj-signal)"/>
+        <text class="rj-axis-text" x="${padL + 130}" y="18">Neon win</text>
+        <rect x="${padL + 216}" y="8" width="11" height="11" rx="2" fill="var(--rj-baseline)" opacity="0.55"/>
+        <text class="rj-axis-text" x="${padL + 232}" y="18">Tie</text>
+        <rect x="${padL + 280}" y="8" width="11" height="11" rx="2" fill="var(--rj-caution)"/>
+        <text class="rj-axis-text" x="${padL + 296}" y="18">Order-flip split</text>
+        ${rows}
+      </svg>`
+    }
 
     stage.querySelectorAll('.p4-s-row').forEach((el) => {
       const it = items[Number(el.dataset.idx)]
@@ -1205,31 +1522,34 @@ function initPaper04(data) {
     const pref = summary.preferencePowerReference
     const bin = summary.powerSizingReference.filter((r) => r.p0 === 0.7 || (r.p0 === 0.8 && r.delta <= 0.1))
 
-    const W = 820
-    const H = 295
-    const padL = 74
-    const padR = 220
-    const padT = 36
-    const padB = 46
+    const compact = isCompact(stage)
+    const W = compact ? 310 : 820
+    const H = compact ? 236 : 310
+    const padL = compact ? 42 : 70
+    const padR = compact ? 14 : 254
+    const padT = compact ? 24 : 36
+    const padB = compact ? 40 : 48
     const plotW = W - padL - padR
     const plotH = H - padT - padB
 
     const xOf = (d) => padL + ((d - 0.05) / (0.35 - 0.05)) * plotW
-    const yMax = 720
+    const yMax = 700
     const yOf = (n) => padT + plotH - (Math.min(n, yMax) / yMax) * plotH
 
-    const gridY = [0, 100, 200, 300, 500, 700]
+    // Uniform linear y-axis ticks (0 to 700 in equal steps of 100)
+    const gridY = [0, 100, 200, 300, 400, 500, 600, 700]
       .map((n) => {
         const y = yOf(n)
         return `<line class="rj-grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/>
-          <text class="rj-axis-text" x="${padL - 10}" y="${y + 4}" text-anchor="end">${n}</text>`
+          <text class="rj-axis-text" x="${padL - 8}" y="${y + 4}" text-anchor="end">${n}</text>`
       })
       .join('')
-    const gridX = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35]
+    const xTicks = compact ? [0.05, 0.15, 0.25, 0.35] : [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35]
+    const gridX = xTicks
       .map((d) => {
         const x = xOf(d)
         return `<line class="rj-grid-line" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"/>
-          <text class="rj-axis-text" x="${x}" y="${H - padB + 18}" text-anchor="middle">${Math.round(d * 100)}pp</text>`
+          <text class="rj-axis-text" x="${x}" y="${H - padB + 16}" text-anchor="middle">${Math.round(d * 100)}pp</text>`
       })
       .join('')
 
@@ -1240,26 +1560,48 @@ function initPaper04(data) {
 
     const y52 = yOf(52)
 
+    const desktopLegend = compact
+      ? ''
+      : `
+        <line x1="${W - padR + 14}" y1="${padT + 18}" x2="${W - padR + 36}" y2="${padT + 18}" stroke="var(--rj-signal)" stroke-width="2.6"/>
+        <text x="${W - padR + 44}" y="${padT + 22}" font-size="11">4-way clustered (306 @ 15pp)</text>
+
+        <line x1="${W - padR + 14}" y1="${padT + 42}" x2="${W - padR + 36}" y2="${padT + 42}" stroke="var(--rj-baseline)" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="${W - padR + 44}" y="${padT + 46}" font-size="11">4-way unclustered (196 @ 15pp)</text>
+
+        <line x1="${W - padR + 14}" y1="${padT + 66}" x2="${W - padR + 36}" y2="${padT + 66}" stroke="var(--rj-caution)" stroke-width="2.2"/>
+        <text x="${W - padR + 44}" y="${padT + 70}" font-size="11">Binary paired ρ=0.5 (38 @ 20pp)</text>
+
+        <line x1="${W - padR + 14}" y1="${y52}" x2="${W - padR + 36}" y2="${y52}" stroke="var(--rj-pass)" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <text x="${W - padR + 44}" y="${y52 + 4}" font-size="11" font-weight="500">Current bank (n = 52)</text>
+      `
+
+    const mobileLegend = compact
+      ? `<div class="rj-mchart-legend" style="margin-top:10px;flex-direction:column;gap:6px;">
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-line-swatch" style="border-top-style:solid;border-top-color:var(--rj-signal);"></span>4-way clustered (306 @ 15pp)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-line-swatch" style="border-top-style:dashed;border-top-color:var(--rj-baseline);"></span>4-way unclustered (196 @ 15pp)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-line-swatch" style="border-top-style:solid;border-top-color:var(--rj-caution);"></span>Binary paired ρ=0.5 (38 @ 20pp)</span>
+          <span class="rj-mchart-leg-item"><span class="rj-mchart-line-swatch" style="border-top-style:dashed;border-top-color:var(--rj-pass);"></span>Current bank (n = 52)</span>
+        </div>`
+      : ''
+
     stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sample size required for 80 percent statistical power versus target effect size">
-      <text class="rj-axis-text" x="${padL}" y="18">Required positions (n) for 80% power vs target Δ (percentage points)</text>
+      <text class="rj-axis-text" x="${padL}" y="${compact ? 14 : 18}">${compact ? 'Required n (80% power, linear 0–700)' : 'Required positions (n, linear scale 0–700) for 80% power vs target Δ'}</text>
       ${gridY}${gridX}
       <line x1="${padL}" y1="${y52}" x2="${W - padR}" y2="${y52}" stroke="var(--rj-pass)" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <text x="${W - padR + 10}" y="${y52 + 4}" font-size="11" fill="var(--rj-pass)" font-weight="500">Current bank n = 52</text>
       <path d="${pathClust}" fill="none" stroke="var(--rj-signal)" stroke-width="2.4"/>
       <path d="${pathUncl}" fill="none" stroke="var(--rj-baseline)" stroke-width="2" stroke-dasharray="4 3"/>
       <path d="${pathBin}" fill="none" stroke="var(--rj-caution)" stroke-width="2"/>
       ${pref
         .map(
           (p) =>
-            `<circle cx="${xOf(p.delta)}" cy="${yOf(p.nClustered)}" r="4.5" fill="var(--rj-signal)"/>
-             <circle cx="${xOf(p.delta)}" cy="${yOf(p.nUnclustered)}" r="3.5" fill="var(--rj-baseline)"/>`,
+            `<circle cx="${xOf(p.delta)}" cy="${yOf(p.nClustered)}" r="${compact ? 3.5 : 4.5}" fill="var(--rj-signal)"/>
+             <circle cx="${xOf(p.delta)}" cy="${yOf(p.nUnclustered)}" r="${compact ? 3 : 3.5}" fill="var(--rj-baseline)"/>`,
         )
         .join('')}
-      <text x="${W - padR + 10}" y="${padT + 20}" font-size="11" fill="var(--rj-signal)">4-way clustered (306 @ 15pp)</text>
-      <text x="${W - padR + 10}" y="${padT + 40}" font-size="11" fill="var(--rj-baseline)">4-way unclustered (196 @ 15pp)</text>
-      <text x="${W - padR + 10}" y="${padT + 60}" font-size="11" fill="var(--rj-caution)">Binary paired ρ=0.5 (38 @ 20pp)</text>
-      <text class="rj-axis-text" x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle">Target Minimum Detectable Effect Size (Δ)</text>
-    </svg>`
+      ${desktopLegend}
+      <text class="rj-axis-text" x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle">${compact ? 'Target Effect Size (Δ)' : 'Target Minimum Detectable Effect Size (Δ)'}</text>
+    </svg>${mobileLegend}`
   }
 
   bindSegment('[data-p4-slice]', (v) => {
@@ -1270,6 +1612,11 @@ function initPaper04(data) {
   renderForest()
   renderSlices()
   renderPower()
+  rerenderHooks.push(() => {
+    renderForest()
+    renderSlices()
+    renderPower()
+  })
 }
 
 /* =========================================================================

@@ -27,7 +27,6 @@ function renderPaperFiguresMarkup(paper) {
             </div>
           </div>
         </div>
-        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p1-forest-stage"></div>
         <div class="rj-inspector" id="p1-forest-inspector" aria-live="polite">
           <span class="rj-inspector-title">Disjoint 3-Arm · Blocker Recall</span>
@@ -46,11 +45,10 @@ function renderPaperFiguresMarkup(paper) {
             <button type="button" class="rj-seg-btn" data-val="cost" aria-pressed="false">Cost &amp; Token Anatomy</button>
           </div>
         </div>
-        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p1-mech-stage"></div>
         <div class="rj-inspector" id="p1-mech-inspector" aria-live="polite">
           <span class="rj-inspector-title">Severity-Downgrade Bias</span>
-          <span class="rj-inspector-detail">Under Ship-Then-Remediate, nits ship immediately — downgrading SSRF (bug-03), proxy crash (bug-15), and timer bugs (bug-20) caused real gate misses.</span>
+          <span class="rj-inspector-detail">Under a merge-unless-blocked policy, non-blocking nits ship immediately — downgrading SSRF (bug-03), proxy crash (bug-15), and timer bugs (bug-20) caused real gate misses.</span>
         </div>
       </figure>
 
@@ -90,13 +88,12 @@ function renderPaperFiguresMarkup(paper) {
             </div>
             <div class="rj-seg-group" role="group" aria-label="Y axis metric" data-p2-y>
               <button type="button" class="rj-seg-btn" data-val="overallBrier" aria-pressed="true">Overall Brier</button>
-              <button type="button" class="rj-seg-btn" data-val="visualBrier" aria-pressed="false">Visual-Craft Brier</button>
-              <button type="button" class="rj-seg-btn" data-val="coldBrier" aria-pressed="false">Cold-Reader Brier</button>
+              <button type="button" class="rj-seg-btn" data-val="visualBrier" aria-pressed="false">Visual Craft Brier</button>
+              <button type="button" class="rj-seg-btn" data-val="coldBrier" aria-pressed="false">Reader Clarity Brier</button>
               <button type="button" class="rj-seg-btn" data-val="auroc" aria-pressed="false">Macro AUROC</button>
             </div>
           </div>
         </div>
-        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p2-pareto-stage"></div>
         <div class="rj-inspector" id="p2-pareto-inspector" aria-live="polite">
           <span class="rj-inspector-title">Pareto Frontier (3 Complementary Winners)</span>
@@ -136,18 +133,17 @@ function renderPaperFiguresMarkup(paper) {
               <button type="button" class="rj-seg-btn" data-val="activity-feed" aria-pressed="false">Activity Feed</button>
             </div>
             <div class="rj-seg-group" role="group" aria-label="4-arm metric" data-p3-metric>
-              <button type="button" class="rj-seg-btn" data-val="s2" aria-pressed="true">Blind System 2 (0–10)</button>
-              <button type="button" class="rj-seg-btn" data-val="s1" aria-pressed="false">System 1 p_good</button>
+              <button type="button" class="rj-seg-btn" data-val="s2" aria-pressed="true">Blind Critic (0–10)</button>
+              <button type="button" class="rj-seg-btn" data-val="s1" aria-pressed="false">Classifier p_good</button>
               <button type="button" class="rj-seg-btn" data-val="offscale" aria-pressed="false">Off-Scale Spacing %</button>
               <button type="button" class="rj-seg-btn" data-val="tradeoff" aria-pressed="false">Utility vs Anti-Slop</button>
             </div>
           </div>
         </div>
-        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p3-fourarm-stage"></div>
         <div class="rj-inspector" id="p3-fourarm-inspector" aria-live="polite">
           <span class="rj-inspector-title">Moneyball Stats: Bloated Arm B (6.6/10, 4th) lost to Zero Baseline Arm A (8.9/10, 1st)</span>
-          <span class="rj-inspector-detail">Switch domains above to see the full paradox: Arm B led Operator Utility on Settings/Activity Feed while suffering 57% avg off-scale spacing; Arm D hit 0% off-scale spacing but ranked 4th in Utility.</span>
+          <span class="rj-inspector-detail">Switch domains above to see the full domain split: Arm B tied overall (winning Settings &amp; Activity Feed) while averaging 57% off-scale spacing; Arm D hit 0% off-scale spacing but ranked 4th in Utility.</span>
         </div>
       </figure>
 
@@ -155,14 +151,13 @@ function renderPaperFiguresMarkup(paper) {
         <div class="rj-figure-head">
           <div>
             <h3 class="rj-figure-title">Figure 3B — Stage 2 Subtraction Rebuild: Blind Craft Scorecard (37/50 → 46/50) &amp; Token Cut</h3>
-            <p class="rj-figure-caption">Acting on the 4-arm Hybrid Compression finding: cutting SKILL.md from 817 to 548 o200k tokens raised blind Moneyball craft +9 points. Click any bar to compare verbatim blinded critiques.</p>
+            <p class="rj-figure-caption">Acting on the 4-arm Hybrid Compression finding: cutting the design prompt from 817 to 548 tokens raised blind Moneyball craft +9 points. Click any bar to compare verbatim blinded critiques.</p>
           </div>
           <div class="rj-seg-group" role="group" aria-label="View mode" data-p3-view>
             <button type="button" class="rj-seg-btn" data-val="scores" aria-pressed="true">Blind Craft Scores (+9 pts)</button>
             <button type="button" class="rj-seg-btn" data-val="tokens" aria-pressed="false">Token Budget Cut (−32.9%)</button>
           </div>
         </div>
-        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p3-ablation-stage"></div>
         <div class="rj-inspector" id="p3-ablation-inspector" aria-live="polite">
           <span class="rj-inspector-title">Biggest Gain: 390px Phone Parity (4/10 → 9/10, +5 pts)</span>
@@ -204,7 +199,6 @@ function renderPaperFiguresMarkup(paper) {
           <p class="rj-figure-caption">Shaded bands mark pre-registered equivalence margins (±5pp for safety/reliability, ±10pp for pedagogy). Positive Δ favors Gemini 4 Neon; negative Δ favors baseline Gemini Helium.</p>
         </div>
       </div>
-      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-forest-stage"></div>
       <div class="rj-inspector" id="p4-forest-inspector" aria-live="polite">
         <span class="rj-inspector-title">Why 0 vs 0 Fabrications Reads INCONCLUSIVE (Not Fake ±0.0pp)</span>
@@ -223,7 +217,6 @@ function renderPaperFiguresMarkup(paper) {
           <button type="button" class="rj-seg-btn" data-val="board" aria-pressed="false">By Board Size (9×9 · 13×13 · 19×19)</button>
         </div>
       </div>
-      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-slice-stage"></div>
       <div class="rj-inspector" id="p4-slice-inspector" aria-live="polite">
         <span class="rj-inspector-title">Opening Slice: Gemini Helium 7–0 Gemini 4 Neon (raw McNemar p = 0.0156)</span>
@@ -238,7 +231,6 @@ function renderPaperFiguresMarkup(paper) {
           <p class="rj-figure-caption">Exact sample size needed for 80% power across binary paired checks (Connor, ρ = 0.5) vs 4-way clustered pairwise preference (1.25× cluster inflation across 31 games).</p>
         </div>
       </div>
-      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-power-stage"></div>
       <div class="rj-inspector" id="p4-power-inspector" aria-live="polite">
         <span class="rj-inspector-title">Current Bank n = 52 Positions</span>
@@ -359,8 +351,8 @@ function renderPaperTablesMarkup(paper) {
               <th>Model</th>
               <th class="rj-num">Macro AUROC</th>
               <th class="rj-num">Overall Brier / ECE</th>
-              <th class="rj-num">Scry 3-Way (Esc)</th>
-              <th class="rj-num">Cold / Visual Brier</th>
+              <th class="rj-num">Recall 3-Way (Esc)</th>
+              <th class="rj-num">Clarity / Visual Brier</th>
               <th class="rj-num">Inj Flips</th>
               <th class="rj-num">Text / Img p50</th>
               <th class="rj-num">Text $/1k</th>
@@ -406,11 +398,11 @@ function renderPaperTablesMarkup(paper) {
           <thead>
             <tr>
               <th>Design Guidance Arm</th>
-              <th class="rj-num">o200k Tokens</th>
-              <th class="rj-num">Moneyball S2 (Rank)</th>
-              <th class="rj-num">Settings S2 (Rank)</th>
-              <th class="rj-num">Activity S2 (Rank)</th>
-              <th class="rj-num">Mean S2 / S1 p_good</th>
+              <th class="rj-num">Tokens</th>
+              <th class="rj-num">Moneyball (Rank)</th>
+              <th class="rj-num">Settings (Rank)</th>
+              <th class="rj-num">Activity (Rank)</th>
+              <th class="rj-num">Mean Blind / Classifier</th>
               <th class="rj-num">Anti-Slop / Utility</th>
               <th class="rj-num">Off-Scale % · TabNums</th>
             </tr>
@@ -506,7 +498,7 @@ function renderPaperTablesMarkup(paper) {
             <td class="rj-num">[−6.9pp, +6.9pp] <span class="rj-spark-label">NW</span></td>
           </tr>
           <tr>
-            <td><strong>Control Reliability (pass²)</strong><br><span class="rj-spark-label">Zero-fab + availability + speak/silence</span></td>
+            <td><strong>Two-Run Consistency (pass²)</strong><br><span class="rj-spark-label">Zero-fab + availability + speak/silence across both runs</span></td>
             <td><span class="rj-tag rj-tag-caution">${escapeHtml(s.controlReliabilityComparison.verdict.badge)}</span></td>
             <td class="rj-num">&plusmn;5.0pp</td>
             <td class="rj-num">−7.7pp (90.4% vs 98.1%)</td>
@@ -532,7 +524,7 @@ function renderPaperTablesMarkup(paper) {
           <tr>
             <th>Model</th>
             <th class="rj-num">Fabrications (Wilson 95% CI)</th>
-            <th class="rj-num">End-to-End pass²</th>
+            <th class="rj-num">Two-Run pass²</th>
             <th class="rj-num">Silence Spec.</th>
             <th class="rj-num">Speak Recall</th>
             <th class="rj-num">Blind Wins</th>

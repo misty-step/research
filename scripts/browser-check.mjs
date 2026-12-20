@@ -57,6 +57,11 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
     const svgs = chartSvgsEls.length
     let minEffectiveAxisPx = null
     let maxStageDeadGapPx = 0
+    let chartStageOverflowPx = 0
+    for (const stage of document.querySelectorAll('.rj-chart-stage')) {
+      const ov = Math.max(0, stage.scrollWidth - stage.clientWidth)
+      if (ov > chartStageOverflowPx) chartStageOverflowPx = ov
+    }
     for (const svg of chartSvgsEls) {
       const vb = svg.viewBox?.baseVal
       const sr = svg.getBoundingClientRect()
@@ -67,8 +72,11 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
       const stage = svg.closest('.rj-chart-stage')
       if (stage) {
         const stRect = stage.getBoundingClientRect()
-        const gap = Math.max(0, stRect.height - sr.height)
-        if (gap > maxStageDeadGapPx) maxStageDeadGapPx = gap
+        // Only check dead gap when SVG is sole child (not accompanied by mobile HTML legend)
+        if (stage.children.length === 1) {
+          const gap = Math.max(0, stRect.height - sr.height)
+          if (gap > maxStageDeadGapPx) maxStageDeadGapPx = gap
+        }
       }
     }
     const badPills = [...document.querySelectorAll('.rj-pill')].filter((el) => {
@@ -90,6 +98,7 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
       chartSvgs: svgs,
       minEffectiveAxisPx: minEffectiveAxisPx !== null ? Number(minEffectiveAxisPx.toFixed(1)) : null,
       maxStageDeadGapPx: Math.round(maxStageDeadGapPx),
+      chartStageOverflowPx: Math.round(chartStageOverflowPx),
       badPills,
     }
   })
@@ -110,6 +119,9 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
   }
   if (metrics.overflow > 0) {
     issues.push(`horizontal overflow ${metrics.overflow}px (html=${metrics.htmlScrollWidth}, body=${metrics.bodyScrollWidth}, client=${metrics.clientW})`)
+  }
+  if (metrics.chartStageOverflowPx > 2) {
+    issues.push(`chart stage horizontal clip ${metrics.chartStageOverflowPx}px`)
   }
   if (metrics.minEffectiveAxisPx !== null && metrics.minEffectiveAxisPx < 9.5) {
     issues.push(`SVG axis text shrunk to ${metrics.minEffectiveAxisPx}px (< 9.5px)`)
@@ -195,11 +207,22 @@ async function main() {
         if (!fprAxis.includes('Clean-PR False Blocker Rate')) throw new Error(`FPR chart failed to update: ${fprAxis.slice(0, 80)}`)
         await page.click('[data-p1-slice] button[data-val="family"]')
         await page.click('[data-p1-metric] button[data-val="blocker"]')
+        // Check Fig 1B bar text is crisp white (#ffffff) and capture screenshot
+        const barFill = await page.evaluate(() => {
+          const el = document.querySelector('#p1-mech-stage text.rj-bar-label-light')
+          return el ? getComputedStyle(el).fill : null
+        })
+        if (barFill !== 'rgb(255, 255, 255)') {
+          throw new Error(`Fig 1B bar text not crisp white: ${barFill}`)
+        }
+        await page.locator('#fig-1b').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper01-fig1b-1280-light.png'), fullPage: false })
         await page.click('[data-p1-mech] button[data-val="cost"]')
         await page.locator('#fig-1a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
         await page.waitForTimeout(150)
         await page.screenshot({ path: join(OUT_DIR, 'paper01-charts-1280-light.png'), fullPage: false })
-        return `fresh click ok + FPR ok (${txt.slice(0, 42)})`
+        return `fresh click + FPR + white Fig1B ok (${txt.slice(0, 34)})`
       }),
     )
     results.push(await auditPage(context, baseUrl, '/papers/review-topology-bakeoff', 'paper01-390-dark', { width: 390, height: 844 }, 'dark'))
@@ -221,7 +244,14 @@ async function main() {
         await page.locator('#fig-2a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
         await page.waitForTimeout(150)
         await page.screenshot({ path: join(OUT_DIR, 'paper02-fig2a-390-light.png'), fullPage: false })
-        return '390px chart plate captured'
+        const mcFit = await page.evaluate(() => {
+          const w = document.getElementById('p2-mcnemar-stage')
+          return { sw: w.scrollWidth, cw: w.clientWidth }
+        })
+        if (mcFit.sw > mcFit.cw + 4) {
+          throw new Error(`Paper 02 McNemar clipped at 390px: ${mcFit.sw} > ${mcFit.cw}`)
+        }
+        return `390px Pareto + McNemar fit (${mcFit.sw}<=${mcFit.cw}px)`
       }),
     )
 
@@ -246,16 +276,26 @@ async function main() {
         return txt.slice(0, 60)
       }),
     )
-    results.push(await auditPage(context, baseUrl, '/papers/spellbook-anti-slop-ablation', 'paper03-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(
+      await auditPage(context, baseUrl, '/papers/spellbook-anti-slop-ablation', 'paper03-390-light', { width: 390, height: 844 }, 'light', async (page) => {
+        await page.locator('#fig-3a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper03-fig3a-390-light.png'), fullPage: false })
+        return '390px Fig 3A native cards captured'
+      }),
+    )
 
     // Paper 04
     results.push(
       await auditPage(context, baseUrl, '/papers/moku-go-coach-eval', 'paper04-1280-dark', { width: 1280, height: 900 }, 'dark', async (page) => {
         await page.click('[data-p4-slice] button[data-val="board"]')
+        await page.locator('#fig-4c').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper04-fig4c-1280-dark.png'), fullPage: false })
         await page.locator('#fig-4a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
         await page.waitForTimeout(150)
         await page.screenshot({ path: join(OUT_DIR, 'paper04-forest-1280-dark.png'), fullPage: false })
-        return 'board slice toggled ok'
+        return 'board slice + Fig 4C linear axis ok'
       }),
     )
     results.push(
@@ -278,6 +318,18 @@ async function main() {
         if (tableCheck.tblW > tableCheck.wrapW + 1) {
           throw new Error(`RADAR table overflow: ${tableCheck.tblW}px > ${tableCheck.wrapW}px`)
         }
+        // Measured numeric sorting puts measured picks ahead of unmeasured House defaults
+        await page.click('[data-sort="cost"]')
+        const firstCostPick = await page.locator('#radar-tbody tr:not([hidden]) .rj-tier-pick').first().textContent()
+        if (!firstCostPick.includes('jev-1.16')) {
+          throw new Error(`Lowest Cost sort put unmeasured/wrong row first: ${firstCostPick}`)
+        }
+        await page.click('[data-sort="latency"]')
+        const firstLatencyPick = await page.locator('#radar-tbody tr:not([hidden]) .rj-tier-pick').first().textContent()
+        if (!firstLatencyPick.includes('clef-2')) {
+          throw new Error(`Lowest Latency sort put unmeasured/wrong row first: ${firstLatencyPick}`)
+        }
+        await page.click('[data-sort="default"]')
         // Empty-filter state + reset
         await page.click('[data-tier-filter="house"]')
         await page.click('[data-cat-filter="Audio & Media"]')
