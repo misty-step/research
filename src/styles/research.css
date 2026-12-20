@@ -807,10 +807,7 @@ pre {
   grid-template-columns: minmax(360px, 540px) minmax(0, 1fr);
   gap: 28px;
   align-items: center;
-  background: var(--mb-surface);
-  border: var(--line);
-  border-radius: var(--mb-card-radius);
-  padding: 16px 20px;
+  padding: 4px 0 8px;
   margin-bottom: 24px;
 }
 .rj-radar-map {
@@ -1478,7 +1475,7 @@ pre {
 @media (max-width: 960px) {
   .rj-radar-overview {
     grid-template-columns: 1fr;
-    padding: 16px;
+    gap: 16px;
   }
   .rj-swimlane-grid {
     grid-template-columns: 1fr;
