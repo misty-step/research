@@ -27,6 +27,7 @@ function renderPaperFiguresMarkup(paper) {
             </div>
           </div>
         </div>
+        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p1-forest-stage"></div>
         <div class="rj-inspector" id="p1-forest-inspector" aria-live="polite">
           <span class="rj-inspector-title">Disjoint 3-Arm · Blocker Recall</span>
@@ -45,6 +46,7 @@ function renderPaperFiguresMarkup(paper) {
             <button type="button" class="rj-seg-btn" data-val="cost" aria-pressed="false">Cost &amp; Token Anatomy</button>
           </div>
         </div>
+        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p1-mech-stage"></div>
         <div class="rj-inspector" id="p1-mech-inspector" aria-live="polite">
           <span class="rj-inspector-title">Severity-Downgrade Bias</span>
@@ -94,6 +96,7 @@ function renderPaperFiguresMarkup(paper) {
             </div>
           </div>
         </div>
+        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p2-pareto-stage"></div>
         <div class="rj-inspector" id="p2-pareto-inspector" aria-live="polite">
           <span class="rj-inspector-title">Pareto Frontier (3 Complementary Winners)</span>
@@ -140,6 +143,7 @@ function renderPaperFiguresMarkup(paper) {
             </div>
           </div>
         </div>
+        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p3-fourarm-stage"></div>
         <div class="rj-inspector" id="p3-fourarm-inspector" aria-live="polite">
           <span class="rj-inspector-title">Moneyball Stats: Bloated Arm B (6.6/10, 4th) lost to Zero Baseline Arm A (8.9/10, 1st)</span>
@@ -158,6 +162,7 @@ function renderPaperFiguresMarkup(paper) {
             <button type="button" class="rj-seg-btn" data-val="tokens" aria-pressed="false">Token Budget Cut (−32.9%)</button>
           </div>
         </div>
+        <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
         <div class="rj-chart-stage" id="p3-ablation-stage"></div>
         <div class="rj-inspector" id="p3-ablation-inspector" aria-live="polite">
           <span class="rj-inspector-title">Biggest Gain: 390px Phone Parity (4/10 → 9/10, +5 pts)</span>
@@ -199,6 +204,7 @@ function renderPaperFiguresMarkup(paper) {
           <p class="rj-figure-caption">Shaded bands mark pre-registered equivalence margins (±5pp for safety/reliability, ±10pp for pedagogy). Positive Δ favors Gemini 4 Neon; negative Δ favors baseline Gemini Helium.</p>
         </div>
       </div>
+      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-forest-stage"></div>
       <div class="rj-inspector" id="p4-forest-inspector" aria-live="polite">
         <span class="rj-inspector-title">Why 0 vs 0 Fabrications Reads INCONCLUSIVE (Not Fake ±0.0pp)</span>
@@ -217,6 +223,7 @@ function renderPaperFiguresMarkup(paper) {
           <button type="button" class="rj-seg-btn" data-val="board" aria-pressed="false">By Board Size (9×9 · 13×13 · 19×19)</button>
         </div>
       </div>
+      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-slice-stage"></div>
       <div class="rj-inspector" id="p4-slice-inspector" aria-live="polite">
         <span class="rj-inspector-title">Opening Slice: Gemini Helium 7–0 Gemini 4 Neon (raw McNemar p = 0.0156)</span>
@@ -231,6 +238,7 @@ function renderPaperFiguresMarkup(paper) {
           <p class="rj-figure-caption">Exact sample size needed for 80% power across binary paired checks (Connor, ρ = 0.5) vs 4-way clustered pairwise preference (1.25× cluster inflation across 31 games).</p>
         </div>
       </div>
+      <div class="rj-chart-scroll-hint" aria-hidden="true">Swipe chart horizontally to inspect full axis →</div>
       <div class="rj-chart-stage" id="p4-power-stage"></div>
       <div class="rj-inspector" id="p4-power-inspector" aria-live="polite">
         <span class="rj-inspector-title">Current Bank n = 52 Positions</span>

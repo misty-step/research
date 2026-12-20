@@ -117,7 +117,7 @@ export function renderHomePage() {
         <div class="rj-section-head">
           <div>
             <h2 class="rj-section-title" id="radar-preview-heading">Two-Tier Studio RADAR</h2>
-            <p class="rj-section-note">Separating everyday ergonomic defaults from head-to-head benchmarked model picks — every experimental pick links back to its paper.</p>
+            <p class="rj-section-note">Separating everyday ergonomic defaults from head-to-head benchmarked model picks — published studies link directly alongside studio benches queued for publication.</p>
           </div>
           <a class="rj-pill" href="/radar">Open full RADAR</a>
         </div>
@@ -136,7 +136,7 @@ export function renderHomePage() {
                     <div class="rj-tier-pick">${escapeHtml(item.pick)}</div>
                     <div class="rj-spark-label">${escapeHtml(item.problemClass)}</div>
                   </div>
-                  <div class="rj-tier-stat">${escapeHtml(item.paperLabel)}</div>
+                  <div class="rj-tier-stat">${escapeHtml(item.paperLabel || item.evidenceSource || 'House Standard')}</div>
                 </li>
               `,
                 )

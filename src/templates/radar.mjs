@@ -6,6 +6,15 @@ export function renderRadarPage() {
   const houseCount = RADAR_ITEMS.filter((i) => i.tier === 'house').length
   const evalCount = RADAR_ITEMS.filter((i) => i.tier === 'eval').length
 
+  const renderEvidence = (item) => {
+    if (item.paperSlug) {
+      return `<a class="rj-pill rj-pill-secondary rj-pill-mono" href="/papers/${escapeHtml(item.paperSlug)}">${escapeHtml(item.paperLabel)}</a>`
+    }
+    const label = item.evidenceSource || 'Studio Bench'
+    const note = item.evidenceNote ? ` title="${escapeHtml(item.evidenceNote)}"` : ''
+    return `<span class="rj-tag rj-tag-neutral"${note}>${escapeHtml(label)}</span>`
+  }
+
   const desktopRows = RADAR_ITEMS.map(
     (item) => `
       <tr data-radar-row data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort}" data-latency="${item.latencySort}" data-accuracy="${item.accuracySort}">
@@ -15,6 +24,7 @@ export function renderRadarPage() {
           <details class="rj-radar-details">
             <summary>Rationale &amp; reversal rule</summary>
             <p>${escapeHtml(item.rationale)}</p>
+            ${item.evidenceNote ? `<p><strong>Source note:</strong> ${escapeHtml(item.evidenceNote)}</p>` : ''}
             <p><strong>Reversal trigger:</strong> ${escapeHtml(item.reversalRule)}</p>
           </details>
         </td>
@@ -32,7 +42,7 @@ export function renderRadarPage() {
         <td class="rj-mono">${escapeHtml(item.latencyDisplay)}</td>
         <td class="rj-mono">${escapeHtml(item.accuracyDisplay)}</td>
         <td>
-          <a class="rj-pill rj-pill-secondary rj-pill-mono" href="/papers/${escapeHtml(item.paperSlug)}">${escapeHtml(item.paperLabel)}</a>
+          ${renderEvidence(item)}
         </td>
       </tr>
     `,
@@ -56,8 +66,8 @@ export function renderRadarPage() {
         </dl>
         <p style="margin:0;font-size:0.875rem;line-height:1.5;color:var(--mb-muted);">${escapeHtml(item.rationale)}</p>
         <div class="rj-paper-card-foot" style="padding-top:10px;">
-          <span class="rj-spark-label">Evidence link</span>
-          <a class="rj-pill rj-pill-secondary rj-pill-mono" href="/papers/${escapeHtml(item.paperSlug)}">${escapeHtml(item.paperLabel)}</a>
+          <span class="rj-spark-label">${item.paperSlug ? 'Published study' : 'Evidence source'}</span>
+          ${renderEvidence(item)}
         </div>
       </article>
     `,
@@ -103,12 +113,12 @@ export function renderRadarPage() {
 
         <div class="rj-inspector" id="radar-status-bar" aria-live="polite">
           <span class="rj-inspector-title">Showing ${RADAR_ITEMS.length} of ${RADAR_ITEMS.length} RADAR entries</span>
-          <span class="rj-inspector-detail">Every Tier 2 model entry links directly to its controlled benchmark paper and reversal rule.</span>
+          <span class="rj-inspector-detail">Published papers are linked directly; internal studio benches awaiting full write-up are tagged with their benchmark source.</span>
         </div>
       </section>
 
       <section class="rj-section" style="margin-top:24px;" aria-label="RADAR comparison table">
-        <div class="rj-table-wrap rj-radar-table-desktop">
+        <div class="rj-table-wrap rj-radar-table-desktop" id="radar-table-wrap">
           <table class="rj-table" id="radar-table">
             <thead>
               <tr>
@@ -118,7 +128,7 @@ export function renderRadarPage() {
                 <th>Measured Cost</th>
                 <th>Measured Latency</th>
                 <th>Accuracy &amp; Calibration</th>
-                <th>Paper</th>
+                <th>Evidence</th>
               </tr>
             </thead>
             <tbody id="radar-tbody">
@@ -129,6 +139,12 @@ export function renderRadarPage() {
 
         <div class="rj-radar-cards" id="radar-cards">
           ${mobileCards}
+        </div>
+
+        <div class="rj-empty-state" id="radar-empty-state" hidden role="status" aria-live="polite">
+          <h3 class="rj-empty-title" id="radar-empty-title">No RADAR entries match these filters.</h3>
+          <p class="rj-empty-detail" id="radar-empty-detail">Widen the tier or category filter, or reset to view all ${RADAR_ITEMS.length} entries.</p>
+          <button type="button" class="rj-pill rj-pill-secondary" id="radar-reset-btn">Reset filters</button>
         </div>
       </section>
 

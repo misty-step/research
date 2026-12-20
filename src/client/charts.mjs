@@ -967,11 +967,13 @@ function initPaper03(data) {
               : `<span class="rj-tag rj-tag-signal">Over $4M cap</span>`
             return `<div class="rj-moneyball-row" data-ineligible="${String(!p.eligible)}" data-selected="${String(sel)}">
               <div><span class="rj-moneyball-name">${esc(p.name)}</span> <span class="rj-spark-label">${esc(p.position)}</span></div>
-              <span>$${p.salaryM.toFixed(1)}M</span>
-              <span>${p.avg.toFixed(3).replace(/^0/, '')} AVG</span>
-              <span><strong>${p.obp.toFixed(3).replace(/^0/, '')} OBP</strong></span>
-              <span>${p.slg.toFixed(3).replace(/^0/, '')} SLG</span>
-              <span>${p.pa} PA</span>
+              <div class="rj-moneyball-stats">
+                <span>$${p.salaryM.toFixed(1)}M</span>
+                <span>${p.avg.toFixed(3).replace(/^0/, '')} AVG</span>
+                <span><strong>${p.obp.toFixed(3).replace(/^0/, '')} OBP</strong></span>
+                <span>${p.slg.toFixed(3).replace(/^0/, '')} SLG</span>
+                <span>${p.pa} PA</span>
+              </div>
               <div>${action}</div>
             </div>`
           })

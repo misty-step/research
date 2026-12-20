@@ -45,11 +45,32 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
 
   const metrics = await page.evaluate(() => {
     const html = document.documentElement
-    const overflow = Math.max(0, html.scrollWidth - window.innerWidth)
+    const body = document.body
+    const clientW = html.clientWidth
+    const htmlOverflow = Math.max(0, html.scrollWidth - clientW)
+    const bodyOverflow = Math.max(0, body.scrollWidth - clientW)
+    const overflow = Math.max(htmlOverflow, bodyOverflow)
     const footer = document.querySelector('footer')
     const footerTop = footer ? footer.getBoundingClientRect().top : null
     const fonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
-    const svgs = document.querySelectorAll('svg.rj-chart-svg').length
+    const chartSvgsEls = [...document.querySelectorAll('svg.rj-chart-svg')]
+    const svgs = chartSvgsEls.length
+    let minEffectiveAxisPx = null
+    let maxStageDeadGapPx = 0
+    for (const svg of chartSvgsEls) {
+      const vb = svg.viewBox?.baseVal
+      const sr = svg.getBoundingClientRect()
+      if (vb && vb.width > 0 && sr.width > 0) {
+        const effPx = (sr.width / vb.width) * 11.5
+        if (minEffectiveAxisPx === null || effPx < minEffectiveAxisPx) minEffectiveAxisPx = effPx
+      }
+      const stage = svg.closest('.rj-chart-stage')
+      if (stage) {
+        const stRect = stage.getBoundingClientRect()
+        const gap = Math.max(0, stRect.height - sr.height)
+        if (gap > maxStageDeadGapPx) maxStageDeadGapPx = gap
+      }
+    }
     const badPills = [...document.querySelectorAll('.rj-pill')].filter((el) => {
       const r = el.getBoundingClientRect()
       if (r.width === 0 || r.height === 0) return false
@@ -58,13 +79,17 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
     }).length
     return {
       overflow,
-      scrollWidth: html.scrollWidth,
+      htmlScrollWidth: html.scrollWidth,
+      bodyScrollWidth: body.scrollWidth,
+      clientW,
       innerWidth: window.innerWidth,
       innerHeight: window.innerHeight,
       footerTop,
       cls: window.__cls || 0,
       loadedFonts: [...new Set(fonts)],
       chartSvgs: svgs,
+      minEffectiveAxisPx: minEffectiveAxisPx !== null ? Number(minEffectiveAxisPx.toFixed(1)) : null,
+      maxStageDeadGapPx: Math.round(maxStageDeadGapPx),
       badPills,
     }
   })
@@ -84,7 +109,13 @@ async function auditPage(context, baseUrl, route, label, viewport, colorScheme, 
     issues.push(`HTTP ${resp.status()}`)
   }
   if (metrics.overflow > 0) {
-    issues.push(`horizontal overflow ${metrics.overflow}px (${metrics.scrollWidth} > ${metrics.innerWidth})`)
+    issues.push(`horizontal overflow ${metrics.overflow}px (html=${metrics.htmlScrollWidth}, body=${metrics.bodyScrollWidth}, client=${metrics.clientW})`)
+  }
+  if (metrics.minEffectiveAxisPx !== null && metrics.minEffectiveAxisPx < 9.5) {
+    issues.push(`SVG axis text shrunk to ${metrics.minEffectiveAxisPx}px (< 9.5px)`)
+  }
+  if (metrics.maxStageDeadGapPx > 60) {
+    issues.push(`chart stage dead vertical gap ${metrics.maxStageDeadGapPx}px (> 60px)`)
   }
   if (consoleErrors.length && !(route.includes('does-not-exist') && consoleErrors.every((m) => m.includes('404')))) {
     issues.push(`console errors: ${consoleErrors.join('; ')}`)
@@ -185,7 +216,14 @@ async function main() {
         return txt.slice(0, 60)
       }),
     )
-    results.push(await auditPage(context, baseUrl, '/papers/decision-model-bakeoff', 'paper02-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(
+      await auditPage(context, baseUrl, '/papers/decision-model-bakeoff', 'paper02-390-light', { width: 390, height: 844 }, 'light', async (page) => {
+        await page.locator('#fig-2a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper02-fig2a-390-light.png'), fullPage: false })
+        return '390px chart plate captured'
+      }),
+    )
 
     // Paper 03 — test 4-Arm domain/metric toggles + Stage 2 ablation + Moneyball sandbox
     results.push(
@@ -220,9 +258,16 @@ async function main() {
         return 'board slice toggled ok'
       }),
     )
-    results.push(await auditPage(context, baseUrl, '/papers/moku-go-coach-eval', 'paper04-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(
+      await auditPage(context, baseUrl, '/papers/moku-go-coach-eval', 'paper04-390-light', { width: 390, height: 844 }, 'light', async (page) => {
+        await page.locator('#fig-4b').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper04-fig4b-390-light.png'), fullPage: false })
+        return '390px chart plate captured'
+      }),
+    )
 
-    // RADAR — also verify zero horizontal table overflow at 1280px!
+    // RADAR — verify table fit, empty-filter state + reset, and URL query-param persistence across reload!
     results.push(
       await auditPage(context, baseUrl, '/radar', 'radar-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
         const tableCheck = await page.evaluate(() => {
@@ -233,13 +278,38 @@ async function main() {
         if (tableCheck.tblW > tableCheck.wrapW + 1) {
           throw new Error(`RADAR table overflow: ${tableCheck.tblW}px > ${tableCheck.wrapW}px`)
         }
-        await page.click('[data-tier-filter="eval"]')
-        const status1 = await page.textContent('#radar-status-bar')
-        await page.click('[data-sort="cost"]')
+        // Empty-filter state + reset
         await page.click('[data-tier-filter="house"]')
-        const status2 = await page.textContent('#radar-status-bar')
-        await page.click('[data-tier-filter="all"]')
-        return `table fits (${tableCheck.tblW}<=${tableCheck.wrapW}px) | ${status1.slice(0, 24)}`
+        await page.click('[data-cat-filter="Audio & Media"]')
+        await page.waitForTimeout(240)
+        const emptyVisible = await page.isVisible('#radar-empty-state')
+        const tableHidden = await page.isHidden('#radar-table-wrap')
+        if (!emptyVisible || !tableHidden) {
+          throw new Error(`RADAR empty state failed: emptyVisible=${emptyVisible}, tableHidden=${tableHidden}`)
+        }
+        await page.screenshot({ path: join(OUT_DIR, 'radar-empty-1280-light.png'), fullPage: false })
+        await page.click('#radar-reset-btn')
+        const afterReset = await page.textContent('#radar-status-bar')
+        if (!afterReset.includes('Showing 18 of 18')) {
+          throw new Error(`RADAR reset failed: ${afterReset}`)
+        }
+        // URL persistence across reload
+        await page.click('[data-tier-filter="house"]')
+        await page.click('[data-sort="latency"]')
+        await page.click('[data-cat-filter="Infrastructure & QA"]')
+        const urlBeforeReload = page.url()
+        if (!urlBeforeReload.includes('tier=house') || !urlBeforeReload.includes('sort=latency')) {
+          throw new Error(`RADAR URL did not update: ${urlBeforeReload}`)
+        }
+        await page.reload({ waitUntil: 'networkidle' })
+        const pressedTier = await page.getAttribute('[data-tier-filter="house"]', 'aria-pressed')
+        const pressedSort = await page.getAttribute('[data-sort="latency"]', 'aria-pressed')
+        const pressedCat = await page.getAttribute('[data-cat-filter="Infrastructure & QA"]', 'aria-pressed')
+        const statusAfterReload = await page.textContent('#radar-status-bar')
+        if (pressedTier !== 'true' || pressedSort !== 'true' || pressedCat !== 'true' || !statusAfterReload.includes('Showing 4 of 18')) {
+          throw new Error(`RADAR URL reload restore failed: tier=${pressedTier} sort=${pressedSort} cat=${pressedCat} status=${statusAfterReload}`)
+        }
+        return `table fits (${tableCheck.tblW}<=${tableCheck.wrapW}px) | empty+reset ok | URL persist ok`
       }),
     )
     results.push(await auditPage(context, baseUrl, '/radar', 'radar-1280-dark', { width: 1280, height: 900 }, 'dark'))

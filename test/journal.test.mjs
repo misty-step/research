@@ -107,14 +107,53 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(c1304.pedagogyEvaluated, false)
 })
 
-test('RADAR exposes both House and Eval tiers linked to valid published papers', () => {
+test('RADAR exposes both House and Eval tiers with honest paper provenance', () => {
   const validSlugs = new Set(PAPERS.map((p) => p.slug))
   const house = RADAR_ITEMS.filter((i) => i.tier === 'house')
   const evalPicks = RADAR_ITEMS.filter((i) => i.tier === 'eval')
   assert.ok(house.length >= 5, 'expected >= 5 House/Ergonomic picks')
   assert.ok(evalPicks.length >= 10, 'expected >= 10 Experimental/Eval-Backed picks')
+
+  const paperContent = new Map()
+  for (const p of PAPERS) {
+    const html = readFileSync(join(DIST, `papers/${p.slug}/index.html`), 'utf8').toLowerCase()
+    const json = readFileSync(join(DIST, `api/papers/${p.slug}.json`), 'utf8').toLowerCase()
+    paperContent.set(p.slug, `${html}\n${json}`)
+  }
+
+  const probeTokens = {
+    'liquid-d1-3-ultra': 'liquid/d1.3-ultra',
+    'typesafe-jev-1-16': 'typesafe/jev-1.16',
+    'gemini-decision-2': 'google/gemini-decision-2',
+    'cloudflare-clef-2': 'cloudflare/clef-2',
+    'gpt-6-3-astra-review': 'gpt-6.3-astra',
+    'gemini-helium-coach': 'google/gemini-helium',
+    'gemini-decision-1-retired': 'google/gemini-decision-1',
+    'house-flat-rate-seats': 'opus-5-5',
+    'house-manaburn-design': '548',
+    'house-blind-verify-tear': '15%',
+  }
+
   for (const item of RADAR_ITEMS) {
-    assert.ok(validSlugs.has(item.paperSlug), `invalid paperSlug on RADAR item ${item.id}: ${item.paperSlug}`)
+    if (item.paperSlug !== null) {
+      assert.ok(validSlugs.has(item.paperSlug), `invalid paperSlug on RADAR item ${item.id}: ${item.paperSlug}`)
+      assert.ok(item.paperLabel, `missing paperLabel on linked RADAR item ${item.id}`)
+      const token = probeTokens[item.id] || item.pick.toLowerCase()
+      const corpus = paperContent.get(item.paperSlug)
+      assert.ok(
+        corpus.includes(token.toLowerCase()),
+        `RADAR item ${item.id} links to ${item.paperSlug}, but "${token}" does not appear in that paper`,
+      )
+    } else {
+      assert.ok(item.evidenceSource && item.evidenceSource.length > 0, `unlinked RADAR item ${item.id} must declare evidenceSource`)
+    }
+  }
+
+  // Models from internal benches not yet published as Papers 01-04 must NOT link to unrelated papers
+  for (const unlinkedId of ['gpt-6-luna', 'mai-transcribe-2', 'nano-banana-3', 'deepseek-v4-1-flash', 'amazon-ergo-1-0']) {
+    const item = RADAR_ITEMS.find((i) => i.id === unlinkedId)
+    assert.ok(item, `missing expected RADAR item ${unlinkedId}`)
+    assert.equal(item.paperSlug, null, `${unlinkedId} must not link to an unrelated paper`)
   }
 })
 

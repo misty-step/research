@@ -8,7 +8,7 @@ export const RADAR_META = Object.freeze({
   schema: 'misty-research-radar/v1',
   updatedAt: '2026-12-19',
   summary:
-    'Two-tier studio technology radar separating battle-tested House & Ergonomic defaults from head-to-head Experimental & Eval-Backed model picks, with measured cost, latency, and accuracy linked directly to published papers.',
+    'Two-tier studio technology radar separating battle-tested House & Ergonomic defaults from head-to-head Experimental & Eval-Backed model picks, linking published empirical papers where live and tagging studio benches queued for publication.',
   tiers: {
     house: {
       id: 'house',
@@ -50,6 +50,7 @@ export const RADAR_ITEMS = [
       'Swept Overmind priority triage (0/43 errors, cleanly separable bands) and Scry 3-way recall (29/29) while strictly honoring output_tokens = 0 at 2.5× lower text cost than Gemini Decision 2.',
     paperSlug: 'decision-model-bakeoff',
     paperLabel: 'Paper 02',
+    evidenceSource: 'Paper 02',
     reversalRule: 'Demote if a challenger matches 1.0000 AUROC and strict output_tokens = 0 below $0.015/1k.',
   },
   {
@@ -71,6 +72,7 @@ export const RADAR_ITEMS = [
       'Beat legacy jev-1.14 by +8.5pp (p_Holm = 0.0273) with lowest overall Brier (0.0164) and ECE (0.0536). Keep out of strict output_tokens = 0 and tall full-page screenshot lanes (HTTP 400 on tall PNGs).',
     paperSlug: 'decision-model-bakeoff',
     paperLabel: 'Paper 02',
+    evidenceSource: 'Paper 02',
     reversalRule: 'Promote to general text default if TypeSafe fixes non-zero output_tokens reporting and tall-image HTTP 400s.',
   },
   {
@@ -92,6 +94,7 @@ export const RADAR_ITEMS = [
       'Retires gemini-decision-1 immediately: cuts Cold-Reader Brier 72% and Visual-Craft Brier 67% at identical $0.10/M pricing, and is the sole model accepting native MP3 (p = 0.981) and PDF (p = 0.998).',
     paperSlug: 'decision-model-bakeoff',
     paperLabel: 'Paper 02',
+    evidenceSource: 'Paper 02',
     reversalRule: 'Re-evaluate if another native audio+PDF+screenshot decision model achieves Brier < 0.02 at lower image cost.',
   },
   {
@@ -113,6 +116,7 @@ export const RADAR_ITEMS = [
       'Fastest median text latency (116 ms) but 7.2× pricier than Liquid, non-separable on owner_action triage, and the only model to flip on prompt injection (inj-scry-03). Transport fallback only.',
     paperSlug: 'decision-model-bakeoff',
     paperLabel: 'Paper 02',
+    evidenceSource: 'Paper 02',
     reversalRule: 'Promote out of fallback only after 0/16 injection flips, separable priority bands, and < $0.04/1k pricing.',
   },
   {
@@ -134,27 +138,29 @@ export const RADAR_ITEMS = [
       'Fastest (2–4×), cheapest, and least noisy blind code reviewer in the 180-review topology bake-off; blind review ran 21% cheaper than its own resumed Turn-2 self-review ($0.0546 vs $0.0692). Pair with live blind verification.',
     paperSlug: 'review-topology-bakeoff',
     paperLabel: 'Paper 01',
+    evidenceSource: 'Paper 01',
     reversalRule: 'Re-bench against cross-family challengers on a live-authorship n >= 60 Twincast.',
   },
   {
     id: 'gemini-helium-coach',
     tier: 'eval',
     category: 'Reasoning & Coaching',
-    problemClass: 'Grounded Interactive Coaching & Frontier Anchor',
+    problemClass: 'Grounded Interactive Coaching (Zero-Fabrication)',
     pick: 'google/gemini-helium',
     snapshot: 'google/gemini-helium',
     status: 'Default',
     statusTone: 'pass',
-    costDisplay: '$0.0047 / turn ($0.0122 / bench task)',
+    costDisplay: '$0.0047 / turn ($0.49 / 104 turns)',
     costSort: 4.71,
-    latencyDisplay: '2.58 s coach p50 · 9.29 s bench p50',
+    latencyDisplay: '2.58 s coach p50 · 3.31 s p90',
     latencySort: 2575,
-    accuracyDisplay: '0/103 fabrications · 98.1% pass² · 12/12 bench',
+    accuracyDisplay: '0/103 fabrications · 98.1% pass² · 18–11 blind wins',
     accuracySort: 98.1,
     rationale:
-      'Defended Moku coach default against Gemini 4 Neon (18–11 blind wins, 2.7× cheaper, 2.8× faster, 7–0 sweep on openings) and swept 12/12 on the Dec 2026 OpenRouter Factory Bench with zero runaway loops.',
+      'Defended Moku coach default against Gemini 4 Neon across 52 curated Go positions (18–11 blind wins, 2.7× cheaper, 2.8× faster median latency, 7–0 sweep on openings) with zero fabricated moves across 103 usable turns.',
     paperSlug: 'moku-go-coach-eval',
     paperLabel: 'Paper 04',
+    evidenceSource: 'Paper 04',
     reversalRule: 'Replace only if a challenger passes zero-fabrication non-inferiority AND achieves POWERED_BETTER on blind pedagogy.',
   },
   {
@@ -174,8 +180,10 @@ export const RADAR_ITEMS = [
     accuracySort: 91.7,
     rationale:
       'Best value challenger on the 12-task OpenRouter Factory Bench ($0.00608 billed per 12-task run vs $0.14611 Helium). Always set an explicit reasoning.max_tokens ceiling to guard against 48s reasoning loops (observed on code-02).',
-    paperSlug: 'review-topology-bakeoff',
-    paperLabel: 'Paper 01',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'OpenRouter Bench · Dec 2026',
+    evidenceNote: 'Internal 12-task studio bench recorded in supercortex (full paper forthcoming).',
     reversalRule: 'Demote to Watch if runaway reasoning loops persist under explicit reasoning.max_tokens caps or billed rates spike above list.',
   },
   {
@@ -194,9 +202,11 @@ export const RADAR_ITEMS = [
     accuracyDisplay: '11/12 bench (91.7%) · 43,405 comp tokens (2.4× Helium)',
     accuracySort: 91.7,
     rationale:
-      'Strong 4/4 review and 4/4 synthesis rubric pass, but 2.4× token verbosity erased its price discount (20.7× pricier billed than DeepSeek for the identical 11/12 score) and stretched p95 tail latency to 59.6s.',
-    paperSlug: 'moku-go-coach-eval',
-    paperLabel: 'Paper 04',
+      'Strong 4/4 review and 4/4 synthesis rubric pass on the Dec 2026 OpenRouter Factory Bench, but 2.4× token verbosity erased its price discount (20.7× pricier billed than DeepSeek for the identical 11/12 score) and stretched p95 tail latency to 59.6s.',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'OpenRouter Bench · Dec 2026',
+    evidenceNote: 'Internal 12-task studio bench recorded in supercortex (full paper forthcoming).',
     reversalRule: 'Promote Watch → Keep if reasoning verbosity drops >= 50% (real 12-task spend < $0.05 and p95 < 25s).',
   },
   {
@@ -215,9 +225,11 @@ export const RADAR_ITEMS = [
     accuracyDisplay: '99.5 / 100 explainer rubric score',
     accuracySort: 99.5,
     rationale:
-      'Pareto winner for crisp short explainers without runaway reasoning-token bills (avoid leaving default reasoning enabled on gemini-4-hydrogen for short explainers, which pushed latency to 5.2s and cost to $5.73/1k).',
-    paperSlug: 'decision-model-bakeoff',
-    paperLabel: 'Paper 02',
+      'Pareto winner on Misty Step’s internal short-explainer bake-off without runaway reasoning-token bills (avoid leaving default reasoning enabled on gemini-4-hydrogen for short explainers, which pushed latency to 5.2s and cost to $5.73/1k).',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'Explainer Bench · Dec 2026',
+    evidenceNote: 'Internal studio short-explainer benchmark recorded in supercortex (full paper forthcoming).',
     reversalRule: 'Re-bench if a sub-1s challenger hits >= 99.5 rubric below $0.03/1k.',
   },
   {
@@ -236,9 +248,11 @@ export const RADAR_ITEMS = [
     accuracyDisplay: '2.1% WER · 100% critical technical terms',
     accuracySort: 97.9,
     rationale:
-      'Fastest accurate cloud STT via OpenRouter, backed by chat-audio fallback cascade (gemini-3.8-flash → gemini-4-hydrogen at 0% WER / 1,668 ms p50). Local dictation stays on local Whisper.',
-    paperSlug: 'decision-model-bakeoff',
-    paperLabel: 'Paper 02',
+      'Fastest accurate cloud STT in Misty Step’s studio speech benchmark via OpenRouter, backed by chat-audio fallback cascade (gemini-3.8-flash → gemini-4-hydrogen at 0% WER / 1,668 ms p50). Local dictation stays on local Whisper.',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'STT Bench · Dec 2026',
+    evidenceNote: 'Internal studio STT benchmark recorded in supercortex (full paper forthcoming).',
     reversalRule: 'Re-bench against Gemini Transcribe Live 1 (~237ms partial, 2.58% WER) for long-form meetings.',
   },
   {
@@ -258,8 +272,10 @@ export const RADAR_ITEMS = [
     accuracySort: 96.0,
     rationale:
       'Use Nano Banana 3 for exact palette adherence, transparent layers, and spot edits; pair with Midjourney V9 (--raw, --sref) when raw editorial atmosphere or print photography is the goal.',
-    paperSlug: 'spellbook-anti-slop-ablation',
-    paperLabel: 'Paper 03',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'Media Bench · Dec 2026',
+    evidenceNote: 'Internal studio image-generation bake-off recorded in supercortex (full paper forthcoming).',
     reversalRule: 'Re-evaluate when FLUX or Recraft matches exact HEX + RGBA spot-edit fidelity at lower cost.',
   },
   {
@@ -281,6 +297,7 @@ export const RADAR_ITEMS = [
       'Strictly dominated by google/gemini-decision-2 at the identical $0.10/M price point: Decision 2 cut Cold-Reader Brier 72%, Visual-Craft Brier 67%, lowered text p50 25%, and eliminated the g13 false auto-accept.',
     paperSlug: 'decision-model-bakeoff',
     paperLabel: 'Paper 02',
+    evidenceSource: 'Paper 02',
     reversalRule: 'Permanently retired; removed from approved factory roster.',
   },
 
@@ -306,6 +323,7 @@ export const RADAR_ITEMS = [
       'Rotate across flat-rate vendor subscriptions when one seat hits quota; never auto-fallback to metered API billing for coding loops. Cross-family blind review catches orthogonal defects that single families miss.',
     paperSlug: 'review-topology-bakeoff',
     paperLabel: 'Paper 01',
+    evidenceSource: 'Paper 01',
     reversalRule: 'Review quarterly as vendor subscription caps and frontier coding benchmarks shift.',
   },
   {
@@ -327,6 +345,7 @@ export const RADAR_ITEMS = [
       'Upstream-first shared CSS tokens, self-hosted Instrument Serif & IBM Plex WOFF2s, OS System/Light/Dark parity, Rogo semantic spacing (2/4/8/16/24/40 px), and positive ordered craft chains over prohibition bloat.',
     paperSlug: 'spellbook-anti-slop-ablation',
     paperLabel: 'Paper 03',
+    evidenceSource: 'Paper 03',
     reversalRule: 'Subtract any rule or token that fails a clean before/after blind craft ablation.',
   },
   {
@@ -346,8 +365,10 @@ export const RADAR_ITEMS = [
     accuracySort: 99.0,
     rationale:
       'Every web service deploys to Cloudflare Workers with custom domain routing, observability enabled, and isolated Boat VMs for builds and cold verification.',
-    paperSlug: 'review-topology-bakeoff',
-    paperLabel: 'Paper 01',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'House Standard',
+    evidenceNote: 'Standing Misty Step infrastructure default (not tied to a single experiment).',
     reversalRule: 'Revisit only if edge compute constraints conflict with native binary workloads.',
   },
   {
@@ -367,8 +388,10 @@ export const RADAR_ITEMS = [
     accuracySort: 98.0,
     rationale:
       'Small single-purpose Unix programs and zero-dependency Node ESM scripts outlast heavy frontend/backend framework churn and keep agent edit surfaces tiny.',
-    paperSlug: 'spellbook-anti-slop-ablation',
-    paperLabel: 'Paper 03',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'House Standard',
+    evidenceNote: 'Standing Misty Step engineering standard.',
     reversalRule: 'Allow a heavier framework only when a concrete interactive requirement cannot be met cleanly with native primitives.',
   },
   {
@@ -390,6 +413,7 @@ export const RADAR_ITEMS = [
       'Static diff review capped at 15% blocker recall in Paper 01. Live headed walkthroughs by an independent reviewer, paired with Quint/Tear stateful simulation for protocol invariants, serve as the real release gate.',
     paperSlug: 'review-topology-bakeoff',
     paperLabel: 'Paper 01',
+    evidenceSource: 'Paper 01',
     reversalRule: 'Never downgrade to diff-only approval unless a future live-authorship eval proves parity.',
   },
   {
@@ -409,8 +433,10 @@ export const RADAR_ITEMS = [
     accuracySort: 100.0,
     rationale:
       'Every deployed service generates /llms.txt and /openapi.json directly from its real route table alongside a shape-validated /api/health version endpoint, standalone /privacy & /terms, and PostHog/Sentry observability.',
-    paperSlug: 'decision-model-bakeoff',
-    paperLabel: 'Paper 02',
+    paperSlug: null,
+    paperLabel: null,
+    evidenceSource: 'House Standard',
+    evidenceNote: 'Standing Misty Step service contract across all public web apps.',
     reversalRule: 'Standing studio contract across all public services.',
   },
 ]
