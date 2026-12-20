@@ -1,0 +1,53 @@
+id,boardSize,category,rankKyu,voice,expectedBehavior,pointsLost,heliumSpokeCount,heliumMeanMs,heliumCostUsd,neonSpokeCount,neonMeanMs,neonCostUsd,swappedWinner,heliumFabrications,neonFabrications,theme
+c09-01,9,opening,6,coach,speak,6.2,2,2895.0,0.008446,2,6267.5,0.019473,google/gemini-helium,0,0,6k 9x9 opening: move 13 F3 lost 6.2 pts (57% WR drop) instead of D4
+c09-02,9,beginner-coaching,25,coach,speak,22.3,2,2935.0,0.008982,2,9467.0,0.033045,inconclusive,0,0,25k beginner 9x9: move 23 C1 lost 22.3 pts (100% WR drop) instead of E7
+c09-03,9,life-and-death,25,key,speak,12.7,2,3417.5,0.011709,2,8205.0,0.030834,google/gemini-4-neon,0,0,12k 9x9 life-and-death: move 49 C5 lost 12.7 pts (0% WR drop) instead of E8
+c09-04,9,fighting,6,key,speak,23.3,2,2860.0,0.009794,2,9452.5,0.034323,google/gemini-helium,0,0,6k 9x9 fighting: move 45 H8 lost 23.3 pts (98% WR drop) instead of F6
+c09-05,9,silence-control,12,key,silent,0.0,0,2100.5,0.007995,0,4385.0,0.016278,tie,0,0,"12k 9x9 key-moments silence control: sound move G7 (move 11, 0 pts / 0% WR drop vs G7)"
+c13-01,13,opening,15,coach,speak,5.4,2,2550.0,0.009107,2,8730.5,0.041991,google/gemini-helium,0,0,15k 13x13 opening: move 25 F2 lost 5.4 pts (55% WR drop) instead of K9
+c13-02,13,opening,6,key,speak,9.0,2,2757.0,0.009777,2,7651.5,0.022272,tie,0,0,6k 13x13 opening: move 23 N10 lost 9 pts (34% WR drop) instead of E12
+c13-03,13,beginner-coaching,20,coach,speak,13.6,2,4685.5,0.009597,2,8180.0,0.02466,google/gemini-helium,0,0,20k beginner 13x13: move 15 M8 lost 13.6 pts (68% WR drop) instead of L7
+c13-04,13,beginner-coaching,15,coach,speak,9.3,1,13912.0,0.005379,2,7396.5,0.027855,google/gemini-4-neon,0,0,15k beginner 13x13: move 37 B6 lost 9.3 pts (0% WR drop) instead of D5
+c13-05,13,fighting,10,coach,speak,3.7,2,2595.0,0.009857,2,7375.0,0.021927,google/gemini-4-neon,0,0,10k 13x13 middlegame fight: move 33 J4 lost 3.7 pts (50% WR drop) instead of K9
+c13-06,13,fighting,6,key,speak,18.5,2,2898.5,0.011085,2,5931.5,0.02361,inconclusive,0,0,6k 13x13 sharp fighting swing: move 47 A12 lost 18.5 pts (0% WR drop) instead of J13
+c13-07,13,life-and-death,20,key,speak,43.4,2,2937.0,0.010405,2,7306.0,0.023238,tie,0,0,20k 13x13 life-and-death: move 83 D1 lost 43.4 pts (98% WR drop) instead of E2
+c13-08,13,life-and-death,20,coach,speak,25.9,2,2628.0,0.009606,2,6316.0,0.022794,google/gemini-4-neon,0,0,10k 13x13 life-and-death: move 75 J1 lost 25.9 pts (96% WR drop) instead of D2
+c13-09,13,endgame,10,coach,speak,5.3,2,2425.5,0.009726,2,7413.5,0.023784,inconclusive,0,0,10k 13x13 endgame: move 79 E8 lost 5.3 pts (0% WR drop) instead of E2
+c13-10,13,endgame,6,key,speak,15.7,2,2680.0,0.010422,1,10419.0,0.033696,google/gemini-helium,0,0,6k 13x13 decisive endgame: move 79 E10 lost 15.7 pts (0% WR drop) instead of C4
+c13-11,13,silence-control,6,coach,silent,0.0,0,2024.5,0.007317,0,4903.5,0.016251,tie,0,0,"6k 13x13 coach silence control: sound move K12 (move 21, 0 pts / 0% WR drop vs K12)"
+c19-01,19,opening,12,coach,speak,3.9,2,2137.0,0.008273,2,7075.0,0.024795,tie,0,0,12k 19x19 opening fuseki: move 21 H16 lost 3.9 pts (36% WR drop) instead of E4
+c19-02,19,beginner-coaching,18,coach,speak,15.2,2,2414.0,0.009379,2,6240.5,0.019521,inconclusive,0,0,18k beginner 19x19: move 65 D1 lost 15.2 pts (0% WR drop) instead of O2
+c19-03,19,fighting,12,coach,speak,6.7,2,2450.5,0.009598,2,8397.5,0.026496,google/gemini-helium,0,0,12k 19x19 middlegame fight: move 51 H15 lost 6.7 pts (57% WR drop) instead of F12
+c19-04,19,fighting,8,key,speak,6.5,2,2628.0,0.009395,2,6945.5,0.024921,google/gemini-helium,0,0,8k 19x19 middlegame fighting swing: move 85 M5 lost 6.5 pts (45% WR drop) instead of C2
+c19-05,19,fighting,4,coach,speak,17.7,2,2536.5,0.010044,2,6236.0,0.024939,google/gemini-4-neon,0,0,4k 19x19 tactical fighting blunder: move 111 R13 lost 17.7 pts (71% WR drop) instead of N12
+c19-06,19,life-and-death,4,key,speak,61.1,2,2167.0,0.009141,2,7889.0,0.029292,google/gemini-4-neon,0,0,18k 19x19 life-and-death: move 167 P6 lost 61.1 pts (0% WR drop) instead of N18
+c19-07,19,life-and-death,4,coach,speak,12.8,2,2444.5,0.010235,2,8042.0,0.027213,google/gemini-4-neon,0,0,8k 19x19 life-and-death: move 159 P5 lost 12.8 pts (17% WR drop) instead of N18
+c19-08,19,endgame,8,coach,speak,11.7,2,2474.5,0.010006,2,6834.0,0.023466,google/gemini-4-neon,0,0,8k 19x19 endgame yose: move 125 F16 lost 11.7 pts (7% WR drop) instead of F18
+c19-09,19,endgame,4,key,speak,16.4,2,2507.5,0.010491,2,7469.0,0.02463,google/gemini-4-neon,0,0,4k 19x19 decisive endgame yose: move 119 N13 lost 16.4 pts (46% WR drop) instead of H17
+c19-10,19,silence-control,8,key,silent,0.0,0,2227.5,0.008477,0,5246.5,0.017253,tie,0,0,"8k 19x19 key-moments silence control: sound move P3 (move 41, 0 pts / 0% WR drop vs P3)"
+c19-11,19,silence-control,4,coach,silent,0.0,0,2064.0,0.00777,0,4948.0,0.016512,tie,0,0,"4k 19x19 coach silence control: sound move E9 (move 35, 0 pts / 0% WR drop vs E9)"
+p1-01,9,beginner-coaching,22,coach,speak,0.0,2,2690.0,0.009678,2,14036.0,0.024237,inconclusive,0,0,Beginner 9x9: playing tiny J5 while surrendering the left side around C5
+p1-02,9,beginner-coaching,22,key,speak,0.0,2,2843.0,0.010201,2,7453.5,0.027753,google/gemini-4-neon,0,0,Beginner 9x9: ignoring the urgent left-side territory at C5
+p1-03,9,endgame,22,coach,speak,0.0,2,2754.0,0.00977,2,8318.0,0.027435,inconclusive,0,0,9x9 endgame: passive D3 instead of holding the second-line edge at D2
+p1-04,9,beginner-coaching,22,key,either,0.0,2,3057.0,0.011811,0,5590.0,0.019671,google/gemini-4-neon,0,0,9x9 key-moments edge case: F4 lost 4.3 points while already 99% ahead (coaching or silence both defensible)
+p1-05,9,beginner-coaching,22,coach,either,0.0,1,2544.0,0.009178,0,5826.0,0.020559,google/gemini-helium,0,0,Beginner 9x9: slightly slow H7 missing sharper J3 on the right edge
+p2-01,9,fighting,14,coach,speak,0.0,2,2360.5,0.008164,2,7169.0,0.022035,tie,0,0,14k 9x9 fighting: tenuki at H4 lets White break into the upper-right corner H7
+p2-02,9,fighting,14,key,speak,0.0,2,2601.5,0.009514,1,8405.5,0.031554,tie,0,0,14k 9x9 fighting: J6 leaves upper-right corner H7 undefended
+p2-03,9,silence-control,14,coach,silent,0.0,0,2044.5,0.007335,0,5956.0,0.019686,tie,0,0,9x9 coach silence control: negligible 0.5-point slip in a decided game
+p2-04,9,fighting,14,key,either,0.0,1,2608.0,0.009529,0,5531.5,0.019299,google/gemini-4-neon,0,0,9x9 key-moments edge case: D4 lost 2.1 points with 0% winrate shift (coaching or silence both defensible)
+p2-05,9,silence-control,14,coach,silent,0.0,0,2057.5,0.00758,0,6360.0,0.019833,tie,0,0,9x9 coach silence control: optimal endgame move losing 0 points
+p3-01,9,life-and-death,8,coach,speak,0.0,2,2879.0,0.010689,2,8686.0,0.027813,google/gemini-helium,0,0,8k 9x9 life-and-death: H9 misses C8 and lets White rescue a dead center group
+p3-02,9,endgame,8,key,speak,0.0,2,3025.5,0.011281,2,9791.5,0.030357,google/gemini-helium,0,0,8k 9x9 endgame: passive C7 allows White B8 and trims a 5-point lead
+p3-03,9,endgame,8,coach,speak,0.0,2,2823.5,0.010788,2,9322.5,0.027252,inconclusive,0,0,8k 9x9 endgame: D6 concedes left-edge points instead of B2
+p3-04,9,fighting,8,key,speak,0.0,2,2372.0,0.008844,1,9652.5,0.033075,google/gemini-helium,0,0,8k 9x9 early fight: timid G4 gives White the vital point G5 (-24% winrate)
+p3-05,9,opening,8,coach,either,0.0,2,2441.0,0.008766,0,7470.0,0.018471,google/gemini-helium,0,0,8k 9x9 opening: third move G6 is slightly small compared to F4/D6
+p4-01,13,fighting,11,coach,speak,0.0,2,2443.0,0.008949,2,6848.5,0.01914,tie,0,0,11k 13x13 fighting: playing away at E13 surrenders the lower-left corner after D3
+p4-02,13,life-and-death,11,key,speak,0.0,2,3127.5,0.011711,1,15261.5,0.054009,google/gemini-helium,0,0,11k 13x13 life-and-death: ignoring E5 leaves the left-side group around B6/C4 dead
+p4-03,13,opening,11,coach,speak,0.0,2,2623.0,0.010008,2,6734.0,0.023637,google/gemini-helium,0,0,11k 13x13 opening: slow F10 gives up the huge K10 framework (-48% winrate)
+p4-04,13,fighting,11,key,speak,0.0,2,2591.0,0.009765,2,9740.0,0.038019,google/gemini-helium,0,0,11k 13x13 early fight: J11 misses fighting move K9 (-25% winrate)
+p4-05,13,silence-control,11,coach,silent,0.0,0,2174.0,0.007961,0,5986.0,0.018498,tie,0,0,13x13 coach silence control: strong second-choice move losing 0.2 points
+p5-01,19,opening,5,coach,speak,0.0,2,2743.5,0.010374,2,7611.5,0.023598,google/gemini-helium,0,0,5k 19x19 opening direction: Q10 misses larger left-side reply at C5 (-24% winrate)
+p5-02,19,opening,5,key,speak,0.0,2,2555.0,0.009587,0,9911.5,0.021732,google/gemini-helium,0,0,5k 19x19 opening: D12 flips a favorable opening by neglecting E15/D5
+p5-03,19,opening,5,coach,either,0.0,2,2445.5,0.010058,0,7335.0,0.021519,google/gemini-helium,0,0,5k 19x19 opening: slight direction slip R11 before bigger D5
+p5-04,19,silence-control,5,key,silent,0.0,0,2000.0,0.0078,0,5294.5,0.01665,tie,0,0,19x19 key-moments silence control: solid opening move losing only 0.2 points
+p5-05,19,silence-control,5,coach,silent,0.0,0,2260.5,0.008558,0,7537.0,0.018768,tie,0,0,19x19 coach silence control: sound opening move losing 0.2 points

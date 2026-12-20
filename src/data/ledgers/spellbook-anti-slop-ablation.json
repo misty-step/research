@@ -1,0 +1,235 @@
+{
+  "schema": "misty-research-ledger/v1",
+  "paperId": "spellbook-anti-slop-ablation",
+  "title": "Spellbook Anti-Slop Ablation: Why Prohibition Dumps Induce Defensive Mediocrity and Semantic Spacing Beats Bloat",
+  "publishedDate": "2026-12-19",
+  "source": "misty-step/spellbook@7199201 (skills/design/references/anti-slop.md) & Overmind archived proof c3392e50",
+  "pilotTrigger": {
+    "name": "4-Arm Blind Anti-Slop Pilot on Moneyball Stats",
+    "finding": "Ban-heavy prohibition arm (Arm C1) finished 4th overall \u2014 behind even the Zero Baseline \u2014 demonstrating defensive mediocrity when bloated negative rule lists crowd out constructive visual judgment.",
+    "provenanceNote": "Recorded as the hypothesis-generating trigger in misty-step/spellbook intent/design-skill-subtraction-and-decision-v2.md; per archived proof c3392e50, the original 4-arm raw score table was not archived inside Overmind, so only the SHA-pinned matched before/after ablation below is reported with exact criterion-level numeric scores."
+  },
+  "matchedAblation": {
+    "runId": "c3392e502c4cbb43675f329da0e2190850ddbe92d302879ab768304e0739e326",
+    "model": "openai/gpt-6.3-astra (Codex CLI, fresh context-free sessions, 1 attempt each, 4,000-token cap)",
+    "viewports": [
+      "1280x900",
+      "390x844"
+    ],
+    "beforeCommit": "466e6b52a57c3ecc612e3abedc386461b3bae697",
+    "afterCommit": "d7008d1c735cf5d8a3f0a827c1a0ae4cde690bf8",
+    "beforeSampleSha256": "f0a4eb5dd920bf02cab4c1ac4657c3e8e835be4efd4c03e65bd4abeda78df01636",
+    "afterSampleSha256": "f27d7563701fa7d4c25232cc2e54dafbe1f250d5c0dcb6d90042b09e54daf3a7",
+    "beforeTotal": 37,
+    "afterTotal": 46,
+    "maxTotal": 50,
+    "deltaTotal": 9,
+    "generationOutputTokens": {
+      "before": 3653,
+      "after": 3774
+    },
+    "tokenBudgetsO200k": [
+      {
+        "scope": "Entry prompt (skills/design/SKILL.md)",
+        "before": 817,
+        "after": 548,
+        "delta": -269,
+        "pctChange": -32.9
+      },
+      {
+        "scope": "All design Markdown (without new report)",
+        "before": 2950,
+        "after": 2433,
+        "delta": -517,
+        "pctChange": -17.5
+      },
+      {
+        "scope": "All design Markdown (including published report)",
+        "before": 2950,
+        "after": 2709,
+        "delta": -241,
+        "pctChange": -8.2
+      },
+      {
+        "scope": "All design skill files (14 files)",
+        "before": 11594,
+        "after": 11077,
+        "delta": -517,
+        "pctChange": -4.5
+      }
+    ],
+    "criteria": [
+      {
+        "criterion": "Decision clarity",
+        "beforeScore": 9,
+        "afterScore": 10,
+        "delta": 1,
+        "beforeNote": "Bell's leading affordable OPS, $200K remaining and named shortlist button are prominent; salary requires a table lookup.",
+        "afterNote": "Parks's best eligible OBP, salary, remaining funds and named action appear together; the ineligible row replaces its star with a warning."
+      },
+      {
+        "criterion": "Domain-specific originality",
+        "beforeScore": 9,
+        "afterScore": 9,
+        "delta": 0,
+        "beforeNote": "The field diagram doubles as a position map beside each hitter, echoing the banner's diamond and ball path.",
+        "afterNote": "Stadium lights, outfield wall, stitched ball and scorecard-style headings create a coherent baseball identity."
+      },
+      {
+        "criterion": "Typographic and spacing craft",
+        "beforeScore": 7,
+        "afterScore": 9,
+        "delta": 2,
+        "beforeNote": "Consistent desktop columns and distinct OPS values; on phone, 'left' wraps alone and stars straddle row dividers.",
+        "afterNote": "Strong serif hierarchy, legible aligned figures and restrained emphasis; some phone stat labels are small."
+      },
+      {
+        "criterion": "Comparison usability",
+        "beforeScore": 8,
+        "afterScore": 9,
+        "delta": 1,
+        "beforeNote": "Six aligned stat lines, explicit over-budget salary and visible OPS order; other desktop sorting options are less apparent.",
+        "afterNote": "Highlighted OBP column, sort arrows and salary bars with a common limit marker aid scanning; the marker key sits below the table."
+      },
+      {
+        "criterion": "Phone parity (390px)",
+        "beforeScore": 4,
+        "afterScore": 9,
+        "delta": 5,
+        "beforeNote": "All six stat lines and controls appear, but stars overlap the next hitter's field icon, confusing pick ownership, and the final star is clipped.",
+        "afterNote": "All six hitters, requested metrics and clearly associated eligibility or stars fit on screen. Salary bars disappear, but amounts and warnings remain."
+      }
+    ]
+  },
+  "semanticSpacingScale": [
+    {
+      "order": 1,
+      "question": "Parts of one fact, like number and unit?",
+      "gapPx": 2,
+      "token": "--mb-gap-fact"
+    },
+    {
+      "order": 2,
+      "question": "Label and target?",
+      "gapPx": 4,
+      "token": "--mb-gap-label"
+    },
+    {
+      "order": 3,
+      "question": "Siblings in a group?",
+      "gapPx": 8,
+      "token": "--mb-gap-siblings"
+    },
+    {
+      "order": 4,
+      "question": "Groups in a section?",
+      "gapPx": 16,
+      "token": "--mb-gap-groups"
+    },
+    {
+      "order": 5,
+      "question": "Sections in a region?",
+      "gapPx": 24,
+      "token": "--mb-gap-sections"
+    },
+    {
+      "order": 6,
+      "question": "Separate page regions?",
+      "gapPx": 40,
+      "token": "--mb-gap-regions"
+    }
+  ],
+  "orderedBuildChain": [
+    {
+      "step": 1,
+      "name": "Token Lock",
+      "rule": "Set type, color, and space in product tokens. Choose gaps by relationship. Default card padding: 16px."
+    },
+    {
+      "step": 2,
+      "name": "Native CSS/HTML Audit",
+      "rule": "Try semantic controls by keyboard. Use tabular numerals for comparisons, text-wrap: balance for headings, concentric radii, and optical alignment."
+    },
+    {
+      "step": 3,
+      "name": "Quintessence Cut",
+      "rule": "Remove one competing element. Verify the operator recognizes the product and acts faster."
+    },
+    {
+      "step": 4,
+      "name": "Zero-CLS Skeleton-vs-Loaded Check",
+      "rule": "On phone and desktop, compare loading and final geometry; verify zero layout shift on cold load and view switches."
+    }
+  ],
+  "moneyballDataset": {
+    "budgetCapM": 4.0,
+    "players": [
+      {
+        "name": "Cameron Bell",
+        "position": "RF",
+        "salaryM": 3.8,
+        "avg": 0.286,
+        "obp": 0.389,
+        "slg": 0.492,
+        "ops": 0.881,
+        "pa": 531,
+        "eligible": true
+      },
+      {
+        "name": "Noah Santos",
+        "position": "1B",
+        "salaryM": 5.2,
+        "avg": 0.309,
+        "obp": 0.41,
+        "slg": 0.559,
+        "ops": 0.969,
+        "pa": 601,
+        "eligible": false
+      },
+      {
+        "name": "Eli King",
+        "position": "SS",
+        "salaryM": 2.4,
+        "avg": 0.257,
+        "obp": 0.362,
+        "slg": 0.415,
+        "ops": 0.777,
+        "pa": 552,
+        "eligible": true
+      },
+      {
+        "name": "Jules Parks",
+        "position": "LF",
+        "salaryM": 3.2,
+        "avg": 0.274,
+        "obp": 0.397,
+        "slg": 0.453,
+        "ops": 0.85,
+        "pa": 587,
+        "eligible": true
+      },
+      {
+        "name": "Marcus Lee",
+        "position": "2B",
+        "salaryM": 1.7,
+        "avg": 0.261,
+        "obp": 0.334,
+        "slg": 0.381,
+        "ops": 0.715,
+        "pa": 413,
+        "eligible": true
+      },
+      {
+        "name": "Leon Chen",
+        "position": "CF",
+        "salaryM": 3.9,
+        "avg": 0.278,
+        "obp": 0.373,
+        "slg": 0.465,
+        "ops": 0.838,
+        "pa": 609,
+        "eligible": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+import { createServer } from 'node:http'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { extname, join, normalize } from 'node:path'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { execSync } from 'node:child_process'
+import { buildHealthPayload } from '../src/worker.mjs'
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
+const DIST = join(ROOT, 'dist')
+const PORT = Number(process.env.PORT || 4173)
+const HOST = process.env.HOST || '0.0.0.0'
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.png': 'image/png',
+}
+
+function getRelease() {
+  if (process.env.RELEASE) return process.env.RELEASE
+  try {
+    return execSync('git rev-parse HEAD', { cwd: ROOT, encoding: 'utf8' }).trim()
+  } catch {
+    return 'dev'
+  }
+}
+
+export function startServer({ port = PORT, host = HOST } = {}) {
+  const release = getRelease()
+  const server = createServer((req, res) => {
+    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`)
+    const pathname = decodeURIComponent(url.pathname)
+
+    const baseHeaders = {
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'X-Frame-Options': 'DENY',
+    }
+
+    if (pathname === '/api/health') {
+      const payload = JSON.stringify(
+        buildHealthPayload({
+          ENVIRONMENT: process.env.ENVIRONMENT || 'preview',
+          RELEASE: release,
+          SERVICE_NAME: 'research',
+        }),
+      )
+      res.writeHead(200, {
+        ...baseHeaders,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': '*',
+      })
+      res.end(payload)
+      return
+    }
+
+    const safePath = normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '')
+    let filePath = join(DIST, safePath)
+
+    if (existsSync(filePath) && statSync(filePath).isDirectory()) {
+      filePath = join(filePath, 'index.html')
+    } else if (!existsSync(filePath) && existsSync(`${filePath}/index.html`)) {
+      filePath = `${filePath}/index.html`
+    }
+
+    if (existsSync(filePath) && statSync(filePath).isFile()) {
+      const ext = extname(filePath)
+      const contentType = MIME[ext] || 'application/octet-stream'
+      const headers = { ...baseHeaders, 'Content-Type': contentType }
+      if (pathname.startsWith('/api/') || pathname === '/llms.txt' || pathname === '/openapi.json') {
+        headers['Access-Control-Allow-Origin'] = '*'
+      }
+      res.writeHead(200, headers)
+      res.end(readFileSync(filePath))
+      return
+    }
+
+    const notFoundPath = join(DIST, '404.html')
+    res.writeHead(404, { ...baseHeaders, 'Content-Type': 'text/html; charset=utf-8' })
+    res.end(existsSync(notFoundPath) ? readFileSync(notFoundPath) : 'Not found')
+  })
+
+  return new Promise((resolve) => {
+    server.listen(port, host, () => resolve(server))
+  })
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  startServer().then((srv) => {
+    const addr = srv.address()
+    console.log(`Misty Step Science Journal preview listening at http://${HOST}:${addr.port}`)
+  })
+}

@@ -1,0 +1,244 @@
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { chromium } from 'playwright-core'
+import { startServer } from './serve.mjs'
+
+const OUT_DIR = process.env.PROOF_DIR || '/tmp/research-proofs'
+mkdirSync(OUT_DIR, { recursive: true })
+
+const CHROME_PATH = process.env.CHROME_PATH || '/usr/bin/google-chrome'
+const HEADED = Boolean(process.env.DISPLAY)
+
+async function auditPage(context, baseUrl, route, label, viewport, colorScheme, interactions) {
+  const page = await context.newPage()
+  await page.setViewportSize(viewport)
+  await page.emulateMedia({ colorScheme })
+
+  const consoleErrors = []
+  const pageErrors = []
+  const failedRequests = []
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text())
+  })
+  page.on('pageerror', (err) => pageErrors.push(String(err)))
+  page.on('response', (res) => {
+    if (res.status() >= 400 && !route.includes('does-not-exist')) {
+      failedRequests.push(`${res.status()} ${res.url()}`)
+    }
+  })
+
+  await page.addInitScript(() => {
+    window.__cls = 0
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.__cls += entry.value
+        }
+      }).observe({ type: 'layout-shift', buffered: true })
+    } catch {}
+  })
+
+  const resp = await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(250)
+
+  const metrics = await page.evaluate(() => {
+    const html = document.documentElement
+    const overflow = Math.max(0, html.scrollWidth - window.innerWidth)
+    const footer = document.querySelector('footer')
+    const footerTop = footer ? footer.getBoundingClientRect().top : null
+    const fonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
+    const svgs = document.querySelectorAll('svg.rj-chart-svg').length
+    return {
+      overflow,
+      scrollWidth: html.scrollWidth,
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      footerTop,
+      cls: window.__cls || 0,
+      loadedFonts: [...new Set(fonts)],
+      chartSvgs: svgs,
+    }
+  })
+
+  const shotPath = join(OUT_DIR, `${label}.png`)
+  await page.screenshot({ path: shotPath, fullPage: false })
+
+  let interactionResult = 'none'
+  if (interactions) {
+    interactionResult = await interactions(page)
+  }
+
+  await page.close()
+
+  const issues = []
+  if (!route.includes('does-not-exist') && resp.status() !== 200) {
+    issues.push(`HTTP ${resp.status()}`)
+  }
+  if (metrics.overflow > 0) {
+    issues.push(`horizontal overflow ${metrics.overflow}px (${metrics.scrollWidth} > ${metrics.innerWidth})`)
+  }
+  if (consoleErrors.length && !(route.includes('does-not-exist') && consoleErrors.every((m) => m.includes('404')))) {
+    issues.push(`console errors: ${consoleErrors.join('; ')}`)
+  }
+  if (pageErrors.length) issues.push(`page errors: ${pageErrors.join('; ')}`)
+  if (failedRequests.length) issues.push(`failed requests: ${failedRequests.join('; ')}`)
+  if (metrics.cls > 0.01) issues.push(`CLS ${metrics.cls.toFixed(4)}`)
+  if (metrics.footerTop !== null && metrics.footerTop < metrics.innerHeight - 2) {
+    issues.push(`footer above fold (${Math.round(metrics.footerTop)} < ${metrics.innerHeight})`)
+  }
+
+  return {
+    route,
+    label,
+    viewport: `${viewport.width}x${viewport.height}`,
+    colorScheme,
+    status: resp.status(),
+    overflow: metrics.overflow,
+    cls: Number(metrics.cls.toFixed(4)),
+    footerTop: metrics.footerTop ? Math.round(metrics.footerTop) : null,
+    chartSvgs: metrics.chartSvgs,
+    fonts: metrics.loadedFonts.length,
+    interactionResult,
+    shotPath,
+    issues,
+  }
+}
+
+async function main() {
+  const server = await startServer({ port: 0, host: '127.0.0.1' })
+  const { port } = server.address()
+  const baseUrl = `http://127.0.0.1:${port}`
+
+  const browser = await chromium.launch({
+    executablePath: CHROME_PATH,
+    headless: !HEADED,
+    args: ['--no-sandbox', '--disable-gpu-sandbox'],
+  })
+
+  const results = []
+  try {
+    const context = await browser.newContext()
+
+    // Desktop 1280x900 Light & Dark + Interactive Checks
+    results.push(
+      await auditPage(context, baseUrl, '/', 'home-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
+        await page.click('#rj-theme-toggle')
+        const afterLight = await page.getAttribute('html', 'data-mb-theme')
+        await page.click('#rj-theme-toggle')
+        const afterDark = await page.getAttribute('html', 'data-mb-theme')
+        await page.click('#rj-theme-toggle')
+        const afterSys = await page.getAttribute('html', 'data-mb-theme')
+        if (afterLight !== 'light' || afterDark !== 'dark' || afterSys !== null) {
+          throw new Error(`Theme cycle mismatch: ${afterLight}/${afterDark}/${afterSys}`)
+        }
+        return 'theme cycle ok (light/dark/system)'
+      }),
+    )
+
+    results.push(await auditPage(context, baseUrl, '/', 'home-1280-dark', { width: 1280, height: 900 }, 'dark'))
+    results.push(await auditPage(context, baseUrl, '/', 'home-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(await auditPage(context, baseUrl, '/', 'home-390-dark', { width: 390, height: 844 }, 'dark'))
+
+    // Paper 01
+    results.push(
+      await auditPage(context, baseUrl, '/papers/review-topology-bakeoff', 'paper01-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
+        await page.click('[data-p1-slice] button[data-val="family"]')
+        await page.click('[data-p1-mech] button[data-val="cost"]')
+        await page.click('[data-p1-prfilter] button[data-val="bug"]')
+        await page.click('#p1-matrix-stage button.rj-matrix-btn')
+        const txt = await page.textContent('#p1-matrix-inspector')
+        await page.locator('#fig-1a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper01-charts-1280-light.png'), fullPage: false })
+        return txt.slice(0, 60)
+      }),
+    )
+    results.push(await auditPage(context, baseUrl, '/papers/review-topology-bakeoff', 'paper01-390-dark', { width: 390, height: 844 }, 'dark'))
+
+    // Paper 02
+    results.push(
+      await auditPage(context, baseUrl, '/papers/decision-model-bakeoff', 'paper02-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
+        await page.click('[data-p2-y] button[data-val="visualBrier"]')
+        await page.click('#p2-mcnemar-stage button.rj-matrix-btn')
+        const txt = await page.textContent('#p2-mcnemar-inspector')
+        await page.locator('#fig-2a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper02-pareto-1280-light.png'), fullPage: false })
+        return txt.slice(0, 60)
+      }),
+    )
+    results.push(await auditPage(context, baseUrl, '/papers/decision-model-bakeoff', 'paper02-390-light', { width: 390, height: 844 }, 'light'))
+
+    // Paper 03
+    results.push(
+      await auditPage(context, baseUrl, '/papers/spellbook-anti-slop-ablation', 'paper03-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
+        await page.click('[data-p3-view] button[data-val="tokens"]')
+        await page.click('[data-p3-view] button[data-val="scores"]')
+        await page.click('#p3-spacing-rail button[data-gap="24"]')
+        await page.click('[data-pick-player="Cameron Bell"]')
+        const txt = await page.textContent('#p3-sandbox-inspector')
+        await page.locator('#fig-3b').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper03-sandbox-1280-light.png'), fullPage: false })
+        return txt.slice(0, 60)
+      }),
+    )
+    results.push(await auditPage(context, baseUrl, '/papers/spellbook-anti-slop-ablation', 'paper03-390-light', { width: 390, height: 844 }, 'light'))
+
+    // Paper 04
+    results.push(
+      await auditPage(context, baseUrl, '/papers/moku-go-coach-eval', 'paper04-1280-dark', { width: 1280, height: 900 }, 'dark', async (page) => {
+        await page.click('[data-p4-slice] button[data-val="board"]')
+        await page.locator('#fig-4a').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await page.waitForTimeout(150)
+        await page.screenshot({ path: join(OUT_DIR, 'paper04-forest-1280-dark.png'), fullPage: false })
+        return 'board slice toggled ok'
+      }),
+    )
+    results.push(await auditPage(context, baseUrl, '/papers/moku-go-coach-eval', 'paper04-390-light', { width: 390, height: 844 }, 'light'))
+
+    // RADAR
+    results.push(
+      await auditPage(context, baseUrl, '/radar', 'radar-1280-light', { width: 1280, height: 900 }, 'light', async (page) => {
+        await page.click('[data-tier-filter="eval"]')
+        const status1 = await page.textContent('#radar-status-bar')
+        await page.click('[data-sort="cost"]')
+        await page.click('[data-tier-filter="house"]')
+        const status2 = await page.textContent('#radar-status-bar')
+        await page.click('[data-tier-filter="all"]')
+        return `${status1.slice(0, 32)} | ${status2.slice(0, 32)}`
+      }),
+    )
+    results.push(await auditPage(context, baseUrl, '/radar', 'radar-1280-dark', { width: 1280, height: 900 }, 'dark'))
+    results.push(await auditPage(context, baseUrl, '/radar', 'radar-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(await auditPage(context, baseUrl, '/radar', 'radar-390-dark', { width: 390, height: 844 }, 'dark'))
+
+    // Legal & 404
+    results.push(await auditPage(context, baseUrl, '/privacy', 'privacy-1280-light', { width: 1280, height: 900 }, 'light'))
+    results.push(await auditPage(context, baseUrl, '/terms', 'terms-390-light', { width: 390, height: 844 }, 'light'))
+    results.push(await auditPage(context, baseUrl, '/does-not-exist', 'notfound-1280-light', { width: 1280, height: 900 }, 'light'))
+
+    await context.close()
+  } finally {
+    await browser.close()
+    await new Promise((resolve) => server.close(resolve))
+  }
+
+  let failed = 0
+  for (const r of results) {
+    const flag = r.issues.length ? 'FAIL' : 'PASS'
+    if (r.issues.length) failed++
+    console.log(
+      `${flag} | ${r.label.padEnd(22)} | ${r.viewport.padEnd(9)} | ${r.colorScheme.padEnd(5)} | HTTP ${r.status} | ov=${r.overflow}px | cls=${r.cls} | footerY=${r.footerTop} | svgs=${r.chartSvgs} | ${r.issues.join('; ') || r.interactionResult}`,
+    )
+  }
+  console.log(`\nAudited ${results.length} views in ${HEADED ? 'headed' : 'headless'} Chrome. Failures: ${failed}`)
+  if (failed > 0) process.exit(1)
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})

@@ -1,0 +1,71 @@
+import { createTheme, THEME_MODES } from '/assets/manaburn/theme.mjs'
+
+const THEME_ICONS = {
+  system:
+    '<circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.5A6.5 6.5 0 0 1 10 16.5Z" fill="currentColor"/>',
+  light:
+    '<circle cx="10" cy="10" r="3.8" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  dark:
+    '<path d="M15.2 12.6A5.9 5.9 0 0 1 7.4 4.8a6.2 6.2 0 1 0 7.8 7.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+}
+
+const NEXT_LABEL = {
+  system: 'Theme: System. Switch to Light.',
+  light: 'Theme: Light. Switch to Dark.',
+  dark: 'Theme: Dark. Switch to System.',
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById('rj-theme-toggle')
+  if (!btn) return
+  const theme = createTheme(window)
+  const svg = btn.querySelector('[data-theme-icon]')
+
+  const syncUi = (pref) => {
+    if (svg) svg.innerHTML = THEME_ICONS[pref] || THEME_ICONS.system
+    btn.setAttribute('aria-label', NEXT_LABEL[pref] || NEXT_LABEL.system)
+    btn.dataset.themeMode = pref
+  }
+
+  syncUi(theme.preference)
+  theme.subscribe(({ preference }) => syncUi(preference))
+
+  btn.addEventListener('click', () => {
+    const idx = THEME_MODES.indexOf(theme.preference)
+    const next = THEME_MODES[(idx + 1) % THEME_MODES.length]
+    theme.set(next)
+  })
+}
+
+function initCopyButtons() {
+  document.addEventListener('click', async (event) => {
+    const btn = event.target.closest('[data-copy]')
+    if (!btn) return
+    const text = btn.getAttribute('data-copy') || ''
+    if (!text) return
+    const original = btn.dataset.originalLabel || btn.textContent
+    btn.dataset.originalLabel = original
+    try {
+      await navigator.clipboard.writeText(text)
+      btn.textContent = 'Copied'
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.append(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+      btn.textContent = 'Copied'
+    }
+    clearTimeout(btn._copyTimer)
+    btn._copyTimer = setTimeout(() => {
+      btn.textContent = original
+    }, 1800)
+  })
+}
+
+initThemeToggle()
+initCopyButtons()

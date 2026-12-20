@@ -1,0 +1,23 @@
+{
+  "name": "misty-step-research",
+  "version": "1.0.0",
+  "description": "Misty Step Science Journal — publication-grade interactive visualizations, statistical rigor, and machine-queryable ledgers for controlled AI & software-factory experiments.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "deploy": "npm run build && npx wrangler deploy --var RELEASE:$(git rev-parse HEAD)"
+  },
+  "dependencies": {
+    "@misty-step/manaburn": "github:misty-step/manaburn#master"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "wrangler": "^4.16.1"
+  }
+}

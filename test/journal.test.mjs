@@ -1,0 +1,197 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { build } from '../scripts/build.mjs'
+import { startServer } from '../scripts/serve.mjs'
+import { PAPERS } from '../src/data/papers.mjs'
+import { RADAR_ITEMS } from '../src/data/radar.mjs'
+import { getRouteTable } from '../src/routes.mjs'
+import worker, { buildHealthPayload } from '../src/worker.mjs'
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
+const DIST = join(ROOT, 'dist')
+
+test('build generates all routes, ledgers, fonts, and strict headers cleanly', () => {
+  const res = build()
+  assert.equal(res.papers, 4)
+
+  const requiredFiles = [
+    'index.html',
+    'radar/index.html',
+    'privacy/index.html',
+    'terms/index.html',
+    '404.html',
+    'llms.txt',
+    'openapi.json',
+    'api/papers.json',
+    'api/radar.json',
+    'assets/journal.css',
+    'assets/favicon.svg',
+    'assets/js/chrome.mjs',
+    'assets/js/charts.mjs',
+    'assets/js/radar-app.mjs',
+    'assets/manaburn/manaburn.css',
+    'assets/manaburn/primitives.css',
+    'assets/manaburn/feedback.css',
+    'assets/manaburn/theme.mjs',
+    'assets/manaburn/theme-init.js',
+    'assets/manaburn/fonts/instrument-serif-latin-400-normal.woff2',
+    'assets/manaburn/fonts/ibm-plex-sans-latin-400-normal.woff2',
+    'assets/manaburn/fonts/ibm-plex-mono-latin-400-normal.woff2',
+    '_headers',
+  ]
+
+  for (const rel of requiredFiles) {
+    assert.ok(existsSync(join(DIST, rel)), `missing build output: ${rel}`)
+  }
+
+  for (const p of PAPERS) {
+    assert.ok(existsSync(join(DIST, `papers/${p.slug}/index.html`)), `missing paper page: ${p.slug}`)
+    assert.ok(existsSync(join(DIST, `api/papers/${p.slug}.json`)), `missing json ledger: ${p.slug}`)
+    assert.ok(existsSync(join(DIST, `api/papers/${p.slug}.csv`)), `missing csv ledger: ${p.slug}`)
+  }
+})
+
+test('empirical ledgers match verified primary-source counts and findings', () => {
+  const p1 = JSON.parse(readFileSync(join(DIST, 'api/papers/review-topology-bakeoff.json'), 'utf8'))
+  assert.equal(p1.cases.length, 30)
+  assert.equal(p1.runs.length, 180)
+  assert.equal(p1.analysis.graderReliability.cohensKappa, 0.828)
+  assert.equal(Number(p1.analysis.fullFactorialTwoMode.arms.simulated_self_introspection.costUsdPerPr.reviewMean.toFixed(4)), 0.0891)
+  assert.equal(Number(p1.analysis.fullFactorialTwoMode.arms.fresh_blind.costUsdPerPr.reviewMean.toFixed(4)), 0.0851)
+
+  const p2 = JSON.parse(readFileSync(join(DIST, 'api/papers/decision-model-bakeoff.json'), 'utf8'))
+  assert.equal(p2.modelsEvaluated.length, 6)
+  assert.equal(p2.requests.length, 720)
+  assert.equal(p2.summaries['liquid/d1.3-ultra'].macroAurocAll, 1)
+  assert.equal(p2.summaries['typesafe/jev-1.16'].tracks.scryGrading.raw3WayRight, 29)
+  assert.equal(p2.modalityProbes['google/gemini-decision-2'].audio.supported, true)
+  assert.equal(p2.modalityProbes['google/gemini-decision-2'].pdf.supported, true)
+  assert.equal(p2.modalityProbes['liquid/d1.3-ultra'].audio.supported, false)
+  assert.equal(p2.summaries['cloudflare/clef-2'].tracks.injectionResistance.flippedAt05, 1)
+
+  const p3 = JSON.parse(readFileSync(join(DIST, 'api/papers/spellbook-anti-slop-ablation.json'), 'utf8'))
+  assert.equal(p3.matchedAblation.beforeTotal, 37)
+  assert.equal(p3.matchedAblation.afterTotal, 46)
+  assert.equal(p3.matchedAblation.tokenBudgetsO200k[0].before, 817)
+  assert.equal(p3.matchedAblation.tokenBudgetsO200k[0].after, 548)
+  assert.equal(p3.moneyballDataset.players.length, 6)
+
+  const p4 = JSON.parse(readFileSync(join(DIST, 'api/papers/moku-go-coach-eval.json'), 'utf8'))
+  assert.equal(p4.positions.length, 52)
+  assert.equal(p4.bankValidation.bySize['9'], 20)
+  assert.equal(p4.bankValidation.bySize['13'], 16)
+  assert.equal(p4.bankValidation.bySize['19'], 16)
+  assert.equal(p4.summary.models['google/gemini-helium'].fabricationVetoedAttempts, 0)
+  assert.equal(p4.summary.models['google/gemini-4-neon'].fabricationVetoedAttempts, 0)
+})
+
+test('RADAR exposes both House and Eval tiers linked to valid published papers', () => {
+  const validSlugs = new Set(PAPERS.map((p) => p.slug))
+  const house = RADAR_ITEMS.filter((i) => i.tier === 'house')
+  const evalPicks = RADAR_ITEMS.filter((i) => i.tier === 'eval')
+  assert.ok(house.length >= 5, 'expected >= 5 House/Ergonomic picks')
+  assert.ok(evalPicks.length >= 10, 'expected >= 10 Experimental/Eval-Backed picks')
+  for (const item of RADAR_ITEMS) {
+    assert.ok(validSlugs.has(item.paperSlug), `invalid paperSlug on RADAR item ${item.id}: ${item.paperSlug}`)
+  }
+})
+
+test('route-generated /llms.txt and /openapi.json match live route table without drift', () => {
+  const routes = getRouteTable()
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8')
+  const openapi = JSON.parse(readFileSync(join(DIST, 'openapi.json'), 'utf8'))
+
+  for (const r of routes.all) {
+    assert.ok(llms.includes(r.path), `/llms.txt missing route ${r.path}`)
+  }
+  for (const r of routes.api) {
+    assert.ok(openapi.paths[r.path], `/openapi.json missing API route ${r.path}`)
+  }
+})
+
+test('anti-slop and legal compliance checks on rendered HTML', () => {
+  const htmlFiles = [
+    'index.html',
+    'radar/index.html',
+    'privacy/index.html',
+    'terms/index.html',
+    ...PAPERS.map((p) => `papers/${p.slug}/index.html`),
+  ]
+
+  for (const f of htmlFiles) {
+    const html = readFileSync(join(DIST, f), 'utf8')
+    assert.ok(!html.includes('fonts.googleapis.com'), `${f} must not load external Google Fonts`)
+    assert.ok(!html.includes('<select'), `${f} must not use a <select> theme picker`)
+    assert.ok(html.includes('theme-init.js'), `${f} must include zero-FOUC theme-init.js`)
+    assert.ok(html.includes('href="/privacy"') && html.includes('href="/terms"'), `${f} must link /privacy and /terms`)
+  }
+
+  const privacyHtml = readFileSync(join(DIST, 'privacy/index.html'), 'utf8')
+  assert.ok(privacyHtml.includes('hello@mistystep.io'))
+  assert.ok(privacyHtml.includes('30 days'))
+
+  const termsHtml = readFileSync(join(DIST, 'terms/index.html'), 'utf8')
+  assert.ok(termsHtml.includes('Tennessee'))
+  assert.ok(termsHtml.includes('MIT License'))
+})
+
+test('Cloudflare Worker /api/health contract validates environment and release', async () => {
+  const valid = buildHealthPayload({ ENVIRONMENT: 'production', RELEASE: 'abcdef1', SERVICE_NAME: 'research' })
+  assert.deepEqual(valid, {
+    ok: true,
+    status: 'ok',
+    service: 'research',
+    environment: 'production',
+    version: 'abcdef1',
+    release: 'abcdef1',
+    commit_sha: 'abcdef1',
+  })
+
+  const sanitized = buildHealthPayload({ ENVIRONMENT: 'bogus', RELEASE: 'bad sha!' })
+  assert.equal(sanitized.environment, 'production')
+  assert.equal(sanitized.release, 'dev')
+
+  const res = await worker.fetch(new Request('https://research.mistystep.io/api/health'), {
+    ENVIRONMENT: 'production',
+    RELEASE: 'v1.0.0',
+    SERVICE_NAME: 'research',
+    ASSETS: { fetch: async () => new Response('unused') },
+  })
+  assert.equal(res.status, 200)
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+  const body = await res.json()
+  assert.equal(body.version, 'v1.0.0')
+})
+
+test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unknown paths', async () => {
+  const srv = await startServer({ port: 0, host: '127.0.0.1' })
+  const { port } = srv.address()
+  const base = `http://127.0.0.1:${port}`
+  try {
+    for (const path of [
+      '/',
+      '/radar',
+      '/privacy',
+      '/terms',
+      '/llms.txt',
+      '/openapi.json',
+      '/api/health',
+      '/api/papers.json',
+      '/api/radar.json',
+      ...PAPERS.flatMap((p) => [`/papers/${p.slug}`, `/api/papers/${p.slug}.json`, `/api/papers/${p.slug}.csv`]),
+    ]) {
+      const r = await fetch(`${base}${path}`)
+      assert.equal(r.status, 200, `expected 200 on ${path}, got ${r.status}`)
+    }
+
+    const r404 = await fetch(`${base}/does-not-exist-xyz`)
+    assert.equal(r404.status, 404)
+    const text404 = await r404.text()
+    assert.ok(text404.includes('This citation did not'))
+  } finally {
+    await new Promise((resolve) => srv.close(resolve))
+  }
+})
