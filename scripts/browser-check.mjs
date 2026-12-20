@@ -41,7 +41,7 @@ async function check(width, colorScheme) {
 
   await page.goto('/')
   await capture('index')
-  assert.equal(await loc('.card figure').count(), 4)
+  assert.equal(await loc('.card figure').count(), experiments.length)
   const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
   const start = await bg()
   const other = colorScheme === 'light' ? 'dark' : 'light'
@@ -75,6 +75,27 @@ async function check(width, colorScheme) {
       await button.press('Enter')
       assert.equal(await loc('figure:visible').getAttribute('id'), await button.getAttribute('aria-controls'))
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+    if (e.slug === 'maelstrom-system1-bot-eval') {
+      // Verify interactive Wilson CI, 400 ms latency threshold, 6-category blunder taxonomy & receipt copy
+      await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-win_rate"]').click()
+      await loc('#maelstrom-system1-bot-eval-win_rate [data-inspect-row]').nth(1).click()
+      assert.ok((await loc('#maelstrom-system1-bot-eval-win_rate [data-chart-readout]').textContent()).includes('52.8%'))
+
+      await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-latency_p95"]').click()
+      await capture('maelstrom-latency')
+      await loc('#maelstrom-system1-bot-eval-latency_p95 [data-inspect-row]').nth(1).click()
+      assert.ok((await loc('#maelstrom-system1-bot-eval-latency_p95 [data-chart-readout]').textContent()).includes('722 ms'))
+
+      await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-blunders"]').click()
+      await capture('maelstrom-blunders')
+      assert.equal(await loc('#maelstrom-system1-bot-eval-blunders .tax-row').count(), 6)
+      await loc('#maelstrom-system1-bot-eval-blunders [data-tax-arm="2"]').click()
+      assert.equal(await loc('#maelstrom-system1-bot-eval-blunders [data-tax-arm="2"]').getAttribute('aria-pressed'), 'true')
+      await loc('#maelstrom-system1-bot-eval-blunders [data-tax-arm="all"]').click()
+
+      await loc('[data-copy-target="#repro-commands"]').click()
+      assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('evals/bot-bench/run.mts audit'))
     }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
     assert.equal(await loc('details[open]').count(), 2)

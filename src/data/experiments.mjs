@@ -17,6 +17,27 @@ export function checkExperiment(data) {
       if (!Number.isFinite(n) || (metric.total && (!Number.isInteger(n) || n > metric.total)))
         throw Error(`Invalid ${key} for ${row.label}`)
       sum += n
+      if (metric.style === 'ci') {
+        const low = row[metric.ci_low_field]
+        const high = row[metric.ci_high_field]
+        if (!Number.isFinite(low) || !Number.isFinite(high) || low > n || n > high)
+          throw Error(`Invalid CI bounds for ${key} on ${row.label}`)
+      }
+      if (metric.style === 'range') {
+        const low = row[metric.low_field]
+        if (!Number.isFinite(low) || low < 0 || low > n)
+          throw Error(`Invalid range bounds for ${key} on ${row.label}`)
+      }
+      if (metric.style === 'taxonomy') {
+        let catSum = 0
+        for (const cat of metric.categories) {
+          const count = row[cat.key]
+          if (!Number.isInteger(count) || count < 0)
+            throw Error(`Invalid taxonomy count ${cat.key} for ${row.label}`)
+          catSum += count
+        }
+        if (catSum !== n) throw Error(`Inconsistent taxonomy total for ${row.label}: ${catSum} !== ${n}`)
+      }
       if (metric.style === 'strip') {
         const points = outcomes(data, row)
         if (

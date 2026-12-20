@@ -39,9 +39,13 @@ function initThemeToggle() {
 
 function initCopyButtons() {
   document.addEventListener('click', async (event) => {
-    const btn = event.target.closest('[data-copy]')
+    const btn = event.target.closest('[data-copy], [data-copy-target]')
     if (!btn) return
-    const text = document.querySelector('pre').textContent || ''
+    const targetSel = btn.getAttribute('data-copy-target')
+    const sourceEl = targetSel
+      ? document.querySelector(targetSel)
+      : document.getElementById('raw-ledger-json') || btn.closest('details, section')?.querySelector('pre') || document.querySelector('pre')
+    const text = sourceEl?.textContent || ''
     if (!text) return
     const original = btn.dataset.originalLabel || btn.textContent
     btn.dataset.originalLabel = original
@@ -59,7 +63,7 @@ function initCopyButtons() {
       const copied = document.execCommand('copy')
       ta.remove()
       if (!copied) {
-        btn.textContent = 'Select JSON below'
+        btn.textContent = 'Select text below'
         return
       }
       btn.textContent = 'Copied'
@@ -71,15 +75,69 @@ function initCopyButtons() {
   })
 }
 
+function initEvidenceControls() {
+  const controls = [...document.querySelectorAll('.switch button')]
+  const activateMetric = (id) => {
+    for (const other of controls) {
+      const match = other.getAttribute('aria-controls') === id
+      other.setAttribute('aria-pressed', String(match))
+      const fig = document.getElementById(other.getAttribute('aria-controls'))
+      if (fig) fig.hidden = !match
+    }
+  }
+
+  for (const control of controls) {
+    control.addEventListener('click', () => activateMetric(control.getAttribute('aria-controls')))
+  }
+
+  for (const jump of document.querySelectorAll('[data-switch-metric]')) {
+    jump.addEventListener('click', () => {
+      const id = jump.getAttribute('data-switch-metric')
+      activateMetric(id)
+      const evidence = document.querySelector('.evidence')
+      if (evidence) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        evidence.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' })
+      }
+    })
+  }
+
+  for (const figure of document.querySelectorAll('.evidence figure')) {
+    const readout = figure.querySelector('[data-chart-readout]')
+    const rows = [...figure.querySelectorAll('[data-inspect-row]')]
+    if (readout && rows.length) {
+      const selectRow = (row) => {
+        for (const r of rows) {
+          const on = r === row
+          r.classList.toggle('is-active', on)
+          r.setAttribute('aria-pressed', String(on))
+        }
+        const text = row.getAttribute('data-inspect-text')
+        if (text) readout.textContent = text
+      }
+      for (const row of rows) {
+        row.addEventListener('click', () => selectRow(row))
+        row.addEventListener('mouseenter', () => selectRow(row))
+        row.addEventListener('focus', () => selectRow(row))
+      }
+    }
+
+    const taxRoot = figure.querySelector('[data-tax-root]')
+    if (taxRoot) {
+      const chips = [...taxRoot.querySelectorAll('[data-tax-arm]')]
+      const applyArm = (arm) => {
+        for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.getAttribute('data-tax-arm') === arm))
+        for (const cell of taxRoot.querySelectorAll('[data-tax-col]')) {
+          cell.classList.toggle('is-dimmed', arm !== 'all' && cell.getAttribute('data-tax-col') !== arm)
+        }
+      }
+      for (const chip of chips) {
+        chip.addEventListener('click', () => applyArm(chip.getAttribute('data-tax-arm')))
+      }
+    }
+  }
+}
+
 initThemeToggle()
 initCopyButtons()
-
-const controls = document.querySelectorAll('.switch button')
-for (const control of controls) {
-  control.addEventListener('click', () => {
-    for (const other of controls) {
-      other.setAttribute('aria-pressed', String(other === control))
-      document.getElementById(other.getAttribute('aria-controls')).hidden = other !== control
-    }
-  })
-}
+initEvidenceControls()
