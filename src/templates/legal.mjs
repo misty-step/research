@@ -22,7 +22,7 @@ export function renderPrivacyPage() {
       <div class="rj-legal-doc">
         <section>
           <h2>1. Zero Accounts, Zero Tracking Pixels</h2>
-          <p>Misty Step Research (<code>research.mistystep.io</code>) is an open-access scientific publication. You can read every experiment, use every interactive chart, browse RADAR, and download all JSON raw ledgers without creating an account, signing in, or providing personal information.</p>
+          <p>Misty Step Research (<code>research.mistystep.io</code>) is an open-access scientific publication. You can read every experiment, use every interactive chart, browse Radar, and download all JSON raw ledgers without creating an account, signing in, or providing personal information.</p>
           <p>This site does not load third-party advertising networks, Meta Pixel, Google Ads tags, or cross-site tracking cookies. All fonts are self-hosted directly on this domain.</p>
         </section>
 
@@ -99,7 +99,7 @@ export function renderTermsPage() {
 
         <section>
           <h2>4. Scientific &amp; Research Disclaimer (“AS IS”)</h2>
-          <p>All experiments, model scores, cost measurements, and RADAR picks reflect measurements taken on the dates and model snapshots stated in each experiment. AI model behavior, vendor pricing, and API contracts change over time. Content is provided “AS IS” for research and engineering reference without warranties of merchantability, fitness for a particular purpose, or ongoing third-party model performance.</p>
+          <p>All experiments, model scores, cost measurements, and Radar picks reflect measurements taken on the dates and model snapshots stated in each experiment. AI model behavior, vendor pricing, and API contracts change over time. Content is provided “AS IS” for research and engineering reference without warranties of merchantability, fitness for a particular purpose, or ongoing third-party model performance.</p>
         </section>
 
         <section>
@@ -132,7 +132,7 @@ export function render404Page() {
         <p class="rj-hero-lead">The page or ledger path you requested is not on Misty Step Research.</p>
         <div class="rj-btn-row">
           <a class="rj-pill" href="/">Return to Experiments</a>
-          <a class="rj-pill rj-pill-secondary" href="/radar">Open RADAR</a>
+          <a class="rj-pill rj-pill-secondary" href="/radar">Open Radar</a>
           <a class="rj-pill rj-pill-secondary rj-pill-mono" href="/llms.txt">Inspect llms.txt</a>
         </div>
       </section>

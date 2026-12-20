@@ -1,5 +1,5 @@
 /**
- * Misty Step Studio Tech RADAR Registry
+ * Misty Step Studio Tech Radar Registry
  * Single source of truth for /radar, /api/radar.json, and /llms.txt.
  */
 
@@ -135,7 +135,7 @@ const RAW_RADAR_ITEMS = [
     accuracySort: null,
     rationale:
       'Use WebSocket streaming for captions. Time to a partial transcript is not full completion time.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Recheck if partial results are too slow for live use.',
   },
   {
@@ -157,7 +157,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: 'Selected studio voice fidelity',
     accuracySort: null,
     rationale: 'Studio narration and briefings with a selected voice.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Re-evaluate if a lower-cost model matches natural cadence and studio voice stability.',
   },
   {
@@ -179,7 +179,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: 'Half cost of eleven-v4',
     accuracySort: null,
     rationale: 'Low-latency speech synthesis for interactive live calls at half the character cost of eleven-v4.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Switch if voice naturalness degrades on technical terms or barge-in turn latency rises.',
   },
   {
@@ -309,7 +309,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: 'Not scored here',
     accuracySort: null,
     rationale: 'Use for longer drafts. Luna is faster for short explanations.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Compare again when draft cost or response time changes.',
   },
   {
@@ -562,7 +562,7 @@ const RAW_RADAR_ITEMS = [
     problemClass: 'Editorial photography & atmosphere',
     pick: 'Midjourney V9',
     copyId: 'Midjourney V9',
-    snapshot: 'Studio RADAR',
+    snapshot: 'Studio Radar',
     status: 'Default',
     statusTone: 'pass',
     costDisplay: '—',
@@ -572,7 +572,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: '—',
     accuracySort: null,
     rationale: 'Explore style and editorial photography atmosphere. Use Nano Banana 3 for exact palette and spot edits.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Re-compare when a newer photorealistic generator holds consistent art direction with fewer rerolls.',
   },
   {
@@ -594,7 +594,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: '—',
     accuracySort: null,
     rationale: 'Early access candidate for continuous counting and heatmaps across live video frames.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Promote to Adopt after production latency and frame accuracy hold under sustained multi-hour streams.',
   },
 
@@ -636,7 +636,7 @@ const RAW_RADAR_ITEMS = [
     problemClass: 'Auth boundaries & secret handling audits',
     pick: 'Cloudflare security-audit-skill',
     copyId: 'Cloudflare security-audit-skill',
-    snapshot: 'Studio RADAR',
+    snapshot: 'Studio Radar',
     status: 'Default',
     statusTone: 'baseline',
     costDisplay: '—',
@@ -646,7 +646,7 @@ const RAW_RADAR_ITEMS = [
     accuracyDisplay: '—',
     accuracySort: null,
     rationale: 'Check authorization boundaries, token scopes, and handling of secrets before release.',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     reversalRule: 'Expand checklist whenever new auth providers or edge bindings enter the stack.',
   },
   {
@@ -776,10 +776,10 @@ const RAW_RADAR_ITEMS = [
     ring: 'adopt',
     category: 'Infrastructure & Auth',
     tier: 'house',
-    snapshot: 'Studio RADAR',
+    snapshot: 'Studio Radar',
     status: 'Default',
     statusTone: 'neutral',
-    evidenceSource: 'Studio RADAR',
+    evidenceSource: 'Studio Radar',
     costDisplay: '—',
     latencyDisplay: '—',
     accuracyDisplay: '—',

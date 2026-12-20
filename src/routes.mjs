@@ -5,11 +5,11 @@ const origin = 'https://research.mistystep.io'
 
 export const routes = {
   '/': 'Experiment index',
-  '/radar': 'RADAR · active studio models and tools',
+  '/radar': 'Radar · active studio models and tools',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
   '/api/health': 'Release health',
-  '/api/radar.json': 'RADAR data',
+  '/api/radar.json': 'Radar data',
   '/llms.txt': 'Agent guide',
   '/openapi.json': 'Route catalog',
   '/experiment.schema.json': 'Experiment JSON Schema',

@@ -1,6 +1,6 @@
 # Misty Step Research
 
-Read [the experiments](https://research.mistystep.io) or use [/llms.txt](https://research.mistystep.io/llms.txt) to discover the same results as JSON. The index and experiment workbench are static. RADAR records studio recommendations and their evidence; the Worker adds release health.
+Read [the experiments](https://research.mistystep.io) or use [/llms.txt](https://research.mistystep.io/llms.txt) to discover the same results as JSON. The index and experiment workbench are static. Radar records studio recommendations and their evidence; the Worker adds release health.
 
 ## Add a result
 
@@ -9,7 +9,7 @@ Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/e
 - State the unit of analysis in `sample_unit`. Keep the takeaway to 18 words. Label observational data as such. Include limitations in the method.
 - Each entry in `metrics` names a numeric property of every series row. The first is the index comparison. Use `bar` for amounts, `dots` for a count out of a fixed total, `units` for parts of one total or `strip` for actual ordered task outcomes. Strips require trials with model, task and boolean passed. Include a short switch label if the metric name is long.
 - Include links to public artifacts. Only publish sanitized trial fields; never include private traces, prompts, credentials or provider session identifiers.
-- The December 19 decision and review records retain their original per-call data and statistical analyses. Value results use the primary OpenRouter run, not the pilot. Async monitoring uses the 89-build observational baseline, not proposed treatment outcomes. RADAR reflects the December 20 Supercortex snapshot; refresh the registry when recommendations change.
+- The December 19 decision and review records retain their original per-call data and statistical analyses. Value results use the primary OpenRouter run, not the pilot. Async monitoring uses the 89-build observational baseline, not proposed treatment outcomes. Radar reflects the December 20 Supercortex snapshot; refresh the registry when recommendations change.
 - The earlier design and Go datasets remain in the v1 Git history. Version 2 serves the four studies specified in the current intent.
 
 ## Local development
