@@ -13,12 +13,13 @@ const RING_RADII = {
   retire: { r0: 136, r1: 158, labelR: 147 },
 }
 
+// Sector widths follow entry counts (Infrastructure & Auth holds the most) so blips never overlap
 const DOMAIN_SECTORS = [
   { id: 'reasoning-coding', startDeg: -90, endDeg: -18, lines: ['Reasoning', '& Coding'], anchor: 'start' },
-  { id: 'system1-decisions', startDeg: -18, endDeg: 54, lines: ['System 1', 'Decisions'], anchor: 'start' },
-  { id: 'speech-audio', startDeg: 54, endDeg: 126, lines: ['Speech & Audio'], anchor: 'middle' },
-  { id: 'image-video', startDeg: 126, endDeg: 198, lines: ['Image', '& Video'], anchor: 'end' },
-  { id: 'infrastructure-auth', startDeg: 198, endDeg: 270, lines: ['Infrastructure', '& Auth'], anchor: 'end' },
+  { id: 'system1-decisions', startDeg: -18, endDeg: 42, lines: ['System 1', 'Decisions'], anchor: 'start' },
+  { id: 'speech-audio', startDeg: 42, endDeg: 102, lines: ['Speech & Audio'], anchor: 'middle' },
+  { id: 'image-video', startDeg: 102, endDeg: 156, lines: ['Image', '& Video'], anchor: 'end' },
+  { id: 'infrastructure-auth', startDeg: 156, endDeg: 270, lines: ['Infrastructure', '& Auth'], anchor: 'end' },
 ]
 
 const SECTOR_BY_ID = Object.fromEntries(DOMAIN_SECTORS.map((s) => [s.id, s]))
@@ -72,24 +73,25 @@ function computeBlipPositions(items) {
     const rMin = band.r0 + 9
     const rMax = band.r1 - 8
 
-    let rows
-    if (n <= 3) {
-      rows = [{ r: (rMin + rMax) / 2, count: n }]
-    } else if (n <= 8) {
-      const c1 = Math.floor(n / 2)
-      rows = [
-        { r: rMin + (rMax - rMin) * 0.3, count: c1 },
-        { r: rMin + (rMax - rMin) * 0.78, count: n - c1 },
-      ]
-    } else {
-      const c1 = 3
-      const c2 = Math.min(5, Math.floor((n - c1) / 2))
-      const c3 = n - c1 - c2
-      rows = [
-        { r: rMin + (rMax - rMin) * 0.14, count: c1 },
-        { r: rMin + (rMax - rMin) * 0.52, count: c2 },
-        { r: rMin + (rMax - rMin) * 0.88, count: c3 },
-      ]
+    // Fewest evenly spaced rows whose arc length fits every blip at >= 15px spacing,
+    // filled in proportion to each row's arc length so dense cells never overlap.
+    const span = ((a1 - a0) * Math.PI) / 180
+    const capacity = (r) => Math.max(1, Math.floor((r * span) / 14) + 1)
+    let rows = [{ r: (rMin + rMax) / 2, count: n }]
+    for (let k = 1; k <= 4; k++) {
+      const radii = Array.from({ length: k }, (_, i) => (k === 1 ? (rMin + rMax) / 2 : rMin + ((rMax - rMin) * i) / (k - 1)))
+      if (radii.reduce((sum, r) => sum + capacity(r), 0) < n) continue
+      const total = radii.reduce((sum, r) => sum + r, 0)
+      let left = n
+      rows = radii
+        .slice()
+        .reverse()
+        .map((r, i) => {
+          const count = i === k - 1 ? left : Math.min(capacity(r), Math.round((n * r) / total))
+          left -= count
+          return { r, count }
+        })
+      break
     }
 
     let idx = 0
@@ -105,6 +107,8 @@ function computeBlipPositions(items) {
 }
 
 const COPY_ICON_SVG = `<svg class="rj-copy-ico" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.6A1.6 1.6 0 0 0 8.9 2H3.6A1.6 1.6 0 0 0 2 3.6v5.3a1.6 1.6 0 0 0 1.6 1.6h1.9" stroke="currentColor" stroke-width="1.4"/></svg>`
+
+const CHECK_ICON_SVG = `<svg class="rj-check-ico" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 const SEARCH_ICON_SVG = `<svg class="rj-search-ico" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
 
@@ -124,7 +128,7 @@ function renderEvidence(item) {
   if (item.experimentSlug) {
     return `<a class="rj-evidence-link" href="/experiments/${escapeHtml(item.experimentSlug)}">${escapeHtml(item.experimentLabel)} study</a>`
   }
-  const label = item.evidenceSource || 'Studio RADAR'
+  const label = item.evidenceSource || 'Studio Radar'
   const note = item.evidenceNote ? ` title="${escapeHtml(item.evidenceNote)}"` : ''
   return `<span class="rj-provenance-text"${note}>${escapeHtml(label)}</span>`
 }
@@ -155,8 +159,8 @@ function renderRadarSvg(items) {
 
   const ringLabels = RADAR_RINGS.map((ring) => {
     const y = CY - RING_RADII[ring.id].labelR
-    const short = ring.id === 'adopt' ? 'ADOPT' : ring.id === 'value' ? 'VALUE' : ring.id === 'trial' ? 'TRIAL' : 'RETIRE'
-    const w = short.length * 6.2 + 8
+    const short = ring.id === 'adopt' ? 'Adopt' : ring.id === 'value' ? 'Value' : ring.id === 'trial' ? 'Trial' : 'Retire'
+    const w = short.length * 5.6 + 10
     return `<g class="rj-svg-ring-label" data-svg-ring="${ring.id}" role="button" tabindex="0" aria-label="Filter adoption ring: ${escapeHtml(ring.label)}">
       <rect x="${(CX - w / 2).toFixed(1)}" y="${(y - 6.5).toFixed(1)}" width="${w.toFixed(1)}" height="13" rx="3"/>
       <text x="${CX}" y="${(y + 3).toFixed(1)}" text-anchor="middle">${short}</text>
@@ -221,7 +225,8 @@ function renderCard(item) {
   const showSnapshot =
     item.snapshot &&
     item.snapshot !== item.pick &&
-    item.snapshot !== 'Studio RADAR'
+    item.snapshot.replace(/ · /g, ', ') !== item.copyId &&
+    item.snapshot !== 'Studio Radar'
 
   const searchHaystack = [
     item.pick,
@@ -241,17 +246,21 @@ function renderCard(item) {
     .join(' ')
     .toLowerCase()
 
+  const copyState = `<span class="rj-copy-state" aria-live="polite">${COPY_ICON_SVG}${CHECK_ICON_SVG}<span class="rj-copy-label">Copy</span></span>`
+  const idTokens = escapeHtml(item.copyId)
+    .split(' ')
+    .map((t) => `<span class="rj-id-token">${t}</span>`)
+    .join(' ')
   const pickControl = item.isCompactPill
     ? `<button type="button" class="rj-model-pill" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
         <span class="rj-model-id">${escapeHtml(item.pick)}</span>
-        <span class="rj-copy-state" aria-live="polite">${COPY_ICON_SVG}<span class="rj-copy-label">Copy</span></span>
+        ${copyState}
       </button>`
-    : `<div class="rj-stack-title-row">
-        <h3 class="rj-stack-title">${escapeHtml(item.pick)}</h3>
-        <button type="button" class="rj-copy-mini" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
-          ${COPY_ICON_SVG}<span class="rj-copy-label">Copy</span>
-        </button>
-      </div>`
+    : `${item.copyId === item.pick ? '' : `<h3 class="rj-stack-title">${escapeHtml(item.pick)}</h3>`}
+      <button type="button" class="rj-model-pill rj-model-pill-wrap" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
+        <span class="rj-model-id">${idTokens}</span>
+        ${copyState}
+      </button>`
 
   const signalMarkup = signals.length
     ? `<dl class="rj-signal-grid">${signals
@@ -299,10 +308,6 @@ export function renderRadarPage() {
   const ringCounts = Object.fromEntries(
     RADAR_RINGS.map((r) => [r.id, RADAR_ITEMS.filter((i) => i.ring === r.id).length]),
   )
-  const domainCounts = Object.fromEntries(
-    RADAR_DOMAINS.map((d) => [d.id, RADAR_ITEMS.filter((i) => i.domainId === d.id).length]),
-  )
-
   const ringOrder = { adopt: 0, value: 1, trial: 2, retire: 3 }
   const swimlanesHtml = RADAR_DOMAINS.map((domain) => {
     const items = RADAR_ITEMS.filter((i) => i.domainId === domain.id).sort(
@@ -340,42 +345,52 @@ export function renderRadarPage() {
   const bodyHtml = `
     <div class="rj-radar-page">
       <section class="rj-hero">
-        <h1 class="rj-hero-title">RADAR</h1>
+        <h1 class="rj-hero-title">Radar</h1>
         <p class="rj-hero-lead">${escapeHtml(RADAR_META.summary)}</p>
         <div class="rj-ledger-strip">
           <span class="rj-ledger-fact"><strong>Updated</strong> ${escapeHtml(RADAR_META.updatedAt)}</span>
-          <a class="rj-pill rj-pill-secondary rj-pill-mono" download href="/api/radar.json">Download JSON</a>
+          <a class="rj-pill rj-pill-secondary rj-pill-mono" download href="/api/radar.json">Radar JSON</a>
         </div>
       </section>
 
-      <section class="rj-filter-dock" aria-label="Search and filter RADAR">
-        <div class="rj-filter-top">
-          <div class="rj-search-field">
-            <label class="sr-only" for="radar-search">Search models, tools, or use cases</label>
-            ${SEARCH_ICON_SVG}
-            <input id="radar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search model ID, domain, or use case…"/>
-            <button type="button" id="radar-search-clear" class="rj-search-clear" hidden aria-label="Clear search">Clear</button>
-          </div>
-
-          <div class="rj-filter-row rj-ring-bar" role="group" aria-label="Filter by adoption ring" id="radar-ring-group">
-            <button type="button" class="rj-filter-tab" data-ring-filter="all" aria-pressed="true">All <span class="rj-chip-n">${totalCount}</span></button>
-            ${RADAR_RINGS.map(
-              (ring) =>
-                `<button type="button" class="rj-filter-tab" data-ring-filter="${escapeHtml(ring.id)}" aria-pressed="false" title="${escapeHtml(ring.label)}"><i class="rj-swatch rj-swatch-${escapeHtml(ring.id)}" aria-hidden="true"></i>${escapeHtml(ring.shortLabel)} <span class="rj-chip-n">${ringCounts[ring.id]}</span></button>`,
-            ).join('\n            ')}
-          </div>
+      <section class="rj-toolbar" aria-label="Search, filter and order Radar entries">
+        <div class="rj-search-field">
+          <label class="sr-only" for="radar-search">Search models, tools, or use cases</label>
+          ${SEARCH_ICON_SVG}
+          <input id="radar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search models or use cases…"/>
+          <button type="button" id="radar-search-clear" class="rj-search-clear" hidden aria-label="Clear search">Clear</button>
         </div>
 
-        <div class="rj-filter-row" role="group" aria-label="Filter by capability domain" id="radar-domain-group">
-          <button type="button" class="rj-filter-tab" data-domain-filter="all" aria-pressed="true">All domains</button>
-          ${RADAR_DOMAINS.map(
-            (domain) =>
-              `<button type="button" class="rj-filter-tab" data-domain-filter="${escapeHtml(domain.id)}" aria-pressed="false">${escapeHtml(domain.label)} <span class="rj-chip-n">${domainCounts[domain.id]}</span></button>`,
+        <div class="rj-ring-bar" role="group" aria-label="Filter by adoption ring" id="radar-ring-group">
+          <button type="button" class="rj-filter-tab" data-ring-filter="all" aria-pressed="true">All</button>
+          ${RADAR_RINGS.map(
+            (ring) =>
+              `<button type="button" class="rj-filter-tab" data-ring-filter="${escapeHtml(ring.id)}" aria-pressed="false" title="${escapeHtml(ring.label)} · ${ringCounts[ring.id]}"><i class="rj-swatch rj-swatch-${escapeHtml(ring.id)}" aria-hidden="true"></i>${escapeHtml(ring.shortLabel)}</button>`,
           ).join('\n          ')}
         </div>
+
+        <label class="rj-select">
+          <span class="rj-select-label">Domain</span>
+          <select id="radar-domain-select">
+            <option value="all">All</option>
+            ${RADAR_DOMAINS.map(
+              (domain) => `<option value="${escapeHtml(domain.id)}">${escapeHtml(domain.label)} </option>`,
+            ).join('\n            ')}
+          </select>
+        </label>
+
+        <label class="rj-select">
+          <span class="rj-select-label">Order</span>
+          <select id="radar-sort-select">
+            <option value="default">By domain</option>
+            <option value="cost">Cheapest first</option>
+            <option value="latency">Fastest first</option>
+            <option value="accuracy">Best score first</option>
+          </select>
+        </label>
       </section>
 
-      <section class="rj-radar-overview" aria-label="Visual Studio Radar overview">
+      <section class="rj-radar-overview" aria-label="Radar chart and ring legend">
         <div class="rj-radar-map">
           ${renderRadarSvg(RADAR_ITEMS)}
         </div>
@@ -400,16 +415,7 @@ export function renderRadarPage() {
         </div>
       </section>
 
-      <section class="rj-radar-catalog" aria-label="RADAR entries by capability domain">
-        <div class="rj-catalog-bar">
-          <span class="rj-catalog-bar-label">Order entries</span>
-          <div class="rj-tab-group" role="group" aria-label="Sort entries" id="radar-sort-group">
-            <button type="button" class="rj-tab-btn" data-sort="default" aria-pressed="true">By domain</button>
-            <button type="button" class="rj-tab-btn" data-sort="cost" aria-pressed="false">Cost</button>
-            <button type="button" class="rj-tab-btn" data-sort="latency" aria-pressed="false">Latency</button>
-            <button type="button" class="rj-tab-btn" data-sort="accuracy" aria-pressed="false">Score</button>
-          </div>
-        </div>
+      <section class="rj-radar-catalog" aria-label="Radar entries by capability domain">
         <div id="radar-swimlanes">
           ${swimlanesHtml}
         </div>
@@ -426,7 +432,7 @@ export function renderRadarPage() {
         </div>
 
         <div class="rj-empty-state" id="radar-empty-state" hidden role="status" aria-live="polite">
-          <h3 class="rj-empty-title">No RADAR entries match these filters.</h3>
+          <h3 class="rj-empty-title">No Radar entries match these filters.</h3>
           <p class="rj-empty-detail" id="radar-empty-detail">Widen the search, adoption ring, or capability domain filter to view all ${totalCount} entries.</p>
           <button type="button" class="rj-pill rj-pill-secondary" id="radar-reset-btn">Reset filters</button>
         </div>
@@ -435,7 +441,7 @@ export function renderRadarPage() {
   `
 
   return renderPage({
-    title: 'RADAR — Studio Tech Radar',
+    title: 'Radar · Studio models and tools',
     description: RADAR_META.summary,
     canonicalPath: '/radar',
     activeNav: 'radar',

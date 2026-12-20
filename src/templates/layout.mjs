@@ -27,7 +27,7 @@ ${radar ? '<script type="module" src="/assets/js/radar-app.mjs"></script>' : ''}
 <header><nav class="wrap" aria-label="Main">
 <a class="brand" href="/" aria-label="Misty Step Research home"><span></span>RESEARCH</a>
 <a href="/" ${canonicalPath === '/' ? 'aria-current="page"' : ''}>Experiments</a>
-<a href="/radar" ${radar ? 'aria-current="page"' : ''}>RADAR</a>
+<a href="/radar" ${radar ? 'aria-current="page"' : ''}>Radar</a>
 <button id="rj-theme-toggle" aria-label="Theme: System"><svg aria-hidden="true" data-theme-icon width="21" height="21" viewBox="0 0 20 20" fill="none"></svg></button>
 </nav></header>
 <main class="wrap mb-page-main">${bodyHtml}</main>

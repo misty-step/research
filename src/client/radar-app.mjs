@@ -7,9 +7,9 @@ function initRadar() {
   const sortedCount = document.getElementById('radar-sorted-count')
   const searchInput = document.getElementById('radar-search')
   const searchClear = document.getElementById('radar-search-clear')
-  const sortGroup = document.getElementById('radar-sort-group')
+  const sortSelect = document.getElementById('radar-sort-select')
   const ringGroup = document.getElementById('radar-ring-group')
-  const domainGroup = document.getElementById('radar-domain-group')
+  const domainSelect = document.getElementById('radar-domain-select')
   const statusText = document.getElementById('radar-status-text')
   const inlineReset = document.getElementById('radar-inline-reset')
   const emptyState = document.getElementById('radar-empty-state')
@@ -50,13 +50,8 @@ function initRadar() {
       const target = el.getAttribute('data-ring-filter')
       el.setAttribute('aria-pressed', String(state.ring === target))
     })
-    document.querySelectorAll('[data-domain-filter]').forEach((el) => {
-      const target = el.getAttribute('data-domain-filter')
-      el.setAttribute('aria-pressed', String(state.domain === target))
-    })
-    sortGroup?.querySelectorAll('[data-sort]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-sort') === state.sort))
-    })
+    if (domainSelect) domainSelect.value = state.domain
+    if (sortSelect) sortSelect.value = state.sort
     if (searchInput && searchInput.value !== state.query) {
       searchInput.value = state.query
     }
@@ -318,18 +313,6 @@ function initRadar() {
       return
     }
 
-    const domainBtn = event.target.closest('[data-domain-filter]')
-    if (domainBtn) {
-      const val = domainBtn.getAttribute('data-domain-filter')
-      if (domainGroup && domainGroup.contains(domainBtn)) {
-        state.domain = val
-        apply()
-      } else {
-        toggleDomain(val)
-      }
-      return
-    }
-
     const svgRing = event.target.closest('[data-svg-ring]')
     if (svgRing) {
       toggleRing(svgRing.getAttribute('data-svg-ring'))
@@ -342,12 +325,25 @@ function initRadar() {
       return
     }
 
-    const sortBtn = event.target.closest('[data-sort]')
-    if (sortBtn) {
-      state.sort = sortBtn.getAttribute('data-sort')
-      apply()
-    }
   })
+
+  domainSelect?.addEventListener('change', () => {
+    state.domain = domainSelect.value
+    apply()
+  })
+
+  sortSelect?.addEventListener('change', () => {
+    state.sort = sortSelect.value
+    apply()
+  })
+
+  // Card hover lights its blip on the chart, mirroring blip -> card
+  for (const card of entries) {
+    const blip = blips.find((b) => b.getAttribute('data-blip-id') === card.dataset.id)
+    if (!blip) continue
+    card.addEventListener('mouseenter', () => blip.classList.add('is-linked'))
+    card.addEventListener('mouseleave', () => blip.classList.remove('is-linked'))
+  }
 
   // Keyboard support for interactive SVG elements
   document.addEventListener('keydown', (event) => {

@@ -86,15 +86,33 @@ async function check(width, colorScheme) {
     await loc('.return').click()
   }
 
-  // RADAR visual-first redesign verification
+  // Radar: title case, single-row toolbar, chart above the fold
   await loc('header [href="/radar"]').click()
   await page.waitForURL('**/radar')
   await capture('radar')
+  assert.equal(await loc('header [href="/radar"]').innerText(), 'Radar')
+  assert.equal(await loc('h1').innerText(), 'Radar')
+  assert.ok((await page.title()).startsWith('Radar'), 'document title starts with title-case Radar')
+  assert.ok(!(await page.evaluate(() => document.body.innerText)).includes('RADAR'), 'no all-caps RADAR visible')
+  for (const sel of ['header [href="/radar"]', 'h1']) {
+    assert.equal(await loc(sel).evaluate((el) => getComputedStyle(el).textTransform), 'none')
+  }
+  if (width >= 1280) {
+    const tops = await page.evaluate(() =>
+      [...document.querySelectorAll('.rj-toolbar > *')].map((el) => Math.round(el.getBoundingClientRect().top)),
+    )
+    assert.equal(new Set(tops).size, 1, `toolbar must be one row at ${width}px: ${tops}`)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    const svgBottom = await loc('.rj-radar-svg').evaluate((el) => el.getBoundingClientRect().bottom)
+    assert.ok(svgBottom <= 900, `radar chart must be fully above the fold at 1440x900 (bottom ${svgBottom})`)
+    await page.setViewportSize({ width, height: 920 })
+  }
 
   // 1. Live filters & visual overview immediately visible (zero collapsed <details> hiding filters)
   assert.ok(await loc('#radar-search').isVisible(), 'search input must be immediately visible')
   assert.ok(await loc('#radar-ring-group').isVisible(), 'ring filters must be immediately visible')
-  assert.ok(await loc('#radar-domain-group').isVisible(), 'domain filters must be immediately visible')
+  assert.ok(await loc('#radar-domain-select').isVisible(), 'domain filter must be immediately visible')
+  assert.ok(await loc('#radar-sort-select').isVisible(), 'order control must be immediately visible')
   assert.ok(await loc('.rj-radar-svg').isVisible(), 'visual radar SVG must be visible')
   assert.equal(await loc('table').count(), 0, 'cramped table must be removed')
 
@@ -111,9 +129,14 @@ async function check(width, colorScheme) {
     const bad = []
     for (const pill of pills) {
       const idEl = pill.querySelector('.rj-model-id')
-      const range = document.createRange()
-      range.selectNodeContents(idEl)
-      const rects = range.getClientRects()
+      // Compact pills stay on one line; multi-model pills may wrap only between whole IDs
+      const units = pill.classList.contains('rj-model-pill-wrap') ? [...idEl.querySelectorAll('.rj-id-token')] : [idEl]
+      const lineCounts = units.map((u) => {
+        const range = document.createRange()
+        range.selectNodeContents(u)
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size
+      })
+      const rects = { length: Math.max(...lineCounts) }
       const overflow = pill.scrollWidth > pill.clientWidth + 1 || pill.getBoundingClientRect().right > window.innerWidth + 1
       if (rects.length !== 1 || overflow) {
         bad.push({ text: idEl.textContent, lines: rects.length, overflow, pillRight: pill.getBoundingClientRect().right, vw: window.innerWidth })
@@ -125,10 +148,21 @@ async function check(width, colorScheme) {
   assert.deepEqual(pillAudit.bad, [], `wrapped or overflowing model pills at ${width}px: ${JSON.stringify(pillAudit.bad)}`)
 
   // 4. 1-click Copy ID interaction & "Copied" confirmation
+  for (const id of ['google/gemini-transcribe-live-1', 'opus-5-5, gpt-6.3-astra, gemini-4-neon']) {
+    const pill = loc(`[data-copy-id="${id}"]`)
+    await pill.scrollIntoViewIfNeeded()
+    const box = () => pill.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      const c = el.closest('article').getBoundingClientRect()
+      return [r.x, r.width, r.height, c.height].map(Math.round)
+    })
+    const before = await box()
+    await pill.click()
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), id)
+    assert.equal(await pill.locator('.rj-copy-label').textContent(), 'Copied')
+    assert.deepEqual(await box(), before, `Copied feedback shifted layout for ${id} at ${width}px`)
+  }
   const liveTranscribePill = loc('[data-copy-id="google/gemini-transcribe-live-1"]')
-  await liveTranscribePill.click()
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'google/gemini-transcribe-live-1')
-  assert.equal(await liveTranscribePill.locator('.rj-copy-label').textContent(), 'Copied')
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     `copied pill caused overflow at ${width}px`,
@@ -150,13 +184,14 @@ async function check(width, colorScheme) {
 
   await loc('.rj-svg-ring-label[data-svg-ring="value"]').click()
   assert.equal(await loc('#radar-ring-group [data-ring-filter="value"]').getAttribute('aria-pressed'), 'true')
+  assert.equal(await loc('[data-blip-id="gemini-decision-1-retired"]').evaluate((el) => el.classList.contains('is-dimmed')), true)
   assert.ok(await loc('#entry-deepseek-v4-1-flash').isVisible())
   assert.equal(await loc('#entry-gemini-decision-1-retired').isVisible(), false)
   // Click again to clear ring filter
   await loc('#radar-ring-group [data-ring-filter="all"]').click()
 
   await loc('.rj-svg-domain-label[data-svg-domain="speech-audio"]').click()
-  assert.equal(await loc('#radar-domain-group [data-domain-filter="speech-audio"]').getAttribute('aria-pressed'), 'true')
+  assert.equal(await loc('#radar-domain-select').inputValue(), 'speech-audio')
   assert.ok(await loc('#entry-gemini-transcribe-1').isVisible())
   assert.ok(await loc('#entry-gemini-transcribe-live-1').isVisible())
   assert.equal(await loc('#entry-liquid-d1-3-ultra').isVisible(), false)
@@ -174,16 +209,16 @@ async function check(width, colorScheme) {
 
   // 8. Metric sorting (Cost & Latency)
   const firstVisibleId = () => loc('[data-radar-entry]:not([hidden])').first().getAttribute('data-id')
-  await loc('#radar-sort-group [data-sort="cost"]').click()
+  await loc('#radar-sort-select').selectOption('cost')
   assert.equal(await firstVisibleId(), 'typesafe-jev-1-16')
-  await loc('#radar-sort-group [data-sort="latency"]').click()
+  await loc('#radar-sort-select').selectOption('latency')
   assert.equal(await firstVisibleId(), 'cloudflare-clef-2')
-  await loc('#radar-sort-group [data-sort="default"]').click()
+  await loc('#radar-sort-select').selectOption('default')
 
   // 9. URL query persistence across reload + direct link to Experiment ledger
-  await loc('#radar-domain-group [data-domain-filter="reasoning-coding"]').click()
+  await loc('#radar-domain-select').selectOption('reasoning-coding')
   await page.reload()
-  assert.equal(await loc('#radar-domain-group [data-domain-filter="reasoning-coding"]').getAttribute('aria-pressed'), 'true')
+  assert.equal(await loc('#radar-domain-select').inputValue(), 'reasoning-coding')
   assert.ok(await loc('#entry-deepseek-v4-1-flash').isVisible())
   await loc('#entry-deepseek-v4-1-flash a[href="/experiments/openrouter-value-bench"]').click()
   await page.waitForURL('**/experiments/openrouter-value-bench')
@@ -198,7 +233,7 @@ async function check(width, colorScheme) {
   console.log(
     width,
     colorScheme,
-    'PASS: index, live themes, bordered verdict pills, visual RADAR, nowrap copy pills, live filters, and legal',
+    'PASS: index, live themes, verdict pills, title-case Radar, one-row toolbar, chart above fold, zero-shift copy, live filters, legal',
   )
 }
 

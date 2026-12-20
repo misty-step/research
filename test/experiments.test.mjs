@@ -200,7 +200,9 @@ test('anti-slop and legal compliance checks on rendered HTML', () => {
   for (const f of htmlFiles) {
     const html = readFileSync(join(DIST, f), 'utf8')
     assert.ok(!html.includes('fonts.googleapis.com'), `${f} must not load external Google Fonts`)
-    assert.ok(!html.includes('<select'), `${f} must not use a <select> theme picker`)
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'))
+    assert.ok(header.includes('<button id="rj-theme-toggle"') && !header.includes('<select'), `${f} must not use a <select> theme picker`)
+    assert.ok(!/>[^<]*\bRADAR\b/.test(html) && !/<title>[^<]*RADAR/.test(html), `${f} must write Radar in title case`)
     assert.ok(html.includes('theme-init.js'), `${f} must include zero-FOUC theme-init.js`)
     assert.ok(
       html.includes('href="/privacy"') && html.includes('href="/terms"'),
