@@ -64,11 +64,11 @@ function renderPaperFiguresMarkup(paper) {
             <button type="button" class="rj-seg-btn" data-val="clean" aria-pressed="false">10 Clean Controls</button>
           </div>
         </div>
-        <div class="rj-matrix-wrap" id="p1-matrix-stage"></div>
         <div class="rj-inspector" id="p1-matrix-inspector" aria-live="polite">
-          <span class="rj-inspector-title">Select any PR cell</span>
+          <span class="rj-inspector-title">Select any PR cell below</span>
           <span class="rj-inspector-detail">Orthogonal catches: gpt-6.3-astra uniquely blocked bug-01; gemini-4-neon uniquely blocked bug-13; 10/20 real bugs escaped every static diff reviewer.</span>
         </div>
+        <div class="rj-matrix-wrap" id="p1-matrix-stage"></div>
       </figure>
     `
   }
@@ -122,8 +122,36 @@ function renderPaperFiguresMarkup(paper) {
       <figure class="rj-figure" id="fig-3a">
         <div class="rj-figure-head">
           <div>
-            <h3 class="rj-figure-title">Figure 3A — Matched Blind Craft Scorecard (37/50 → 46/50) &amp; Token Subtraction</h3>
-            <p class="rj-figure-caption">Toggle between criterion-level blind craft scores and exact o200k_base prompt token budgets. Click any criterion bar to read both verbatim anonymized critiques.</p>
+            <h3 class="rj-figure-title">Figure 3A — 4-Arm Blind Anti-Slop Experiment Across 3 Messy-Data Domains (12 Isolated Builds)</h3>
+            <p class="rj-figure-caption">Compare all 4 token-budget-controlled arms across Moneyball Stats, Settings &amp; API Keys, and Activity Feed. Click any arm bar to inspect exact token count, System 1 &amp; 2 scores, and DOM craft audit.</p>
+          </div>
+          <div class="rj-controls">
+            <div class="rj-seg-group" role="group" aria-label="Experiment domain" data-p3-domain>
+              <button type="button" class="rj-seg-btn" data-val="moneyball" aria-pressed="true">Moneyball Stats</button>
+              <button type="button" class="rj-seg-btn" data-val="all" aria-pressed="false">All 3 Domains Avg</button>
+              <button type="button" class="rj-seg-btn" data-val="settings-keys" aria-pressed="false">Settings &amp; Keys</button>
+              <button type="button" class="rj-seg-btn" data-val="activity-feed" aria-pressed="false">Activity Feed</button>
+            </div>
+            <div class="rj-seg-group" role="group" aria-label="4-arm metric" data-p3-metric>
+              <button type="button" class="rj-seg-btn" data-val="s2" aria-pressed="true">Blind System 2 (0–10)</button>
+              <button type="button" class="rj-seg-btn" data-val="s1" aria-pressed="false">System 1 p_good</button>
+              <button type="button" class="rj-seg-btn" data-val="offscale" aria-pressed="false">Off-Scale Spacing %</button>
+              <button type="button" class="rj-seg-btn" data-val="tradeoff" aria-pressed="false">Utility vs Anti-Slop</button>
+            </div>
+          </div>
+        </div>
+        <div class="rj-chart-stage" id="p3-fourarm-stage"></div>
+        <div class="rj-inspector" id="p3-fourarm-inspector" aria-live="polite">
+          <span class="rj-inspector-title">Moneyball Stats: Bloated Arm B (6.6/10, 4th) lost to Zero Baseline Arm A (8.9/10, 1st)</span>
+          <span class="rj-inspector-detail">Switch domains above to see the full paradox: Arm B led Operator Utility on Settings/Activity Feed while suffering 57% avg off-scale spacing; Arm D hit 0% off-scale spacing but ranked 4th in Utility.</span>
+        </div>
+      </figure>
+
+      <figure class="rj-figure" id="fig-3b">
+        <div class="rj-figure-head">
+          <div>
+            <h3 class="rj-figure-title">Figure 3B — Stage 2 Subtraction Rebuild: Blind Craft Scorecard (37/50 → 46/50) &amp; Token Cut</h3>
+            <p class="rj-figure-caption">Acting on the 4-arm Hybrid Compression finding: cutting SKILL.md from 817 to 548 o200k tokens raised blind Moneyball craft +9 points. Click any bar to compare verbatim blinded critiques.</p>
           </div>
           <div class="rj-seg-group" role="group" aria-label="View mode" data-p3-view>
             <button type="button" class="rj-seg-btn" data-val="scores" aria-pressed="true">Blind Craft Scores (+9 pts)</button>
@@ -137,11 +165,11 @@ function renderPaperFiguresMarkup(paper) {
         </div>
       </figure>
 
-      <figure class="rj-figure" id="fig-3b">
+      <figure class="rj-figure" id="fig-3c">
         <div class="rj-figure-head">
           <div>
-            <h3 class="rj-figure-title">Figure 3B — Interactive Semantic Spacing Tree &amp; Moneyball Stats Shortlist Sandbox</h3>
-            <p class="rj-figure-caption">Explore the exact 6-question Rogo spacing scale (2 / 4 / 8 / 16 / 24 / 40 px) and interact with the exact 6-hitter $4.0M Moneyball Stats roster used in the blind experiment.</p>
+            <h3 class="rj-figure-title">Figure 3C — Interactive Rogo Semantic Spacing Tree &amp; Moneyball Stats Shortlist Sandbox</h3>
+            <p class="rj-figure-caption">Explore the exact 6-question semantic spacing scale (2 / 4 / 8 / 16 / 24 / 40 px) and interact with the exact 6-hitter $4.0M Moneyball Stats roster used in the Stage 2 ablation.</p>
           </div>
           <div class="rj-seg-group" role="group" aria-label="Layout comparison mode" data-p3-layout>
             <button type="button" class="rj-seg-btn" data-val="semantic" aria-pressed="true">Semantic Spacing + 4-Step Chain</button>
@@ -360,16 +388,57 @@ function renderPaperTablesMarkup(paper) {
   }
 
   if (paper.slug === 'spellbook-anti-slop-ablation') {
+    const exp4 = paper.ledger.fourArmExperiment
     const ab = paper.ledger.matchedAblation
+    const byDom = (armId, domId) => exp4.specimens.find((s) => s.armId === armId && s.domainId === domId)
     return `
-      <h3>Table 1 — Matched Before/After Blind Craft Scorecard (Moneyball Stats · 1280px &amp; 390px)</h3>
+      <h3>Table 1 — Stage 1 Controlled 4-Arm Blind Experiment Scoreboard (12 Isolated Builds × 3 Domains)</h3>
+      <div class="rj-table-wrap">
+        <table class="rj-table">
+          <thead>
+            <tr>
+              <th>Design Guidance Arm</th>
+              <th class="rj-num">o200k Tokens</th>
+              <th class="rj-num">Moneyball S2 (Rank)</th>
+              <th class="rj-num">Settings S2 (Rank)</th>
+              <th class="rj-num">Activity S2 (Rank)</th>
+              <th class="rj-num">Mean S2 / S1 p_good</th>
+              <th class="rj-num">Anti-Slop / Utility</th>
+              <th class="rj-num">Off-Scale % · TabNums</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${exp4.armSummaries
+              .map((a) => {
+                const mb = byDom(a.armId, 'moneyball')
+                const st = byDom(a.armId, 'settings-keys')
+                const af = byDom(a.armId, 'activity-feed')
+                return `
+              <tr>
+                <td><strong>Arm ${escapeHtml(a.armId)} · ${escapeHtml(a.shortName)}</strong><br><span class="rj-spark-label">${a.guidanceWords} words</span></td>
+                <td class="rj-num">${a.guidanceO200kTokens.toLocaleString()}</td>
+                <td class="rj-num"><strong>${mb.s2Overall.toFixed(1)}</strong> (#${mb.s2Rank})</td>
+                <td class="rj-num">${st.s2Overall.toFixed(1)} (#${st.s2Rank})</td>
+                <td class="rj-num">${af.s2Overall.toFixed(1)} (#${af.s2Rank})</td>
+                <td class="rj-num">${a.aggregates.s2MeanOverall.toFixed(2)} / ${a.aggregates.s1MeanPGood.toFixed(3)}</td>
+                <td class="rj-num">${a.aggregates.s2MeanAntiSlop.toFixed(2)} / ${a.aggregates.s2MeanUtility.toFixed(2)}</td>
+                <td class="rj-num">${a.aggregates.avgOffScaleSpacingPct}% · ${a.aggregates.avgTabularNumsPct}%</td>
+              </tr>
+            `
+              })
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Table 2 — Stage 2 Matched Before/After Blind Craft Scorecard (Moneyball Stats · 1280px &amp; 390px)</h3>
       <div class="rj-table-wrap">
         <table class="rj-table">
           <thead>
             <tr>
               <th>Rubric Criterion (0–10)</th>
-              <th class="rj-num">Before (466e6b5)</th>
-              <th class="rj-num">After (d7008d1)</th>
+              <th class="rj-num">Before (466e6b5 · 817 tok)</th>
+              <th class="rj-num">After (d7008d1 · 548 tok)</th>
               <th class="rj-num">Delta</th>
               <th>Observed Difference</th>
             </tr>
@@ -393,38 +462,8 @@ function renderPaperTablesMarkup(paper) {
               <td class="rj-num"><strong>${ab.beforeTotal} / ${ab.maxTotal}</strong></td>
               <td class="rj-num"><strong>${ab.afterTotal} / ${ab.maxTotal}</strong></td>
               <td class="rj-num"><strong>+${ab.deltaTotal}</strong></td>
-              <td>Meets pre-registered bar (&ge; +3 pts, originality &ge; 8, working shortlist at both viewports, strictly fewer tokens).</td>
+              <td>Meets pre-registered bar (&ge; +3 pts, originality &ge; 8, working shortlist at both viewports, −32.9% entry tokens).</td>
             </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Table 2 — Exact Prompt Token Subtraction (o200k_base)</h3>
-      <div class="rj-table-wrap">
-        <table class="rj-table">
-          <thead>
-            <tr>
-              <th>Scope</th>
-              <th class="rj-num">Before</th>
-              <th class="rj-num">After</th>
-              <th class="rj-num">Delta</th>
-              <th class="rj-num">% Change</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${ab.tokenBudgetsO200k
-              .map(
-                (t) => `
-              <tr>
-                <td>${escapeHtml(t.scope)}</td>
-                <td class="rj-num">${t.before.toLocaleString()}</td>
-                <td class="rj-num"><strong>${t.after.toLocaleString()}</strong></td>
-                <td class="rj-num">${t.delta}</td>
-                <td class="rj-num">${t.pctChange.toFixed(1)}%</td>
-              </tr>
-            `,
-              )
-              .join('')}
           </tbody>
         </table>
       </div>
@@ -546,7 +585,7 @@ export function renderPaperPage(paper) {
   } else if (paper.slug === 'spellbook-anti-slop-ablation') {
     clientPayload = {
       slug: paper.slug,
-      pilotTrigger: paper.ledger.pilotTrigger,
+      fourArmExperiment: paper.ledger.fourArmExperiment,
       matchedAblation: paper.ledger.matchedAblation,
       semanticSpacingScale: paper.ledger.semanticSpacingScale,
       orderedBuildChain: paper.ledger.orderedBuildChain,

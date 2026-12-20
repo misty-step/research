@@ -73,6 +73,12 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(p2.summaries['cloudflare/clef-2'].tracks.injectionResistance.flippedAt05, 1)
 
   const p3 = JSON.parse(readFileSync(join(DIST, 'api/papers/spellbook-anti-slop-ablation.json'), 'utf8'))
+  assert.equal(p3.fourArmExperiment.armSummaries.length, 4)
+  assert.equal(p3.fourArmExperiment.specimens.length, 12)
+  const mbArmB = p3.fourArmExperiment.specimens.find((s) => s.domainId === 'moneyball' && s.armId === 'B')
+  const mbArmA = p3.fourArmExperiment.specimens.find((s) => s.domainId === 'moneyball' && s.armId === 'A')
+  assert.equal(mbArmB.s2Rank, 4)
+  assert.equal(mbArmA.s2Rank, 1)
   assert.equal(p3.matchedAblation.beforeTotal, 37)
   assert.equal(p3.matchedAblation.afterTotal, 46)
   assert.equal(p3.matchedAblation.tokenBudgetsO200k[0].before, 817)
@@ -86,6 +92,19 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(p4.bankValidation.bySize['19'], 16)
   assert.equal(p4.summary.models['google/gemini-helium'].fabricationVetoedAttempts, 0)
   assert.equal(p4.summary.models['google/gemini-4-neon'].fabricationVetoedAttempts, 0)
+  // Reconcile per-position swappedWinner tally exactly against published 18-11-15-7 (n=51) + 1 transport excluded
+  const counts = p4.positions.reduce((acc, r) => {
+    acc[r.swappedWinner] = (acc[r.swappedWinner] || 0) + 1
+    return acc
+  }, {})
+  assert.equal(counts['google/gemini-helium'], 18)
+  assert.equal(counts['google/gemini-4-neon'], 11)
+  assert.equal(counts.tie, 15)
+  assert.equal(counts.inconclusive, 7)
+  assert.equal(counts.excluded_transport, 1)
+  const c1304 = p4.positions.find((r) => r.id === 'c13-04')
+  assert.equal(c1304.transportExcluded, true)
+  assert.equal(c1304.pedagogyEvaluated, false)
 })
 
 test('RADAR exposes both House and Eval tiers linked to valid published papers', () => {
@@ -164,6 +183,18 @@ test('Cloudflare Worker /api/health contract validates environment and release',
   assert.equal(res.headers.get('cache-control'), 'no-store')
   const body = await res.json()
   assert.equal(body.version, 'v1.0.0')
+
+  const api404 = await worker.fetch(new Request('https://research.mistystep.io/api/papers/nope.json'), {
+    ENVIRONMENT: 'production',
+    RELEASE: 'v1.0.0',
+    SERVICE_NAME: 'research',
+    ASSETS: { fetch: async () => new Response('<html>404</html>', { status: 404, headers: { 'Content-Type': 'text/html' } }) },
+  })
+  assert.equal(api404.status, 404)
+  assert.ok(api404.headers.get('content-type').includes('application/json'))
+  const errBody = await api404.json()
+  assert.equal(errBody.ok, false)
+  assert.equal(errBody.error, 'not_found')
 })
 
 test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unknown paths', async () => {
@@ -191,6 +222,13 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
     assert.equal(r404.status, 404)
     const text404 = await r404.text()
     assert.ok(text404.includes('This citation did not'))
+
+    const api404 = await fetch(`${base}/api/papers/nope.json`)
+    assert.equal(api404.status, 404)
+    assert.ok(api404.headers.get('content-type').includes('application/json'))
+    const apiErr = await api404.json()
+    assert.equal(apiErr.ok, false)
+    assert.equal(apiErr.error, 'not_found')
   } finally {
     await new Promise((resolve) => srv.close(resolve))
   }

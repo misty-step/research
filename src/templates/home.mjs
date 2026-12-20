@@ -35,12 +35,12 @@ function renderPaperSparkSvg(slug) {
   }
   if (slug === 'spellbook-anti-slop-ablation') {
     return `<svg class="rj-spark-svg" viewBox="0 0 380 46" aria-hidden="true">
-      <text x="0" y="14" font-size="10.5" fill="var(--mb-muted)" font-family="var(--mb-mono)">Before 37/50</text>
-      <rect x="98" y="5" width="166" height="10" rx="2" fill="var(--rj-baseline)" opacity="0.55"/>
-      <text x="272" y="14" font-size="10.5" fill="var(--mb-muted)" font-family="var(--mb-mono)">817 tok</text>
-      <text x="0" y="35" font-size="10.5" fill="var(--mb-ink)" font-family="var(--mb-mono)">After  46/50</text>
-      <rect x="98" y="26" width="206" height="10" rx="2" fill="var(--rj-signal)"/>
-      <text x="312" y="35" font-size="10.5" fill="var(--rj-signal)" font-family="var(--mb-mono)">548 tok</text>
+      <text x="0" y="14" font-size="10.5" fill="var(--mb-ink)" font-family="var(--mb-mono)">Zero Arm A 8.9</text>
+      <rect x="108" y="5" width="196" height="10" rx="2" fill="var(--rj-pass)"/>
+      <text x="312" y="14" font-size="10.5" fill="var(--mb-muted)" font-family="var(--mb-mono)">0 tok</text>
+      <text x="0" y="35" font-size="10.5" fill="var(--rj-signal)" font-family="var(--mb-mono)">Bloated B  6.6</text>
+      <rect x="108" y="26" width="145" height="10" rx="2" fill="var(--rj-signal)"/>
+      <text x="261" y="35" font-size="10.5" fill="var(--rj-signal)" font-family="var(--mb-mono)">1,177 tok (4th)</text>
     </svg>`
   }
   return `<svg class="rj-spark-svg" viewBox="0 0 380 46" aria-hidden="true">

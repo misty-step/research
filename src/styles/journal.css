@@ -243,6 +243,8 @@ body.mb {
   align-items: center;
   gap: var(--mb-gap-siblings);
 }
+body.mb a.rj-pill,
+.mb a.rj-pill,
 .rj-pill {
   display: inline-flex;
   align-items: center;
@@ -261,17 +263,23 @@ body.mb {
   cursor: pointer;
   white-space: nowrap;
 }
+body.mb a.rj-pill:hover,
 .rj-pill:hover {
   opacity: 0.92;
+  color: var(--mb-cta-fg);
 }
+body.mb a.rj-pill-secondary,
+.mb a.rj-pill-secondary,
 .rj-pill-secondary {
   background: var(--mb-surface);
   color: var(--mb-ink);
   border-color: var(--mb-line);
 }
+body.mb a.rj-pill-secondary:hover,
 .rj-pill-secondary:hover {
   border-color: var(--rj-rule-strong);
   background: var(--rj-surface-elevated);
+  color: var(--mb-ink);
   opacity: 1;
 }
 .rj-pill-mono {
@@ -904,10 +912,20 @@ body.mb {
 
 /* Interactive Matrix / Heatmap cells */
 .rj-matrix-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 440px;
   border-radius: 8px;
   border: var(--mb-hairline);
   background: var(--mb-canvas);
+}
+.rj-matrix thead th {
+  position: sticky;
+  top: 0;
+  background: var(--rj-surface-inset);
+  z-index: 3;
+}
+.rj-matrix thead th:first-child {
+  z-index: 4;
 }
 .rj-matrix {
   width: 100%;
@@ -1072,6 +1090,28 @@ body.mb {
 .rj-table .rj-mono {
   font-family: var(--mb-mono);
   font-size: 0.8125rem;
+}
+#radar-table {
+  table-layout: fixed;
+  width: 100%;
+}
+#radar-table th,
+#radar-table td {
+  padding: 10px 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+#radar-table th:nth-child(1) { width: 22%; }
+#radar-table th:nth-child(2) { width: 12%; }
+#radar-table th:nth-child(3) { width: 16%; }
+#radar-table th:nth-child(4) { width: 13%; }
+#radar-table th:nth-child(5) { width: 12%; }
+#radar-table th:nth-child(6) { width: 16%; }
+#radar-table th:nth-child(7) { width: 9%; }
+#radar-table .rj-pill {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.76rem;
 }
 .rj-table-sort-btn {
   display: inline-flex;

@@ -84,6 +84,17 @@ export function startServer({ port = PORT, host = HOST } = {}) {
       return
     }
 
+    if (pathname.startsWith('/api/')) {
+      res.writeHead(404, {
+        ...baseHeaders,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': '*',
+      })
+      res.end(JSON.stringify({ ok: false, error: 'not_found', path: pathname, index: '/api/papers.json' }))
+      return
+    }
+
     const notFoundPath = join(DIST, '404.html')
     res.writeHead(404, { ...baseHeaders, 'Content-Type': 'text/html; charset=utf-8' })
     res.end(existsSync(notFoundPath) ? readFileSync(notFoundPath) : 'Not found')

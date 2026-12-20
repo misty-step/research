@@ -175,7 +175,7 @@ export const RADAR_ITEMS = [
     rationale:
       'Best value challenger on the 12-task OpenRouter Factory Bench ($0.00608 billed per 12-task run vs $0.14611 Helium). Always set an explicit reasoning.max_tokens ceiling to guard against 48s reasoning loops (observed on code-02).',
     paperSlug: 'review-topology-bakeoff',
-    paperLabel: 'OpenRouter Bench · Paper 01',
+    paperLabel: 'Paper 01',
     reversalRule: 'Demote to Watch if runaway reasoning loops persist under explicit reasoning.max_tokens caps or billed rates spike above list.',
   },
   {
@@ -196,7 +196,7 @@ export const RADAR_ITEMS = [
     rationale:
       'Strong 4/4 review and 4/4 synthesis rubric pass, but 2.4× token verbosity erased its price discount (20.7× pricier billed than DeepSeek for the identical 11/12 score) and stretched p95 tail latency to 59.6s.',
     paperSlug: 'moku-go-coach-eval',
-    paperLabel: 'OpenRouter Bench · Paper 04',
+    paperLabel: 'Paper 04',
     reversalRule: 'Promote Watch → Keep if reasoning verbosity drops >= 50% (real 12-task spend < $0.05 and p95 < 25s).',
   },
   {
@@ -217,7 +217,7 @@ export const RADAR_ITEMS = [
     rationale:
       'Pareto winner for crisp short explainers without runaway reasoning-token bills (avoid leaving default reasoning enabled on gemini-4-hydrogen for short explainers, which pushed latency to 5.2s and cost to $5.73/1k).',
     paperSlug: 'decision-model-bakeoff',
-    paperLabel: 'RADAR · Dec 2026',
+    paperLabel: 'Paper 02',
     reversalRule: 'Re-bench if a sub-1s challenger hits >= 99.5 rubric below $0.03/1k.',
   },
   {
@@ -238,7 +238,7 @@ export const RADAR_ITEMS = [
     rationale:
       'Fastest accurate cloud STT via OpenRouter, backed by chat-audio fallback cascade (gemini-3.8-flash → gemini-4-hydrogen at 0% WER / 1,668 ms p50). Local dictation stays on local Whisper.',
     paperSlug: 'decision-model-bakeoff',
-    paperLabel: 'RADAR · Dec 2026',
+    paperLabel: 'Paper 02',
     reversalRule: 'Re-bench against Gemini Transcribe Live 1 (~237ms partial, 2.58% WER) for long-form meetings.',
   },
   {
@@ -259,7 +259,7 @@ export const RADAR_ITEMS = [
     rationale:
       'Use Nano Banana 3 for exact palette adherence, transparent layers, and spot edits; pair with Midjourney V9 (--raw, --sref) when raw editorial atmosphere or print photography is the goal.',
     paperSlug: 'spellbook-anti-slop-ablation',
-    paperLabel: 'RADAR · Paper 03',
+    paperLabel: 'Paper 03',
     reversalRule: 'Re-evaluate when FLUX or Recraft matches exact HEX + RGBA spot-edit fidelity at lower cost.',
   },
   {

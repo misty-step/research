@@ -52,6 +52,25 @@ export default {
 
     const assetResponse = await env.ASSETS.fetch(request)
 
+    if (pathname.startsWith('/api/') && assetResponse.status === 404) {
+      return Response.json(
+        {
+          ok: false,
+          error: 'not_found',
+          path: pathname,
+          index: '/api/papers.json',
+        },
+        {
+          status: 404,
+          headers: {
+            'Cache-Control': 'no-store',
+            'Access-Control-Allow-Origin': '*',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        },
+      )
+    }
+
     if (pathname === '/llms.txt') {
       return withHeaders(assetResponse, {
         'Content-Type': 'text/plain; charset=utf-8',

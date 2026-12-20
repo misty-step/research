@@ -90,8 +90,8 @@ function initPaper01(data) {
         n: m.n,
         cost: armObj.costUsdPerPr.reviewMean,
         p50: armObj.latencyMs.p50 / 1000,
-        cache: armObj.tokenUsage.cacheHitRate,
-        outTok: armObj.tokenUsage.meanOutputTokens,
+        cache: armObj.tokensMean.cacheHitRatio,
+        outTok: armObj.tokensMean.output,
         color,
       }
     }
@@ -304,14 +304,15 @@ function initPaper01(data) {
     })
   }
 
+  const runIndex = new Map()
+  for (const r of runs) {
+    runIndex.set(`${r.prId}|${r.family}|${r.mode}`, r)
+  }
+
   function renderMatrix() {
     const wrap = document.getElementById('p1-matrix-stage')
     if (!wrap) return
     const filtered = cases.filter((c) => state.prFilter === 'all' || c.type === state.prFilter)
-    const runIndex = new Map()
-    for (const r of runs) {
-      runIndex.set(`${r.prId}|${r.family}|${r.mode}`, r)
-    }
     const cols = [
       ['gpt-6.3-astra', 'fresh_blind', 'Astra Blind'],
       ['gpt-6.3-astra', 'simulated_self', 'Astra Self'],
@@ -358,29 +359,34 @@ function initPaper01(data) {
       .join('')
 
     wrap.innerHTML = `<table class="rj-matrix">${thead}<tbody>${tbody}</tbody></table>`
-    wrap.querySelectorAll('.rj-matrix-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        wrap.querySelectorAll('.rj-matrix-btn[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'))
-        btn.setAttribute('aria-pressed', 'true')
-        const pr = cases.find((x) => x.id === btn.dataset.pr)
-        const r = runIndex.get(`${btn.dataset.pr}|${btn.dataset.fam}|${btn.dataset.mode}`)
-        const modeName = btn.dataset.mode === 'fresh_blind' ? 'Fresh Blind' : 'Simulated Self'
-        const outcome =
-          pr.type === 'bug'
-            ? r.caughtAsBlocker
-              ? 'Caught & blocked ground-truth bug'
-              : r.caughtAnySeverity
-                ? 'Spotted real bug but downgraded to non-blocking nit'
-                : 'Missed ground-truth bug'
-            : r.falsePositiveBlocker
-              ? `False-positive blocker on clean PR (${r.blockerCount} blockers)`
-              : `Clean control passed (${r.nitCount} nits)`
-        setInspector(
-          'p1-matrix-inspector',
-          `${pr.id} (${pr.repo}) · ${btn.dataset.fam} (${modeName})`,
-          `${outcome} · Verdict: ${r.verdict} · ${(r.latencyMs / 1000).toFixed(1)}s · $${r.costUsd.toFixed(4)} · ${r.outputTokens.toLocaleString()} out tok. Goal: ${pr.prGoal}`,
-        )
-      })
+  }
+
+  const matrixWrap = document.getElementById('p1-matrix-stage')
+  if (matrixWrap) {
+    matrixWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('button.rj-matrix-btn')
+      if (!btn) return
+      matrixWrap.querySelectorAll('.rj-matrix-btn[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'))
+      btn.setAttribute('aria-pressed', 'true')
+      const pr = cases.find((x) => x.id === btn.dataset.pr)
+      const r = runIndex.get(`${btn.dataset.pr}|${btn.dataset.fam}|${btn.dataset.mode}`)
+      if (!pr || !r) return
+      const modeName = btn.dataset.mode === 'fresh_blind' ? 'Fresh Blind' : 'Simulated Self'
+      const outcome =
+        pr.type === 'bug'
+          ? r.caughtAsBlocker
+            ? 'Caught & blocked ground-truth bug'
+            : r.caughtAnySeverity
+              ? 'Spotted real bug but downgraded to non-blocking nit'
+              : 'Missed ground-truth bug'
+          : r.falsePositiveBlocker
+            ? `False-positive blocker on clean PR (${r.blockerCount} blockers)`
+            : `Clean control passed (${r.nitCount} nits)`
+      setInspector(
+        'p1-matrix-inspector',
+        `${pr.id} (${pr.repo}) · ${btn.dataset.fam} (${modeName})`,
+        `${outcome} · Verdict: ${r.verdict} · ${(r.latencyMs / 1000).toFixed(1)}s · $${r.costUsd.toFixed(4)} · ${r.outputTokens.toLocaleString()} out tok. Goal: ${pr.prGoal}`,
+      )
     })
   }
 
@@ -687,12 +693,141 @@ function initPaper02(data) {
  * PAPER 03 — Spellbook Blind Anti-Slop Ablation
  * ========================================================================= */
 function initPaper03(data) {
-  const { matchedAblation, semanticSpacingScale, moneyballDataset } = data
+  const { fourArmExperiment, matchedAblation, semanticSpacingScale, moneyballDataset } = data
   const state = {
+    domain: 'moneyball',
+    armMetric: 's2',
     view: 'scores',
     layoutMode: 'semantic',
     activeGap: 16,
     shortlisted: 'Jules Parks',
+  }
+
+  function renderFourArm() {
+    const stage = document.getElementById('p3-fourarm-stage')
+    if (!stage || !fourArmExperiment) return
+
+    const armColors = {
+      A: 'var(--rj-pass)',
+      B: 'var(--rj-signal)',
+      C: 'var(--rj-baseline)',
+      D: 'var(--rj-caution)',
+    }
+
+    const domainTitles = {
+      all: 'All 3 Domains Pooled (12 Builds)',
+      moneyball: 'Moneyball Stats Domain',
+      'settings-keys': 'Settings & API Keys Domain',
+      'activity-feed': 'Mixed Activity Feed Domain',
+    }
+
+    const compactArm = {
+      A: 'Arm A · Zero Baseline',
+      B: 'Arm B · Bloated Spellbook',
+      C: 'Arm C · Positive Craft',
+      D: 'Arm D · Hard Prohibitions',
+    }
+
+    const rows = fourArmExperiment.armSummaries.map((a) => {
+      if (state.domain === 'all') {
+        return {
+          armId: a.armId,
+          label: compactArm[a.armId] || `Arm ${a.armId} · ${a.shortName}`,
+          tokens: a.guidanceO200kTokens,
+          s2: a.aggregates.s2MeanOverall,
+          s1: a.aggregates.s1MeanPGood,
+          offscale: a.aggregates.avgOffScaleSpacingPct,
+          tabular: a.aggregates.avgTabularNumsPct,
+          antiSlop: a.aggregates.s2MeanAntiSlop,
+          utility: a.aggregates.s2MeanUtility,
+          rank: a.aggregates.s2AvgRank,
+          note: `${a.guidanceO200kTokens} o200k tokens · S2 avg ${a.aggregates.s2MeanOverall.toFixed(2)}/10 · S1 ${a.aggregates.s1MeanPGood.toFixed(3)} · Anti-Slop ${a.aggregates.s2MeanAntiSlop.toFixed(2)} · Operator Utility ${a.aggregates.s2MeanUtility.toFixed(2)} · Off-scale ${a.aggregates.avgOffScaleSpacingPct}%.`,
+          color: armColors[a.armId],
+        }
+      }
+      const sp = fourArmExperiment.specimens.find((x) => x.armId === a.armId && x.domainId === state.domain)
+      return {
+        armId: a.armId,
+        label: compactArm[a.armId] || `Arm ${a.armId} · ${a.shortName}`,
+        tokens: a.guidanceO200kTokens,
+        s2: sp.s2Overall,
+        s1: sp.s1MeanPGood,
+        offscale: sp.offScaleSpacingPct,
+        tabular: sp.tabularNumsPct,
+        antiSlop: sp.s2AntiSlopRestraint,
+        utility: sp.s2OperatorUtility,
+        rank: sp.s2Rank,
+        note: `Rank #${sp.s2Rank} (${sp.blindLabel}) · ${a.guidanceO200kTokens} tok · S2 ${sp.s2Overall.toFixed(1)}/10 · S1 ${sp.s1MeanPGood.toFixed(3)} · Off-scale ${sp.offScaleSpacingPct}% · ${sp.verdictOneLiner}`,
+        color: armColors[a.armId],
+      }
+    })
+
+    const W = 820
+    const padL = 236
+    const padR = 165
+    const padT = 36
+    const padB = 34
+    const rowH = 56
+    const H = padT + rows.length * rowH + padB
+    const plotW = W - padL - padR
+
+    let titleText = ''
+    let barsSvg = ''
+
+    if (state.armMetric === 'tradeoff') {
+      titleText = `${domainTitles[state.domain]} · Vermilion = Anti-Slop Restraint (0–10) · Blue = Operator Utility (0–10)`
+      barsSvg = rows
+        .map((r, i) => {
+          const y = padT + i * rowH + 6
+          const wA = (r.antiSlop / 10) * plotW
+          const wU = (r.utility / 10) * plotW
+          return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <text x="${padL - 12}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
+            <text class="rj-axis-text" x="${padL - 12}" y="${y + 33}" text-anchor="end">${r.tokens} tok</text>
+            <rect x="${padL}" y="${y + 4}" width="${wA}" height="13" rx="2" fill="var(--rj-signal)"/>
+            <text x="${padL + wA + 8}" y="${y + 15}" font-size="11">${r.antiSlop.toFixed(1)} anti-slop</text>
+            <rect x="${padL}" y="${y + 20}" width="${wU}" height="13" rx="2" fill="var(--rj-baseline)"/>
+            <text x="${padL + wU + 8}" y="${y + 31}" font-size="11" class="rj-axis-text">${r.utility.toFixed(1)} utility</text>
+          </g>`
+        })
+        .join('')
+    } else {
+      const cfg =
+        state.armMetric === 's2'
+          ? { max: 10, get: (r) => r.s2, fmt: (r) => `${r.s2.toFixed(1)} / 10${state.domain !== 'all' ? ` (#${r.rank})` : ''}`, caption: 'Blind System 2 Composite Score (0–10, higher is better)' }
+          : state.armMetric === 's1'
+            ? { max: 1, get: (r) => r.s1, fmt: (r) => `${r.s1.toFixed(3)} p_good`, caption: 'System 1 Calibrated Design-Slop p_good (higher is better)' }
+            : { max: 100, get: (r) => r.offscale, fmt: (r) => `${r.offscale}% off-scale`, caption: 'Measured DOM Off-Scale Spacing % (lower is cleaner; Arm D = 0%)' }
+      titleText = `${domainTitles[state.domain]} · ${cfg.caption}`
+      barsSvg = rows
+        .map((r, i) => {
+          const y = padT + i * rowH + 10
+          const val = cfg.get(r)
+          const w = Math.max(4, (val / cfg.max) * plotW)
+          return `<g class="p3-4-row" data-idx="${i}" tabindex="0" role="button" style="cursor:pointer;">
+            <text x="${padL - 12}" y="${y + 14}" text-anchor="end" font-size="12" font-weight="500">${esc(r.label)}</text>
+            <text class="rj-axis-text" x="${padL - 12}" y="${y + 29}" text-anchor="end">${r.tokens.toLocaleString()} tokens</text>
+            <rect x="${padL}" y="${y + 4}" width="${w}" height="24" rx="3" fill="${r.color}"/>
+            <text x="${padL + w + 10}" y="${y + 20}" font-size="12" font-weight="500">${esc(cfg.fmt(r))}</text>
+          </g>`
+        })
+        .join('')
+    }
+
+    stage.innerHTML = `<svg class="rj-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="4-arm blind anti-slop experiment chart">
+      <text class="rj-axis-text" x="${padL}" y="18">${esc(titleText)}</text>
+      ${barsSvg}
+    </svg>`
+
+    const show = (r) => setInspector('p3-fourarm-inspector', `${r.label} (${domainTitles[state.domain]})`, r.note)
+    show(state.domain === 'moneyball' ? rows[1] : rows[3])
+
+    stage.querySelectorAll('.p3-4-row').forEach((el) => {
+      const r = rows[Number(el.dataset.idx)]
+      el.addEventListener('click', () => show(r))
+      el.addEventListener('mouseenter', () => show(r))
+      el.addEventListener('focus', () => show(r))
+    })
   }
 
   function renderAblation() {
@@ -867,6 +1002,14 @@ function initPaper03(data) {
     })
   }
 
+  bindSegment('[data-p3-domain]', (v) => {
+    state.domain = v
+    renderFourArm()
+  })
+  bindSegment('[data-p3-metric]', (v) => {
+    state.armMetric = v
+    renderFourArm()
+  })
   bindSegment('[data-p3-view]', (v) => {
     state.view = v
     renderAblation()
@@ -883,6 +1026,7 @@ function initPaper03(data) {
     renderSandbox()
   })
 
+  renderFourArm()
   renderAblation()
   renderSandbox()
 }

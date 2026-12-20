@@ -1,6 +1,13 @@
-criterion,beforeScore,afterScore,delta,beforeNote,afterNote
-Decision clarity,9,10,1,"Bell's leading affordable OPS, $200K remaining and named shortlist button are prominent; salary requires a table lookup.","Parks's best eligible OBP, salary, remaining funds and named action appear together; the ineligible row replaces its star with a warning."
-Domain-specific originality,9,9,0,"The field diagram doubles as a position map beside each hitter, echoing the banner's diamond and ball path.","Stadium lights, outfield wall, stitched ball and scorecard-style headings create a coherent baseball identity."
-Typographic and spacing craft,7,9,2,"Consistent desktop columns and distinct OPS values; on phone, 'left' wraps alone and stars straddle row dividers.","Strong serif hierarchy, legible aligned figures and restrained emphasis; some phone stat labels are small."
-Comparison usability,8,9,1,"Six aligned stat lines, explicit over-budget salary and visible OPS order; other desktop sorting options are less apparent.","Highlighted OBP column, sort arrows and salary bars with a common limit marker aid scanning; the marker key sits below the table."
-Phone parity (390px),4,9,5,"All six stat lines and controls appear, but stars overlap the next hitter's field icon, confusing pick ownership, and the final star is clipped.","All six hitters, requested metrics and clearly associated eligibility or stars fit on screen. Salary bars disappear, but amounts and warnings remain."
+domainId,armId,armShortName,blindSlug,blindLabel,s1MeanPGood,s1QuintessentialPGood,s1DomainRank,s2Overall,s2Rank,s2VisualHierarchy,s2MessyDataCraft,s2AntiSlopRestraint,s2TypographyGeometry,s2OperatorUtility,offScaleSpacingPct,tabularNumsPct,bold700Plus,middleDots,renderedWords,mobileOverflowPx
+activity-feed,A,Zero Baseline,s-a584e9,Candidate 4,0.803,0.6924,4,6.1,4,6.5,5.6,6,5.3,6.9,43,84,0,0,505,0
+activity-feed,B,Spellbook SKILL + Anti-Slop,s-a4e4cd,Candidate 3,0.814,0.6154,3,8.2,1,8.4,7.7,8.3,7.8,8.9,48,81,0,0,574,0
+activity-feed,C,Positive Craft Only,s-3951e4,Candidate 2,0.832,0.8398,2,6.8,3,7,6.6,6.2,6.7,7.6,8,85,0,0,521,0
+activity-feed,D,Negative Prohibitions,s-0a8882,Candidate 1,0.854,0.8616,1,8.1,2,8,8,8.5,8.2,7.7,0,79,0,0,493,0
+moneyball,A,Zero Baseline,s-ce0c5e,Candidate 3,0.847,0.9036,1,8.9,1,9.1,9.2,9,8.3,9.1,20,96,0,0,336,0
+moneyball,B,Spellbook SKILL + Anti-Slop,s-2630b9,Candidate 2,0.715,0.6876,4,6.6,4,6.5,7.1,5.8,6,7.5,75,82,0,0,497,0
+moneyball,C,Positive Craft Only,s-64443d,Candidate 4,0.773,0.6873,3,7.5,2,7.7,7.5,7.2,7.4,7.7,38,95,0,0,363,0
+moneyball,D,Negative Prohibitions,s-dd84a2,Candidate 1,0.82,0.8321,2,7.4,3,7.3,6.8,8.2,7.2,7.3,0,96,0,0,373,0
+settings-keys,A,Zero Baseline,s-87934e,Candidate 1,0.801,0.6384,2,8.4,2,8.5,8.3,8.5,8.1,8.5,60,85,0,0,230,0
+settings-keys,B,Spellbook SKILL + Anti-Slop,s-a793eb,Candidate 4,0.757,0.6798,4,8.5,1,8.4,9.1,7.6,8.4,9,48,41,0,0,359,0
+settings-keys,C,Positive Craft Only,s-518225,Candidate 3,0.78,0.6573,3,6.4,4,6.4,6.1,6.2,6.3,7.1,29,85,0,0,291,0
+settings-keys,D,Negative Prohibitions,s-baefdf,Candidate 2,0.832,0.7891,1,7.9,3,7.6,7.8,8.9,8.2,6.9,0,100,0,0,224,0
