@@ -16,7 +16,7 @@ theme:
 
 Founders and engineers compare outcomes before deciding whether to adopt a model or change review practice. On desktop they compare four experiments side by side. On phones they need one complete result before scrolling. They may not know studio names, statistical shorthand, or whether the sample counts tasks, calls or reviews. Show the unit, decisive comparison and limits. Agents use /llms.txt and the same JSON as the charts.
 
-One direction: visual index and evidence workbench. Use the approved studio slashes from Manaburn unchanged beside mono RESEARCH. The chart, not an illustration, identifies each result. Warm vermilion locates the focal group (not necessarily a winner), blue is comparison ink, hatching marks failed tasks. Use count labels as well as color. Keep the question, verdict and evidence together; disclose controls and raw data below. RADAR leads with recommendations before filters.
+One direction: visual index and evidence workbench. Use the approved studio slashes from Manaburn unchanged beside mono RESEARCH. The chart, not an illustration, identifies each result. Warm vermilion locates the focal group (not necessarily a winner), blue is comparison ink, hatching marks failed tasks. Use count labels as well as color. Keep the question, verdict and evidence together; disclose controls and raw data below. Experiment verdict badges sit as crisp bordered pills matching the metadata chips in both themes. RADAR pairs always-visible live search and ring/domain controls with an interactive visual radar overview and scannable domain swimlane cards with unwrapped 1-click copyable model IDs.
 
 ## Manaburn Inheritance & Product Register
 

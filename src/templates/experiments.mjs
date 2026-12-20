@@ -45,9 +45,17 @@ function graphic(e, key, index = 0) {
 }
 
 function facts(e) {
+  const tone =
+    e.verdict === 'Supported'
+      ? 'supported'
+      : e.verdict === 'Refuted'
+        ? 'refuted'
+        : e.verdict === 'Inconclusive'
+          ? 'inconclusive'
+          : 'baseline'
   return `<div class="facts"><span>N = ${e.sample_size} ${esc(e.sample_unit)}</span>
     <time datetime="${e.date}">${new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
-    <span class="verdict">${esc(e.verdict)}</span></div>`
+    <span class="verdict verdict-${tone}">${esc(e.verdict)}</span></div>`
 }
 
 export function renderHomePage() {

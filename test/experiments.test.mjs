@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from '../scripts/build.mjs'
 import { startServer } from '../scripts/serve.mjs'
 import { experiments, checkExperiment } from '../src/data/experiments.mjs'
-import { RADAR_ITEMS } from '../src/data/radar.mjs'
+import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_RINGS } from '../src/data/radar.mjs'
 import { routes } from '../src/routes.mjs'
 import worker, { buildHealthPayload } from '../src/worker.mjs'
 
@@ -101,26 +101,81 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(drift.trials.length, 0)
 })
 
-test('RADAR identifies primary and fallback routes with valid evidence', () => {
-  for (const [pick, status] of [
-    ['google/gemini-transcribe-1', 'Primary · batch'],
-    ['google/gemini-transcribe-live-1', 'Primary · live'],
-    ['deepseek/deepseek-v4.1-flash-1214', 'Value Lane'],
-    ['microsoft/mai-transcribe-2', 'Fallback'],
+test('RADAR identifies primary and fallback routes with valid domains, rings, and evidence', () => {
+  assert.equal(RADAR_DOMAINS.length, 5)
+  assert.equal(RADAR_RINGS.length, 4)
+  const domainIds = new Set(RADAR_DOMAINS.map((d) => d.id))
+  const ringIds = new Set(RADAR_RINGS.map((r) => r.id))
+
+  for (const [pick, status, ring] of [
+    ['google/gemini-transcribe-1', 'Primary · batch', 'adopt'],
+    ['google/gemini-transcribe-live-1', 'Primary · live', 'adopt'],
+    ['deepseek/deepseek-v4.1-flash-1214', 'Value Lane', 'value'],
+    ['liquid/d1.3-ultra', 'Default', 'adopt'],
+    ['google/gemini-decision-2', 'Default', 'adopt'],
+    ['microsoft/mai-transcribe-2', 'Fallback', 'trial'],
+    ['google/gemini-decision-1', 'Retired', 'retire'],
   ]) {
-    assert.equal(RADAR_ITEMS.find((i) => i.pick === pick).status, status)
+    const item = RADAR_ITEMS.find((i) => i.pick === pick)
+    assert.ok(item, `missing RADAR item: ${pick}`)
+    assert.equal(item.status, status)
+    assert.equal(item.ring, ring)
   }
+
   for (const item of RADAR_ITEMS) {
     assert.ok(item.evidenceSource)
+    assert.ok(domainIds.has(item.domainId), `invalid domainId on ${item.id}`)
+    assert.ok(ringIds.has(item.ring), `invalid ring on ${item.id}`)
+    assert.ok(item.copyId, `missing copyId on ${item.id}`)
     if (item.experimentSlug) {
       const e = experiments.find((e) => e.slug === item.experimentSlug)
       assert.ok(e && item.experimentLabel)
       if (item.tier === 'eval') assert.ok(JSON.stringify(e).includes(item.pick.split('/').at(-1)))
     }
   }
+
+  const radarJson = JSON.parse(readFileSync(join(DIST, 'api', 'radar.json'), 'utf8'))
+  assert.equal(radarJson.domains.length, 5)
+  assert.equal(radarJson.rings.length, 4)
+  assert.equal(radarJson.items.length, RADAR_ITEMS.length)
+  for (const pick of [
+    'google/gemini-transcribe-1',
+    'google/gemini-transcribe-live-1',
+    'deepseek/deepseek-v4.1-flash-1214',
+    'liquid/d1.3-ultra',
+    'google/gemini-decision-2',
+  ]) {
+    assert.ok(radarJson.items.some((i) => i.pick === pick), `/api/radar.json missing ${pick}`)
+  }
+
+  const radarHtml = readFileSync(join(DIST, 'radar.html'), 'utf8')
+  assert.ok(!radarHtml.includes('<table'), '/radar must not use a cramped HTML table')
+  assert.ok(!radarHtml.includes('class="filters"'), '/radar must not hide filters inside collapsed <details>')
+  assert.ok(radarHtml.includes('id="radar-search"'), '/radar must render live search input')
+  assert.ok(radarHtml.includes('class="rj-radar-svg"'), '/radar must render visual radar SVG overview')
+  for (const domain of RADAR_DOMAINS) {
+    assert.ok(radarHtml.includes(domain.label.replaceAll('&', '&amp;')), `/radar missing domain ${domain.label}`)
+  }
+  for (const ring of RADAR_RINGS) {
+    assert.ok(radarHtml.includes(ring.label.replaceAll('&', '&amp;')), `/radar missing ring ${ring.label}`)
+  }
+  for (const pick of [
+    'google/gemini-transcribe-1',
+    'google/gemini-transcribe-live-1',
+    'deepseek/deepseek-v4.1-flash-1214',
+    'liquid/d1.3-ultra',
+    'google/gemini-decision-2',
+  ]) {
+    assert.ok(radarHtml.includes(`data-copy-id="${pick}"`), `/radar missing copyable pill for ${pick}`)
+  }
+
+  for (const e of experiments) {
+    const html = readFileSync(join(DIST, 'experiments', `${e.slug}.html`), 'utf8')
+    assert.match(html, /class="verdict verdict-(supported|inconclusive|refuted|baseline)"/)
+  }
 })
 
-test('agent discovery covers all registered routes', () => {
+test('agent discovery covers all registered routes and active RADAR models', () => {
   const text = readFileSync(join(DIST, 'llms.txt'), 'utf8')
   const api = JSON.parse(readFileSync(join(DIST, 'openapi.json')))
   for (const path in routes) {
@@ -128,6 +183,9 @@ test('agent discovery covers all registered routes', () => {
     assert.ok(api.paths[path].get)
   }
   for (const e of experiments) assert.ok(text.includes(e.takeaway))
+  for (const item of RADAR_ITEMS) {
+    assert.ok(text.includes(item.pick), `/llms.txt missing RADAR pick ${item.pick}`)
+  }
 })
 
 test('anti-slop and legal compliance checks on rendered HTML', () => {
@@ -150,7 +208,7 @@ test('anti-slop and legal compliance checks on rendered HTML', () => {
     )
     const visibleHtml = html.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, '')
     assert.doesNotMatch(visibleHtml, /Vol\. 1|Papers|Marginalia|Folio/)
-    for (const jargon of ['owner_action', 'inj-scry-03', 'Cold-Reader', '↔ agy', 'Scry']) {
+    for (const jargon of ['owner_action', 'inj-scry-03', 'Cold-Reader', '↔ agy', 'Scry', 'Supercortex', 'Umber Gable']) {
       assert.ok(!visibleHtml.includes(jargon), `${f} leaked unexplained insider jargon: "${jargon}"`)
     }
   }

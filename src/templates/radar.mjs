@@ -1,158 +1,440 @@
-import { RADAR_META, RADAR_ITEMS } from '../data/radar.mjs'
+import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_META, RADAR_RINGS } from '../data/radar.mjs'
 import { renderPage, escapeHtml } from './layout.mjs'
 
-export function renderRadarPage() {
-  const categories = ['All', ...new Set(RADAR_ITEMS.map((i) => i.category))]
-  const houseCount = RADAR_ITEMS.filter((i) => i.tier === 'house').length
-  const evalCount = RADAR_ITEMS.filter((i) => i.tier === 'eval').length
+const SVG_W = 540
+const SVG_H = 440
+const CX = 270
+const CY = 218
 
-  const renderEvidence = (item) => {
-    if (item.experimentSlug) {
-      return `<a class="rj-pill rj-pill-secondary rj-pill-mono" href="/experiments/${escapeHtml(item.experimentSlug)}">${escapeHtml(item.experimentLabel)}</a>`
-    }
-    const label = item.evidenceSource || 'Studio Bench'
-    const note = item.evidenceNote ? ` title="${escapeHtml(item.evidenceNote)}"` : ''
-    return `<span class="rj-tag rj-tag-neutral"${note}>${escapeHtml(label)}</span>`
+const RING_RADII = {
+  adopt: { r0: 12, r1: 82, labelR: 68 },
+  value: { r0: 82, r1: 110, labelR: 96 },
+  trial: { r0: 110, r1: 136, labelR: 123 },
+  retire: { r0: 136, r1: 158, labelR: 147 },
+}
+
+const DOMAIN_SECTORS = [
+  { id: 'reasoning-coding', startDeg: -90, endDeg: -18, lines: ['Reasoning', '& Coding'], anchor: 'start' },
+  { id: 'system1-decisions', startDeg: -18, endDeg: 54, lines: ['System 1', 'Decisions'], anchor: 'start' },
+  { id: 'speech-audio', startDeg: 54, endDeg: 126, lines: ['Speech & Audio'], anchor: 'middle' },
+  { id: 'image-video', startDeg: 126, endDeg: 198, lines: ['Image', '& Video'], anchor: 'end' },
+  { id: 'infrastructure-auth', startDeg: 198, endDeg: 270, lines: ['Infrastructure', '& Auth'], anchor: 'end' },
+]
+
+const SECTOR_BY_ID = Object.fromEntries(DOMAIN_SECTORS.map((s) => [s.id, s]))
+
+function polar(r, deg) {
+  const rad = (deg * Math.PI) / 180
+  return { x: +(CX + r * Math.cos(rad)).toFixed(2), y: +(CY + r * Math.sin(rad)).toFixed(2) }
+}
+
+function wedgePath(rInner, rOuter, startDeg, endDeg) {
+  const p1 = polar(rOuter, startDeg)
+  const p2 = polar(rOuter, endDeg)
+  const p3 = polar(rInner, endDeg)
+  const p4 = polar(rInner, startDeg)
+  const large = endDeg - startDeg > 180 ? 1 : 0
+  return `M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${large} 0 ${p4.x} ${p4.y} Z`
+}
+
+function annulusPath(rInner, rOuter) {
+  return [
+    `M ${CX} ${CY - rOuter}`,
+    `A ${rOuter} ${rOuter} 0 1 0 ${CX} ${CY + rOuter}`,
+    `A ${rOuter} ${rOuter} 0 1 0 ${CX} ${CY - rOuter}`,
+    `M ${CX} ${CY - rInner}`,
+    `A ${rInner} ${rInner} 0 1 1 ${CX} ${CY + rInner}`,
+    `A ${rInner} ${rInner} 0 1 1 ${CX} ${CY - rInner}`,
+    'Z',
+  ].join(' ')
+}
+
+function computeBlipPositions(items) {
+  const buckets = new Map()
+  for (const item of items) {
+    const key = `${item.domainId}:${item.ring}`
+    if (!buckets.has(key)) buckets.set(key, [])
+    buckets.get(key).push(item)
   }
 
-  const desktopRows = RADAR_ITEMS.map(
-    (item) => `
-      <tr data-radar-row data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort ?? ''}" data-latency="${item.latencySort ?? ''}" data-accuracy="${item.accuracySort ?? ''}">
-        <td>
-          <div class="rj-tier-pick">${escapeHtml(item.pick)}</div>
-          <div class="rj-spark-label">${escapeHtml(item.snapshot)}</div>
-          <details class="rj-radar-details">
-            <summary>When to use</summary>
-            <p>${escapeHtml(item.rationale)}</p>
-            ${item.evidenceNote ? `<p><strong>Source note:</strong> ${escapeHtml(item.evidenceNote)}</p>` : ''}
-            ${item.reversalRule ? `<p><strong>When to switch:</strong> ${escapeHtml(item.reversalRule)}</p>` : ''}
-          </details>
-        </td>
-        <td>
-          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
-            <span class="rj-tag rj-tag-${item.tier === 'house' ? 'baseline' : 'neutral'}">${item.tier === 'house' ? 'Studio' : 'Model'}</span>
-            <span class="rj-tag rj-tag-${escapeHtml(item.statusTone)}">${escapeHtml(item.status)}</span>
-          </div>
-        </td>
-        <td>
-          <div>${escapeHtml(item.problemClass)}</div>
-          <div class="rj-spark-label">${escapeHtml(item.category)}</div>
-        </td>
-        <td class="rj-mono">${escapeHtml(item.costDisplay)}</td>
-        <td class="rj-mono">${escapeHtml(item.latencyDisplay)}</td>
-        <td class="rj-mono">${escapeHtml(item.accuracyDisplay)}</td>
-        <td>
-          ${renderEvidence(item)}
-        </td>
-      </tr>
-    `,
-  ).join('\n')
+  const coords = new Map()
+  for (const [key, group] of buckets.entries()) {
+    const [domainId, ringId] = key.split(':')
+    const sector = SECTOR_BY_ID[domainId]
+    const band = RING_RADII[ringId]
+    const n = group.length
 
-  const mobileCards = RADAR_ITEMS.map(
-    (item) => `
-      <article class="rj-radar-card" data-radar-card data-tier="${escapeHtml(item.tier)}" data-category="${escapeHtml(item.category)}" data-cost="${item.costSort ?? ''}" data-latency="${item.latencySort ?? ''}" data-accuracy="${item.accuracySort ?? ''}">
-        <div class="rj-experiment-top">
-          <span class="rj-tag rj-tag-${item.tier === 'house' ? 'baseline' : 'neutral'}">${item.tier === 'house' ? 'Studio' : 'Model'}</span>
-          <span class="rj-tag rj-tag-${escapeHtml(item.statusTone)}">${escapeHtml(item.status)}</span>
-        </div>
+    // Keep well clear of top vertical axis ring labels (-90 / +270 deg)
+    const padStart = sector.startDeg === -90 ? 23 : 9
+    const padEnd = sector.endDeg === 270 ? 23 : 9
+    const a0 = sector.startDeg + padStart
+    const a1 = sector.endDeg - padEnd
+    const rMin = band.r0 + 9
+    const rMax = band.r1 - 8
+
+    let rows
+    if (n <= 3) {
+      rows = [{ r: (rMin + rMax) / 2, count: n }]
+    } else if (n <= 8) {
+      const c1 = Math.floor(n / 2)
+      rows = [
+        { r: rMin + (rMax - rMin) * 0.3, count: c1 },
+        { r: rMin + (rMax - rMin) * 0.78, count: n - c1 },
+      ]
+    } else {
+      const c1 = 3
+      const c2 = Math.min(5, Math.floor((n - c1) / 2))
+      const c3 = n - c1 - c2
+      rows = [
+        { r: rMin + (rMax - rMin) * 0.14, count: c1 },
+        { r: rMin + (rMax - rMin) * 0.52, count: c2 },
+        { r: rMin + (rMax - rMin) * 0.88, count: c3 },
+      ]
+    }
+
+    let idx = 0
+    for (const row of rows) {
+      for (let j = 0; j < row.count && idx < n; j++, idx++) {
+        const t = row.count === 1 ? 0.5 : j / (row.count - 1)
+        const deg = a0 + t * (a1 - a0)
+        coords.set(group[idx].id, polar(row.r, deg))
+      }
+    }
+  }
+  return coords
+}
+
+const COPY_ICON_SVG = `<svg class="rj-copy-ico" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V3.6A1.6 1.6 0 0 0 8.9 2H3.6A1.6 1.6 0 0 0 2 3.6v5.3a1.6 1.6 0 0 0 1.6 1.6h1.9" stroke="currentColor" stroke-width="1.4"/></svg>`
+
+const SEARCH_ICON_SVG = `<svg class="rj-search-ico" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+
+function hasSignal(val) {
+  return Boolean(val && val !== '—' && val !== 'Not scored here')
+}
+
+function headlineSignal(item) {
+  const parts = []
+  if (hasSignal(item.costDisplay)) parts.push(item.costDisplay)
+  if (hasSignal(item.latencyDisplay)) parts.push(item.latencyDisplay)
+  if (!parts.length && hasSignal(item.accuracyDisplay)) parts.push(item.accuracyDisplay)
+  return parts.slice(0, 2).join(' · ') || item.problemClass
+}
+
+function renderEvidence(item) {
+  if (item.experimentSlug) {
+    return `<a class="rj-evidence-link" href="/experiments/${escapeHtml(item.experimentSlug)}">${escapeHtml(item.experimentLabel)} study</a>`
+  }
+  const label = item.evidenceSource || 'Studio RADAR'
+  const note = item.evidenceNote ? ` title="${escapeHtml(item.evidenceNote)}"` : ''
+  return `<span class="rj-provenance-text"${note}>${escapeHtml(label)}</span>`
+}
+
+function renderRadarSvg(items) {
+  const coords = computeBlipPositions(items)
+  const outerR = RING_RADII.retire.r1
+
+  const ringWedges = RADAR_RINGS.map((ring) => {
+    const band = RING_RADII[ring.id]
+    return `<path class="rj-svg-ring rj-svg-ring-${ring.id}" d="${annulusPath(band.r0, band.r1)}" fill-rule="evenodd" data-svg-ring="${ring.id}" role="button" tabindex="0" aria-label="Filter adoption ring: ${escapeHtml(ring.label)}" aria-pressed="false"/>`
+  }).join('\n')
+
+  const sectorHighlights = DOMAIN_SECTORS.map((s) => {
+    return `<path class="rj-svg-sector-highlight" d="${wedgePath(12, outerR, s.startDeg, s.endDeg)}" data-svg-domain-highlight="${s.id}" aria-hidden="true"/>`
+  }).join('\n')
+
+  const domainArcs = DOMAIN_SECTORS.map((s) => {
+    const domain = RADAR_DOMAINS.find((d) => d.id === s.id)
+    return `<path class="rj-svg-domain-arc" d="${wedgePath(outerR + 2, outerR + 10, s.startDeg + 1.5, s.endDeg - 1.5)}" data-svg-domain="${s.id}" role="button" tabindex="0" aria-label="Filter capability domain: ${escapeHtml(domain.label)}" aria-pressed="false"/>`
+  }).join('\n')
+
+  const spokes = DOMAIN_SECTORS.map((s) => {
+    const p0 = polar(12, s.startDeg)
+    const p1 = polar(outerR, s.startDeg)
+    return `<line class="rj-svg-spoke" x1="${p0.x}" y1="${p0.y}" x2="${p1.x}" y2="${p1.y}"/>`
+  }).join('\n')
+
+  const ringLabels = RADAR_RINGS.map((ring) => {
+    const y = CY - RING_RADII[ring.id].labelR
+    const short = ring.id === 'adopt' ? 'ADOPT' : ring.id === 'value' ? 'VALUE' : ring.id === 'trial' ? 'TRIAL' : 'RETIRE'
+    const w = short.length * 6.2 + 8
+    return `<g class="rj-svg-ring-label" data-svg-ring="${ring.id}" role="button" tabindex="0" aria-label="Filter adoption ring: ${escapeHtml(ring.label)}">
+      <rect x="${(CX - w / 2).toFixed(1)}" y="${(y - 6.5).toFixed(1)}" width="${w.toFixed(1)}" height="13" rx="3"/>
+      <text x="${CX}" y="${(y + 3).toFixed(1)}" text-anchor="middle">${short}</text>
+    </g>`
+  }).join('\n')
+
+  const sectorLabels = DOMAIN_SECTORS.map((s) => {
+    const domain = RADAR_DOMAINS.find((d) => d.id === s.id)
+    const mid = (s.startDeg + s.endDeg) / 2
+    const labelR = s.anchor === 'middle' ? outerR + 28 : outerR + 22
+    const pt = polar(labelR, mid)
+    const baseY = s.lines.length > 1 ? pt.y - 5 : pt.y + 4
+    const tspans = s.lines
+      .map((line, i) => `<tspan x="${pt.x}" dy="${i === 0 ? 0 : 14}">${escapeHtml(line)}</tspan>`)
+      .join('')
+    return `<text class="rj-svg-domain-label" x="${pt.x}" y="${baseY.toFixed(1)}" text-anchor="${s.anchor}" data-svg-domain="${s.id}" role="button" tabindex="0" aria-label="Filter capability domain: ${escapeHtml(domain.label)}">${tspans}</text>`
+  }).join('\n')
+
+  const blips = items
+    .map((item) => {
+      const pt = coords.get(item.id)
+      const label = `${item.pick} · ${item.ringLabel} · ${item.domain}`
+      const signal = headlineSignal(item)
+      const shape =
+        item.tier === 'eval'
+          ? `<circle cx="${pt.x}" cy="${pt.y}" r="4.8"/>`
+          : `<rect x="${(pt.x - 4.1).toFixed(2)}" y="${(pt.y - 4.1).toFixed(2)}" width="8.2" height="8.2" rx="1.4" transform="rotate(45 ${pt.x} ${pt.y})"/>`
+      return `<g class="rj-svg-blip rj-blip-${item.ring}" data-blip-id="${escapeHtml(item.id)}" data-domain="${escapeHtml(item.domainId)}" data-ring="${escapeHtml(item.ring)}" data-tier="${escapeHtml(item.tier)}" data-pick="${escapeHtml(item.pick)}" data-ring-label="${escapeHtml(item.ringLabel)}" data-problem="${escapeHtml(item.problemClass)}" data-signal="${escapeHtml(signal)}" role="button" tabindex="0" aria-label="${escapeHtml(label)}">
+        <title>${escapeHtml(label)}</title>
+        ${shape}
+      </g>`
+    })
+    .join('\n')
+
+  return `<svg class="rj-radar-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" role="img" aria-label="Interactive Studio Tech Radar mapping ${items.length} entries across five capability domains and four adoption rings">
+    <g class="rj-svg-rings">${ringWedges}</g>
+    <g class="rj-svg-sector-highlights">${sectorHighlights}</g>
+    <g class="rj-svg-domain-arcs">${domainArcs}</g>
+    <g class="rj-svg-grid" aria-hidden="true">
+      <circle class="rj-svg-center" cx="${CX}" cy="${CY}" r="12"/>
+      ${spokes}
+    </g>
+    <g class="rj-svg-labels">${ringLabels}${sectorLabels}</g>
+    <g class="rj-svg-blips" id="radar-svg-blips">${blips}</g>
+  </svg>`
+}
+
+function renderCard(item) {
+  const showStatusQualifier =
+    item.status &&
+    item.status !== 'Default' &&
+    item.status !== 'House Default' &&
+    item.status !== 'Value Lane' &&
+    item.status !== 'Retired'
+
+  const signals = []
+  if (hasSignal(item.costDisplay)) signals.push({ k: 'Cost', v: item.costDisplay })
+  if (hasSignal(item.latencyDisplay)) signals.push({ k: 'Latency', v: item.latencyDisplay })
+  if (hasSignal(item.accuracyDisplay)) signals.push({ k: 'Performance', v: item.accuracyDisplay, wide: true })
+
+  const showSnapshot =
+    item.snapshot &&
+    item.snapshot !== item.pick &&
+    item.snapshot !== 'Studio RADAR'
+
+  const searchHaystack = [
+    item.pick,
+    item.copyId,
+    item.snapshot,
+    item.problemClass,
+    item.domain,
+    item.ringLabel,
+    item.status,
+    item.costDisplay,
+    item.latencyDisplay,
+    item.accuracyDisplay,
+    item.rationale,
+    item.evidenceSource,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+
+  const pickControl = item.isCompactPill
+    ? `<button type="button" class="rj-model-pill" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
+        <span class="rj-model-id">${escapeHtml(item.pick)}</span>
+        <span class="rj-copy-state" aria-live="polite">${COPY_ICON_SVG}<span class="rj-copy-label">Copy</span></span>
+      </button>`
+    : `<div class="rj-stack-title-row">
+        <h3 class="rj-stack-title">${escapeHtml(item.pick)}</h3>
+        <button type="button" class="rj-copy-mini" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
+          ${COPY_ICON_SVG}<span class="rj-copy-label">Copy</span>
+        </button>
+      </div>`
+
+  const signalMarkup = signals.length
+    ? `<dl class="rj-signal-grid">${signals
+        .map(
+          (s) =>
+            `<div class="rj-signal-cell${s.wide && signals.length === 3 ? ' rj-signal-wide' : ''}"><dt>${s.k}</dt><dd>${escapeHtml(s.v)}</dd></div>`,
+        )
+        .join('')}</dl>`
+    : ''
+
+  const metaParts = []
+  if (showStatusQualifier) metaParts.push(item.status)
+  metaParts.push(item.tier === 'eval' ? 'Model' : 'Studio')
+
+  return `<article class="rj-entry-card" id="entry-${escapeHtml(item.id)}" data-radar-entry data-id="${escapeHtml(item.id)}" data-domain="${escapeHtml(item.domainId)}" data-ring="${escapeHtml(item.ring)}" data-tier="${escapeHtml(item.tier)}" data-cost="${item.costSort ?? ''}" data-latency="${item.latencySort ?? ''}" data-accuracy="${item.accuracySort ?? ''}" data-search="${escapeHtml(searchHaystack)}">
+    <div class="rj-entry-top">
+      <div class="rj-entry-badges">
+        <span class="rj-ring-badge rj-ring-${escapeHtml(item.ring)}"><i aria-hidden="true"></i>${escapeHtml(item.ringShort)}</span>
+        <span class="rj-entry-meta">${escapeHtml(metaParts.join(' · '))}</span>
+      </div>
+      ${renderEvidence(item)}
+    </div>
+
+    <div class="rj-entry-identity">
+      <p class="rj-entry-usecase">${escapeHtml(item.problemClass)}${showSnapshot ? ` <span class="rj-entry-sub">· ${escapeHtml(item.snapshot)}</span>` : ''}</p>
+      ${pickControl}
+    </div>
+
+    ${signalMarkup}
+
+    <details class="rj-guidance">
+      <summary>When to use &amp; switch trigger</summary>
+      <div class="rj-guidance-body">
+        <p>${escapeHtml(item.rationale)}</p>
+        ${item.reversalRule ? `<p class="rj-switch-rule"><strong>Switch trigger:</strong> ${escapeHtml(item.reversalRule)}</p>` : ''}
+        ${item.evidenceNote ? `<p class="rj-source-note"><strong>Source note:</strong> ${escapeHtml(item.evidenceNote)}</p>` : ''}
+      </div>
+    </details>
+  </article>`
+}
+
+export function renderRadarPage() {
+  const totalCount = RADAR_ITEMS.length
+
+  const ringCounts = Object.fromEntries(
+    RADAR_RINGS.map((r) => [r.id, RADAR_ITEMS.filter((i) => i.ring === r.id).length]),
+  )
+  const domainCounts = Object.fromEntries(
+    RADAR_DOMAINS.map((d) => [d.id, RADAR_ITEMS.filter((i) => i.domainId === d.id).length]),
+  )
+
+  const ringOrder = { adopt: 0, value: 1, trial: 2, retire: 3 }
+  const swimlanesHtml = RADAR_DOMAINS.map((domain) => {
+    const items = RADAR_ITEMS.filter((i) => i.domainId === domain.id).sort(
+      (a, b) => ringOrder[a.ring] - ringOrder[b.ring] || (a.tier === b.tier ? 0 : a.tier === 'eval' ? -1 : 1),
+    )
+    return `<section class="rj-swimlane" data-swimlane="${escapeHtml(domain.id)}" aria-labelledby="domain-${escapeHtml(domain.id)}">
+      <div class="rj-swimlane-head">
         <div>
-          <div class="rj-tier-pick" style="font-size:0.95rem;">${escapeHtml(item.pick)}</div>
-          <div class="rj-spark-label">${escapeHtml(item.problemClass)} · ${escapeHtml(item.category)}</div>
+          <h2 id="domain-${escapeHtml(domain.id)}">${escapeHtml(domain.label)}</h2>
+          <p class="rj-swimlane-desc">${escapeHtml(domain.description)}</p>
         </div>
-        <dl class="rj-radar-card-grid">
-          <div><dt>Cost</dt><dd>${escapeHtml(item.costDisplay)}</dd></div>
-          <div><dt>Latency</dt><dd>${escapeHtml(item.latencyDisplay)}</dd></div>
-          <div style="grid-column:1/-1;"><dt>Performance</dt><dd>${escapeHtml(item.accuracyDisplay)}</dd></div>
-        </dl>
-        <p style="margin:0;font-size:0.875rem;line-height:1.5;color:var(--mb-muted);">${escapeHtml(item.rationale)}</p>
-        <div class="rj-experiment-card-foot" style="padding-top:10px;">
-          <span class="rj-spark-label">${item.experimentSlug ? 'Published study' : 'Evidence source'}</span>
-          ${renderEvidence(item)}
-        </div>
-      </article>
-    `,
-  ).join('\n')
+        <span class="rj-swimlane-count" data-swimlane-count="${escapeHtml(domain.id)}">${items.length} ${items.length === 1 ? 'entry' : 'entries'}</span>
+      </div>
+      <div class="rj-swimlane-grid" data-swimlane-grid="${escapeHtml(domain.id)}">
+        ${items.map(renderCard).join('\n')}
+      </div>
+    </section>`
+  }).join('\n')
+
+  const ringOverviewRows = RADAR_RINGS.map((ring) => {
+    const count = ringCounts[ring.id]
+    const pct = Math.max(4, Math.round((count / totalCount) * 100))
+    return `<button type="button" class="rj-overview-row" data-ring-filter="${escapeHtml(ring.id)}" aria-pressed="false">
+      <span class="rj-overview-copy">
+        <span class="rj-overview-name"><i class="rj-swatch rj-swatch-${escapeHtml(ring.id)}" aria-hidden="true"></i>${escapeHtml(ring.label)}</span>
+        <span class="rj-overview-desc">${escapeHtml(ring.description)}</span>
+      </span>
+      <span class="rj-overview-meter">
+        <span class="rj-overview-bar" aria-hidden="true"><i class="rj-bar-${escapeHtml(ring.id)}" style="width:${pct}%"></i></span>
+        <strong class="rj-overview-count">${count}</strong>
+      </span>
+    </button>`
+  }).join('\n')
 
   const bodyHtml = `
-    <div class="rj-container">
+    <div class="rj-radar-page">
       <section class="rj-hero">
         <h1 class="rj-hero-title">RADAR</h1>
         <p class="rj-hero-lead">${escapeHtml(RADAR_META.summary)}</p>
         <div class="rj-ledger-strip">
           <span class="rj-ledger-fact"><strong>Updated</strong> ${escapeHtml(RADAR_META.updatedAt)}</span>
-          <a class="rj-pill rj-pill-secondary rj-pill-mono" download href="/api/radar.json">RADAR JSON</a>
+          <a class="rj-pill rj-pill-secondary rj-pill-mono" download href="/api/radar.json">Download JSON</a>
         </div>
       </section>
 
-      <section class="rj-radar-controls" aria-label="Filter and sort RADAR picks">
-        <details class="filters"><summary>Filter &amp; sort</summary>
-        <div class="rj-radar-toolbar">
-          <div class="rj-seg-group" role="group" aria-label="Filter by RADAR tier" id="radar-tier-group">
-            <button type="button" class="rj-seg-btn" data-tier-filter="all" aria-pressed="true">All (${RADAR_ITEMS.length})</button>
-            <button type="button" class="rj-seg-btn" data-tier-filter="eval" aria-pressed="false">Models (${evalCount})</button>
-            <button type="button" class="rj-seg-btn" data-tier-filter="house" aria-pressed="false">Studio (${houseCount})</button>
+      <section class="rj-filter-dock" aria-label="Search and filter RADAR">
+        <div class="rj-filter-top">
+          <div class="rj-search-field">
+            <label class="sr-only" for="radar-search">Search models, tools, or use cases</label>
+            ${SEARCH_ICON_SVG}
+            <input id="radar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search model ID, domain, or use case…"/>
+            <button type="button" id="radar-search-clear" class="rj-search-clear" hidden aria-label="Clear search">Clear</button>
           </div>
 
-          <div class="rj-seg-group" role="group" aria-label="Sort picks" id="radar-sort-group">
-            <button type="button" class="rj-seg-btn" data-sort="default" aria-pressed="true">Default</button>
-            <button type="button" class="rj-seg-btn" data-sort="cost" aria-pressed="false">Cost</button>
-            <button type="button" class="rj-seg-btn" data-sort="latency" aria-pressed="false">Latency</button>
-            <button type="button" class="rj-seg-btn" data-sort="accuracy" aria-pressed="false">Score</button>
+          <div class="rj-filter-row rj-ring-bar" role="group" aria-label="Filter by adoption ring" id="radar-ring-group">
+            <button type="button" class="rj-filter-tab" data-ring-filter="all" aria-pressed="true">All <span class="rj-chip-n">${totalCount}</span></button>
+            ${RADAR_RINGS.map(
+              (ring) =>
+                `<button type="button" class="rj-filter-tab" data-ring-filter="${escapeHtml(ring.id)}" aria-pressed="false" title="${escapeHtml(ring.label)}"><i class="rj-swatch rj-swatch-${escapeHtml(ring.id)}" aria-hidden="true"></i>${escapeHtml(ring.shortLabel)} <span class="rj-chip-n">${ringCounts[ring.id]}</span></button>`,
+            ).join('\n            ')}
           </div>
         </div>
 
-        <div class="rj-chip-row" role="group" aria-label="Filter by category" id="radar-category-group">
-          ${categories
-            .map(
-              (cat, idx) =>
-                `<button type="button" class="rj-chip" data-cat-filter="${escapeHtml(cat)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${escapeHtml(cat)}</button>`,
-            )
-            .join('\n          ')}
-        </div>
-
-        </details>
-        <div class="rj-inspector" id="radar-status-bar" aria-live="polite">
-          <span class="rj-inspector-title">Showing ${RADAR_ITEMS.length} of ${RADAR_ITEMS.length} RADAR entries</span>
-          <span class="rj-inspector-detail"></span>
+        <div class="rj-filter-row" role="group" aria-label="Filter by capability domain" id="radar-domain-group">
+          <button type="button" class="rj-filter-tab" data-domain-filter="all" aria-pressed="true">All domains</button>
+          ${RADAR_DOMAINS.map(
+            (domain) =>
+              `<button type="button" class="rj-filter-tab" data-domain-filter="${escapeHtml(domain.id)}" aria-pressed="false">${escapeHtml(domain.label)} <span class="rj-chip-n">${domainCounts[domain.id]}</span></button>`,
+          ).join('\n          ')}
         </div>
       </section>
 
-      <section class="rj-section"  aria-label="RADAR comparison table">
-        <div class="rj-table-wrap rj-radar-table-desktop" id="radar-table-wrap">
-          <table class="rj-table" id="radar-table">
-            <thead>
-              <tr>
-                <th>Recommendation</th>
-                <th>Status</th>
-                <th>Use case</th>
-                <th>Cost</th>
-                <th>Latency</th>
-                <th>Performance</th>
-                <th>Evidence</th>
-              </tr>
-            </thead>
-            <tbody id="radar-tbody">
-              ${desktopRows}
-            </tbody>
-          </table>
+      <section class="rj-radar-overview" aria-label="Visual Studio Radar overview">
+        <div class="rj-radar-map">
+          ${renderRadarSvg(RADAR_ITEMS)}
+        </div>
+        <div class="rj-radar-panel">
+          <div class="rj-panel-block">
+            <h2 class="rj-panel-title">Adoption rings · select any ring or sector to filter</h2>
+            <div class="rj-overview-rows" role="group" aria-label="Filter by adoption ring overview">
+              ${ringOverviewRows}
+            </div>
+          </div>
+
+          <div class="rj-radar-readout" id="radar-readout" aria-live="polite">
+            <div class="rj-legend-line">
+              <span><i class="rj-legend-dot" aria-hidden="true"></i>Evaluated model</span>
+              <span><i class="rj-legend-diamond" aria-hidden="true"></i>Studio standard</span>
+            </div>
+            <div class="rj-readout-status">
+              <span id="radar-status-text">Showing ${totalCount} of ${totalCount} entries</span>
+              <button type="button" class="rj-inline-reset" id="radar-inline-reset" hidden>Reset filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rj-radar-catalog" aria-label="RADAR entries by capability domain">
+        <div class="rj-catalog-bar">
+          <span class="rj-catalog-bar-label">Order entries</span>
+          <div class="rj-tab-group" role="group" aria-label="Sort entries" id="radar-sort-group">
+            <button type="button" class="rj-tab-btn" data-sort="default" aria-pressed="true">By domain</button>
+            <button type="button" class="rj-tab-btn" data-sort="cost" aria-pressed="false">Cost</button>
+            <button type="button" class="rj-tab-btn" data-sort="latency" aria-pressed="false">Latency</button>
+            <button type="button" class="rj-tab-btn" data-sort="accuracy" aria-pressed="false">Score</button>
+          </div>
+        </div>
+        <div id="radar-swimlanes">
+          ${swimlanesHtml}
         </div>
 
-        <div class="rj-radar-cards" id="radar-cards">
-          ${mobileCards}
+        <div id="radar-sorted-section" class="rj-sorted-section" hidden>
+          <div class="rj-swimlane-head">
+            <div>
+              <h2 id="radar-sorted-heading">Sorted comparison</h2>
+              <p class="rj-swimlane-desc" id="radar-sorted-desc">Measured entries ordered first; unmeasured studio defaults follow.</p>
+            </div>
+            <span class="rj-swimlane-count" id="radar-sorted-count">${totalCount} entries</span>
+          </div>
+          <div class="rj-swimlane-grid" id="radar-sorted-grid"></div>
         </div>
 
         <div class="rj-empty-state" id="radar-empty-state" hidden role="status" aria-live="polite">
-          <h3 class="rj-empty-title" id="radar-empty-title">No RADAR entries match these filters.</h3>
-          <p class="rj-empty-detail" id="radar-empty-detail">Widen the tier or category filter, or reset to view all ${RADAR_ITEMS.length} entries.</p>
+          <h3 class="rj-empty-title">No RADAR entries match these filters.</h3>
+          <p class="rj-empty-detail" id="radar-empty-detail">Widen the search, adoption ring, or capability domain filter to view all ${totalCount} entries.</p>
           <button type="button" class="rj-pill rj-pill-secondary" id="radar-reset-btn">Reset filters</button>
         </div>
       </section>
-
     </div>
   `
 
   return renderPage({
-    title: 'RADAR — Technology choices',
+    title: 'RADAR — Studio Tech Radar',
     description: RADAR_META.summary,
     canonicalPath: '/radar',
     activeNav: 'radar',

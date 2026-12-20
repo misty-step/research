@@ -1,8 +1,11 @@
 import { experiments } from './data/experiments.mjs'
+import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_META } from './data/radar.mjs'
+
 const origin = 'https://research.mistystep.io'
+
 export const routes = {
   '/': 'Experiment index',
-  '/radar': 'RADAR · current technology choices',
+  '/radar': 'RADAR · active studio models and tools',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
   '/api/health': 'Release health',
@@ -11,11 +14,28 @@ export const routes = {
   '/openapi.json': 'Route catalog',
   '/experiment.schema.json': 'Experiment JSON Schema',
 }
+
 for (const e of experiments) {
   routes['/experiments/' + e.slug] = e.title
   routes['/experiments/' + e.slug + '.json'] = e.title + ' · raw ledger'
 }
+
 export function generateLlmsTxt() {
+  const radarSections = RADAR_DOMAINS.flatMap((domain) => {
+    const items = RADAR_ITEMS.filter((item) => item.domainId === domain.id)
+    return [
+      `### ${domain.label}`,
+      ...items.map((item) => {
+        const metrics = [item.costDisplay, item.latencyDisplay, item.accuracyDisplay]
+          .filter((v) => v && v !== '—' && v !== 'Not scored here')
+          .join(' · ')
+        const ledger = item.experimentSlug ? ` · Ledger: ${origin}/experiments/${item.experimentSlug}.json` : ''
+        return `- \`${item.pick}\` [${item.ringLabel} · ${item.status}] — ${item.problemClass}${metrics ? ` (${metrics})` : ''}${ledger}`
+      }),
+      '',
+    ]
+  })
+
   return [
     '# Misty Step Research',
     '',
@@ -26,6 +46,10 @@ Hypothesis: ${e.hypothesis}
 ${e.verdict}: ${e.takeaway}
 JSON: ${origin}/experiments/${e.slug}.json\n`,
     ),
+    `## Studio Tech RADAR · Updated ${RADAR_META.updatedAt}`,
+    `JSON: ${origin}/api/radar.json`,
+    '',
+    ...radarSections,
     '## Routes',
     ...Object.entries(routes).map(([path, label]) => `- [${label}](${origin}${path})`),
     '',
@@ -33,6 +57,7 @@ JSON: ${origin}/experiments/${e.slug}.json\n`,
     '',
   ].join('\n')
 }
+
 export function generateOpenApiJson() {
   const paths = {}
   for (const [path, summary] of Object.entries(routes)) {
@@ -46,7 +71,7 @@ export function generateOpenApiJson() {
   }
   return {
     openapi: '3.1.0',
-    info: { title: 'Misty Step Research', version: '2.0.0' },
+    info: { title: 'Misty Step Research', version: '2.1.0' },
     servers: [{ url: origin }],
     paths,
   }
