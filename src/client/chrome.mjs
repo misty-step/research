@@ -138,6 +138,57 @@ function initEvidenceControls() {
   }
 }
 
+// First-party, cookie-free telemetry: closed event names, the page path and a
+// random per-tab visit ID go to this site's own /api/t. Nothing else leaves.
+function initTelemetry() {
+  const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')
+  let visit
+  try {
+    visit = sessionStorage.getItem('research.visit')
+    if (!visit) sessionStorage.setItem('research.visit', (visit = newId()))
+  } catch {
+    visit = newId()
+  }
+  const send = (event, extra = {}) => {
+    const body = JSON.stringify({ event, path: location.pathname, visit, ...extra })
+    try {
+      if (navigator.sendBeacon?.('/api/t', new Blob([body], { type: 'text/plain' }))) return
+    } catch {}
+    fetch('/api/t', { method: 'POST', body, keepalive: true, credentials: 'omit' }).catch(() => {})
+  }
+
+  let errorsLeft = 3
+  const sendError = (kind, err, filename, line, column) => {
+    if (errorsLeft-- <= 0) return
+    let source = null
+    try {
+      const u = new URL(filename || '', location.href)
+      if (filename && u.origin === location.origin) source = u.pathname
+    } catch {}
+    send('browser_error', {
+      error: {
+        kind,
+        type: err?.name || 'Error',
+        message: String(err?.message ?? err ?? '').slice(0, 300),
+        source,
+        line: Number.isInteger(line) ? line : null,
+        column: Number.isInteger(column) ? column : null,
+      },
+    })
+  }
+  window.addEventListener('error', (e) => {
+    if (e.error || e.message) sendError('error', e.error || { message: e.message }, e.filename, e.lineno, e.colno)
+  })
+  window.addEventListener('unhandledrejection', (e) => sendError('unhandledrejection', e.reason))
+
+  send('$pageview')
+  if (/^\/experiments\/[a-z0-9-]+$/.test(location.pathname)) send('experiment_viewed')
+  if (location.pathname === '/radar') send('radar_viewed')
+}
+
+try {
+  initTelemetry()
+} catch {}
 initThemeToggle()
 initCopyButtons()
 initEvidenceControls()

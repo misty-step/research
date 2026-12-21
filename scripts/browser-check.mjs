@@ -14,6 +14,7 @@ const browser = await chromium.launch({
   args: ['--no-sandbox'],
 })
 const errors = []
+const beacons = []
 
 async function check(width, colorScheme) {
   const page = await browser.newPage({
@@ -26,6 +27,17 @@ async function check(width, colorScheme) {
   page.on('pageerror', (err) => errors.push(err.message))
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
+  })
+  await page.exposeFunction('__recordBeacon', (body) => beacons.push(JSON.parse(body)))
+  await page.addInitScript(() => {
+    const send = navigator.sendBeacon.bind(navigator)
+    navigator.sendBeacon = (url, data) => {
+      data.text().then(window.__recordBeacon)
+      return send(url, data)
+    }
+  })
+  page.on('response', (r) => {
+    if (new URL(r.url()).pathname === '/api/t' && r.status() !== 202) errors.push(`beacon ${r.status()}`)
   })
   const loc = (selector) => page.locator(selector)
 
@@ -376,6 +388,7 @@ async function check(width, colorScheme) {
     colorScheme === 'dark' ? DARK_SLASHES : LIGHT_SLASHES,
     `/favicon.svg (${colorScheme}) adaptive polygon fills mismatch`,
   )
+  assert.deepEqual(await page.context().cookies(), [], 'site must set zero cookies')
   await page.close()
   console.log(
     width,
@@ -387,6 +400,14 @@ async function check(width, colorScheme) {
 try {
   for (const width of [1280, 390]) for (const scheme of ['light', 'dark']) await check(width, scheme)
   assert.deepEqual(errors, [])
+  // First-party telemetry: every page sends only event, path and a random visit code to /api/t (202 above).
+  const seen = new Set(beacons.map((b) => b.event))
+  for (const event of ['$pageview', 'experiment_viewed', 'radar_viewed']) assert.ok(seen.has(event), `missing ${event} beacon`)
+  for (const b of beacons) {
+    assert.deepEqual(Object.keys(b).sort(), ['event', 'path', 'visit'], `beacon carried extra fields: ${JSON.stringify(b)}`)
+    assert.match(b.visit, /^[a-f0-9]{32}$/)
+  }
+  console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, zero cookies)`)
 } finally {
   await browser.close()
   srv.close()
