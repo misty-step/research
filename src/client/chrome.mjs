@@ -138,7 +138,7 @@ function initEvidenceControls() {
   }
 }
 
-// First-party, cookie-free telemetry: closed event names, the page path (no query) and a
+// First-party, cookie-free telemetry: closed event names, the page's canonical path and a
 // random per-tab visit ID go to this site's own /api/t. Errors send only their type and
 // file/line/column, never their text. Nothing else leaves.
 function initTelemetry() {
@@ -150,11 +150,16 @@ function initTelemetry() {
   } catch {
     visit = newId()
   }
+  // Report the page's own canonical path (unknown URLs are /404), never what was typed in the address bar.
+  let path = '/'
+  try {
+    path = new URL(document.querySelector('link[rel="canonical"]').href).pathname
+  } catch {}
   // fetch (not sendBeacon) so the browser sends no Referer: query strings such as Radar search never leave the page.
   const send = (event, extra = {}) =>
     fetch('/api/t', {
       method: 'POST',
-      body: JSON.stringify({ event, path: location.pathname, visit, ...extra }),
+      body: JSON.stringify({ event, path, visit, ...extra }),
       keepalive: true,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
@@ -184,8 +189,8 @@ function initTelemetry() {
   window.addEventListener('unhandledrejection', (e) => sendError('unhandledrejection', e.reason))
 
   send('$pageview')
-  if (/^\/experiments\/[a-z0-9-]+$/.test(location.pathname)) send('experiment_viewed')
-  if (location.pathname === '/radar') send('radar_viewed')
+  if (/^\/experiments\/[a-z0-9-]+$/.test(path)) send('experiment_viewed')
+  if (path === '/radar') send('radar_viewed')
 }
 
 try {

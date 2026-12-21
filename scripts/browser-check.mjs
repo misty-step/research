@@ -429,6 +429,11 @@ try {
       return realFetch(url, init)
     }
   })
+  // A made-up address reports as /404: typed text never leaves the page.
+  const typedAnswered = errPage.waitForResponse((r) => new URL(r.url()).pathname === '/api/t')
+  await errPage.goto('/jane-doe-555-0143')
+  await typedAnswered
+  assert.deepEqual(errBodies.map((b) => b.path), ['/404'])
   await errPage.goto('/radar')
   const errAnswered = errPage.waitForResponse((r) => new URL(r.url()).pathname === '/api/t' && r.request().postData()?.includes('browser_error'))
   await errPage.evaluate(() => setTimeout(() => { throw new TypeError('Invalid phone: +1 (202) 555-0143; password: "example only" jane@example.com') }))
