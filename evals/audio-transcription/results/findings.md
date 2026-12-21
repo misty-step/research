@@ -26,7 +26,7 @@
 
 - **scribe-v2 vs gemini-helium-minimal**: Norm WER (5W / 8L / 11T, p = 0.581055) · Exact Jargon (8W / 7L / 9T, p = 1)
 - **scribe-v2 vs gemini-helium-default**: Norm WER (2W / 15L / 7T, p = 0.00235) · Exact Jargon (2W / 17L / 5T, p = 0.000729)
-- **scribe-v2-keyterms vs scribe-v2**: Norm WER (15W / 0L / 9T, p = 0.000061) · Exact Jargon (24W / 0L / 0T, p = 0)
+- **scribe-v2-keyterms vs scribe-v2**: Norm WER (15W / 0L / 9T, p = 0.000061) · Exact Jargon (24W / 0L / 0T, p < 0.000001)
 - **scribe-v2-keyterms vs gemini-helium-minimal-glossary**: Norm WER (0W / 2L / 22T, p = 0.5) · Exact Jargon (0W / 0L / 24T, p = 1)
 - **gemini-helium-default vs gemini-helium-minimal**: Norm WER (13W / 1L / 10T, p = 0.001831) · Exact Jargon (13W / 3L / 8T, p = 0.021271)
 

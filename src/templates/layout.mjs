@@ -9,7 +9,7 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;')
 }
 
-export function renderPage({ title, description, canonicalPath, bodyHtml }) {
+export function renderPage({ title, description, canonicalPath, bodyHtml, stylesheet, bare = false }) {
   const radar = canonicalPath === '/radar'
   return `<!doctype html>
 <html lang="en"><head>
@@ -22,17 +22,17 @@ export function renderPage({ title, description, canonicalPath, bodyHtml }) {
 ${['instrument-serif-latin-400', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-600', 'ibm-plex-mono-latin-400'].map((f) => `<link rel="preload" href="/assets/manaburn/fonts/${f}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="/assets/manaburn/manaburn.css">
-<link rel="stylesheet" href="/assets/research.css">
+<link rel="stylesheet" href="/assets/research.css">${stylesheet ? `\n<link rel="stylesheet" href="${stylesheet}">` : ''}
 <script type="module" src="/assets/js/chrome.mjs"></script>
 ${radar ? '<script type="module" src="/assets/js/radar-app.mjs"></script>' : ''}
 </head><body class="mb-page">
-<header><nav class="wrap" aria-label="Main">
+${bare ? '' : `<header><nav class="wrap" aria-label="Main">
 <a class="brand" href="/" aria-label="Misty Step Research home">${renderInlineMarkSvg()}<span class="brand-lockup"><span class="brand-parent">Misty Step</span> <span class="brand-pillar">Research</span></span></a>
 <a href="/" ${canonicalPath === '/' ? 'aria-current="page"' : ''}>Experiments</a>
 <a href="/radar" ${radar ? 'aria-current="page"' : ''}>Radar</a>
 <button id="rj-theme-toggle" aria-label="Theme: System"><svg aria-hidden="true" data-theme-icon width="21" height="21" viewBox="0 0 20 20" fill="none"></svg></button>
-</nav></header>
+</nav></header>`}
 <main class="wrap mb-page-main">${bodyHtml}</main>
-<footer class="wrap"><a href="https://mistystep.io">Misty Step</a><a href="/llms.txt">llms.txt</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+${bare ? '' : `<footer class="wrap"><a href="https://mistystep.io">Misty Step</a><a href="/llms.txt">llms.txt</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>`}
 </body></html>`
 }

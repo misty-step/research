@@ -17,6 +17,7 @@ export const routes = {
 
 for (const e of experiments) {
   routes['/experiments/' + e.slug] = e.title
+  if (e.cost_audit) routes['/experiments/' + e.slug + '/full'] = e.title + ' · full page'
   routes['/experiments/' + e.slug + '.json'] = e.title + ' · raw ledger'
   for (const link of e.artifact_links || []) {
     if (link.startsWith('/artifacts/')) {
@@ -76,7 +77,7 @@ export function generateOpenApiJson() {
   }
   return {
     openapi: '3.1.0',
-    info: { title: 'Misty Step Research', version: '2.6.0' },
+    info: { title: 'Misty Step Research', version: '2.7.0' },
     servers: [{ url: origin }],
     paths,
   }

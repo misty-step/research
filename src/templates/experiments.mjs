@@ -1,4 +1,5 @@
 import { experiments, outcomes } from '../data/experiments.mjs'
+import { renderAudioReport } from './audio-report.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
 const url = (e) => '/experiments/' + e.slug
@@ -284,14 +285,14 @@ function verdictTone(verdict) {
   return 'baseline'
 }
 
-function facts(e) {
+export function facts(e) {
   const tone = verdictTone(e.verdict)
   return `<div class="facts"><span>N = ${e.sample_size} ${esc(e.sample_unit)}</span>
     <time datetime="${e.date}">${new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
     <span class="verdict verdict-${tone}">${esc(e.verdict)}</span></div>`
 }
 
-function renderSynthesis(e) {
+export function renderSynthesis(e) {
   if (!e.synthesis) return ''
   const rows = e.synthesis.items
     .map(
@@ -316,54 +317,7 @@ function renderSynthesis(e) {
   </section>`
 }
 
-function renderBlindSamples(e) {
-  if (!e.blind_samples) return ''
-  const bs = e.blind_samples
-  const clipsHtml = bs.clips
-    .map(
-      (clip) => `<div class="rj-blind-clip">
-        <div class="rj-blind-clip-head">
-          <h3>${esc(clip.id)}</h3>
-          <span class="rj-blind-cond">${esc(clip.condition)}</span>
-        </div>
-        <p class="rj-blind-ref"><strong>Reference:</strong> ${esc(clip.reference)}</p>
-        <div class="rj-blind-outputs">
-          ${clip.outputs
-            .map(
-              (o) => `<div class="rj-blind-row">
-                <div class="rj-blind-meta">
-                  <code class="rj-blind-code" data-blind-code="${esc(o.codename)}" data-blind-reveal="${esc(o.label)}">${esc(o.codename)}</code>
-                  <span class="rj-blind-stat">${esc(o.summary)}</span>
-                </div>
-                <p class="rj-blind-text">${esc(o.text)}</p>
-              </div>`,
-            )
-            .join('')}
-        </div>
-      </div>`,
-    )
-    .join('')
-
-  const keyHtml = `<dl class="rj-blind-key" data-blind-key hidden>
-    ${bs.unseal_key
-      .map(
-        (k) => `<div class="rj-blind-key-row"><dt><code>${esc(k.codename)}</code></dt><dd>${esc(k.label)} · <code>${esc(k.model)}</code></dd></div>`,
-      )
-      .join('')}
-  </dl>`
-
-  return `<section class="rj-blind" aria-labelledby="blind-heading" data-blind-root>
-    <div class="rj-repro-head">
-      <h2 id="blind-heading">${esc(bs.heading)}</h2>
-      <button type="button" class="rj-repro-copy" data-blind-toggle aria-pressed="false">Reveal models</button>
-    </div>
-    <p class="rj-synth-lead">${esc(bs.lead)}</p>
-    ${keyHtml}
-    <div class="rj-blind-list">${clipsHtml}</div>
-  </section>`
-}
-
-function renderReceiptAndRepro(e) {
+export function renderReceiptAndRepro(e) {
   if (!e.receipt && !e.reproduction) return ''
   const receiptHtml = e.receipt
     ? `<section class="rj-receipt" aria-labelledby="receipt-heading">
@@ -414,7 +368,8 @@ export function renderHomePage() {
   })
 }
 
-export function renderExperiment(e) {
+export function renderExperiment(e, options) {
+  if (e.cost_audit) return renderAudioReport(e, options)
   const measures = Object.entries(e.metrics)
   const list = (notes) => `<ul>${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>`
   const json = url(e) + '.json'
@@ -425,11 +380,6 @@ export function renderExperiment(e) {
     bodyHtml: `
     <article class="workbench">
       <h1>${esc(e.title)}</h1>
-      ${
-        e.testing_banner
-          ? `<div class="rj-testing-bar"><p class="rj-testing-banner"><strong>What we’re testing:</strong> ${esc(e.testing_banner)}</p><a class="rj-full-page-link" href="${url(e)}" target="_blank" rel="noopener">Open Full Page</a></div>`
-          : ''
-      }
       <dl><dt>Hypothesis</dt><dd>${esc(e.hypothesis)}</dd>
       <dt>Verdict</dt><dd><strong>${esc(e.verdict)}.</strong> ${esc(e.takeaway)}</dd></dl>
       <section class="evidence" aria-label="Evidence">
@@ -440,7 +390,6 @@ export function renderExperiment(e) {
       </section>
       ${facts(e)}
       ${renderSynthesis(e)}
-      ${renderBlindSamples(e)}
       ${renderReceiptAndRepro(e)}
       <details><summary>Controls &amp; Method</summary><h2>Controls</h2>${list(e.controls)}<h2>Method &amp; limits</h2>${list(e.method)}</details>
       <details><summary>Raw Ledger</summary>

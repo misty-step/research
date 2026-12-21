@@ -139,7 +139,7 @@ async function check(width, colorScheme) {
     await page.waitForURL('**' + path)
     await capture(e.slug)
     assert.ok(
-      await loc('figure:visible .plot').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
+      await loc(e.cost_audit ? '.ar-tiles' : 'figure:visible .plot').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
     )
     const verdictStyle = await loc('.workbench .facts .verdict').evaluate((el) => {
       const s = getComputedStyle(el)
@@ -178,42 +178,39 @@ async function check(width, colorScheme) {
       assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('evals/bot-bench/run.mts audit'))
     }
     if (e.slug === 'audio-transcription-model-eval') {
-      // Verify 1-line testing banner, Open Full Page link, interactive charts & blind codename reveal
       assert.ok(await loc('.rj-testing-banner').isVisible(), 'missing testing banner')
-      assert.ok(await loc('.rj-full-page-link').isVisible(), 'missing Open Full Page link')
-      assert.equal(await loc('.rj-full-page-link').textContent(), 'Open Full Page')
-
-      await loc('.switch button[aria-controls="audio-transcription-model-eval-wer_overall"]').click()
-      await page.evaluate(() => window.scrollTo(0, 0))
-      await capture('stt-wer')
-      await loc('#audio-transcription-model-eval-wer_overall [data-inspect-row]').nth(1).click()
-      assert.ok((await loc('#audio-transcription-model-eval-wer_overall [data-chart-readout]').textContent()).includes('0% normalized word error'))
-
-      await loc('.switch button[aria-controls="audio-transcription-model-eval-latency_p95"]').click()
-      await page.evaluate(() => window.scrollTo(0, 0))
-      await capture('stt-latency')
-
-      await loc('.switch button[aria-controls="audio-transcription-model-eval-cost_per_hour"]').click()
-      await page.evaluate(() => window.scrollTo(0, 0))
-      await capture('stt-cost')
-
-      // Blind codename reveal toggle (starts anonymized, reveals on click, hides on second click)
+      await capture('stt-top')
+      await capture('stt-full-length', { fullPage: true })
+      // A point and its legend row select together and update the sentence under the chart
+      await loc('.ar-key[data-inspect-key="gemini-helium-default"]').click()
+      assert.equal(await loc('.ar-point[data-inspect-key="gemini-helium-default"]').getAttribute('aria-pressed'), 'true')
+      assert.ok((await loc('[data-chart-readout]').textContent()).includes('Scribe + terms is cheaper and more accurate'))
+      assert.equal(await loc('.ar-matrix tbody tr').count(), 20)
+      await loc('#billing > summary').press('Enter')
+      assert.ok((await loc('#billing .ar-eq').textContent()).includes('$0.129954'))
+      await capture('stt-billing')
+      await loc('.rj-full-page-link').click()
+      await page.waitForURL('**/full')
+      assert.equal(await loc('header nav').count(), 0)
+      assert.equal(await loc('details.ar-fold[open]').count(), 6)
+      await capture('stt-standalone')
+      await loc('.rj-full-page-link').click()
+      await page.waitForURL('**/' + e.slug)
+      await loc('#samples > summary').press('Enter')
       const blindToggle = loc('[data-blind-toggle]')
-      await blindToggle.scrollIntoViewIfNeeded()
-      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'false')
       assert.equal(await loc('[data-blind-code]').first().textContent(), 'cobalt-meadow')
       await blindToggle.click()
-      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'true')
       assert.equal(await loc('[data-blind-code]').first().textContent(), 'Scribe + terms')
       await capture('stt-blind-revealed')
       await blindToggle.click()
-      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'false')
-
+      await loc('#receipts > summary').press('Enter')
       await loc('[data-copy-target="#repro-commands"]').click()
       assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('evals/audio-transcription/run.mjs audit'))
+      for (const summary of await loc('summary').all())
+        if ((await summary.evaluate((el) => el.parentElement.open)) === true) await summary.press('Enter')
     }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
-    assert.equal(await loc('details[open]').count(), 2)
+    assert.equal(await loc('details[open]').count(), e.cost_audit ? 7 : 2)
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `${e.slug} (${width} ${colorScheme}) horizontal overflow with details open`,

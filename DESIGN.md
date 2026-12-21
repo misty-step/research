@@ -37,3 +37,7 @@ Following Rogo semantic spacing and Manaburn tokens:
 - `24px` (`--mb-gap-sections`): sections in a region
 - `40px` (`--mb-gap-regions`): distinct page regions
 - **Controls & Parity:** 44px minimum tap targets, 0px horizontal overflow at `390px`, single drawn SVG theme button cycling `System / Light / Dark` (no `<select>`, no emoji/glyph theme switcher), zero uppercase eyebrow pills above headlines, zero left-stripe cards, zero decorative arrows (`→`, `↗`) on buttons/links, footer anchored strictly below `100dvh` via `.mb-page` / `.mb-page-main`, `prefers-reduced-motion` honored cleanly.
+
+## Audio transcription report
+
+Text is the last resort: headline numbers, chart, name matrix and bars come first; the complete record stays on the page in folds, and `/full` opens them all. Blue is Scribe and vermilion is Helium; solid marks had the word list, hollow ones did not. Chart labels are HTML so they stay 11px or larger on phones. Scatter points are numbered and keyed to a list because four of five setups sit close together.

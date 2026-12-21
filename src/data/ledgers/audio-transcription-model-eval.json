@@ -1,7 +1,7 @@
 {
   "slug": "audio-transcription-model-eval",
   "title": "Audio transcription eval",
-  "testing_banner": "ElevenLabs Scribe v2 vs Google Gemini Helium on 24 clips with 20 specialized terms (Gemini Transcribe 1 unavailable).",
+  "testing_banner": "which transcriber spells our 20 studio names right, and at what price.",
   "date": "2026-12-21",
   "hypothesis": "Glossary hints lift Scribe v2 and minimal-reasoning Gemini Helium to near-zero error without extra reasoning cost.",
   "verdict": "Supported",
@@ -174,9 +174,113 @@
       "terminal_punct_pct": 37.5
     }
   ],
+  "cost_audit": {
+    "pricing": {
+      "heliumInputUsdPerMTok": 1.5,
+      "heliumOutputUsdPerMTok": 7.5,
+      "scribeUsdPerAudioSec": 0.0000611111111111,
+      "scribeKeytermsUsdPerAudioSec": 0.000075,
+      "geminiAudioTokensPerSec": 32
+    },
+    "arms": {
+      "scribe-v2-keyterms": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 0,
+        "visibleOutputTokens": 0,
+        "reasoningTokens": 0,
+        "inputUsd": 0,
+        "visibleOutputUsd": 0,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0.017140357,
+        "computedUsd": 0.017140357,
+        "billedUsd": 0.017140342,
+        "maxCallDiffUsd": 4e-9,
+        "usdPerHour": 0.27
+      },
+      "gemini-helium-minimal-glossary": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 10713,
+        "visibleOutputTokens": 766,
+        "reasoningTokens": 0,
+        "inputUsd": 0.0160695,
+        "visibleOutputUsd": 0.005745,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0,
+        "computedUsd": 0.0218145,
+        "billedUsd": 0.0218145,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 0.3436,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 3400
+      },
+      "scribe-v2": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 0,
+        "visibleOutputTokens": 0,
+        "reasoningTokens": 0,
+        "inputUsd": 0,
+        "visibleOutputUsd": 0,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0.013966217,
+        "computedUsd": 0.013966217,
+        "billedUsd": 0.013966197,
+        "maxCallDiffUsd": 3e-9,
+        "usdPerHour": 0.22
+      },
+      "gemini-helium-minimal": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 8961,
+        "visibleOutputTokens": 757,
+        "reasoningTokens": 0,
+        "inputUsd": 0.0134415,
+        "visibleOutputUsd": 0.0056775,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0,
+        "computedUsd": 0.019119,
+        "billedUsd": 0.019119,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 0.3012,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 1648
+      },
+      "gemini-helium-default": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 8961,
+        "visibleOutputTokens": 764,
+        "reasoningTokens": 14771,
+        "inputUsd": 0.0134415,
+        "visibleOutputUsd": 0.00573,
+        "reasoningUsd": 0.1107825,
+        "perSecondUsd": 0,
+        "computedUsd": 0.129954,
+        "billedUsd": 0.129954,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 2.0471,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 1648
+      }
+    },
+    "corrections": [
+      {
+        "claim": "How much cheaper minimal reasoning made Helium",
+        "before": "6.0× (default without a word list against minimal with one: two changes at once)",
+        "after": "6.8× (same prompt, only the reasoning setting changed)"
+      },
+      {
+        "claim": "p-value, Scribe with vs without the word list (names)",
+        "before": "p = 0",
+        "after": "p < 0.000001 (the stored value is rounded to six places)"
+      }
+    ]
+  },
   "synthesis": {
     "heading": "Key findings for voice dictation and spoken memos",
-    "lead": "Pass a compact studio glossary on every transcription call. Vocabulary biasing lifted both models to 100% exact term accuracy (131/131 and 131/131), while turning off default reasoning on Gemini Helium cut its hourly bill 6.0×.",
+    "lead": "Pass a compact studio glossary on every transcription call. Vocabulary biasing lifted both models to 100% exact term accuracy (131/131 and 131/131), while setting Gemini Helium reasoning to minimal on the same prompt cut its hourly bill 6.8×.",
     "items": [
       {
         "label": "Vocabulary biasing is the decisive lever",

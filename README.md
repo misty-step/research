@@ -12,6 +12,8 @@ Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/e
 - The December 19 decision and review records retain their original per-call data and statistical analyses. Value results use the primary OpenRouter run, not the pilot. Async monitoring uses the 89-build observational baseline, not proposed treatment outcomes. The December 20 Maelstrom System-1 bot benchmark mirrors `misty-step/maelstrom@1f714584` verbatim (`evals/bot-bench/results/summary.json`, SHA-256 `a8a93b35...` for `raw-games.json`). Radar reflects the December 20 studio snapshot; refresh the registry when recommendations change.
 - The earlier design and Go datasets remain in the v1 Git history. Version 2 serves the auto-discovered Experiment ledgers in `src/data/ledgers/`.
 
+The audio transcription eval has its own report layout (`src/templates/audio-report.mjs`), used by any ledger with a `cost_audit`. After changing scoring or prices, run `node evals/audio-transcription/run.mjs recompute evals/audio-transcription/results` then `node evals/audio-transcription/export-ledger.mjs`. Neither calls an API.
+
 ## Local development
 
 Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision.

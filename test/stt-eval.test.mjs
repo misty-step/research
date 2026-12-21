@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { DOMAIN_TERMS, buildAllClipSpecs } from '../evals/audio-transcription/corpus.mjs'
 import {
+  PRICING,
+  auditCosts,
   computeWer,
   exactSignTestPValue,
   percentile,
@@ -95,4 +98,22 @@ test('statistical helpers and diarization scorer produce exact values', () => {
   const diarNone = scoreDiarization(dialogueClip, { text: 'Flat transcript with no speaker breaks.', words: [] })
   assert.equal(diarNone.mode, 'none')
   assert.equal(diarNone.speakerCountExact, false)
+})
+
+test('cost audit reproduces every billed call, and a planted per-1k unit bug is caught', () => {
+  const read = (file) => JSON.parse(readFileSync(new URL(`../evals/audio-transcription/results/${file}`, import.meta.url)))
+  const { calls } = read('raw-outputs.json')
+  const durations = new Map(read('clips-manifest.json').clips.map((c) => [c.id, c.durationSec]))
+  const worstGap = (pricing) =>
+    Math.max(...Object.values(auditCosts(calls, durations, pricing)).map((a) => a.maxCallDiffUsd))
+
+  assert.ok(worstGap(PRICING) <= 1e-8)
+  assert.ok(worstGap({ ...PRICING, heliumOutputUsdPerMTok: PRICING.heliumOutputUsdPerMTok * 1000 }) > 1)
+  assert.ok(worstGap(PRICING) <= 1e-8)
+
+  const helium = auditCosts(calls, durations)['gemini-helium-default']
+  assert.equal(helium.reasoningTokens, 14771)
+  assert.equal(helium.visibleOutputTokens, 764)
+  assert.equal(helium.billedUsd, 0.129954)
+  assert.equal(helium.usdPerHour, 2.0471)
 })

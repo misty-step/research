@@ -1282,6 +1282,98 @@
       }
     }
   ],
+  "costAudit": {
+    "pricing": {
+      "heliumInputUsdPerMTok": 1.5,
+      "heliumOutputUsdPerMTok": 7.5,
+      "scribeUsdPerAudioSec": 0.0000611111111111,
+      "scribeKeytermsUsdPerAudioSec": 0.000075,
+      "geminiAudioTokensPerSec": 32
+    },
+    "arms": {
+      "scribe-v2-keyterms": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 0,
+        "visibleOutputTokens": 0,
+        "reasoningTokens": 0,
+        "inputUsd": 0,
+        "visibleOutputUsd": 0,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0.017140357,
+        "computedUsd": 0.017140357,
+        "billedUsd": 0.017140342,
+        "maxCallDiffUsd": 4e-9,
+        "usdPerHour": 0.27
+      },
+      "gemini-helium-minimal-glossary": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 10713,
+        "visibleOutputTokens": 766,
+        "reasoningTokens": 0,
+        "inputUsd": 0.0160695,
+        "visibleOutputUsd": 0.005745,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0,
+        "computedUsd": 0.0218145,
+        "billedUsd": 0.0218145,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 0.3436,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 3400
+      },
+      "scribe-v2": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 0,
+        "visibleOutputTokens": 0,
+        "reasoningTokens": 0,
+        "inputUsd": 0,
+        "visibleOutputUsd": 0,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0.013966217,
+        "computedUsd": 0.013966217,
+        "billedUsd": 0.013966197,
+        "maxCallDiffUsd": 3e-9,
+        "usdPerHour": 0.22
+      },
+      "gemini-helium-minimal": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 8961,
+        "visibleOutputTokens": 757,
+        "reasoningTokens": 0,
+        "inputUsd": 0.0134415,
+        "visibleOutputUsd": 0.0056775,
+        "reasoningUsd": 0,
+        "perSecondUsd": 0,
+        "computedUsd": 0.019119,
+        "billedUsd": 0.019119,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 0.3012,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 1648
+      },
+      "gemini-helium-default": {
+        "calls": 24,
+        "audioSec": 228.5381,
+        "promptTokens": 8961,
+        "visibleOutputTokens": 764,
+        "reasoningTokens": 14771,
+        "inputUsd": 0.0134415,
+        "visibleOutputUsd": 0.00573,
+        "reasoningUsd": 0.1107825,
+        "perSecondUsd": 0,
+        "computedUsd": 0.129954,
+        "billedUsd": 0.129954,
+        "maxCallDiffUsd": 0,
+        "usdPerHour": 2.0471,
+        "audioTokensEstimate": 7313,
+        "textTokensEstimate": 1648
+      }
+    }
+  },
   "heliumDiarizationProbe": [
     {
       "clipId": "dialogue-01",

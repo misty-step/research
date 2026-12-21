@@ -376,3 +376,74 @@ export function deterministicShuffle(items, seed) {
   }
   return arr
 }
+
+/**
+ * List prices, read 2026-12-21 from https://openrouter.ai/api/v1/models (and the per-model
+ * /endpoints list) and matched against Google's own pages
+ * https://aistudio.google.com/docs/pricing and
+ * https://cloud.google.com/vertex-ai/generative-ai/pricing (standard tier, global).
+ * Scribe's with-word-list rate is not in public metadata: it is the rate observed on billed calls.
+ */
+export const PRICING = Object.freeze({
+  heliumInputUsdPerMTok: 1.5,
+  heliumOutputUsdPerMTok: 7.5,
+  scribeUsdPerAudioSec: 0.0000611111111111,
+  scribeKeytermsUsdPerAudioSec: 0.000075,
+  geminiAudioTokensPerSec: 32,
+})
+
+/**
+ * Rebuild each arm's bill from raw per-call usage and list price, next to what was billed.
+ * Reasoning tokens are a subset of completion tokens, so they are split out, never added twice.
+ */
+export function auditCosts(calls, durationByClip, pricing = PRICING) {
+  const arms = {}
+  for (const call of calls) {
+    const sec = durationByClip.get(call.clipId)
+    const a = (arms[call.armId] ||= {
+      calls: 0, audioSec: 0, promptTokens: 0, visibleOutputTokens: 0, reasoningTokens: 0,
+      inputUsd: 0, visibleOutputUsd: 0, reasoningUsd: 0, perSecondUsd: 0,
+      computedUsd: 0, billedUsd: 0, maxCallDiffUsd: 0,
+    })
+    let input = 0
+    let visible = 0
+    let reasoning = 0
+    let perSecond = 0
+    if (call.tokensPrompt == null) {
+      const rate = call.armId.includes('keyterms') ? pricing.scribeKeytermsUsdPerAudioSec : pricing.scribeUsdPerAudioSec
+      perSecond = sec * rate
+    } else {
+      const reasoningTokens = call.tokensReasoning || 0
+      const visibleTokens = call.tokensCompletion - reasoningTokens
+      input = (call.tokensPrompt * pricing.heliumInputUsdPerMTok) / 1e6
+      visible = (visibleTokens * pricing.heliumOutputUsdPerMTok) / 1e6
+      reasoning = (reasoningTokens * pricing.heliumOutputUsdPerMTok) / 1e6
+      a.promptTokens += call.tokensPrompt
+      a.visibleOutputTokens += visibleTokens
+      a.reasoningTokens += reasoningTokens
+    }
+    const computed = input + visible + reasoning + perSecond
+    a.calls++
+    a.audioSec += sec
+    a.inputUsd += input
+    a.visibleOutputUsd += visible
+    a.reasoningUsd += reasoning
+    a.perSecondUsd += perSecond
+    a.computedUsd += computed
+    a.billedUsd += call.billedCostUsd
+    a.maxCallDiffUsd = Math.max(a.maxCallDiffUsd, Math.abs(computed - call.billedCostUsd))
+  }
+  for (const a of Object.values(arms)) {
+    for (const key of ['inputUsd', 'visibleOutputUsd', 'reasoningUsd', 'perSecondUsd', 'computedUsd', 'billedUsd'])
+      a[key] = Number(a[key].toFixed(9))
+    a.maxCallDiffUsd = Number(a.maxCallDiffUsd.toFixed(9))
+    a.audioSec = Number(a.audioSec.toFixed(4))
+    a.usdPerHour = Number(((a.billedUsd / a.audioSec) * 3600).toFixed(4))
+    // Receipts store one prompt total; this split is an estimate at Google's documented audio rate.
+    if (a.promptTokens) {
+      a.audioTokensEstimate = Math.round(a.audioSec * pricing.geminiAudioTokensPerSec)
+      a.textTokensEstimate = a.promptTokens - a.audioTokensEstimate
+    }
+  }
+  return arms
+}

@@ -102,13 +102,14 @@ function initEvidenceControls() {
     })
   }
 
-  for (const figure of document.querySelectorAll('.evidence figure')) {
+  for (const figure of document.querySelectorAll('.evidence figure, figure[data-inspect]')) {
     const readout = figure.querySelector('[data-chart-readout]')
     const rows = [...figure.querySelectorAll('[data-inspect-row]')]
     if (readout && rows.length) {
       const selectRow = (row) => {
         for (const r of rows) {
-          const on = r === row
+          // A point and its legend row share a key and light up together.
+          const on = r === row || (row.dataset.inspectKey != null && r.dataset.inspectKey === row.dataset.inspectKey)
           r.classList.toggle('is-active', on)
           r.setAttribute('aria-pressed', String(on))
         }

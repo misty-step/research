@@ -9,6 +9,7 @@
  * Commands:
  *   node evals/audio-transcription/run.mjs synthesize --audio-dir /tmp/stt-eval-audio --out evals/audio-transcription/results
  *   node evals/audio-transcription/run.mjs live       --audio-dir /tmp/stt-eval-audio --out evals/audio-transcription/results
+ *   node evals/audio-transcription/run.mjs recompute  evals/audio-transcription/results
  *   node evals/audio-transcription/run.mjs audit      evals/audio-transcription/results
  */
 
@@ -20,6 +21,8 @@ import { fileURLToPath } from 'node:url'
 import { CORPUS_SEED, DOMAIN_TERMS, buildAllClipSpecs } from './corpus.mjs'
 import {
   BLIND_CODENAMES,
+  PRICING,
+  auditCosts,
   computeWer,
   deterministicShuffle,
   exactSignTestPValue,
@@ -937,10 +940,17 @@ export function computeSummaryFromRaw(manifest, groundTruth, rawOutputs) {
     blindCodenameKey: { ...BLIND_CODENAMES },
     arms: armSummaries,
     pairedTests,
+    costAudit: {
+      pricing: PRICING,
+      arms: auditCosts(rawOutputs.calls, new Map(manifest.clips.map((c) => [c.id, c.durationSec]))),
+    },
     heliumDiarizationProbe: diarizationProbe,
     perClip: scoredCalls,
   }
 }
+
+/** p-values are stored rounded to 6 places; a stored 0 is not a zero probability. */
+export const fmtP = (p) => (p === 0 ? '< 0.000001' : `= ${p}`)
 
 function renderFindingsMarkdown(results) {
   const arms = Object.values(results.arms)
@@ -979,7 +989,7 @@ function renderFindingsMarkdown(results) {
   lines.push('', '## Paired Statistical Comparisons (24 Matched Clips, Exact Two-Sided Sign Test)', '')
   for (const pt of results.pairedTests) {
     lines.push(
-      `- **${pt.pair}**: Norm WER (${pt.werNormalized.winsA}W / ${pt.werNormalized.winsB}L / ${pt.werNormalized.ties}T, p = ${pt.werNormalized.pValue}) · Exact Jargon (${pt.jargonExact.winsA}W / ${pt.jargonExact.winsB}L / ${pt.jargonExact.ties}T, p = ${pt.jargonExact.pValue})`,
+      `- **${pt.pair}**: Norm WER (${pt.werNormalized.winsA}W / ${pt.werNormalized.winsB}L / ${pt.werNormalized.ties}T, p ${fmtP(pt.werNormalized.pValue)}) · Exact Jargon (${pt.jargonExact.winsA}W / ${pt.jargonExact.winsB}L / ${pt.jargonExact.ties}T, p ${fmtP(pt.jargonExact.pValue)})`,
     )
   }
 
@@ -1169,9 +1179,29 @@ function runAudit(resultsDir, audioDir) {
   if (JSON.stringify(recomputed) !== JSON.stringify(stored)) {
     throw new Error('AUDIT FAILED: recomputed results.json differs from stored results.json')
   }
+  for (const [armId, a] of Object.entries(recomputed.costAudit.arms)) {
+    if (a.maxCallDiffUsd > 1e-8) {
+      throw new Error(`AUDIT FAILED: ${armId} billed cost differs from usage x list price by up to $${a.maxCallDiffUsd}`)
+    }
+  }
   console.log(
     `AUDIT PASS: ${recomputed.receiptAudit.totalLiveSttCalls} calls (${digests.length} unique receiptSha256 digests), ${recomputed.corpus.clips} clips (${verifiedWavs} WAV SHA-256 verified), ${recomputed.corpus.domainMentionsTotal} domain mentions verified (rawOutputs SHA-256 ${recomputed.receiptAudit.rawOutputsSha256.slice(0, 12)}...)`,
   )
+}
+
+/** Rebuild results.json and findings.md from the recorded raw outputs. No API calls. */
+function runRecompute(resultsDir) {
+  const read = (file) => fs.readFileSync(path.join(resultsDir, file), 'utf8')
+  const rawText = read('raw-outputs.json')
+  const results = computeSummaryFromRaw(
+    JSON.parse(read('clips-manifest.json')),
+    JSON.parse(read('ground-truth.json')),
+    JSON.parse(rawText),
+  )
+  results.receiptAudit.rawOutputsSha256 = sha256Text(rawText)
+  results.receiptAudit.manifestSha256 = sha256File(path.join(resultsDir, 'clips-manifest.json'))
+  fs.writeFileSync(path.join(resultsDir, 'results.json'), JSON.stringify(results, null, 2) + '\n', 'utf8')
+  fs.writeFileSync(path.join(resultsDir, 'findings.md'), renderFindingsMarkdown(results), 'utf8')
 }
 
 function parseArgs(argv) {
@@ -1191,10 +1221,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     await runSynthesize(opts.audioDir, opts.outDir)
   } else if (cmd === 'live') {
     await runLive(opts.audioDir, opts.outDir)
+  } else if (cmd === 'recompute') {
+    runRecompute(opts.target || opts.outDir)
   } else if (cmd === 'audit') {
     runAudit(opts.target || opts.outDir, opts.audioDir)
   } else {
-    console.error('Usage: run.mjs <synthesize|live|audit> [--audio-dir DIR] [--out DIR]')
+    console.error('Usage: run.mjs <synthesize|live|recompute|audit> [--audio-dir DIR] [--out DIR]')
     process.exit(1)
   }
 }

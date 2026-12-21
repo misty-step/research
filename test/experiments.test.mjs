@@ -325,7 +325,8 @@ test('anti-slop and legal compliance checks on rendered HTML', () => {
       html.includes('href="/privacy"') && html.includes('href="/terms"'),
       `${f} must link /privacy and /terms`,
     )
-    const visibleHtml = html.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, '')
+    // The name matrix is the one place studio names are the data under test, under a heading that says so.
+    const visibleHtml = html.replace(/<pre[^>]*>[\s\S]*?<\/pre>/g, '').replace(/<table class="ar-matrix">[\s\S]*?<\/table>/, '')
     assert.doesNotMatch(visibleHtml, /Vol\. 1|Papers|Marginalia|Folio/)
     for (const jargon of ['owner_action', 'inj-scry-03', 'Cold-Reader', '↔ agy', 'Scry', 'Supercortex', 'Umber Gable']) {
       assert.ok(!visibleHtml.includes(jargon), `${f} leaked unexplained insider jargon: "${jargon}"`)

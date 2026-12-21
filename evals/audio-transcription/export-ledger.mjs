@@ -143,7 +143,7 @@ const ledger = {
   slug: 'audio-transcription-model-eval',
   title: 'Audio transcription eval',
   testing_banner:
-    'ElevenLabs Scribe v2 vs Google Gemini Helium on 24 clips with 20 specialized terms (Gemini Transcribe 1 unavailable).',
+    'which transcriber spells our 20 studio names right, and at what price.',
   date: '2026-12-21',
   hypothesis:
     'Glossary hints lift Scribe v2 and minimal-reasoning Gemini Helium to near-zero error without extra reasoning cost.',
@@ -214,9 +214,24 @@ const ledger = {
     },
   },
   series,
+  cost_audit: {
+    ...results.costAudit,
+    corrections: [
+      {
+        claim: 'How much cheaper minimal reasoning made Helium',
+        before: `${(helDef.estimatedUsdPerHour / helGlos.estimatedUsdPerHour).toFixed(1)}× (default without a word list against minimal with one: two changes at once)`,
+        after: `${(helDef.estimatedUsdPerHour / helMin.estimatedUsdPerHour).toFixed(1)}× (same prompt, only the reasoning setting changed)`,
+      },
+      {
+        claim: 'p-value, Scribe with vs without the word list (names)',
+        before: 'p = 0',
+        after: 'p < 0.000001 (the stored value is rounded to six places)',
+      },
+    ],
+  },
   synthesis: {
     heading: 'Key findings for voice dictation and spoken memos',
-    lead: `Pass a compact studio glossary on every transcription call. Vocabulary biasing lifted both models to ${scribeK.jargonExactPct}% exact term accuracy (${scribeK.jargonExactHits}/${scribeK.jargonExpected} and ${helGlos.jargonExactHits}/${helGlos.jargonExpected}), while turning off default reasoning on Gemini Helium cut its hourly bill ${(helDef.estimatedUsdPerHour / helGlos.estimatedUsdPerHour).toFixed(1)}×.`,
+    lead: `Pass a compact studio glossary on every transcription call. Vocabulary biasing lifted both models to ${scribeK.jargonExactPct}% exact term accuracy (${scribeK.jargonExactHits}/${scribeK.jargonExpected} and ${helGlos.jargonExactHits}/${helGlos.jargonExpected}), while setting Gemini Helium reasoning to minimal on the same prompt cut its hourly bill ${(helDef.estimatedUsdPerHour / helMin.estimatedUsdPerHour).toFixed(1)}×.`,
     items: [
       {
         label: 'Vocabulary biasing is the decisive lever',
