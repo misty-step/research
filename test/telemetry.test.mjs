@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import worker from '../src/worker.mjs'
-import { handleBeacon, parseBeacon, posthogPayload, sentryEndpoint, trafficSource } from '../src/telemetry.mjs'
+import { handleBeacon, parseBeacon, posthogPayload, scrub, sentryEndpoint, trafficSource } from '../src/telemetry.mjs'
+import { scrub as browserScrub } from '../src/client/scrub.mjs'
 
 const SITE = 'https://research.mistystep.io'
 const VISIT = '0123456789abcdef0123456789abcdef'
@@ -242,4 +243,22 @@ test('uncaught Worker errors and 5xx responses are reported to Sentry; static pa
   } finally {
     globalThis.fetch = realFetch
   }
+})
+
+test('error text is scrubbed of emails, secrets, long codes and query strings (same rules in browser and Worker)', () => {
+  assert.equal(scrub, browserScrub, 'one scrub implementation for browser and Worker')
+  const cases = [
+    ['Error with fake@example.invalid token=abcdef1234567890123456789', 'Error with [email] token=[redacted]'],
+    ['api_key: abc123 and session=xyz', 'api_key: [redacted] and session=[redacted]'],
+    ['fetch https://research.mistystep.io/radar?q=sample-private failed', 'fetch https://research.mistystep.io/radar failed'],
+    ['Authorization failed for Bearer abc.def.ghi', 'Authorization failed for Bearer [redacted]'],
+    ['order 1234567 missing', 'order [number] missing'],
+    ['id a1b2c3d4e5f6g7h8i9j0k1l2 gone', 'id [redacted] gone'],
+  ]
+  for (const [input, expected] of cases) assert.equal(scrub(input), expected)
+  // Ordinary error text stays readable for debugging.
+  for (const keep of ["Unexpected token '<', \"<!doctype \"... is not valid JSON", "Cannot read properties of undefined (reading 'key')"]) {
+    assert.equal(scrub(keep), keep)
+  }
+  assert.equal(scrub('x'.repeat(500)).length <= 300, true)
 })

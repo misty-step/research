@@ -8,6 +8,10 @@
  * no IP, user agent string, referrer or query string is ever forwarded.
  */
 
+import { scrub } from './client/scrub.mjs'
+
+export { scrub }
+
 export const TELEMETRY_EVENTS = new Set(['$pageview', 'experiment_viewed', 'radar_viewed', 'browser_error'])
 
 const SITE_HOST = 'research.mistystep.io'
@@ -32,18 +36,6 @@ export function suppressionReason(env = {}, url) {
     return 'non-production-host'
   }
   return null
-}
-
-/** Strip anything that could identify a reader from free-form error text. */
-export function scrub(text, max = 300) {
-  return String(text ?? '')
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
-    .replace(/(https?:\/\/[^\s?#'")]+)[?#][^\s'")]*/gi, '$1')
-    .replace(/\b(?:eyJ[\w-]+\.[\w-]+\.[\w-]+|[A-Za-z0-9_-]{32,})\b/g, '[redacted]')
-    .replace(/\b\d{6,}\b/g, '[number]')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, max)
 }
 
 /** Validate an untrusted beacon body. Returns a clean event or throws. */

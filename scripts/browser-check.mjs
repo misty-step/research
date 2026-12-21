@@ -30,11 +30,17 @@ async function check(width, colorScheme) {
   })
   await page.exposeFunction('__recordBeacon', (body) => beacons.push(JSON.parse(body)))
   await page.addInitScript(() => {
-    const send = navigator.sendBeacon.bind(navigator)
-    navigator.sendBeacon = (url, data) => {
-      data.text().then(window.__recordBeacon)
-      return send(url, data)
+    const realFetch = window.fetch.bind(window)
+    window.fetch = (url, init) => {
+      if (url === '/api/t') window.__recordBeacon(init.body)
+      return realFetch(url, init)
     }
+  })
+  page.on('request', async (r) => {
+    if (new URL(r.url()).pathname !== '/api/t') return
+    const headers = await r.allHeaders().catch(() => ({}))
+    if (headers.referer) errors.push(`beacon sent Referer ${headers.referer}`)
+    if (headers.cookie) errors.push('beacon sent a cookie')
   })
   page.on('response', (r) => {
     if (new URL(r.url()).pathname === '/api/t' && r.status() !== 202) errors.push(`beacon ${r.status()}`)
@@ -388,6 +394,11 @@ async function check(width, colorScheme) {
     colorScheme === 'dark' ? DARK_SLASHES : LIGHT_SLASHES,
     `/favicon.svg (${colorScheme}) adaptive polygon fills mismatch`,
   )
+  // Search text in the address bar must never reach the beacon (no Referer, path only).
+  const radarBeacon = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/t')
+  await page.goto('/radar?q=sample-private')
+  await radarBeacon
+  assert.ok(!JSON.stringify(beacons).includes('sample-private'), 'beacon leaked Radar search text')
   assert.deepEqual(await page.context().cookies(), [], 'site must set zero cookies')
   await page.close()
   console.log(
@@ -407,7 +418,7 @@ try {
     assert.deepEqual(Object.keys(b).sort(), ['event', 'path', 'visit'], `beacon carried extra fields: ${JSON.stringify(b)}`)
     assert.match(b.visit, /^[a-f0-9]{32}$/)
   }
-  console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, zero cookies)`)
+  console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, no Referer, no query text, zero cookies)`)
 } finally {
   await browser.close()
   srv.close()

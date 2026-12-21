@@ -1,4 +1,5 @@
 import { createTheme, THEME_MODES } from '/assets/manaburn/theme.mjs'
+import { scrub } from './scrub.mjs'
 
 const THEME_ICONS = {
   system:
@@ -138,8 +139,8 @@ function initEvidenceControls() {
   }
 }
 
-// First-party, cookie-free telemetry: closed event names, the page path and a
-// random per-tab visit ID go to this site's own /api/t. Nothing else leaves.
+// First-party, cookie-free telemetry: closed event names, the page path (no query) and a
+// random per-tab visit ID go to this site's own /api/t, plus scrubbed error text. Nothing else leaves.
 function initTelemetry() {
   const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')
   let visit
@@ -149,13 +150,15 @@ function initTelemetry() {
   } catch {
     visit = newId()
   }
-  const send = (event, extra = {}) => {
-    const body = JSON.stringify({ event, path: location.pathname, visit, ...extra })
-    try {
-      if (navigator.sendBeacon?.('/api/t', new Blob([body], { type: 'text/plain' }))) return
-    } catch {}
-    fetch('/api/t', { method: 'POST', body, keepalive: true, credentials: 'omit' }).catch(() => {})
-  }
+  // fetch (not sendBeacon) so the browser sends no Referer: query strings such as Radar search never leave the page.
+  const send = (event, extra = {}) =>
+    fetch('/api/t', {
+      method: 'POST',
+      body: JSON.stringify({ event, path: location.pathname, visit, ...extra }),
+      keepalive: true,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    }).catch(() => {})
 
   let errorsLeft = 3
   const sendError = (kind, err, filename, line, column) => {
@@ -168,8 +171,8 @@ function initTelemetry() {
     send('browser_error', {
       error: {
         kind,
-        type: err?.name || 'Error',
-        message: String(err?.message ?? err ?? '').slice(0, 300),
+        type: scrub(err?.name || 'Error', 60),
+        message: scrub(err?.message ?? err),
         source,
         line: Number.isInteger(line) ? line : null,
         column: Number.isInteger(column) ? column : null,
