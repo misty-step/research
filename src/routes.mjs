@@ -71,7 +71,7 @@ export function generateOpenApiJson() {
   }
   return {
     openapi: '3.1.0',
-    info: { title: 'Misty Step Research', version: '2.3.0' },
+    info: { title: 'Misty Step Research', version: '2.4.0' },
     servers: [{ url: origin }],
     paths,
   }

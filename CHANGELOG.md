@@ -1,5 +1,11 @@
 # Releases
 
+## v2.4.0 · 2026-12-21
+
+Misty Step Research now wears the standard Misty Step three-slash mark naturally across its header and browser tab icon, matching `mistystep.io` as a core studio pillar. The header replaces the detached all-caps `RESEARCH` label with an inline Misty Step mark paired with `Misty Step Research` that adapts automatically across Light and Dark modes (both OS changes and manual theme toggles) while staying single-row on phones. Browser tabs now use an adaptive SVG favicon so the three slashes stay sharp and legible on both Light and Dark tab bars.
+
+Technical: added `src/brand.mjs` to derive the canonical three-slash geometry and Light (`#171717 / #44403C / #0562EF`) and Dark (`#F5F5F4 / #A8A29E / #4D8DFF`) palettes directly from `@misty-step/manaburn`; replaced the legacy CSS background-image mark and mono `RESEARCH` lockup in `src/templates/layout.mjs` and `src/styles/research.css` with an inline `<svg class="brand-mark">` + `light-dark()` tokens and IBM Plex Sans 600/400 `Misty Step Research` lockup (preloading `ibm-plex-sans-latin-600-normal.woff2` for zero CLS); generated adaptive `/favicon.svg` with embedded `@media (prefers-color-scheme:dark)` rules in `scripts/build.mjs` and removed unused static `mark*.svg` dist copies; updated `DESIGN.md` and extended `test/experiments.test.mjs` and `scripts/browser-check.mjs` to assert Light/Dark mark reactivity, single-row `>= 44px` header targets, and adaptive favicon fills.
+
 ## v2.3.0 · 2026-12-20
 
 Published the 36-game mirrored Maelstrom bot benchmark with an explicit HOLD verdict: Google's Gemini Decision 2 won 58.3% of games (Wilson 95% CI 42.2%–72.9%, p = 0.453) at $0.00168/game and Liquid d1.3-ultra won 52.8% (37.0%–68.0%) at $0.00089/game with zero illegal moves and zero fallbacks, yet both models missed the 400 ms 95th-percentile turn-latency bar (578 ms and 722 ms vs 0 ms) and made 2–3× more tactical blunders (6 and 4 vs 2). Readers can inspect the interactive Wilson confidence intervals, latency threshold chart, six-category blunder taxonomy, live $0.09242 OpenRouter receipt, and copyable audit commands in Light or Dark mode across desktop and phone.
