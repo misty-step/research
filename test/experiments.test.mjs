@@ -174,10 +174,13 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   )
   assert.equal(stt.source.receiptAudit.totalLiveSttCalls, 120)
   assert.equal(stt.source.receiptAudit.uniqueGenerationIds, 122)
+  assert.equal(stt.source.receiptAudit.uniqueReceiptDigests, 122)
   assert.equal(stt.source.receiptAudit.allCallsHaveGenerationReceipt, true)
   assert.equal(stt.source.receiptAudit.rawOutputsSha256, sttResults.receiptAudit.rawOutputsSha256)
   assert.equal(stt.source.receiptAudit.manifestSha256, sttResults.receiptAudit.manifestSha256)
   assert.ok(!JSON.stringify(stt.trials).includes('gen-'), 'sanitized trials must not leak OpenRouter generation IDs')
+  const trialDigests = new Set(stt.trials.map((t) => t.receiptSha256))
+  assert.equal(trialDigests.size, 120, 'all 120 STT trials must carry unique 64-hex receiptSha256 digests')
   assert.ok(
     stt.trials.every(
       (t) =>
@@ -186,10 +189,11 @@ test('empirical ledgers match verified primary-source counts and findings', () =
         typeof t.hypothesis === 'string' &&
         t.hypothesis.length > 0 &&
         typeof t.servedModel === 'string' &&
+        /^[a-f0-9]{64}$/.test(t.receiptSha256 || '') &&
         t.hasGenerationReceipt === true &&
         typeof t.billedCostUsd === 'number',
     ),
-    'every STT trial must include full reference, hypothesis, servedModel, receipt flag, and billed cost',
+    'every STT trial must include full reference, hypothesis, servedModel, unique receiptSha256, receipt flag, and billed cost',
   )
   assert.equal(stt.source.unavailableModels[0].requestedModel, 'google/gemini-transcribe-1')
   assert.equal(stt.source.unavailableModels[0].status, 'unavailable_in_sandbox')
@@ -460,6 +464,11 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
     assert.equal(r404.status, 404)
     const text404 = await r404.text()
     assert.ok(text404.includes('This citation did not'))
+
+    const wavRes = await fetch(`${base}/artifacts/audio-transcription-model-eval/clips/clean-01.wav`)
+    assert.equal(wavRes.status, 200, 'expected 200 on published WAV clip')
+    assert.ok(wavRes.headers.get('content-type')?.includes('audio/wav'), 'expected audio/wav content-type')
+    assert.ok((await wavRes.arrayBuffer()).byteLength > 100000)
 
     const api404 = await fetch(`${base}/experiments/nope.json`)
     assert.equal(api404.status, 404)

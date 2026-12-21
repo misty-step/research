@@ -84,6 +84,8 @@ const trials = results.perClip.map((t) => {
     model: t.model,
     servedModel: raw.servedModel || t.model,
     provider: raw.provider || 'OpenRouter',
+    completedAt: raw.completedAt || null,
+    receiptSha256: raw.receiptSha256 || null,
     hasGenerationReceipt: Boolean(raw.hasGenerationReceipt),
     werNormalized: t.werNormalized,
     werOverall: t.werOverall,
@@ -146,8 +148,7 @@ const ledger = {
   hypothesis:
     'Glossary hints lift Scribe v2 and minimal-reasoning Gemini Helium to near-zero error without extra reasoning cost.',
   verdict: 'Supported',
-  takeaway:
-    'Glossary hints lifted Scribe v2 ($0.27/hr, 4.7 s/min) and Helium ($0.34/hr) to 100% term accuracy.',
+  takeaway: `Glossary hints lifted Scribe v2 ($${scribeK.estimatedUsdPerHour.toFixed(2)}/hr, ${scribeK.latencySecPerMinP50.toFixed(1)} s/min) and Helium ($${helGlos.estimatedUsdPerHour.toFixed(2)}/hr) to ${Math.round(scribeK.jargonExactPct)}% term accuracy.`,
   sample_size: results.corpus.clips,
   sample_unit: 'speech clips',
   controls: [
@@ -159,7 +160,7 @@ const ledger = {
   method: [
     'Normalized Word Error Rate (WER) lowercases and strips punctuation following standard speech recognition scoring; strict overall WER preserves casing and punctuation to reflect zero-edit dictation readiness.',
     'Domain-term accuracy counts exact spelling and casing hits across 131 occurrences of 20 uncommon studio and technical proper nouns (such as Manaburn, Mirrodin, PitchRail, DuckDB, and LUFS; full 20-term table in Raw Ledger), capped per term per clip so repeated hallucinations cannot inflate recall.',
-    'Latency reports nearest-rank median (p50) and 95th-percentile (p95) wall-clock seconds per minute of audio. Estimated hourly cost comes strictly from live OpenRouter billing receipts ($0.194822 summed across 122 calls vs $0.194823 OpenRouter account ledger delta).',
+    `Latency reports nearest-rank median (p50) and 95th-percentile (p95) wall-clock seconds per minute of audio. Estimated hourly cost comes strictly from live OpenRouter billing receipts ($${(ra.totalSttSpendUsd + ra.diarizationProbeSpendUsd).toFixed(6)} summed across ${ra.totalLiveSttCalls + ra.diarizationProbeCalls} calls vs $${ra.accountUsageDeltaUsd.toFixed(6)} OpenRouter account ledger delta).`,
     'Limitation — single TTS synthesizer: OpenRouter workspace guardrails blocked kokoro-82m, deepgram/aura-2, fish-audio, and gemini-3.8-flash-tts (HTTP 404), Fal.ai had exhausted balance (HTTP 403), and the OpenAI token was expired (HTTP 401), so all 20 base utterances used six voices on elevenlabs/eleven-v4-20260930. Real human microphone recordings and a direct GEMINI_API_KEY run for google/gemini-transcribe-1 remain required before changing studio Radar defaults.',
   ],
   metrics: {
@@ -196,7 +197,7 @@ const ledger = {
       unit: 's/min',
       digits: 2,
       style: 'range',
-      domain: [0, 28],
+      domain: [0, 30],
       low_field: 'latency_p50',
       low_label: 'Median (p50)',
       high_label: '95th percentile (p95)',
@@ -215,28 +216,28 @@ const ledger = {
   series,
   synthesis: {
     heading: 'Key findings for voice dictation and spoken memos',
-    lead: 'Pass a compact studio glossary on every transcription call. Vocabulary biasing eliminated all 49 proper-noun errors on both models, while turning off default reasoning on Gemini Helium cut its hourly bill 5.5×.',
+    lead: `Pass a compact studio glossary on every transcription call. Vocabulary biasing lifted both models to ${scribeK.jargonExactPct}% exact term accuracy (${scribeK.jargonExactHits}/${scribeK.jargonExpected} and ${helGlos.jargonExactHits}/${helGlos.jargonExpected}), while turning off default reasoning on Gemini Helium cut its hourly bill ${(helDef.estimatedUsdPerHour / helGlos.estimatedUsdPerHour).toFixed(1)}×.`,
     items: [
       {
         label: 'Vocabulary biasing is the decisive lever',
-        status: '62.6% → 100%',
+        status: `${scribe0.jargonExactPct}% → ${scribeK.jargonExactPct}%`,
         tone: 'supported',
         metric_key: 'jargon_exact',
-        body: `Out of the box, Scribe v2 and minimal-reasoning Helium tied at ${scribe0.jargonExactPct}% (${scribe0.jargonExactHits}/${scribe0.jargonExpected}, Wilson 95% CI ${scribe0.jargonExactCiLow}–${scribe0.jargonExactCiHigh}%), splitting compound names like Manaburn and PitchRail and misspelling Mirrodin. Passing the 20-term glossary lifted both to 100.0% (131/131, CI 97.2–100%, paired sign-test p < 0.0001 on Scribe v2) and cut normalized WER from ${scribe0.werNormalizedPct}% to ${scribeK.werNormalizedPct}% on Scribe v2 and from ${helMin.werNormalizedPct}% to 0.00% on Helium.`,
+        body: `Out of the box, Scribe v2 hit ${scribe0.jargonExactPct}% (${scribe0.jargonExactHits}/${scribe0.jargonExpected}, Wilson 95% CI ${scribe0.jargonExactCiLow}–${scribe0.jargonExactCiHigh}%) and minimal-reasoning Helium hit ${helMin.jargonExactPct}% (${helMin.jargonExactHits}/${helMin.jargonExpected}), splitting compound names like Manaburn and PitchRail and misspelling Mirrodin. Passing the 20-term glossary lifted Scribe v2 to ${scribeK.jargonExactPct}% (${scribeK.jargonExactHits}/${scribeK.jargonExpected}, CI ${scribeK.jargonExactCiLow}–${scribeK.jargonExactCiHigh}%) and Helium minimal to ${helGlos.jargonExactPct}% (${helGlos.jargonExactHits}/${helGlos.jargonExpected}), cutting normalized WER from ${scribe0.werNormalizedPct}% to ${scribeK.werNormalizedPct}% on Scribe v2 and from ${helMin.werNormalizedPct}% to ${helGlos.werNormalizedPct}% on Helium.`,
       },
       {
         label: 'Speed, hourly cost, and the reasoning-token trap',
-        status: '2.1× faster · $0.27/hr',
+        status: `${(helGlos.latencySecPerMinP50 / scribeK.latencySecPerMinP50).toFixed(1)}× faster · $${scribeK.estimatedUsdPerHour.toFixed(2)}/hr`,
         tone: 'supported',
         metric_key: 'latency_p95',
-        body: `Scribe v2 + terms ran 2.1× faster than Helium + terms (${scribeK.latencySecPerMinP50} vs ${helGlos.latencySecPerMinP50} s/audio min median; ${scribeK.latencySecPerMinP95} vs ${helGlos.latencySecPerMinP95} s/min p95) and 21% cheaper ($${scribeK.estimatedUsdPerHour.toFixed(3)}/hr, including a live +22.7% keyterms surcharge over $${scribe0.estimatedUsdPerHour.toFixed(3)}/hr baseline, vs $${helGlos.estimatedUsdPerHour.toFixed(3)}/hr). Leaving default reasoning enabled on Helium spent ${helDef.tokensReasoningTotal.toLocaleString('en-US')} hidden reasoning tokens (94.6% of completion tokens), inflating cost to $${helDef.estimatedUsdPerHour.toFixed(3)}/hr and median latency to ${helDef.latencySecPerMinP50} s/min while still losing on jargon (${helDef.jargonExactPct}%).`,
+        body: `Scribe v2 + terms ran ${(helGlos.latencySecPerMinP50 / scribeK.latencySecPerMinP50).toFixed(1)}× faster than Helium + terms (${scribeK.latencySecPerMinP50} vs ${helGlos.latencySecPerMinP50} s/audio min median; ${scribeK.latencySecPerMinP95} vs ${helGlos.latencySecPerMinP95} s/min p95) and ${Math.round((1 - scribeK.estimatedUsdPerHour / helGlos.estimatedUsdPerHour) * 100)}% cheaper ($${scribeK.estimatedUsdPerHour.toFixed(3)}/hr, including a live +${Math.round((scribeK.estimatedUsdPerHour / scribe0.estimatedUsdPerHour - 1) * 1000) / 10}% keyterms surcharge over $${scribe0.estimatedUsdPerHour.toFixed(3)}/hr baseline, vs $${helGlos.estimatedUsdPerHour.toFixed(3)}/hr). Leaving default reasoning enabled on Helium spent ${helDef.tokensReasoningTotal.toLocaleString('en-US')} hidden reasoning tokens (${((helDef.tokensReasoningTotal / helDef.tokensCompletionTotal) * 100).toFixed(1)}% of completion tokens), inflating cost to $${helDef.estimatedUsdPerHour.toFixed(3)}/hr and median latency to ${helDef.latencySecPerMinP50} s/min while still trailing glossary-hinted runs (${helDef.jargonExactPct}%).`,
       },
       {
         label: 'Dictation punctuation vs meeting speaker diarization',
         status: 'Split tradeoff',
         tone: 'baseline',
         metric_key: 'wer_overall',
-        body: `For multi-speaker spoken memos, Scribe v2 delivered native word timestamps and exact 2-speaker diarization (2/2 dialogues, 3/3 turns) out of the box, but dropped trailing periods on 15/24 baseline clips and 9/24 keyterm clips (driving ${scribeK.werOverallPct}% strict WER vs ${scribeK.werNormalizedPct}% normalized). For zero-edit short dictation prose, Helium + terms matched 24/24 terminal periods (${helGlos.werOverallPct}% strict WER, 0.00% normalized); it returns flat text by default and accurately labeled 2/2 speakers and 3/3 turns when explicitly prompted (without word timestamps).`,
+        body: `For multi-speaker spoken memos, Scribe v2 delivered native word timestamps and exact 2-speaker diarization on both dialogues (2/2 speakers, all 4 spoken turns / 3 speaker changes) out of the box, but dropped trailing periods on ${scribe0.clips - scribe0.formatting.terminalPunctMatches}/${scribe0.clips} baseline clips and ${scribeK.clips - scribeK.formatting.terminalPunctMatches}/${scribeK.clips} keyterm clips (driving ${scribeK.werOverallPct}% strict WER vs ${scribeK.werNormalizedPct}% normalized). For zero-edit short dictation prose, Helium + terms matched ${helGlos.formatting.terminalPunctMatches}/${helGlos.clips} terminal periods (${helGlos.werOverallPct}% strict WER, ${helGlos.werNormalizedPct.toFixed(2)}% normalized); it returns flat text by default and accurately labeled 2/2 speakers across all 4 turns (3 speaker changes) when explicitly prompted (without word timestamps).`,
       },
       {
         label: 'google/gemini-transcribe-1 unavailable in sandbox',
@@ -262,7 +263,7 @@ const ledger = {
       },
       {
         label: 'Live API receipts',
-        value: `${ra.uniqueGenerationIds} unique OpenRouter generation IDs · 100% receipt match · 0 fallbacks · 0 mocked scores`,
+        value: `${ra.uniqueReceiptDigests} unique SHA-256 receipt digests (receiptSha256 per call in raw-outputs.json; raw OpenRouter gen-* session IDs hashed per Research privacy policy) · 100% receipt match · 0 fallbacks · 0 mocked scores`,
         mono: true,
       },
       {
@@ -282,7 +283,7 @@ const ledger = {
       },
       {
         label: 'Reproducible proof bundle',
-        value: 'Uploaded to Overmind run eb590aa13644ec04 and served directly at /artifacts/audio-transcription-model-eval/ (clips-manifest.json, ground-truth.json, raw-outputs.json, results.json, findings.md)',
+        value: 'Uploaded to Overmind run eb590aa13644ec04 and served directly at /artifacts/audio-transcription-model-eval/ (clips/*.wav, clips-manifest.json, ground-truth.json, raw-outputs.json, results.json, findings.md)',
         mono: true,
       },
       {
@@ -301,16 +302,16 @@ const ledger = {
   },
   reproduction: {
     heading: 'Reproduce & audit',
-    note: 'Run in misty-step/research. Offline audit recomputes every WER, domain-term hit rate, Wilson CI, paired p-value, and live cost from raw-outputs.json with zero credentials.',
+    note: 'All 24 canonical 16 kHz mono WAV recordings are committed in evals/audio-transcription/clips/ and served directly at /artifacts/audio-transcription-model-eval/clips/<id>.wav (matching every SHA-256 in clips-manifest.json). Offline audit verifies WAV hashes, 122 unique receiptSha256 digests, and every metric with zero credentials.',
     commands: [
-      '# Offline deterministic audit & SHA-256 verification (no API key)',
-      'node evals/audio-transcription/run.mjs audit evals/audio-transcription/results',
+      '# Offline WAV SHA-256, receipt uniqueness & metric audit (no API key)',
+      'node evals/audio-transcription/run.mjs audit evals/audio-transcription/results --audio-dir evals/audio-transcription/clips',
       '',
       '# Unit & grader mutation tests (zero credentials)',
       'node --test test/stt-eval.test.mjs',
       '',
-      '# Full live re-run on OpenRouter (OPENROUTER_API_KEY)',
-      'node evals/audio-transcription/run.mjs live --audio-dir /tmp/stt-eval-audio --out evals/audio-transcription/results',
+      '# Replay live OpenRouter eval against the exact published WAV recordings',
+      'node evals/audio-transcription/run.mjs live --audio-dir evals/audio-transcription/clips --out evals/audio-transcription/results',
     ],
   },
   trials,

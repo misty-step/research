@@ -537,6 +537,8 @@ async function callScribe(arm, wavBuf, filename, apiKey) {
   const data = JSON.parse(textBody)
   return {
     _genId: genId,
+    completedAt: new Date().toISOString(),
+    receiptSha256: genId ? sha256Text(genId) : null,
     text: String(data.text || '').trim(),
     wallMs,
     billedCostUsd: typeof data.usage?.cost === 'number' ? data.usage.cost : null,
@@ -600,6 +602,8 @@ async function callHelium(arm, wavB64, promptText, apiKey) {
   const msg = data.choices?.[0]?.message?.content || ''
   return {
     _genId: genId,
+    completedAt: new Date().toISOString(),
+    receiptSha256: genId ? sha256Text(genId) : null,
     text: String(msg).trim(),
     wallMs,
     billedCostUsd: typeof data.usage?.cost === 'number' ? data.usage.cost : null,
@@ -889,6 +893,12 @@ export function computeSummaryFromRaw(manifest, groundTruth, rawOutputs) {
       .toFixed(6),
   )
 
+  const allReceipts = [
+    ...rawOutputs.calls.map((c) => c.receiptSha256).filter(Boolean),
+    ...(rawOutputs.heliumDiarizationProbe || []).map((p) => p.receiptSha256).filter(Boolean),
+  ]
+  const uniqueReceiptDigests = new Set(allReceipts).size
+
   return {
     schema: 'misty-stt-eval-results/v1',
     evaluatedAt: rawOutputs.evaluatedAt,
@@ -904,8 +914,13 @@ export function computeSummaryFromRaw(manifest, groundTruth, rawOutputs) {
     unavailableModels: rawOutputs.unavailableModels,
     receiptAudit: {
       totalLiveSttCalls: rawOutputs.calls.length,
-      uniqueGenerationIds: rawOutputs.uniqueGenerationIds ?? rawOutputs.calls.length,
-      allCallsHaveGenerationReceipt: rawOutputs.calls.every((c) => c.hasGenerationReceipt),
+      uniqueGenerationIds: uniqueReceiptDigests || rawOutputs.uniqueGenerationIds || rawOutputs.calls.length,
+      uniqueReceiptDigests,
+      allCallsHaveGenerationReceipt:
+        rawOutputs.calls.every((c) => c.hasGenerationReceipt && /^[a-f0-9]{64}$/.test(c.receiptSha256 || '')) &&
+        (rawOutputs.heliumDiarizationProbe || []).every(
+          (p) => p.hasGenerationReceipt && /^[a-f0-9]{64}$/.test(p.receiptSha256 || ''),
+        ),
       totalSttSpendUsd,
       totalTtsSpendUsd: manifest.ttsGenerator.totalCostUsd,
       diarizationProbeCalls: diarizationProbe.length,
@@ -982,14 +997,14 @@ function renderFindingsMarkdown(results) {
   lines.push('', '## Formatting, Punctuation & Speaker-Diarization Quirks (Voice Dictation & Chief-of-Staff Voice Memos)', '')
   for (const a of arms) {
     lines.push(
-      `- **${a.label} (\`${a.codename}\`)**: Terminal punctuation matched on ${a.formatting.terminalPunctMatches}/${a.clips} clips (${a.formatting.terminalPunctMatchRatePct}%); punctuation marks emitted ${a.formatting.hypPunctTotal} vs ${a.formatting.refPunctTotal} reference; diarization mode \`${a.diarization.mode}\` (${a.diarization.exactSpeakerCountClips}/${a.diarization.dialogueClips} dialogues detected 2 speakers; ${a.diarization.exactTransitionsClips}/${a.diarization.dialogueClips} matched all 3 speaker turns).`,
+      `- **${a.label} (\`${a.codename}\`)**: Terminal punctuation matched on ${a.formatting.terminalPunctMatches}/${a.clips} clips (${a.formatting.terminalPunctMatchRatePct}%); punctuation marks emitted ${a.formatting.hypPunctTotal} vs ${a.formatting.refPunctTotal} reference; diarization mode \`${a.diarization.mode}\` (${a.diarization.exactSpeakerCountClips}/${a.diarization.dialogueClips} dialogues detected 2 speakers; ${a.diarization.exactTransitionsClips}/${a.diarization.dialogueClips} matched all 4 spoken turns / 3 speaker changes).`,
     )
   }
   if (results.heliumDiarizationProbe.length > 0) {
     lines.push('', '### Prompted Speaker-Diarization Probe on `google/gemini-helium` (2-Speaker Clips)', '')
     for (const p of results.heliumDiarizationProbe) {
       lines.push(
-        `- **${p.clipId}**: detected ${p.diarization.detectedSpeakers}/${p.diarization.expectedSpeakers} speakers, ${p.diarization.detectedTransitions}/${p.diarization.expectedTransitions} speaker transitions (${p.wallMs} ms, $${(p.billedCostUsd || 0).toFixed(5)}).`,
+        `- **${p.clipId}**: detected ${p.diarization.detectedSpeakers}/${p.diarization.expectedSpeakers} speakers, ${p.diarization.detectedTurns}/${p.diarization.expectedTurns} spoken turns (${p.diarization.detectedTransitions}/${p.diarization.expectedTransitions} speaker changes; ${p.wallMs} ms, $${(p.billedCostUsd || 0).toFixed(5)}).`,
       )
     }
   }
@@ -1118,12 +1133,34 @@ async function runLive(audioDir, outDir) {
   console.log(`Total spend: $${results.receiptAudit.grandTotalSpendUsd} (STT $${results.receiptAudit.totalSttSpendUsd} + TTS $${results.receiptAudit.totalTtsSpendUsd})`)
 }
 
-function runAudit(resultsDir) {
+function runAudit(resultsDir, audioDir) {
   const manifest = JSON.parse(fs.readFileSync(path.join(resultsDir, 'clips-manifest.json'), 'utf8'))
   const groundTruth = JSON.parse(fs.readFileSync(path.join(resultsDir, 'ground-truth.json'), 'utf8'))
   const rawText = fs.readFileSync(path.join(resultsDir, 'raw-outputs.json'), 'utf8')
   const rawOutputs = JSON.parse(rawText)
   const stored = JSON.parse(fs.readFileSync(path.join(resultsDir, 'results.json'), 'utf8'))
+
+  // Verify every audio clip WAV hash when audioDir is present
+  let verifiedWavs = 0
+  if (audioDir && fs.existsSync(audioDir)) {
+    for (const clip of manifest.clips) {
+      const wavPath = path.join(audioDir, clip.file)
+      if (!fs.existsSync(wavPath)) throw new Error(`AUDIT FAILED: missing clip ${wavPath}`)
+      const actual = sha256File(wavPath)
+      if (actual !== clip.sha256) throw new Error(`AUDIT FAILED: SHA-256 mismatch for ${clip.file}`)
+      verifiedWavs++
+    }
+  }
+
+  // Verify every live call has a unique 64-hex SHA-256 receipt digest
+  const allLive = [...rawOutputs.calls, ...(rawOutputs.heliumDiarizationProbe || [])]
+  const digests = allLive.map((c) => c.receiptSha256)
+  if (digests.some((d) => !/^[a-f0-9]{64}$/.test(d || ''))) {
+    throw new Error('AUDIT FAILED: one or more calls missing valid 64-hex receiptSha256')
+  }
+  if (new Set(digests).size !== allLive.length) {
+    throw new Error(`AUDIT FAILED: expected ${allLive.length} unique receipt digests, found ${new Set(digests).size}`)
+  }
 
   const recomputed = computeSummaryFromRaw(manifest, groundTruth, rawOutputs)
   recomputed.receiptAudit.rawOutputsSha256 = sha256Text(rawText)
@@ -1133,13 +1170,13 @@ function runAudit(resultsDir) {
     throw new Error('AUDIT FAILED: recomputed results.json differs from stored results.json')
   }
   console.log(
-    `AUDIT PASS: ${recomputed.receiptAudit.totalLiveSttCalls} calls, ${recomputed.corpus.clips} clips, ${recomputed.corpus.domainMentionsTotal} domain mentions verified (rawOutputs SHA-256 ${recomputed.receiptAudit.rawOutputsSha256.slice(0, 12)}...)`,
+    `AUDIT PASS: ${recomputed.receiptAudit.totalLiveSttCalls} calls (${digests.length} unique receiptSha256 digests), ${recomputed.corpus.clips} clips (${verifiedWavs} WAV SHA-256 verified), ${recomputed.corpus.domainMentionsTotal} domain mentions verified (rawOutputs SHA-256 ${recomputed.receiptAudit.rawOutputsSha256.slice(0, 12)}...)`,
   )
 }
 
 function parseArgs(argv) {
   const cmd = argv[2]
-  const opts = { audioDir: '/tmp/stt-eval-audio', outDir: 'evals/audio-transcription/results' }
+  const opts = { audioDir: 'evals/audio-transcription/clips', outDir: 'evals/audio-transcription/results' }
   for (let i = 3; i < argv.length; i++) {
     if (argv[i] === '--audio-dir' && argv[i + 1]) opts.audioDir = argv[++i]
     else if (argv[i] === '--out' && argv[i + 1]) opts.outDir = argv[++i]
@@ -1155,7 +1192,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   } else if (cmd === 'live') {
     await runLive(opts.audioDir, opts.outDir)
   } else if (cmd === 'audit') {
-    runAudit(opts.target || opts.outDir)
+    runAudit(opts.target || opts.outDir, opts.audioDir)
   } else {
     console.error('Usage: run.mjs <synthesize|live|audit> [--audio-dir DIR] [--out DIR]')
     process.exit(1)

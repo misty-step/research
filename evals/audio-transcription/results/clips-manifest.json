@@ -70,7 +70,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "497c1e99756d3796dbc91616186f86c59b05783e93f71ef584bbf598d341797e"
+      "sha256": "497c1e99756d3796dbc91616186f86c59b05783e93f71ef584bbf598d341797e",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-01.wav"
     },
     {
       "id": "clean-02",
@@ -96,7 +97,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "dc72acb319855fa034e4e86762cac041bc5ca6758db19a42c41528e11a1b426e"
+      "sha256": "dc72acb319855fa034e4e86762cac041bc5ca6758db19a42c41528e11a1b426e",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-02.wav"
     },
     {
       "id": "clean-03",
@@ -122,7 +124,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "e9a21344634305c2d178b6fef474adcc4d418e2a5c34ec2dcb95f925901b74e1"
+      "sha256": "e9a21344634305c2d178b6fef474adcc4d418e2a5c34ec2dcb95f925901b74e1",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-03.wav"
     },
     {
       "id": "clean-04",
@@ -148,7 +151,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "19e3d07c0288a67fcafd00f917c998096dcc36167470e68a630886f8fbf38e19"
+      "sha256": "19e3d07c0288a67fcafd00f917c998096dcc36167470e68a630886f8fbf38e19",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-04.wav"
     },
     {
       "id": "clean-05",
@@ -174,7 +178,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "3abb610226f4f679968dd1fe4c250f8eb84f83a6860ad1cdaf2452a98c29b5f5"
+      "sha256": "3abb610226f4f679968dd1fe4c250f8eb84f83a6860ad1cdaf2452a98c29b5f5",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-05.wav"
     },
     {
       "id": "clean-06",
@@ -200,7 +205,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "b0948289b084dc86da004e87d6a72999eeb140d54f90369308ca898b9883c38b"
+      "sha256": "b0948289b084dc86da004e87d6a72999eeb140d54f90369308ca898b9883c38b",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-06.wav"
     },
     {
       "id": "clean-07",
@@ -226,7 +232,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "3188cc7ca7ecd7cfa2f5135eb1d2c043c9bf390c72b2cb55168ad6d9a81bcab6"
+      "sha256": "3188cc7ca7ecd7cfa2f5135eb1d2c043c9bf390c72b2cb55168ad6d9a81bcab6",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-07.wav"
     },
     {
       "id": "clean-08",
@@ -252,7 +259,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "146f0d2a6296b967bdb52619e53caf5896b08c803f7797eb08de8f8ec1b1142b"
+      "sha256": "146f0d2a6296b967bdb52619e53caf5896b08c803f7797eb08de8f8ec1b1142b",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-08.wav"
     },
     {
       "id": "clean-09",
@@ -278,7 +286,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "c28153d6abe938da4a4dd19f424b49aeaf4a710d81f936a38103377dd8367890"
+      "sha256": "c28153d6abe938da4a4dd19f424b49aeaf4a710d81f936a38103377dd8367890",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-09.wav"
     },
     {
       "id": "clean-10",
@@ -304,7 +313,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "42ba5e576049f94e484365b50f672296b2917b00a0a0de7c4893b3a1be3137c2"
+      "sha256": "42ba5e576049f94e484365b50f672296b2917b00a0a0de7c4893b3a1be3137c2",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-10.wav"
     },
     {
       "id": "clean-11",
@@ -330,7 +340,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "aad5d416ba65c2452c6b95574e1bfbaca1c41a2f083ecd55bdade5f46e37335a"
+      "sha256": "aad5d416ba65c2452c6b95574e1bfbaca1c41a2f083ecd55bdade5f46e37335a",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-11.wav"
     },
     {
       "id": "clean-12",
@@ -356,7 +367,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "340f2bde1d4cd1b30b90909ddb565a77bd483f785b58f48ed29f783426820eed"
+      "sha256": "340f2bde1d4cd1b30b90909ddb565a77bd483f785b58f48ed29f783426820eed",
+      "url": "/artifacts/audio-transcription-model-eval/clips/clean-12.wav"
     },
     {
       "id": "fast-01",
@@ -382,7 +394,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "4ccbbbb71997e92ce9e447b3a28167186d95ddc1f016253b4fc11216ec468e14"
+      "sha256": "4ccbbbb71997e92ce9e447b3a28167186d95ddc1f016253b4fc11216ec468e14",
+      "url": "/artifacts/audio-transcription-model-eval/clips/fast-01.wav"
     },
     {
       "id": "fast-02",
@@ -408,7 +421,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "fe5eeb76116e74addbf80f5e5e30970b189688e237999995e2ac898a19d39b2b"
+      "sha256": "fe5eeb76116e74addbf80f5e5e30970b189688e237999995e2ac898a19d39b2b",
+      "url": "/artifacts/audio-transcription-model-eval/clips/fast-02.wav"
     },
     {
       "id": "fast-03",
@@ -434,7 +448,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "63cd7a8ce585b8ee60f28c6368ac608b205575b16c7c18a6e3c5618d2d5afb7b"
+      "sha256": "63cd7a8ce585b8ee60f28c6368ac608b205575b16c7c18a6e3c5618d2d5afb7b",
+      "url": "/artifacts/audio-transcription-model-eval/clips/fast-03.wav"
     },
     {
       "id": "fast-04",
@@ -460,7 +475,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "32e2c7d47579b91a6894a6721853afcd9ebf71521692cb9c4140b287ab53014a"
+      "sha256": "32e2c7d47579b91a6894a6721853afcd9ebf71521692cb9c4140b287ab53014a",
+      "url": "/artifacts/audio-transcription-model-eval/clips/fast-04.wav"
     },
     {
       "id": "noisy-01",
@@ -487,7 +503,8 @@
       "channels": 1,
       "codec": "pcm_s16le",
       "sha256": "40f0736b25ceb23dda40387270a57b9ff657d4683ef6b1ffec4004096016931d",
-      "measuredSnrDb": 12
+      "measuredSnrDb": 12,
+      "url": "/artifacts/audio-transcription-model-eval/clips/noisy-01.wav"
     },
     {
       "id": "noisy-02",
@@ -514,7 +531,8 @@
       "channels": 1,
       "codec": "pcm_s16le",
       "sha256": "a76a072789508a0856fea6747235ef790afa2c8f1efc3aac8b1a31a77ca4330f",
-      "measuredSnrDb": 11.9
+      "measuredSnrDb": 11.9,
+      "url": "/artifacts/audio-transcription-model-eval/clips/noisy-02.wav"
     },
     {
       "id": "noisy-03",
@@ -541,7 +559,8 @@
       "channels": 1,
       "codec": "pcm_s16le",
       "sha256": "5fe373efedd3c09fbc186183eb99b193eee879f823fd20c1c547d0a0eabb6d9b",
-      "measuredSnrDb": 12
+      "measuredSnrDb": 12,
+      "url": "/artifacts/audio-transcription-model-eval/clips/noisy-03.wav"
     },
     {
       "id": "noisy-04",
@@ -568,7 +587,8 @@
       "channels": 1,
       "codec": "pcm_s16le",
       "sha256": "7802dc2971792304ec22e4bc4146088f097c528dd3c1447854ece58ce92b49b7",
-      "measuredSnrDb": 11.9
+      "measuredSnrDb": 11.9,
+      "url": "/artifacts/audio-transcription-model-eval/clips/noisy-04.wav"
     },
     {
       "id": "memo-01",
@@ -594,7 +614,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "409bbb2a444b09087dcd404bc2f4266de39021ac2c14a41ab4293e00facb7a42"
+      "sha256": "409bbb2a444b09087dcd404bc2f4266de39021ac2c14a41ab4293e00facb7a42",
+      "url": "/artifacts/audio-transcription-model-eval/clips/memo-01.wav"
     },
     {
       "id": "memo-02",
@@ -620,7 +641,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "19f4107e32302ff50dae5e733ce5efd91c3c357e9df9599b9826fe12e4f86f56"
+      "sha256": "19f4107e32302ff50dae5e733ce5efd91c3c357e9df9599b9826fe12e4f86f56",
+      "url": "/artifacts/audio-transcription-model-eval/clips/memo-02.wav"
     },
     {
       "id": "dialogue-01",
@@ -652,7 +674,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "4781d8689b95f3ec4170098554c342c80bda049791ddd93d7e8b1e4490a24d47"
+      "sha256": "4781d8689b95f3ec4170098554c342c80bda049791ddd93d7e8b1e4490a24d47",
+      "url": "/artifacts/audio-transcription-model-eval/clips/dialogue-01.wav"
     },
     {
       "id": "dialogue-02",
@@ -684,7 +707,8 @@
       "sampleRate": 16000,
       "channels": 1,
       "codec": "pcm_s16le",
-      "sha256": "25a5550d26fb4c62306e84643b0712039be7791581c3f523a56e2dd5c8f63001"
+      "sha256": "25a5550d26fb4c62306e84643b0712039be7791581c3f523a56e2dd5c8f63001",
+      "url": "/artifacts/audio-transcription-model-eval/clips/dialogue-02.wav"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "schema": "misty-stt-eval-raw/v1",
-  "evaluatedAt": "2026-12-21T19:19:39.307Z",
+  "evaluatedAt": "2026-12-21T19:43:07.112Z",
   "seed": 20261221,
   "uniqueGenerationIds": 122,
-  "accountUsageDeltaUsd": 0.194823,
+  "accountUsageDeltaUsd": 0.205593,
   "arms": [
     {
       "id": "scribe-v2",
@@ -65,7 +65,7 @@
     {
       "requestedModel": "google/gemini-transcribe-1",
       "status": "unavailable_in_sandbox",
-      "probedAt": "2026-12-21T19:16:00.542Z",
+      "probedAt": "2026-12-21T19:39:18.397Z",
       "checks": [
         {
           "endpoint": "POST https://openrouter.ai/api/v1/audio/transcriptions",
@@ -87,7 +87,7 @@
     {
       "requestedModel": "google/gemini-3.5-transcribe",
       "status": "blocked_by_workspace_guardrail",
-      "probedAt": "2026-12-21T19:16:00.608Z",
+      "probedAt": "2026-12-21T19:39:18.475Z",
       "checks": [
         {
           "endpoint": "POST https://openrouter.ai/api/v1/audio/transcriptions",
@@ -99,7 +99,7 @@
     {
       "requestedModel": "microsoft/mai-transcribe-2",
       "status": "blocked_by_workspace_guardrail",
-      "probedAt": "2026-12-21T19:16:00.660Z",
+      "probedAt": "2026-12-21T19:39:18.514Z",
       "checks": [
         {
           "endpoint": "POST https://openrouter.ai/api/v1/audio/transcriptions",
@@ -114,13 +114,15 @@
       "clipId": "clean-01",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:19.159Z",
+      "receiptSha256": "ff7e1d61df50160ec39b5fb7543071eefa236ae8f45d0e30ee99042f832c62ba",
       "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone.",
-      "wallMs": 585.75,
+      "wallMs": 642.02,
       "billedCostUsd": 0.000705304,
       "billedSeconds": 9.4040625,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 484,
+      "serverLatencyMs": 523,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -154,7 +156,7 @@
           "start": 1.24,
           "end": 1.68,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9048374180359595
         },
         {
           "word": "tokens",
@@ -196,7 +198,7 @@
           "start": 3.58,
           "end": 3.86,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9048374180359595
         },
         {
           "word": "screen.",
@@ -217,7 +219,7 @@
           "start": 5.32,
           "end": 5.78,
           "speaker_label": "speaker_0",
-          "confidence": 0.8958341352965282
+          "confidence": 0.8187307530779818
         },
         {
           "word": "Proviso",
@@ -275,14 +277,16 @@
       "clipId": "clean-01",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:20.845Z",
+      "receiptSha256": "d14191ce8434128532f591525462faca6614efb0614ef71ef4ba14b41b2b0fe0",
       "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone.",
-      "wallMs": 2047.04,
+      "wallMs": 1681.97,
       "billedCostUsd": 0.0008895,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1820,
-      "generationTimeMs": 1966,
+      "serverLatencyMs": 1365,
+      "generationTimeMs": 1622,
       "tokensPrompt": 443,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -294,13 +298,15 @@
       "clipId": "clean-01",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:21.607Z",
+      "receiptSha256": "34b83a74066f065b7d86d4ec446ed7156ef21860c437439706629e2c1888e33a",
       "text": "Update the Mana Burn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miradin and Persephone",
-      "wallMs": 830.89,
+      "wallMs": 761.39,
       "billedCostUsd": 0.000574692,
       "billedSeconds": 9.4040625,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 594,
+      "serverLatencyMs": 610,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -327,14 +333,14 @@
           "start": 0.68,
           "end": 0.88,
           "speaker_label": "speaker_0",
-          "confidence": 0.8436648165963837
+          "confidence": 0.7710515858035663
         },
         {
           "word": "Burn",
           "start": 0.92,
           "end": 1.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.5769498103804866
+          "confidence": 0.46766642700990924
         },
         {
           "word": "spacing",
@@ -383,7 +389,7 @@
           "start": 3.58,
           "end": 3.86,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9801986733067553
         },
         {
           "word": "screen.",
@@ -411,7 +417,7 @@
           "start": 5.86,
           "end": 6.38,
           "speaker_label": "speaker_0",
-          "confidence": 0.8958341352965282
+          "confidence": 0.8105842459701871
         },
         {
           "word": "policy",
@@ -462,16 +468,18 @@
       "clipId": "clean-01",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miradin and Persephone.",
-      "wallMs": 1478.63,
-      "billedCostUsd": 0.0007725,
+      "completedAt": "2026-12-21T19:39:23.096Z",
+      "receiptSha256": "87f95a504cf8c3637fb49688b5c76d45cf7584434b929fa0bd9f140a5fdcc9c6",
+      "text": "Update the mana burn spacing tokens before shipping the Moku lesson screen, then verify proviso policy checks across Miridan and Persephone.",
+      "wallMs": 1486.05,
+      "billedCostUsd": 0.0007575,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1029,
-      "generationTimeMs": 1389,
+      "serverLatencyMs": 1163,
+      "generationTimeMs": 1420,
       "tokensPrompt": 370,
-      "tokensCompletion": 29,
+      "tokensCompletion": 27,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -481,17 +489,19 @@
       "clipId": "clean-01",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:28.641Z",
+      "receiptSha256": "ba89392a2507340e03ec25fc348369d0b981a6c74218fe95887753e5284474a3",
       "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miridin and Persephone.",
-      "wallMs": 3067.04,
-      "billedCostUsd": 0.00639,
+      "wallMs": 3046.99,
+      "billedCostUsd": 0.007575,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2402,
-      "generationTimeMs": 5224,
+      "serverLatencyMs": 2157,
+      "generationTimeMs": 5494,
       "tokensPrompt": 370,
-      "tokensCompletion": 778,
-      "tokensReasoning": 749,
+      "tokensCompletion": 936,
+      "tokensReasoning": 907,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -500,17 +510,19 @@
       "clipId": "clean-02",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:30.851Z",
+      "receiptSha256": "299960bb6542803dd566ebef206fbd53d1ffb4d3652d4dab0e7234b84544fb51",
       "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and Pitchrail passed their nightly smoke checks.",
-      "wallMs": 2811.98,
-      "billedCostUsd": 0.00408,
+      "wallMs": 2206.43,
+      "billedCostUsd": 0.002775,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2675,
-      "generationTimeMs": 2744,
+      "serverLatencyMs": 2028,
+      "generationTimeMs": 2140,
       "tokensPrompt": 345,
-      "tokensCompletion": 475,
-      "tokensReasoning": 447,
+      "tokensCompletion": 301,
+      "tokensReasoning": 273,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -519,13 +531,15 @@
       "clipId": "clean-02",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:31.428Z",
+      "receiptSha256": "662fb2b5883ad85e676a746c5bb5587d825dfea40e17bd4aa5f2ee9a52751848",
       "text": "Overmind dispatched the Spellbook Sink right after Cantrip finished Local Dictation, while Frantic and PitchRail passed their nightly smoke checks.",
-      "wallMs": 1013.35,
+      "wallMs": 575.54,
       "billedCostUsd": 0.000650451,
       "billedSeconds": 8.6726875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 837,
+      "serverLatencyMs": 431,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -566,7 +580,7 @@
           "start": 1.94,
           "end": 2.18,
           "speaker_label": "speaker_0",
-          "confidence": 0.6505090947233165
+          "confidence": 0.7408182206817179
         },
         {
           "word": "right",
@@ -601,7 +615,7 @@
           "start": 3.86,
           "end": 4.1,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.8958341352965282
         },
         {
           "word": "Dictation,",
@@ -664,14 +678,14 @@
           "start": 7.76,
           "end": 7.98,
           "speaker_label": "speaker_0",
-          "confidence": 0.8105842459701871
+          "confidence": 0.8869204367171575
         },
         {
           "word": "checks.",
           "start": 8.039,
           "end": 8.44,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         }
       ],
       "hasGenerationReceipt": true
@@ -680,26 +694,28 @@
       "clipId": "clean-02",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Overmind dispatched the Spellbook Sink right after Cantrip finished local dictation, while Frantic and Pitch Rail passed their nightly smoke checks.",
-      "wallMs": 622.45,
+      "completedAt": "2026-12-21T19:39:32.153Z",
+      "receiptSha256": "cf907e42dfacf2fb32364275a12a960466d9636a1c7d2c4699613c85e554a971",
+      "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and Pitch Rail passed their nightly smoke checks.",
+      "wallMs": 724.07,
       "billedCostUsd": 0.000529997,
       "billedSeconds": 8.6726875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 519,
+      "serverLatencyMs": 608,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9371531009674072,
+      "languageConfidence": 0.9262748956680298,
       "words": [
         {
           "word": "Overmind",
           "start": 0.14,
           "end": 0.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.9607894391523232
         },
         {
           "word": "dispatched",
@@ -716,18 +732,18 @@
           "confidence": 1
         },
         {
-          "word": "Spellbook",
-          "start": 1.36,
-          "end": 1.82,
+          "word": "spellbook",
+          "start": 1.42,
+          "end": 1.84,
           "speaker_label": "speaker_0",
-          "confidence": 0.7482635675785653
+          "confidence": 0.6703200460356393
         },
         {
-          "word": "Sink",
+          "word": "sync",
           "start": 1.94,
           "end": 2.18,
           "speaker_label": "speaker_0",
-          "confidence": 0.631283645506926
+          "confidence": 0.5168513344916992
         },
         {
           "word": "right",
@@ -739,7 +755,7 @@
         {
           "word": "after",
           "start": 2.66,
-          "end": 2.84,
+          "end": 2.88,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -762,7 +778,7 @@
           "start": 3.88,
           "end": 4.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.7788007830714049
+          "confidence": 1
         },
         {
           "word": "dictation,",
@@ -804,7 +820,7 @@
           "start": 6.46,
           "end": 6.7,
           "speaker_label": "speaker_0",
-          "confidence": 0.6838614092123558
+          "confidence": 0.7408182206817179
         },
         {
           "word": "passed",
@@ -822,7 +838,7 @@
         },
         {
           "word": "nightly",
-          "start": 7.36,
+          "start": 7.34,
           "end": 7.68,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -848,14 +864,16 @@
       "clipId": "clean-02",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and Pitchrail passed their nightly smoke checks.",
-      "wallMs": 1288.25,
+      "completedAt": "2026-12-21T19:39:33.221Z",
+      "receiptSha256": "486968d48f6b5b1bb37f872193f1c6306beb70182de0d9334919f146b6914365",
+      "text": "Overmind dispatched the spellbook sink right after Cantrip finished local dictation, while Frantic and Pitchrail passed their nightly smoke checks.",
+      "wallMs": 1065.89,
       "billedCostUsd": 0.0007275,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1107,
-      "generationTimeMs": 1214,
+      "serverLatencyMs": 848,
+      "generationTimeMs": 1004,
       "tokensPrompt": 345,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -867,14 +885,16 @@
       "clipId": "clean-02",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:34.532Z",
+      "receiptSha256": "1b1a8849a1a487ab1a8d09ff29f4c7f7d75f5879779d667427fae48e9ba95c64",
       "text": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks.",
-      "wallMs": 1238.98,
+      "wallMs": 1299.96,
       "billedCostUsd": 0.000837,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1002,
-      "generationTimeMs": 1154,
+      "serverLatencyMs": 1016,
+      "generationTimeMs": 1220,
       "tokensPrompt": 418,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -886,13 +906,15 @@
       "clipId": "clean-03",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:35.056Z",
+      "receiptSha256": "dbdff053a67a121cb1630c2ccea9aaad52bde49e1d4b7d44647298142f9b06a5",
       "text": "Run the Maelstrom match replay and Scry recall grader against parlor fixtures. Then archive the Supercortex summary for Phaedrus",
-      "wallMs": 814.27,
+      "wallMs": 522.65,
       "billedCostUsd": 0.000510839,
       "billedSeconds": 8.3591875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 620,
+      "serverLatencyMs": 403,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -926,7 +948,7 @@
           "start": 1.02,
           "end": 1.26,
           "speaker_label": "speaker_0",
-          "confidence": 0.8958341352965282
+          "confidence": 0.8693582353988059
         },
         {
           "word": "replay",
@@ -947,21 +969,21 @@
           "start": 2.14,
           "end": 2.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.7866278610665535
+          "confidence": 0.9048374180359595
         },
         {
           "word": "recall",
           "start": 2.6,
           "end": 2.92,
           "speaker_label": "speaker_0",
-          "confidence": 0.6187833918061408
+          "confidence": 0.5272924240430485
         },
         {
           "word": "grader",
           "start": 3,
           "end": 3.3,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9801986733067553
         },
         {
           "word": "against",
@@ -1010,7 +1032,7 @@
           "start": 6.3,
           "end": 6.96,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9323938199059483
         },
         {
           "word": "summary",
@@ -1040,16 +1062,18 @@
       "clipId": "clean-03",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures. Then, archive the Supercortex summary for Phaedrus.",
-      "wallMs": 2012.21,
-      "billedCostUsd": 0.00084,
+      "completedAt": "2026-12-21T19:39:36.851Z",
+      "receiptSha256": "9c1723df9fffbfa62347c0f69571fa8b9f1df1dd2f6fbbf45e7798c4269254be",
+      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus.",
+      "wallMs": 1791.44,
+      "billedCostUsd": 0.0008325,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1535,
-      "generationTimeMs": 1950,
+      "serverLatencyMs": 1524,
+      "generationTimeMs": 1744,
       "tokensPrompt": 410,
-      "tokensCompletion": 30,
+      "tokensCompletion": 29,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -1059,19 +1083,21 @@
       "clipId": "clean-03",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor Fixtures. Then archive the Supercortex summary for Phaedrus",
-      "wallMs": 635.69,
+      "completedAt": "2026-12-21T19:39:37.593Z",
+      "receiptSha256": "74ac1a7e9ef616f0592c1bff805e69c3bf05e2e5283614a039caa0d76759615d",
+      "text": "Run the Maelstrom Match Replay and Scry Recall Grader against Parlor Fixtures. Then archive the Supercortex summary for Phaedrus",
+      "wallMs": 741.6,
       "billedCostUsd": 0.000626939,
       "billedSeconds": 8.3591875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 533,
+      "serverLatencyMs": 641,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.8983591794967651,
+      "languageConfidence": 0.9311825037002563,
       "words": [
         {
           "word": "Run",
@@ -1095,14 +1121,14 @@
           "confidence": 1
         },
         {
-          "word": "match",
+          "word": "Match",
           "start": 1.02,
-          "end": 1.26,
+          "end": 1.24,
           "speaker_label": "speaker_0",
           "confidence": 0.5325918010068972
         },
         {
-          "word": "replay",
+          "word": "Replay",
           "start": 1.32,
           "end": 1.74,
           "speaker_label": "speaker_0",
@@ -1123,18 +1149,18 @@
           "confidence": 1
         },
         {
-          "word": "recall",
+          "word": "Recall",
           "start": 2.6,
-          "end": 2.92,
+          "end": 2.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.7261490370736909
+          "confidence": 0.9900498337491681
         },
         {
-          "word": "grader",
-          "start": 3,
+          "word": "Grader",
+          "start": 2.98,
           "end": 3.3,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9801986733067553
         },
         {
           "word": "against",
@@ -1148,14 +1174,14 @@
           "start": 3.86,
           "end": 4.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.9417645335842487
         },
         {
           "word": "Fixtures.",
           "start": 4.2,
           "end": 4.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.8521437889662113
+          "confidence": 0.8780954309205613
         },
         {
           "word": "Then",
@@ -1169,7 +1195,7 @@
           "start": 5.7,
           "end": 6.08,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "the",
@@ -1190,7 +1216,7 @@
           "start": 7.04,
           "end": 7.38,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.7334469562242892
         },
         {
           "word": "for",
@@ -1213,16 +1239,18 @@
       "clipId": "clean-03",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scry recall grader against Parla fixtures. Then archive the supercortex summary for Phaedrus.",
-      "wallMs": 1259.32,
-      "billedCostUsd": 0.000723,
+      "completedAt": "2026-12-21T19:39:38.692Z",
+      "receiptSha256": "43aa855453ddb9e4aaa864b568ecacab9edc36b564dd2e5404b01bd957bfe47e",
+      "text": "Run the Maelstrom match replay and Scry recall grader against parlor fixtures, then archive the Supercortex summary for Phaedrus.",
+      "wallMs": 1088.01,
+      "billedCostUsd": 0.0007155,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 986,
-      "generationTimeMs": 1188,
+      "serverLatencyMs": 920,
+      "generationTimeMs": 1024,
       "tokensPrompt": 337,
-      "tokensCompletion": 29,
+      "tokensCompletion": 28,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -1232,17 +1260,19 @@
       "clipId": "clean-03",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures. Then, archive the Supercortex summary for Phaedrus.",
-      "wallMs": 3037.51,
-      "billedCostUsd": 0.005718,
+      "completedAt": "2026-12-21T19:39:44.628Z",
+      "receiptSha256": "457db2e4fd346e2b141db556e4a630347b72248cb5eff37243ff789cdba4de8c",
+      "text": "Run the Maelstrom match replay and Scry recall grader against parlor fixtures. Then, archive the supercortex summary for Phaedrus.",
+      "wallMs": 3042.55,
+      "billedCostUsd": 0.007713,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1829,
-      "generationTimeMs": 4140,
+      "serverLatencyMs": 1784,
+      "generationTimeMs": 5882,
       "tokensPrompt": 337,
-      "tokensCompletion": 695,
-      "tokensReasoning": 665,
+      "tokensCompletion": 961,
+      "tokensReasoning": 932,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -1251,13 +1281,15 @@
       "clipId": "clean-04",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:45.124Z",
+      "receiptSha256": "468ba9b9401967a880f5ccfe4fe9fbde0a19be88793d6ca62175aac1330cbfe2",
       "text": "Kaylee scheduled a Simulacra walkthrough guided by The Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 800.82,
+      "wallMs": 494.17,
       "billedCostUsd": 0.000769959,
       "billedSeconds": 10.266125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 611,
+      "serverLatencyMs": 393,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -1412,14 +1444,16 @@
       "clipId": "clean-04",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:46.615Z",
+      "receiptSha256": "4c40875ea5f165fa813538b14b9c54f26585fd8a894f3ed9d4f3c129eb9b1d0a",
       "text": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 1260.85,
+      "wallMs": 1476.62,
       "billedCostUsd": 0.0009255,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1035,
-      "generationTimeMs": 1194,
+      "serverLatencyMs": 988,
+      "generationTimeMs": 1141,
       "tokensPrompt": 472,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -1431,14 +1465,16 @@
       "clipId": "clean-04",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Kaylie scheduled a simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 1137.52,
+      "completedAt": "2026-12-21T19:39:47.798Z",
+      "receiptSha256": "2dcfcfb6fa4c55fb0bb2f40aa08c7abef8ab609d9a4cd6436d74fae715711e75",
+      "text": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+      "wallMs": 1170.33,
       "billedCostUsd": 0.000816,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 912,
-      "generationTimeMs": 1060,
+      "serverLatencyMs": 965,
+      "generationTimeMs": 1072,
       "tokensPrompt": 399,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -1450,17 +1486,19 @@
       "clipId": "clean-04",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Kaylee scheduled a simulacra walkthrough guided by The Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 2358.83,
-      "billedCostUsd": 0.003156,
+      "completedAt": "2026-12-21T19:39:51.365Z",
+      "receiptSha256": "ae420ca68b8d0e53085bc0c3f6d7c325e1a517555009c8e41af9254fc8ba2932",
+      "text": "Kaylee scheduled a simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+      "wallMs": 3049.45,
+      "billedCostUsd": 0.0045885,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1964,
-      "generationTimeMs": 2248,
+      "serverLatencyMs": 2531,
+      "generationTimeMs": 3508,
       "tokensPrompt": 399,
-      "tokensCompletion": 341,
-      "tokensReasoning": 312,
+      "tokensCompletion": 532,
+      "tokensReasoning": 503,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -1469,13 +1507,15 @@
       "clipId": "clean-04",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:52.269Z",
+      "receiptSha256": "0b9563050877f9455236ec3b867d1bdf703b1a8141ff481d06aee7b6cb8bb526",
       "text": "Kaylee scheduled a simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 610.16,
+      "wallMs": 902.56,
       "billedCostUsd": 0.000627374,
       "billedSeconds": 10.266125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 523,
+      "serverLatencyMs": 790,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -1488,7 +1528,7 @@
           "start": 0.1,
           "end": 0.4,
           "speaker_label": "speaker_0",
-          "confidence": 0.8869204367171575
+          "confidence": 0.9048374180359595
         },
         {
           "word": "scheduled",
@@ -1509,7 +1549,7 @@
           "start": 1.12,
           "end": 1.72,
           "speaker_label": "speaker_0",
-          "confidence": 0.835270211411272
+          "confidence": 0.8187307530779818
         },
         {
           "word": "walkthrough",
@@ -1537,14 +1577,14 @@
           "start": 3.14,
           "end": 3.22,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9801986733067553
         },
         {
           "word": "bitter",
           "start": 3.34,
           "end": 3.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.8436648165963837
+          "confidence": 0.9139311852712282
         },
         {
           "word": "lesson,",
@@ -1586,7 +1626,7 @@
           "start": 6.32,
           "end": 7.06,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "and",
@@ -1621,7 +1661,7 @@
           "start": 9.28,
           "end": 10.08,
           "speaker_label": "speaker_0",
-          "confidence": 0.8607079764250578
+          "confidence": 0.8869204367171575
         }
       ],
       "hasGenerationReceipt": true
@@ -1630,14 +1670,16 @@
       "clipId": "clean-05",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "After refreshing manaburn from master, overmind verified the maelstrom benchmark while Kaylee queried the archived timings in duck DB.",
-      "wallMs": 1801.5,
+      "completedAt": "2026-12-21T19:39:54.106Z",
+      "receiptSha256": "d45dce956cb480a718ce535796c04f792b176e7edbf3bea3a8e21d021b93f860",
+      "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
+      "wallMs": 1833.85,
       "billedCostUsd": 0.00069,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1518,
-      "generationTimeMs": 1743,
+      "serverLatencyMs": 1533,
+      "generationTimeMs": 1769,
       "tokensPrompt": 320,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -1649,17 +1691,19 @@
       "clipId": "clean-05",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:56.154Z",
+      "receiptSha256": "f582b488cb3ee8f083ecddaca3b32d178aac02d309a0a10273d59bd0ed30718a",
       "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 2831.05,
-      "billedCostUsd": 0.0035325,
+      "wallMs": 2045.09,
+      "billedCostUsd": 0.002295,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2089,
-      "generationTimeMs": 2773,
+      "serverLatencyMs": 1687,
+      "generationTimeMs": 1978,
       "tokensPrompt": 320,
-      "tokensCompletion": 407,
-      "tokensReasoning": 379,
+      "tokensCompletion": 242,
+      "tokensReasoning": 214,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -1668,13 +1712,15 @@
       "clipId": "clean-05",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:56.665Z",
+      "receiptSha256": "9ee41e3a7e4a0f91e4fa5255952c0084a35767a8815b55d3a44ceb9de2cc033d",
       "text": "After refreshing ManaBurn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 891.25,
+      "wallMs": 509.95,
       "billedCostUsd": 0.000486895,
       "billedSeconds": 7.967375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 742,
+      "serverLatencyMs": 425,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -1701,7 +1747,7 @@
           "start": 0.96,
           "end": 1.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.7633794943368531
+          "confidence": 0.9048374180359595
         },
         {
           "word": "from",
@@ -1715,7 +1761,7 @@
           "start": 1.64,
           "end": 2.08,
           "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
+          "confidence": 0.951229424500714
         },
         {
           "word": "Overmind",
@@ -1750,7 +1796,7 @@
           "start": 4.1,
           "end": 4.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 1
         },
         {
           "word": "while",
@@ -1764,7 +1810,7 @@
           "start": 4.98,
           "end": 5.3,
           "speaker_label": "speaker_0",
-          "confidence": 0.7633794943368531
+          "confidence": 0.697676326071031
         },
         {
           "word": "queried",
@@ -1806,7 +1852,7 @@
           "start": 7.16,
           "end": 7.76,
           "speaker_label": "speaker_0",
-          "confidence": 0.9231163463866358
+          "confidence": 0.9801986733067553
         }
       ],
       "hasGenerationReceipt": true
@@ -1815,14 +1861,16 @@
       "clipId": "clean-05",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:58.078Z",
+      "receiptSha256": "40f7fcbc81e929a9ae72b2405164a6bf3b8a2371164a335d23b85f69966a0579",
       "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 1423.34,
+      "wallMs": 1411.86,
       "billedCostUsd": 0.0007995,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1193,
-      "generationTimeMs": 1336,
+      "serverLatencyMs": 1052,
+      "generationTimeMs": 1350,
       "tokensPrompt": 393,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -1834,13 +1882,15 @@
       "clipId": "clean-05",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:39:58.598Z",
+      "receiptSha256": "c0d8fb9edf12a4075ad64f24bdfba4c6b15ebb23000fbc54069223499ec57bf4",
       "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB",
-      "wallMs": 603.36,
+      "wallMs": 518.45,
       "billedCostUsd": 0.000597553,
       "billedSeconds": 7.967375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 420,
+      "serverLatencyMs": 418,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -1881,7 +1931,7 @@
           "start": 1.64,
           "end": 2.08,
           "speaker_label": "speaker_0",
-          "confidence": 0.6636502501363194
+          "confidence": 0.7866278610665535
         },
         {
           "word": "Overmind",
@@ -1916,7 +1966,7 @@
           "start": 4.1,
           "end": 4.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.9139311852712282
+          "confidence": 0.9417645335842487
         },
         {
           "word": "while",
@@ -1981,14 +2031,16 @@
       "clipId": "clean-06",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:39:59.777Z",
+      "receiptSha256": "a956512e9a3155f47e81c14065fab15731509da135832bc09e43608cc63050ea",
       "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 1460.49,
+      "wallMs": 1177.84,
       "billedCostUsd": 0.000939,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1234,
-      "generationTimeMs": 1356,
+      "serverLatencyMs": 995,
+      "generationTimeMs": 1123,
       "tokensPrompt": 476,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -2000,17 +2052,19 @@
       "clipId": "clean-06",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:02.504Z",
+      "receiptSha256": "9b6f51c55ac390986a69fbc168a84259b5da878292efab2ece1ef39e3085c445",
       "text": "Review the Moku coaching rubric in Spellbook, validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 2236.66,
-      "billedCostUsd": 0.003177,
+      "wallMs": 2724.63,
+      "billedCostUsd": 0.003702,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1971,
-      "generationTimeMs": 2161,
+      "serverLatencyMs": 1815,
+      "generationTimeMs": 2644,
       "tokensPrompt": 403,
-      "tokensCompletion": 343,
-      "tokensReasoning": 313,
+      "tokensCompletion": 413,
+      "tokensReasoning": 383,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -2019,13 +2073,15 @@
       "clipId": "clean-06",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:03.114Z",
+      "receiptSha256": "39243e884c599f61966f14a4773613db55c8ba2260a5f93ca54da9beb05d28a8",
       "text": "Review the Moku coaching rubric in Spellbook. Validate scry grading recall and confirm simulacra audio stays level at standard LUFS",
-      "wallMs": 714.82,
+      "wallMs": 609.1,
       "billedCostUsd": 0.000638549,
       "billedSeconds": 10.449,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 622,
+      "serverLatencyMs": 523,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -2052,14 +2108,14 @@
           "start": 0.7,
           "end": 1,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.9607894391523232
         },
         {
           "word": "coaching",
           "start": 1.12,
           "end": 1.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.9139311852712282
+          "confidence": 0.8958341352965282
         },
         {
           "word": "rubric",
@@ -2101,7 +2157,7 @@
           "start": 4.3,
           "end": 4.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.5945205479701944
+          "confidence": 0.6250022682827008
         },
         {
           "word": "recall",
@@ -2115,7 +2171,7 @@
           "start": 5.5,
           "end": 5.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9704455335485082
         },
         {
           "word": "confirm",
@@ -2180,13 +2236,15 @@
       "clipId": "clean-06",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:04.136Z",
+      "receiptSha256": "aa0d9ca0ea4132f4ef435ec66b069d52112818632f053c58552fa69bd20e885e",
       "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall and confirm Simulacra audio stays level at standard LUFS",
-      "wallMs": 560.51,
+      "wallMs": 1021.57,
       "billedCostUsd": 0.000783675,
       "billedSeconds": 10.449,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 416,
+      "serverLatencyMs": 928,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -2220,7 +2278,7 @@
           "start": 1.12,
           "end": 1.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.7788007830714049
         },
         {
           "word": "rubric",
@@ -2276,7 +2334,7 @@
           "start": 5.5,
           "end": 5.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         },
         {
           "word": "confirm",
@@ -2341,14 +2399,16 @@
       "clipId": "clean-06",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 1603.06,
+      "completedAt": "2026-12-21T19:40:05.548Z",
+      "receiptSha256": "ae1ea9583b912d3d43537c3ed1767eaaf6e7b86f2a269113b4de223e7fdfd64f",
+      "text": "Review the moku coaching rubric in Spellbook, validate scry grading recall, and confirm simulacra audio stays level at standard LUFS.",
+      "wallMs": 1408.41,
       "billedCostUsd": 0.0008295,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1245,
-      "generationTimeMs": 1546,
+      "serverLatencyMs": 1049,
+      "generationTimeMs": 1339,
       "tokensPrompt": 403,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -2360,17 +2420,19 @@
       "clipId": "clean-07",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on Pitrail.",
-      "wallMs": 3039.61,
-      "billedCostUsd": 0.0116595,
+      "completedAt": "2026-12-21T19:40:08.759Z",
+      "receiptSha256": "b0311b52ce371b62163aea142a0ab232417ca1741f8cc3d7e2da8e25b648203e",
+      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the bitter lesson beats fragile rules on Pitchrail.",
+      "wallMs": 3039.94,
+      "billedCostUsd": 0.0037245,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2833,
-      "generationTimeMs": 9283,
+      "serverLatencyMs": 2252,
+      "generationTimeMs": 3164,
       "tokensPrompt": 343,
-      "tokensCompletion": 1486,
-      "tokensReasoning": 1458,
+      "tokensCompletion": 428,
+      "tokensReasoning": 400,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -2379,19 +2441,21 @@
       "clipId": "clean-07",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that The Bitter Lesson beats fragile rules on PitchRail",
-      "wallMs": 886.24,
+      "completedAt": "2026-12-21T19:40:09.414Z",
+      "receiptSha256": "9235078a5fcfb0b63ed95160554b10bb2ad831a36ca0e9a7c09c9acb76589a0f",
+      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail",
+      "wallMs": 654.26,
       "billedCostUsd": 0.000644573,
       "billedSeconds": 8.5943125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 706,
+      "serverLatencyMs": 551,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.7964962124824524,
+      "languageConfidence": 0.8069625496864319,
       "words": [
         {
           "word": "Proviso",
@@ -2402,8 +2466,8 @@
         },
         {
           "word": "caught",
-          "start": 0.72,
-          "end": 0.92,
+          "start": 0.74,
+          "end": 0.9,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -2426,11 +2490,11 @@
           "start": 1.48,
           "end": 1.74,
           "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
+          "confidence": 0.8780954309205613
         },
         {
           "word": "in",
-          "start": 1.8,
+          "start": 1.78,
           "end": 1.92,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -2485,11 +2549,11 @@
           "confidence": 1
         },
         {
-          "word": "The",
+          "word": "the",
           "start": 5.34,
-          "end": 5.4,
+          "end": 5.42,
           "speaker_label": "speaker_0",
-          "confidence": 0.6250022682827008
+          "confidence": 0.5325918010068972
         },
         {
           "word": "Bitter",
@@ -2500,7 +2564,7 @@
         },
         {
           "word": "Lesson",
-          "start": 5.78,
+          "start": 5.8,
           "end": 6.14,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -2517,14 +2581,14 @@
           "start": 6.72,
           "end": 7.16,
           "speaker_label": "speaker_0",
-          "confidence": 0.8521437889662113
+          "confidence": 0.9417645335842487
         },
         {
           "word": "rules",
           "start": 7.26,
           "end": 7.58,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "on",
@@ -2547,14 +2611,16 @@
       "clipId": "clean-07",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:10.559Z",
+      "receiptSha256": "314abc00c71be98fb00992f97ff5b7b0e80cd674ffa16c61be8896e50ccdddce",
       "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail.",
-      "wallMs": 1396.38,
+      "wallMs": 1141.96,
       "billedCostUsd": 0.000834,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 963,
-      "generationTimeMs": 1076,
+      "serverLatencyMs": 938,
+      "generationTimeMs": 1080,
       "tokensPrompt": 416,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -2566,14 +2632,16 @@
       "clipId": "clean-07",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Proviso caught a missing guard in Cantrip before Parla merged, proving again that the bitter lesson beats fragile rules on pitch rail.",
-      "wallMs": 1580.71,
+      "completedAt": "2026-12-21T19:40:12.248Z",
+      "receiptSha256": "0b2bae7dac3b4e8cc4386f1593f52aa3ae253b1ced5e3a5a107ac6f3c9166727",
+      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the bitter lesson beats fragile rules on pitch rail.",
+      "wallMs": 1686.45,
       "billedCostUsd": 0.0007245,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1128,
-      "generationTimeMs": 1516,
+      "serverLatencyMs": 1287,
+      "generationTimeMs": 1606,
       "tokensPrompt": 343,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -2585,19 +2653,21 @@
       "clipId": "clean-07",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Proviso caught a missing guard in Cantrip before Palla merged, proving again that the bitter lesson beats fragile rules on pitch rail",
-      "wallMs": 1012.48,
+      "completedAt": "2026-12-21T19:40:13.405Z",
+      "receiptSha256": "32b8f58a915733e16327ebc22f190b0e1928f508b2d131ccaa591c6963f05c15",
+      "text": "Proviso caught a missing guard in Cantrip before Palla merged, proving again that the Bitter Lesson beats fragile rules on pitch rail",
+      "wallMs": 1156.35,
       "billedCostUsd": 0.000525207,
       "billedSeconds": 8.5943125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 844,
+      "serverLatencyMs": 1045,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.8160760402679443,
+      "languageConfidence": 0.839354395866394,
       "words": [
         {
           "word": "Proviso",
@@ -2646,7 +2716,7 @@
           "start": 2,
           "end": 2.5,
           "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
+          "confidence": 0.8607079764250578
         },
         {
           "word": "before",
@@ -2660,7 +2730,7 @@
           "start": 3.06,
           "end": 3.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.418951549247639
+          "confidence": 0.4867522559599717
         },
         {
           "word": "merged,",
@@ -2695,21 +2765,21 @@
           "start": 5.34,
           "end": 5.42,
           "speaker_label": "speaker_0",
+          "confidence": 0.7334469562242892
+        },
+        {
+          "word": "Bitter",
+          "start": 5.5,
+          "end": 5.72,
+          "speaker_label": "speaker_0",
           "confidence": 0.559898366565402
         },
         {
-          "word": "bitter",
-          "start": 5.5,
-          "end": 5.74,
-          "speaker_label": "speaker_0",
-          "confidence": 0.6505090947233165
-        },
-        {
-          "word": "lesson",
-          "start": 5.8,
+          "word": "Lesson",
+          "start": 5.78,
           "end": 6.14,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "beats",
@@ -2723,7 +2793,7 @@
           "start": 6.72,
           "end": 7.16,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9323938199059483
         },
         {
           "word": "rules",
@@ -2744,7 +2814,7 @@
           "start": 7.8,
           "end": 8,
           "speaker_label": "speaker_0",
-          "confidence": 0.8105842459701871
+          "confidence": 0.8521437889662113
         },
         {
           "word": "rail",
@@ -2760,14 +2830,16 @@
       "clipId": "clean-08",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:14.775Z",
+      "receiptSha256": "194301e84d4b0fd8ea90f07a25e0f6e06efebb0e18c14adbb66b4e67a6e09a1c",
       "text": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 1303.61,
+      "wallMs": 1364.68,
       "billedCostUsd": 0.000774,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1051,
-      "generationTimeMs": 1205,
+      "serverLatencyMs": 1181,
+      "generationTimeMs": 1291,
       "tokensPrompt": 381,
       "tokensCompletion": 27,
       "tokensReasoning": 0,
@@ -2779,19 +2851,21 @@
       "clipId": "clean-08",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Phaedrus asked whether Mirrodin should mirror Frantic Alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 633.01,
+      "completedAt": "2026-12-21T19:40:15.436Z",
+      "receiptSha256": "0191027d3756b7743727d18518f26ddf3fb7c4529ed2e9397b6119c9c8f4f51c",
+      "text": "Phaedrus asked whether Mirrodin should mirror Frantic Alerts into Supercortex before Persephone cuts the weekly release tag",
+      "wallMs": 659.81,
       "billedCostUsd": 0.000560325,
       "billedSeconds": 7.471,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 471,
+      "serverLatencyMs": 523,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9371538162231445,
+      "languageConfidence": 0.947199285030365,
       "words": [
         {
           "word": "Phaedrus",
@@ -2844,184 +2918,6 @@
         },
         {
           "word": "Alerts",
-          "start": 3.06,
-          "end": 3.44,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "into",
-          "start": 3.48,
-          "end": 3.68,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Supercortex",
-          "start": 3.76,
-          "end": 4.6,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "before",
-          "start": 4.74,
-          "end": 5.16,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Persephone",
-          "start": 5.2,
-          "end": 5.72,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "cuts",
-          "start": 5.82,
-          "end": 6.04,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "the",
-          "start": 6.1,
-          "end": 6.16,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "weekly",
-          "start": 6.22,
-          "end": 6.52,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "release",
-          "start": 6.56,
-          "end": 6.9,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "tag.",
-          "start": 6.96,
-          "end": 7.28,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9231163463866358
-        }
-      ],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "clean-08",
-      "armId": "gemini-helium-minimal",
-      "model": "google/gemini-helium",
-      "text": "Phaedrus asked whether Miridin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 1090.81,
-      "billedCostUsd": 0.0006495,
-      "billedSeconds": null,
-      "servedModel": "google/gemini-helium-20261218",
-      "provider": "Google",
-      "serverLatencyMs": 895,
-      "generationTimeMs": 990,
-      "tokensPrompt": 308,
-      "tokensCompletion": 25,
-      "tokensReasoning": 0,
-      "finishReason": "stop",
-      "words": [],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "clean-08",
-      "armId": "gemini-helium-default",
-      "model": "google/gemini-helium",
-      "text": "Phaedrus asked whether Mirrodin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 3036.3,
-      "billedCostUsd": 0.005787,
-      "billedSeconds": null,
-      "servedModel": "google/gemini-helium-20261218",
-      "provider": "Google",
-      "serverLatencyMs": 1704,
-      "generationTimeMs": 4235,
-      "tokensPrompt": 308,
-      "tokensCompletion": 710,
-      "tokensReasoning": 684,
-      "finishReason": "stop",
-      "words": [],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "clean-08",
-      "armId": "scribe-v2",
-      "model": "elevenlabs/scribe-v2",
-      "text": "Phaedrus asked whether Myridon should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag",
-      "wallMs": 539.58,
-      "billedCostUsd": 0.000456561,
-      "billedSeconds": 7.471,
-      "servedModel": "elevenlabs/scribe-v2-20260929",
-      "provider": "ElevenLabs",
-      "serverLatencyMs": 392,
-      "generationTimeMs": null,
-      "tokensPrompt": null,
-      "tokensCompletion": null,
-      "tokensReasoning": null,
-      "language": "eng",
-      "languageConfidence": 0.9392013549804688,
-      "words": [
-        {
-          "word": "Phaedrus",
-          "start": 0.14,
-          "end": 0.54,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
-        },
-        {
-          "word": "asked",
-          "start": 0.7,
-          "end": 0.96,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "whether",
-          "start": 1,
-          "end": 1.22,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Myridon",
-          "start": 1.34,
-          "end": 1.8,
-          "speaker_label": "speaker_0",
-          "confidence": 0.7117703227626097
-        },
-        {
-          "word": "should",
-          "start": 1.88,
-          "end": 2.1,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "mirror",
-          "start": 2.22,
-          "end": 2.5,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "frantic",
-          "start": 2.66,
-          "end": 3,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "alerts",
           "start": 3.06,
           "end": 3.44,
           "speaker_label": "speaker_0",
@@ -3094,20 +2990,206 @@
       "hasGenerationReceipt": true
     },
     {
-      "clipId": "clean-09",
-      "armId": "gemini-helium-default",
+      "clipId": "clean-08",
+      "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Cantrip captured the Manaburn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 1831.38,
-      "billedCostUsd": 0.002496,
+      "completedAt": "2026-12-21T19:40:16.548Z",
+      "receiptSha256": "e846ffbc9a46b676d82d4a50826396905d7f902175157db1495889f311b92f1d",
+      "text": "Fedris asked whether Miridan should mirror frantic alerts into super cortex before Persephone cuts the weekly release tag.",
+      "wallMs": 1109.08,
+      "billedCostUsd": 0.0006345,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1621,
-      "generationTimeMs": 1739,
+      "serverLatencyMs": 963,
+      "generationTimeMs": 1048,
+      "tokensPrompt": 308,
+      "tokensCompletion": 23,
+      "tokensReasoning": 0,
+      "finishReason": "stop",
+      "words": [],
+      "hasGenerationReceipt": true
+    },
+    {
+      "clipId": "clean-08",
+      "armId": "gemini-helium-default",
+      "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:24.860Z",
+      "receiptSha256": "798978b9612058713c2b702d802c5acbec4e364cd5d4333fb3740483fcfc4948",
+      "text": "Phaedrus asked whether Mirrodin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
+      "wallMs": 4050.75,
+      "billedCostUsd": 0.010797,
+      "billedSeconds": null,
+      "servedModel": "google/gemini-helium-20261218",
+      "provider": "Google",
+      "serverLatencyMs": 4006,
+      "generationTimeMs": 8262,
+      "tokensPrompt": 308,
+      "tokensCompletion": 1378,
+      "tokensReasoning": 1352,
+      "finishReason": "stop",
+      "words": [],
+      "hasGenerationReceipt": true
+    },
+    {
+      "clipId": "clean-08",
+      "armId": "scribe-v2",
+      "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:25.620Z",
+      "receiptSha256": "4bf7fa012d4cddd9207f6b27f105c0949d5b61c218f61a747f163bdecf018062",
+      "text": "Phaedrus asked whether Miradin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag",
+      "wallMs": 759.57,
+      "billedCostUsd": 0.000456561,
+      "billedSeconds": 7.471,
+      "servedModel": "elevenlabs/scribe-v2-20260929",
+      "provider": "ElevenLabs",
+      "serverLatencyMs": 634,
+      "generationTimeMs": null,
+      "tokensPrompt": null,
+      "tokensCompletion": null,
+      "tokensReasoning": null,
+      "language": "eng",
+      "languageConfidence": 0.9282890558242798,
+      "words": [
+        {
+          "word": "Phaedrus",
+          "start": 0.14,
+          "end": 0.54,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9704455335485082
+        },
+        {
+          "word": "asked",
+          "start": 0.7,
+          "end": 0.96,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "whether",
+          "start": 1,
+          "end": 1.22,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Miradin",
+          "start": 1.34,
+          "end": 1.8,
+          "speaker_label": "speaker_0",
+          "confidence": 0.4106557527523455
+        },
+        {
+          "word": "should",
+          "start": 1.88,
+          "end": 2.1,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "mirror",
+          "start": 2.22,
+          "end": 2.5,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "frantic",
+          "start": 2.66,
+          "end": 3,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "alerts",
+          "start": 3.06,
+          "end": 3.44,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "into",
+          "start": 3.48,
+          "end": 3.68,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Supercortex",
+          "start": 3.76,
+          "end": 4.6,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "before",
+          "start": 4.74,
+          "end": 5.16,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Persephone",
+          "start": 5.2,
+          "end": 5.72,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "cuts",
+          "start": 5.82,
+          "end": 6.04,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "the",
+          "start": 6.1,
+          "end": 6.16,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "weekly",
+          "start": 6.22,
+          "end": 6.52,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "release",
+          "start": 6.56,
+          "end": 6.9,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "tag",
+          "start": 6.96,
+          "end": 7.28,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        }
+      ],
+      "hasGenerationReceipt": true
+    },
+    {
+      "clipId": "clean-09",
+      "armId": "gemini-helium-default",
+      "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:27.609Z",
+      "receiptSha256": "53d639e0eaf5a3c481f81dca9fb1d24a9a9ba4314a6623ee0804dde709ce0c4e",
+      "text": "Cantrip captured the Manaburn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+      "wallMs": 1985.45,
+      "billedCostUsd": 0.002706,
+      "billedSeconds": null,
+      "servedModel": "google/gemini-helium-20261218",
+      "provider": "Google",
+      "serverLatencyMs": 1755,
+      "generationTimeMs": 1933,
       "tokensPrompt": 349,
-      "tokensCompletion": 263,
-      "tokensReasoning": 233,
+      "tokensCompletion": 291,
+      "tokensReasoning": 261,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -3116,13 +3198,15 @@
       "clipId": "clean-09",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Cantrip captured the Mana Burn design review cleanly. Pitch Rail rendered without overflow, and Simulacra posted the proof bundle to Supercortex",
-      "wallMs": 849.43,
+      "completedAt": "2026-12-21T19:40:28.467Z",
+      "receiptSha256": "0278e6f971670a4c33466eff24955ef8c55088f2e196e8fb75577e841e6341b4",
+      "text": "Cantrip captured the Mana Burn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex",
+      "wallMs": 856.45,
       "billedCostUsd": 0.000539572,
       "billedSeconds": 8.829375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 576,
+      "serverLatencyMs": 777,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -3156,7 +3240,7 @@
           "start": 1.18,
           "end": 1.38,
           "speaker_label": "speaker_0",
-          "confidence": 0.8187307530779818
+          "confidence": 0.7189237334319262
         },
         {
           "word": "Burn",
@@ -3170,7 +3254,7 @@
           "start": 1.66,
           "end": 2,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "review",
@@ -3187,18 +3271,11 @@
           "confidence": 0.9900498337491681
         },
         {
-          "word": "Pitch",
+          "word": "Pitchrail",
           "start": 3.34,
-          "end": 3.54,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Rail",
-          "start": 3.58,
           "end": 3.82,
           "speaker_label": "speaker_0",
-          "confidence": 0.631283645506926
+          "confidence": 0.7482635675785653
         },
         {
           "word": "rendered",
@@ -3210,7 +3287,7 @@
         {
           "word": "without",
           "start": 4.3,
-          "end": 4.62,
+          "end": 4.6,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -3230,10 +3307,10 @@
         },
         {
           "word": "Simulacra",
-          "start": 5.78,
+          "start": 5.76,
           "end": 6.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "posted",
@@ -3284,13 +3361,15 @@
       "clipId": "clean-09",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:28.998Z",
+      "receiptSha256": "b68228aa5d9d954f5f036903196e09b7d68498b0fc81eb38da05ddbdc2b88481",
       "text": "Cantrip captured the Manaburn design review cleanly. PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 794.15,
+      "wallMs": 531.08,
       "billedCostUsd": 0.000662203,
       "billedSeconds": 8.829375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 551,
+      "serverLatencyMs": 410,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -3373,7 +3452,7 @@
           "start": 4.7,
           "end": 5.16,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9801986733067553
         },
         {
           "word": "and",
@@ -3429,7 +3508,7 @@
           "start": 7.86,
           "end": 8.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         }
       ],
       "hasGenerationReceipt": true
@@ -3438,14 +3517,16 @@
       "clipId": "clean-09",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Cantrip captured the Manaburn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 1494.54,
+      "completedAt": "2026-12-21T19:40:30.176Z",
+      "receiptSha256": "938396faa75fdcadf37aa49ed5dc627ca1277980c21638a67e03319a5b59dfd1",
+      "text": "Cantrip captured the Manaburn design review cleanly. Pitch Rail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+      "wallMs": 1172.47,
       "billedCostUsd": 0.0007485,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1157,
-      "generationTimeMs": 1323,
+      "serverLatencyMs": 959,
+      "generationTimeMs": 1112,
       "tokensPrompt": 349,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -3457,14 +3538,16 @@
       "clipId": "clean-09",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:31.543Z",
+      "receiptSha256": "b6f14504fd907869db20b6434247d35601e7322fbe5e6ce49e4db95d7076f021",
       "text": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 1252.16,
+      "wallMs": 1363.72,
       "billedCostUsd": 0.000858,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 846,
-      "generationTimeMs": 1012,
+      "serverLatencyMs": 1177,
+      "generationTimeMs": 1298,
       "tokensPrompt": 422,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -3476,14 +3559,16 @@
       "clipId": "clean-10",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:32.896Z",
+      "receiptSha256": "f876a7d8e13fe12e996830be75dae0470434f56cb97505ec683c58f60599eb12",
       "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
-      "wallMs": 1385.59,
+      "wallMs": 1348.63,
       "billedCostUsd": 0.000822,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1186,
-      "generationTimeMs": 1310,
+      "serverLatencyMs": 1168,
+      "generationTimeMs": 1279,
       "tokensPrompt": 408,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -3495,17 +3580,19 @@
       "clipId": "clean-10",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Load the Moku and Frantic session logs into DuckDB, so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 3104.82,
-      "billedCostUsd": 0.006195,
+      "completedAt": "2026-12-21T19:40:36.677Z",
+      "receiptSha256": "7daa6c26559435f1d853c62b975970eebda2e041687e318955efd78b682d118d",
+      "text": "Load the Moku and Frantic session logs into DuckDB, so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
+      "wallMs": 3042.11,
+      "billedCostUsd": 0.00477,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1783,
-      "generationTimeMs": 4511,
+      "serverLatencyMs": 1941,
+      "generationTimeMs": 3732,
       "tokensPrompt": 335,
-      "tokensCompletion": 759,
-      "tokensReasoning": 730,
+      "tokensCompletion": 569,
+      "tokensReasoning": 540,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -3514,19 +3601,21 @@
       "clipId": "clean-10",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether The Bitter Lesson holds across smaller models.",
-      "wallMs": 949.39,
+      "completedAt": "2026-12-21T19:40:37.219Z",
+      "receiptSha256": "b32396525e6d1c3fdf144798d653ad88e129940f3481ad541d966f2e50d66aa6",
+      "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
+      "wallMs": 541.63,
       "billedCostUsd": 0.00062106,
       "billedSeconds": 8.2808125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 596,
+      "serverLatencyMs": 396,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9572593569755554,
+      "languageConfidence": 0.960877001285553,
       "words": [
         {
           "word": "Load",
@@ -3551,7 +3640,7 @@
         },
         {
           "word": "and",
-          "start": 1.02,
+          "start": 1,
           "end": 1.14,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -3596,7 +3685,7 @@
           "start": 3.9,
           "end": 4.019,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 0.9801986733067553
         },
         {
           "word": "Phaedrus",
@@ -3627,7 +3716,7 @@
           "confidence": 1
         },
         {
-          "word": "The",
+          "word": "the",
           "start": 5.4,
           "end": 5.48,
           "speaker_label": "speaker_0",
@@ -3673,7 +3762,7 @@
           "start": 7.62,
           "end": 8.06,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9801986733067553
         }
       ],
       "hasGenerationReceipt": true
@@ -3682,13 +3771,15 @@
       "clipId": "clean-10",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:37.941Z",
+      "receiptSha256": "52dde65dca614d7d4921823ec368c9f7f468448e8a6170753f82809fcb60f109",
       "text": "Load the MOCU and Frantic session logs into DuckDB so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 862.58,
+      "wallMs": 721.79,
       "billedCostUsd": 0.000506049,
       "billedSeconds": 8.2808125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 627,
+      "serverLatencyMs": 599,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -3715,7 +3806,7 @@
           "start": 0.56,
           "end": 0.92,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.835270211411272
         },
         {
           "word": "and",
@@ -3729,7 +3820,7 @@
           "start": 1.28,
           "end": 1.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9139311852712282
         },
         {
           "word": "session",
@@ -3841,7 +3932,7 @@
           "start": 7.62,
           "end": 8.06,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9607894391523232
         }
       ],
       "hasGenerationReceipt": true
@@ -3850,14 +3941,16 @@
       "clipId": "clean-10",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:39.259Z",
+      "receiptSha256": "f26e85dd51562efecca9d8be6d827cd85362bfc103a0b2d18a1ef22a54679232",
       "text": "Load the Moku and frantic session logs into DuckDB so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 1359.01,
+      "wallMs": 1314.13,
       "billedCostUsd": 0.000705,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 964,
-      "generationTimeMs": 1125,
+      "serverLatencyMs": 1114,
+      "generationTimeMs": 1259,
       "tokensPrompt": 335,
       "tokensCompletion": 27,
       "tokensReasoning": 0,
@@ -3869,16 +3962,18 @@
       "clipId": "clean-11",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Overmind queued a blind audit for Proviso and Maelstrom, while Parlor normalized the briefing voiceover to broadcast LUFS.",
-      "wallMs": 1349.76,
-      "billedCostUsd": 0.0007065,
+      "completedAt": "2026-12-21T19:40:40.632Z",
+      "receiptSha256": "675db480d357020f664af82126c53f5193a64b4c089bc3a2ae8ceae31d782e4f",
+      "text": "Overmind cued a blind audit for Proviso and Maelstrom, while Parlor normalized the briefing voiceover to broadcast LUFS.",
+      "wallMs": 1368.09,
+      "billedCostUsd": 0.000714,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1037,
-      "generationTimeMs": 1145,
+      "serverLatencyMs": 1130,
+      "generationTimeMs": 1296,
       "tokensPrompt": 331,
-      "tokensCompletion": 28,
+      "tokensCompletion": 29,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -3888,13 +3983,15 @@
       "clipId": "clean-11",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:41.356Z",
+      "receiptSha256": "75ccd9147488311fc894ed08f75a7912bacfddef16c8e146bbd535b63c28359b",
       "text": "Overmind queued a blind audit for Proviso and Maelstrom, while Parlor normalized the briefing voiceover to broadcast LUFS.",
-      "wallMs": 812.68,
+      "wallMs": 722.27,
       "billedCostUsd": 0.000609304,
       "billedSeconds": 8.1240625,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 550,
+      "serverLatencyMs": 548,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -3914,7 +4011,7 @@
           "start": 0.7,
           "end": 0.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.7046880897187134
         },
         {
           "word": "a",
@@ -3963,7 +4060,7 @@
           "start": 2.76,
           "end": 3.26,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.951229424500714
         },
         {
           "word": "while",
@@ -4026,7 +4123,7 @@
           "start": 6.78,
           "end": 7.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9048374180359595
         }
       ],
       "hasGenerationReceipt": true
@@ -4035,33 +4132,35 @@
       "clipId": "clean-11",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Overmind queued a blind audit for Proviso and Maelstrom, while Parler normalized the briefing voiceover to broadcast LUFS",
-      "wallMs": 498.6,
+      "completedAt": "2026-12-21T19:40:41.968Z",
+      "receiptSha256": "f8a21969c896daf2d5817c89b1e6fdd07f2a36520af854761696c3711dcb1736",
+      "text": "Overmind cued a blind audit for Proviso and Maelstrom, while Parler normalized the briefing voiceover to broadcast LUFS",
+      "wallMs": 611.64,
       "billedCostUsd": 0.00049647,
       "billedSeconds": 8.1240625,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 382,
+      "serverLatencyMs": 464,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.6924532651901245,
+      "languageConfidence": 0.6508417129516602,
       "words": [
         {
           "word": "Overmind",
           "start": 0.16,
           "end": 0.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         },
         {
-          "word": "queued",
-          "start": 0.7,
+          "word": "cued",
+          "start": 0.72,
           "end": 0.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.6250022682827008
+          "confidence": 0.8436648165963837
         },
         {
           "word": "a",
@@ -4096,7 +4195,7 @@
           "start": 2,
           "end": 2.52,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 0.9801986733067553
         },
         {
           "word": "and",
@@ -4124,7 +4223,7 @@
           "start": 3.72,
           "end": 4.1,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.9704455335485082
         },
         {
           "word": "normalized",
@@ -4182,17 +4281,19 @@
       "clipId": "clean-11",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:44.051Z",
+      "receiptSha256": "f95dcac6d4c4b0affebd111e27ca730b793d777c17bd08ff48a1c3e5bad7da8d",
       "text": "Overmind queued a blind audit for Proviso and Maelstrom while Parlor normalized the briefing voiceover to broadcast LUFS.",
-      "wallMs": 2053.97,
-      "billedCostUsd": 0.002379,
+      "wallMs": 2078.37,
+      "billedCostUsd": 0.002904,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1769,
-      "generationTimeMs": 1875,
+      "serverLatencyMs": 1635,
+      "generationTimeMs": 2024,
       "tokensPrompt": 331,
-      "tokensCompletion": 251,
-      "tokensReasoning": 224,
+      "tokensCompletion": 321,
+      "tokensReasoning": 294,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -4201,14 +4302,16 @@
       "clipId": "clean-11",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:45.539Z",
+      "receiptSha256": "9a36cdcc7386ed882ddbee124f3b93c108c08bf6832a6e4d03196cc67e6bb421",
       "text": "Overmind queued a blind audit for Proviso and Maelstrom, while Parlor normalized the briefing voiceover to broadcast LUFS.",
-      "wallMs": 1752.62,
+      "wallMs": 1484.53,
       "billedCostUsd": 0.000816,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1242,
-      "generationTimeMs": 1517,
+      "serverLatencyMs": 1368,
+      "generationTimeMs": 1417,
       "tokensPrompt": 404,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -4220,13 +4323,15 @@
       "clipId": "clean-12",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:46.235Z",
+      "receiptSha256": "8f6ec9f8d2ae3973f324e4e21fa3b36a718ffbd9b37144b82cae39910dd2a2f6",
       "text": "Kaylee updated the spellbook reference for Scry, then checked Miradin and Persephone health endpoints after deployment",
-      "wallMs": 562.34,
+      "wallMs": 695.67,
       "billedCostUsd": 0.000432617,
       "billedSeconds": 7.0791875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 357,
+      "serverLatencyMs": 597,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -4239,7 +4344,7 @@
           "start": 0.1,
           "end": 0.4,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.951229424500714
         },
         {
           "word": "updated",
@@ -4281,7 +4386,7 @@
           "start": 2.24,
           "end": 2.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.7482635675785653
+          "confidence": 0.7788007830714049
         },
         {
           "word": "then",
@@ -4302,7 +4407,7 @@
           "start": 3.74,
           "end": 4.18,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.8187307530779818
         },
         {
           "word": "and",
@@ -4353,13 +4458,15 @@
       "clipId": "clean-12",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:40:46.855Z",
+      "receiptSha256": "83df2a7c8a59202669fd64d39ef55bd54e67fe1a3b2dfc4270ea1ebe5194e1c5",
       "text": "Kaylee updated the Spellbook reference for Scry, then checked Mirrodin and Persephone health endpoints after deployment",
-      "wallMs": 703.18,
+      "wallMs": 619.04,
       "billedCostUsd": 0.000530939,
       "billedSeconds": 7.0791875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 424,
+      "serverLatencyMs": 494,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -4486,14 +4593,16 @@
       "clipId": "clean-12",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:48.715Z",
+      "receiptSha256": "ae68a07e30210a75a2f821a893149cc20d0d74a53c1ca1c4049b56e5b8f363ac",
       "text": "Kaylee updated the Spellbook reference for Scry, then checked Mirrodin and Persephone health endpoints after deployment.",
-      "wallMs": 1792.87,
+      "wallMs": 1855.3,
       "billedCostUsd": 0.000744,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1423,
-      "generationTimeMs": 1682,
+      "serverLatencyMs": 1351,
+      "generationTimeMs": 1806,
       "tokensPrompt": 371,
       "tokensCompletion": 25,
       "tokensReasoning": 0,
@@ -4505,17 +4614,19 @@
       "clipId": "clean-12",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:40:51.411Z",
+      "receiptSha256": "38c737f914140c03912184f6f2a65500009fe71289e7893160cc8b177cc043cf",
       "text": "Kaylee updated the spellbook reference for Scry, then checked Mirrodin and Persephone health endpoints after deployment.",
-      "wallMs": 2088.15,
-      "billedCostUsd": 0.0027345,
+      "wallMs": 2691.95,
+      "billedCostUsd": 0.0033345,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1691,
-      "generationTimeMs": 1985,
+      "serverLatencyMs": 2289,
+      "generationTimeMs": 2630,
       "tokensPrompt": 298,
-      "tokensCompletion": 305,
-      "tokensReasoning": 280,
+      "tokensCompletion": 385,
+      "tokensReasoning": 360,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -4524,14 +4635,16 @@
       "clipId": "clean-12",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Kaylee updated the spellbook reference for Scry, then checked Meriden and Persephone health endpoints after deployment.",
-      "wallMs": 1663.71,
+      "completedAt": "2026-12-21T19:40:52.857Z",
+      "receiptSha256": "49157c21ba32dc2eb579980fac13a268261939736b60981524022971f769a165",
+      "text": "Kaylee updated the spellbook reference for scry then checked Myriadyn and Persephone health endpoints after deployment.",
+      "wallMs": 1442.49,
       "billedCostUsd": 0.000627,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1184,
-      "generationTimeMs": 1462,
+      "serverLatencyMs": 1246,
+      "generationTimeMs": 1375,
       "tokensPrompt": 298,
       "tokensCompletion": 24,
       "tokensReasoning": 0,
@@ -4543,19 +4656,21 @@
       "clipId": "fast-01",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Update the Mana burn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miradin and Persephone",
-      "wallMs": 542.7,
+      "completedAt": "2026-12-21T19:40:53.716Z",
+      "receiptSha256": "7e2586211c94cf0944f3320eb4df36dd7ebc6d9877b258b4d048e401081f5e7b",
+      "text": "Update the Mana Burn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miradin and Persephone",
+      "wallMs": 857.15,
       "billedCostUsd": 0.000460159,
       "billedSeconds": 7.529875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 434,
+      "serverLatencyMs": 774,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.6642085313796997,
+      "languageConfidence": 0.6873739361763,
       "words": [
         {
           "word": "Update",
@@ -4576,14 +4691,14 @@
           "start": 0.56,
           "end": 0.72,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.7482635675785653
         },
         {
-          "word": "burn",
+          "word": "Burn",
           "start": 0.76,
-          "end": 0.92,
+          "end": 0.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.3715766910220457
+          "confidence": 0.46301306831122807
         },
         {
           "word": "spacing",
@@ -4625,21 +4740,21 @@
           "start": 2.56,
           "end": 2.8,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9801986733067553
         },
         {
           "word": "lesson",
           "start": 2.86,
           "end": 3.1,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9704455335485082
         },
         {
           "word": "screen.",
           "start": 3.2,
           "end": 3.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "Then",
@@ -4653,14 +4768,14 @@
           "start": 4.26,
           "end": 4.64,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.951229424500714
         },
         {
           "word": "Proviso",
           "start": 4.72,
           "end": 5.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.7788007830714049
+          "confidence": 0.8436648165963837
         },
         {
           "word": "policy",
@@ -4688,7 +4803,7 @@
           "start": 6.22,
           "end": 6.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.835270211411272
+          "confidence": 0.697676326071031
         },
         {
           "word": "and",
@@ -4711,14 +4826,16 @@
       "clipId": "fast-01",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Update the manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miridin and Persephone.",
-      "wallMs": 1891.18,
+      "completedAt": "2026-12-21T19:40:55.546Z",
+      "receiptSha256": "2494086766e1cf708ac74670a40b71e0367dd5937a8b3d7dda2b160eb27473ea",
+      "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miridin and Persephone.",
+      "wallMs": 1827.34,
       "billedCostUsd": 0.0006825,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1658,
-      "generationTimeMs": 1781,
+      "serverLatencyMs": 1623,
+      "generationTimeMs": 1758,
       "tokensPrompt": 310,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -4730,17 +4847,19 @@
       "clipId": "fast-01",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:05.457Z",
+      "receiptSha256": "a95d2660bf9f785a66e2f9208590aa46d4821761322eced65b8d928832557e5a",
       "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miridin and Persephone.",
-      "wallMs": 3124.78,
-      "billedCostUsd": 0.007275,
+      "wallMs": 3042.64,
+      "billedCostUsd": 0.01347,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2067,
-      "generationTimeMs": 5532,
+      "serverLatencyMs": 2137,
+      "generationTimeMs": 9864,
       "tokensPrompt": 310,
-      "tokensCompletion": 908,
-      "tokensReasoning": 879,
+      "tokensCompletion": 1734,
+      "tokensReasoning": 1705,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -4749,19 +4868,21 @@
       "clipId": "fast-01",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone",
-      "wallMs": 448.49,
+      "completedAt": "2026-12-21T19:41:06.395Z",
+      "receiptSha256": "76cd957464cc68ad561816a766c70bf413d3deb026577e10f58d33cbea68903a",
+      "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone.",
+      "wallMs": 936.66,
       "billedCostUsd": 0.00056474,
       "billedSeconds": 7.529875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 321,
+      "serverLatencyMs": 813,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.6917583346366882,
+      "languageConfidence": 0.7267315983772278,
       "words": [
         {
           "word": "Update",
@@ -4773,7 +4894,7 @@
         {
           "word": "the",
           "start": 0.44,
-          "end": 0.52,
+          "end": 0.5,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -4786,7 +4907,7 @@
         },
         {
           "word": "spacing",
-          "start": 1,
+          "start": 1.02,
           "end": 1.34,
           "speaker_label": "speaker_0",
           "confidence": 0.9048374180359595
@@ -4831,7 +4952,7 @@
           "start": 2.86,
           "end": 3.1,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9139311852712282
         },
         {
           "word": "screen.",
@@ -4852,11 +4973,11 @@
           "start": 4.26,
           "end": 4.64,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.7788007830714049
         },
         {
           "word": "Proviso",
-          "start": 4.72,
+          "start": 4.7,
           "end": 5.12,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -4897,11 +5018,11 @@
           "confidence": 1
         },
         {
-          "word": "Persephone",
+          "word": "Persephone.",
           "start": 6.84,
-          "end": 7.32,
+          "end": 7.34,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.951229424500714
         }
       ],
       "hasGenerationReceipt": true
@@ -4910,14 +5031,16 @@
       "clipId": "fast-01",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:07.675Z",
+      "receiptSha256": "87f7777cc89f2b3f15971689106baaa0d0a19d60b782dfac9b847d87f83dd320",
       "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone.",
-      "wallMs": 1128.71,
+      "wallMs": 1276.78,
       "billedCostUsd": 0.0007995,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 945,
-      "generationTimeMs": 1067,
+      "serverLatencyMs": 1092,
+      "generationTimeMs": 1213,
       "tokensPrompt": 383,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -4929,13 +5052,15 @@
       "clipId": "fast-02",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:08.336Z",
+      "receiptSha256": "6eda2584e2d9ae3f223fd60eb303be8e35ef96d32fd701cea9cf359da47d9b3a",
       "text": "Overmind dispatched the Spellbook Sink right after Cantrip finished Local Dictation, while Frantic and PitchRail passed their nightly smoke checks.",
-      "wallMs": 599.11,
+      "wallMs": 660.54,
       "billedCostUsd": 0.000521231,
       "billedSeconds": 6.94975,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 439,
+      "serverLatencyMs": 539,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -4976,7 +5101,7 @@
           "start": 1.56,
           "end": 1.76,
           "speaker_label": "speaker_0",
-          "confidence": 0.6440364210831414
+          "confidence": 0.6004955788122659
         },
         {
           "word": "right",
@@ -5011,7 +5136,7 @@
           "start": 3.1,
           "end": 3.3,
           "speaker_label": "speaker_0",
-          "confidence": 0.5945205479701944
+          "confidence": 0.6505090947233165
         },
         {
           "word": "Dictation,",
@@ -5067,7 +5192,7 @@
           "start": 5.9,
           "end": 6.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9801986733067553
         },
         {
           "word": "smoke",
@@ -5090,13 +5215,15 @@
       "clipId": "fast-02",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:08.868Z",
+      "receiptSha256": "2a6412c50fc1c838f7c8d6ea8cb4bf8cad32de2d1be49498d810c279c03eb8c0",
       "text": "Overmind dispatched the spellbook sink right after Cantrip finished local dictation, while Frantic and Pitch Rail passed their nightly smoke checks.",
-      "wallMs": 760.17,
+      "wallMs": 531.03,
       "billedCostUsd": 0.000424706,
       "billedSeconds": 6.94975,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 587,
+      "serverLatencyMs": 447,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -5130,14 +5257,14 @@
           "start": 1.12,
           "end": 1.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.7866278610665535
+          "confidence": 0.8269591339433623
         },
         {
           "word": "sink",
           "start": 1.58,
           "end": 1.76,
           "speaker_label": "speaker_0",
-          "confidence": 0.6126263941844161
+          "confidence": 0.6440364210831414
         },
         {
           "word": "right",
@@ -5158,7 +5285,7 @@
           "start": 2.36,
           "end": 2.74,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "finished",
@@ -5214,7 +5341,7 @@
           "start": 5.18,
           "end": 5.38,
           "speaker_label": "speaker_0",
-          "confidence": 0.6570468198150567
+          "confidence": 0.697676326071031
         },
         {
           "word": "passed",
@@ -5249,7 +5376,7 @@
           "start": 6.44,
           "end": 6.76,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9801986733067553
         }
       ],
       "hasGenerationReceipt": true
@@ -5258,17 +5385,19 @@
       "clipId": "fast-02",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:11.717Z",
+      "receiptSha256": "d709b65fc149424b4bc1b8a8f30155e429e98f09c4bb1914afe12504f2836c41",
       "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and Pitchrail passed their nightly smoke checks.",
-      "wallMs": 2691.76,
-      "billedCostUsd": 0.0028605,
+      "wallMs": 2846.57,
+      "billedCostUsd": 0.0026955,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2210,
-      "generationTimeMs": 2634,
+      "serverLatencyMs": 2533,
+      "generationTimeMs": 2799,
       "tokensPrompt": 287,
-      "tokensCompletion": 324,
-      "tokensReasoning": 296,
+      "tokensCompletion": 302,
+      "tokensReasoning": 274,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -5277,14 +5406,16 @@
       "clipId": "fast-02",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:12.807Z",
+      "receiptSha256": "eb6b8df3d2be8873836c73e7ed046312ea2137ed0c426da37303d337cd3839c6",
       "text": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks.",
-      "wallMs": 1161.8,
+      "wallMs": 1086.54,
       "billedCostUsd": 0.00075,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 940,
-      "generationTimeMs": 1101,
+      "serverLatencyMs": 904,
+      "generationTimeMs": 1010,
       "tokensPrompt": 360,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -5296,14 +5427,16 @@
       "clipId": "fast-02",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and Pitchrail passed their nightly smoke checks.",
-      "wallMs": 1428.7,
+      "completedAt": "2026-12-21T19:41:14.270Z",
+      "receiptSha256": "f14c71c0e0bfc4a3ec38a37648cdb38190b16b4bf3beaedaba07fe9c858c3cd3",
+      "text": "Overmind dispatched the spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks.",
+      "wallMs": 1460.11,
       "billedCostUsd": 0.0006405,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1087,
-      "generationTimeMs": 1355,
+      "serverLatencyMs": 1252,
+      "generationTimeMs": 1394,
       "tokensPrompt": 287,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -5315,16 +5448,18 @@
       "clipId": "fast-03",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scrye recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus.",
-      "wallMs": 1274.9,
-      "billedCostUsd": 0.0006465,
+      "completedAt": "2026-12-21T19:41:15.535Z",
+      "receiptSha256": "bf22bbe0b9b597b331f5c74f240f326d64f31f63110a7d39c559e225ce42f45b",
+      "text": "Run the Maelstrom match replay and Scrye recall grader against Parler fixtures. Then, archive the super cortex summary for Phaedrus.",
+      "wallMs": 1259.78,
+      "billedCostUsd": 0.000654,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1061,
-      "generationTimeMs": 1180,
+      "serverLatencyMs": 1060,
+      "generationTimeMs": 1194,
       "tokensPrompt": 281,
-      "tokensCompletion": 30,
+      "tokensCompletion": 31,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -5334,14 +5469,16 @@
       "clipId": "fast-03",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures. Then archive the Supercortex summary for Phaedrus.",
-      "wallMs": 1438.09,
+      "completedAt": "2026-12-21T19:41:17.067Z",
+      "receiptSha256": "b9da612d7590f1085ef4a4749205ac9b313166eb40056566ced802839a24c288",
+      "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus.",
+      "wallMs": 1528.24,
       "billedCostUsd": 0.0007485,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1135,
-      "generationTimeMs": 1370,
+      "serverLatencyMs": 1284,
+      "generationTimeMs": 1430,
       "tokensPrompt": 354,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -5353,19 +5490,21 @@
       "clipId": "fast-03",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Run the Maelstrom match replay and Scry Recall grader against Parlor Fixtures. Then archive the Supercortex summary for Phaedrus",
-      "wallMs": 754.27,
+      "completedAt": "2026-12-21T19:41:17.786Z",
+      "receiptSha256": "cfe5b5aa9f02a0e3fdb5aaad9ffd73d1378114a38b11bb1fc8f298ee197c76a3",
+      "text": "Run the Maelstrom Match Replay and Scry Recall Grader against Parlor Fixtures. Then archive the Supercortex summary for Phaedrus",
+      "wallMs": 718.85,
       "billedCostUsd": 0.000501801,
       "billedSeconds": 6.6906875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 569,
+      "serverLatencyMs": 622,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.8999118804931641,
+      "languageConfidence": 0.9311825037002563,
       "words": [
         {
           "word": "Run",
@@ -5384,28 +5523,28 @@
         {
           "word": "Maelstrom",
           "start": 0.38,
-          "end": 0.76,
+          "end": 0.74,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
         {
-          "word": "match",
-          "start": 0.84,
+          "word": "Match",
+          "start": 0.82,
           "end": 1.02,
           "speaker_label": "speaker_0",
-          "confidence": 0.6250022682827008
+          "confidence": 0.5325918010068972
         },
         {
-          "word": "replay",
+          "word": "Replay",
           "start": 1.06,
           "end": 1.4,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "and",
           "start": 1.52,
-          "end": 1.66,
+          "end": 1.62,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -5421,19 +5560,19 @@
           "start": 2.08,
           "end": 2.34,
           "speaker_label": "speaker_0",
-          "confidence": 0.6126263941844161
+          "confidence": 0.9900498337491681
         },
         {
-          "word": "grader",
+          "word": "Grader",
           "start": 2.4,
-          "end": 2.68,
+          "end": 2.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.7046880897187134
+          "confidence": 0.9801986733067553
         },
         {
           "word": "against",
           "start": 2.76,
-          "end": 3.04,
+          "end": 3,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -5442,14 +5581,14 @@
           "start": 3.1,
           "end": 3.32,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.951229424500714
         },
         {
           "word": "Fixtures.",
           "start": 3.38,
           "end": 3.74,
           "speaker_label": "speaker_0",
-          "confidence": 0.8521437889662113
+          "confidence": 0.8958341352965282
         },
         {
           "word": "Then",
@@ -5484,7 +5623,7 @@
           "start": 5.66,
           "end": 5.92,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.8958341352965282
         },
         {
           "word": "for",
@@ -5507,17 +5646,19 @@
       "clipId": "fast-03",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Run the Maelstrom match replay and Scry recall grader against parlor fixtures. Then, archive the Supercortex summary for Phaedrus.",
-      "wallMs": 3030,
-      "billedCostUsd": 0.0063165,
+      "completedAt": "2026-12-21T19:41:22.468Z",
+      "receiptSha256": "527259307bf78957ce6837e46f20087477ddf8ce61c4c828061bd25f4edd29a6",
+      "text": "Run the Maelstrom match replay and scry recall grader against Parla fixtures. Then archive the supercortex summary for Phaedrus.",
+      "wallMs": 3034.02,
+      "billedCostUsd": 0.006084,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1761,
-      "generationTimeMs": 4750,
+      "serverLatencyMs": 1905,
+      "generationTimeMs": 4638,
       "tokensPrompt": 281,
-      "tokensCompletion": 786,
-      "tokensReasoning": 757,
+      "tokensCompletion": 755,
+      "tokensReasoning": 726,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -5526,13 +5667,15 @@
       "clipId": "fast-03",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:23.018Z",
+      "receiptSha256": "aedd63707e40fd26c0e53c25e6b6ae19575e298dbb135d33f7617c1b3e7eb180",
       "text": "Run the Maelstrom match replay and scry recall grader against parlor fixtures. Then archive the Supercortex summary for Phaedrus",
-      "wallMs": 662.16,
+      "wallMs": 549.23,
       "billedCostUsd": 0.000408875,
       "billedSeconds": 6.6906875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 556,
+      "serverLatencyMs": 460,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -5587,14 +5730,14 @@
           "start": 1.74,
           "end": 2,
           "speaker_label": "speaker_0",
-          "confidence": 0.7482635675785653
+          "confidence": 0.7710515858035663
         },
         {
           "word": "recall",
           "start": 2.08,
           "end": 2.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.8607079764250578
+          "confidence": 0.8869204367171575
         },
         {
           "word": "grader",
@@ -5615,14 +5758,14 @@
           "start": 3.1,
           "end": 3.32,
           "speaker_label": "speaker_0",
-          "confidence": 0.7710515858035663
+          "confidence": 0.7788007830714049
         },
         {
           "word": "fixtures.",
           "start": 3.38,
           "end": 3.74,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "Then",
@@ -5650,7 +5793,7 @@
           "start": 5.04,
           "end": 5.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9139311852712282
+          "confidence": 0.8780954309205613
         },
         {
           "word": "summary",
@@ -5671,7 +5814,7 @@
           "start": 6.12,
           "end": 6.52,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9704455335485082
         }
       ],
       "hasGenerationReceipt": true
@@ -5680,13 +5823,15 @@
       "clipId": "fast-04",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Kaylee scheduled a simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into Duck DB.",
-      "wallMs": 549.79,
+      "completedAt": "2026-12-21T19:41:23.594Z",
+      "receiptSha256": "9527c42ac1e55877f5feb8c6b2521cd67a37d9c2062a96a102cf4fc5892886ba",
+      "text": "Kaylee scheduled a simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+      "wallMs": 575.68,
       "billedCostUsd": 0.000502699,
       "billedSeconds": 8.226,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 451,
+      "serverLatencyMs": 462,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -5699,7 +5844,7 @@
           "start": 0.08,
           "end": 0.32,
           "speaker_label": "speaker_0",
-          "confidence": 0.8521437889662113
+          "confidence": 0.8269591339433623
         },
         {
           "word": "scheduled",
@@ -5720,7 +5865,7 @@
           "start": 0.9,
           "end": 1.38,
           "speaker_label": "speaker_0",
-          "confidence": 0.8693582353988059
+          "confidence": 0.7482635675785653
         },
         {
           "word": "walkthrough",
@@ -5755,7 +5900,7 @@
           "start": 2.66,
           "end": 2.88,
           "speaker_label": "speaker_0",
-          "confidence": 0.3605949401730783
+          "confidence": 0.45384479528235583
         },
         {
           "word": "lesson,",
@@ -5808,7 +5953,7 @@
         },
         {
           "word": "exported",
-          "start": 6.18,
+          "start": 6.2,
           "end": 6.62,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -5828,18 +5973,11 @@
           "confidence": 1
         },
         {
-          "word": "Duck",
+          "word": "DuckDB.",
           "start": 7.44,
-          "end": 7.62,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
-        },
-        {
-          "word": "DB.",
-          "start": 7.68,
           "end": 8.06,
           "speaker_label": "speaker_0",
-          "confidence": 0.7117703227626097
+          "confidence": 0.8269591339433623
         }
       ],
       "hasGenerationReceipt": true
@@ -5848,17 +5986,19 @@
       "clipId": "fast-04",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:26.934Z",
+      "receiptSha256": "4bd2a3a799b92efb00679d633277756c63e16e393cce6d53f1600f008dda8bc7",
       "text": "Kaylee scheduled a simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 3027.86,
-      "billedCostUsd": 0.0054045,
+      "wallMs": 3030.2,
+      "billedCostUsd": 0.004122,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2385,
-      "generationTimeMs": 4212,
+      "serverLatencyMs": 2408,
+      "generationTimeMs": 3302,
       "tokensPrompt": 333,
-      "tokensCompletion": 654,
-      "tokensReasoning": 625,
+      "tokensCompletion": 483,
+      "tokensReasoning": 454,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -5867,14 +6007,16 @@
       "clipId": "fast-04",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:28.557Z",
+      "receiptSha256": "1b709f173af104e9e915e1dc25c381dcb2e07857692655798b99b23e78cfa62a",
       "text": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 1338.76,
+      "wallMs": 1618.7,
       "billedCostUsd": 0.0008265,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1096,
-      "generationTimeMs": 1273,
+      "serverLatencyMs": 1141,
+      "generationTimeMs": 1531,
       "tokensPrompt": 406,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -5886,14 +6028,16 @@
       "clipId": "fast-04",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Kaylee scheduled a simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 1248.31,
+      "completedAt": "2026-12-21T19:41:29.996Z",
+      "receiptSha256": "a4a1de62c2a6500a990e68b50cbafbff32ab1439c72bfa435cad24bd7e5f2480",
+      "text": "Cayley scheduled a Simulacra walkthrough guided by the bitter lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+      "wallMs": 1433.89,
       "billedCostUsd": 0.000717,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 972,
-      "generationTimeMs": 1184,
+      "serverLatencyMs": 1222,
+      "generationTimeMs": 1368,
       "tokensPrompt": 333,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -5905,13 +6049,15 @@
       "clipId": "fast-04",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:30.625Z",
+      "receiptSha256": "c8c6663c87d6e9ed35bdddc2cc13d7f30e6686b4a929bc6007b21cc51ba0e049",
       "text": "Kaylee scheduled a Simulacra walkthrough guided by The Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
-      "wallMs": 571.73,
+      "wallMs": 627.83,
       "billedCostUsd": 0.00061695,
       "billedSeconds": 8.226,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 463,
+      "serverLatencyMs": 505,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -6057,7 +6203,7 @@
           "start": 7.44,
           "end": 8.06,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         }
       ],
       "hasGenerationReceipt": true
@@ -6066,14 +6212,16 @@
       "clipId": "noisy-01",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 1861.74,
+      "completedAt": "2026-12-21T19:41:32.382Z",
+      "receiptSha256": "ecdca8320215113aa100df8853fb4d146f62305259ec55c7392b4c297d46da78",
+      "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kayleigh queried the archived timings in DuckDB.",
+      "wallMs": 1739.3,
       "billedCostUsd": 0.00069,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1605,
-      "generationTimeMs": 1802,
+      "serverLatencyMs": 1536,
+      "generationTimeMs": 1678,
       "tokensPrompt": 320,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -6085,17 +6233,19 @@
       "clipId": "noisy-01",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:37.320Z",
+      "receiptSha256": "a039966b9cdeaf9b16d227298e541d0e6e46956b773c27a0249552c9fc3fa96d",
       "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 2700.7,
-      "billedCostUsd": 0.0031275,
+      "wallMs": 3305.26,
+      "billedCostUsd": 0.006315,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1987,
-      "generationTimeMs": 2624,
+      "serverLatencyMs": 1839,
+      "generationTimeMs": 4844,
       "tokensPrompt": 320,
-      "tokensCompletion": 353,
-      "tokensReasoning": 325,
+      "tokensCompletion": 778,
+      "tokensReasoning": 750,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -6104,179 +6254,15 @@
       "clipId": "noisy-01",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 591.52,
+      "completedAt": "2026-12-21T19:41:38.117Z",
+      "receiptSha256": "ab35aa277ef6b9ef1642de63b1d651f8c89123a810a7308692ceea5d7f3de671",
+      "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB",
+      "wallMs": 796.57,
       "billedCostUsd": 0.000597553,
       "billedSeconds": 7.967375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 408,
-      "generationTimeMs": null,
-      "tokensPrompt": null,
-      "tokensCompletion": null,
-      "tokensReasoning": null,
-      "language": "eng",
-      "languageConfidence": 0.8455497622489929,
-      "words": [
-        {
-          "word": "After",
-          "start": 0.16,
-          "end": 0.36,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "refreshing",
-          "start": 0.42,
-          "end": 0.88,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Manaburn",
-          "start": 0.96,
-          "end": 1.38,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "from",
-          "start": 1.44,
-          "end": 1.58,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Master,",
-          "start": 1.64,
-          "end": 2.08,
-          "speaker_label": "speaker_0",
-          "confidence": 0.5827482523739896
-        },
-        {
-          "word": "Overmind",
-          "start": 2.46,
-          "end": 2.9,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "verified",
-          "start": 2.98,
-          "end": 3.44,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "the",
-          "start": 3.48,
-          "end": 3.56,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Maelstrom",
-          "start": 3.62,
-          "end": 4.019,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "benchmark",
-          "start": 4.1,
-          "end": 4.6,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
-        },
-        {
-          "word": "while",
-          "start": 4.74,
-          "end": 4.92,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
-        },
-        {
-          "word": "Kaylee",
-          "start": 4.98,
-          "end": 5.3,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "queried",
-          "start": 5.38,
-          "end": 5.7,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "the",
-          "start": 5.74,
-          "end": 5.86,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "archived",
-          "start": 5.92,
-          "end": 6.4,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "timings",
-          "start": 6.48,
-          "end": 6.92,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "in",
-          "start": 6.98,
-          "end": 7.1,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "DuckDB.",
-          "start": 7.16,
-          "end": 7.72,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
-        }
-      ],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "noisy-01",
-      "armId": "gemini-helium-minimal-glossary",
-      "model": "google/gemini-helium",
-      "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
-      "wallMs": 1489.48,
-      "billedCostUsd": 0.0007995,
-      "billedSeconds": null,
-      "servedModel": "google/gemini-helium-20261218",
-      "provider": "Google",
-      "serverLatencyMs": 1204,
-      "generationTimeMs": 1412,
-      "tokensPrompt": 393,
-      "tokensCompletion": 28,
-      "tokensReasoning": 0,
-      "finishReason": "stop",
-      "words": [],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "noisy-01",
-      "armId": "scribe-v2",
-      "model": "elevenlabs/scribe-v2",
-      "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB",
-      "wallMs": 611.45,
-      "billedCostUsd": 0.000486895,
-      "billedSeconds": 7.967375,
-      "servedModel": "elevenlabs/scribe-v2-20260929",
-      "provider": "ElevenLabs",
-      "serverLatencyMs": 422,
+      "serverLatencyMs": 504,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -6303,7 +6289,7 @@
           "start": 0.96,
           "end": 1.38,
           "speaker_label": "speaker_0",
-          "confidence": 0.6570468198150567
+          "confidence": 1
         },
         {
           "word": "from",
@@ -6317,14 +6303,14 @@
           "start": 1.64,
           "end": 2.08,
           "speaker_label": "speaker_0",
-          "confidence": 0.8607079764250578
+          "confidence": 0.6126263941844161
         },
         {
           "word": "Overmind",
           "start": 2.46,
           "end": 2.9,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 1
         },
         {
           "word": "verified",
@@ -6352,7 +6338,7 @@
           "start": 4.1,
           "end": 4.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 0.9607894391523232
         },
         {
           "word": "while",
@@ -6366,7 +6352,7 @@
           "start": 4.98,
           "end": 5.3,
           "speaker_label": "speaker_0",
-          "confidence": 0.8780954309205613
+          "confidence": 1
         },
         {
           "word": "queried",
@@ -6414,16 +6400,188 @@
       "hasGenerationReceipt": true
     },
     {
+      "clipId": "noisy-01",
+      "armId": "gemini-helium-minimal-glossary",
+      "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:39.692Z",
+      "receiptSha256": "1e3eafd45c0a12eca20df70ec4202a6d586964af5675695daafc22382efb1e6c",
+      "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
+      "wallMs": 1571.66,
+      "billedCostUsd": 0.0007995,
+      "billedSeconds": null,
+      "servedModel": "google/gemini-helium-20261218",
+      "provider": "Google",
+      "serverLatencyMs": 1051,
+      "generationTimeMs": 1473,
+      "tokensPrompt": 393,
+      "tokensCompletion": 28,
+      "tokensReasoning": 0,
+      "finishReason": "stop",
+      "words": [],
+      "hasGenerationReceipt": true
+    },
+    {
+      "clipId": "noisy-01",
+      "armId": "scribe-v2",
+      "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:40.535Z",
+      "receiptSha256": "1bd7205dcf0def1d63cf5f2e7a828036873eb6680786e82a2f59915a6638d690",
+      "text": "After refreshing ManaBurn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB",
+      "wallMs": 842.39,
+      "billedCostUsd": 0.000486895,
+      "billedSeconds": 7.967375,
+      "servedModel": "elevenlabs/scribe-v2-20260929",
+      "provider": "ElevenLabs",
+      "serverLatencyMs": 632,
+      "generationTimeMs": null,
+      "tokensPrompt": null,
+      "tokensCompletion": null,
+      "tokensReasoning": null,
+      "language": "eng",
+      "languageConfidence": 0.8711189031600952,
+      "words": [
+        {
+          "word": "After",
+          "start": 0.16,
+          "end": 0.36,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "refreshing",
+          "start": 0.42,
+          "end": 0.88,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "ManaBurn",
+          "start": 0.96,
+          "end": 1.38,
+          "speaker_label": "speaker_0",
+          "confidence": 0.8958341352965282
+        },
+        {
+          "word": "from",
+          "start": 1.44,
+          "end": 1.58,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "master,",
+          "start": 1.64,
+          "end": 2.08,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9048374180359595
+        },
+        {
+          "word": "Overmind",
+          "start": 2.46,
+          "end": 2.9,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9323938199059483
+        },
+        {
+          "word": "verified",
+          "start": 2.98,
+          "end": 3.44,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "the",
+          "start": 3.48,
+          "end": 3.56,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Maelstrom",
+          "start": 3.62,
+          "end": 4.019,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "benchmark",
+          "start": 4.1,
+          "end": 4.6,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9704455335485082
+        },
+        {
+          "word": "while",
+          "start": 4.74,
+          "end": 4.92,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9900498337491681
+        },
+        {
+          "word": "Kaylee",
+          "start": 4.98,
+          "end": 5.3,
+          "speaker_label": "speaker_0",
+          "confidence": 0.8869204367171575
+        },
+        {
+          "word": "queried",
+          "start": 5.38,
+          "end": 5.7,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "the",
+          "start": 5.74,
+          "end": 5.86,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "archived",
+          "start": 5.92,
+          "end": 6.4,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "timings",
+          "start": 6.46,
+          "end": 6.94,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "in",
+          "start": 6.98,
+          "end": 7.1,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "DuckDB",
+          "start": 7.14,
+          "end": 7.74,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        }
+      ],
+      "hasGenerationReceipt": true
+    },
+    {
       "clipId": "noisy-02",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:41.336Z",
+      "receiptSha256": "09873e66868b43b190d065e1efa62feabb01f68142bce659bffd9ac842bcb0d7",
       "text": "Review the Moku coaching rubric in Spellbook. Validate scry grading recall and confirm simulacra audio stays level at standard LUFS",
-      "wallMs": 863.87,
+      "wallMs": 800.06,
       "billedCostUsd": 0.000638549,
       "billedSeconds": 10.449,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 722,
+      "serverLatencyMs": 604,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -6450,7 +6608,7 @@
           "start": 0.7,
           "end": 1,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 0.9607894391523232
         },
         {
           "word": "coaching",
@@ -6492,14 +6650,14 @@
           "start": 3.88,
           "end": 4.22,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9139311852712282
         },
         {
           "word": "grading",
           "start": 4.3,
           "end": 4.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.7046880897187134
+          "confidence": 0.6505090947233165
         },
         {
           "word": "recall",
@@ -6578,13 +6736,15 @@
       "clipId": "noisy-02",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:42.020Z",
+      "receiptSha256": "8169381dc58ed6bb55adfac1f797947d3da34508ba520b63967769ced5c36dd8",
       "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall and confirm Simulacra audio stays level at standard LUFS",
-      "wallMs": 608.44,
+      "wallMs": 681.65,
       "billedCostUsd": 0.000783675,
       "billedSeconds": 10.449,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 492,
+      "serverLatencyMs": 456,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -6618,7 +6778,7 @@
           "start": 1.12,
           "end": 1.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.7557837414557255
+          "confidence": 0.7334469562242892
         },
         {
           "word": "rubric",
@@ -6660,7 +6820,7 @@
           "start": 4.3,
           "end": 4.62,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "recall",
@@ -6674,7 +6834,7 @@
           "start": 5.5,
           "end": 5.6,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         },
         {
           "word": "confirm",
@@ -6739,14 +6899,16 @@
       "clipId": "noisy-02",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:43.358Z",
+      "receiptSha256": "c94ddd5cd66494912c15a059559d2a67c4d8d94ab0de4c61aceaccab03068f31",
       "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 1478.99,
+      "wallMs": 1336.53,
       "billedCostUsd": 0.0009315,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1257,
-      "generationTimeMs": 1409,
+      "serverLatencyMs": 1128,
+      "generationTimeMs": 1250,
       "tokensPrompt": 476,
       "tokensCompletion": 29,
       "tokensReasoning": 0,
@@ -6758,16 +6920,18 @@
       "clipId": "noisy-02",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 1341.04,
-      "billedCostUsd": 0.000822,
+      "completedAt": "2026-12-21T19:41:44.818Z",
+      "receiptSha256": "49e47c2e298086368621d763e696f6c889456236fff02a2ca2cd7f30ecd6ad3a",
+      "text": "Review the Moku coaching rubric in Spellbook, validate scry grading recall, and confirm simulacra audio stays level at standard LUFS.",
+      "wallMs": 1457.45,
+      "billedCostUsd": 0.0008295,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1141,
-      "generationTimeMs": 1253,
+      "serverLatencyMs": 1040,
+      "generationTimeMs": 1174,
       "tokensPrompt": 403,
-      "tokensCompletion": 29,
+      "tokensCompletion": 30,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -6777,17 +6941,19 @@
       "clipId": "noisy-02",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:47.810Z",
+      "receiptSha256": "5802ce360957567b12cad81fd58d5c43a6172fe2789c9f414f4dd0e5956be6f3",
       "text": "Review the Moku coaching rubric in Spellbook. Validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
-      "wallMs": 2299.48,
-      "billedCostUsd": 0.003387,
+      "wallMs": 2986.97,
+      "billedCostUsd": 0.004197,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1996,
-      "generationTimeMs": 2219,
+      "serverLatencyMs": 1864,
+      "generationTimeMs": 2816,
       "tokensPrompt": 403,
-      "tokensCompletion": 371,
-      "tokensReasoning": 341,
+      "tokensCompletion": 479,
+      "tokensReasoning": 449,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -6796,13 +6962,15 @@
       "clipId": "noisy-03",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:48.473Z",
+      "receiptSha256": "f53db16503bf567a43c96219dd6512212f3106c292ec0560bf5f079e11a5d2c4",
       "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that The Bitter Lesson beats fragile rules on PitchRail.",
-      "wallMs": 818.25,
+      "wallMs": 662.01,
       "billedCostUsd": 0.000644573,
       "billedSeconds": 8.5943125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 637,
+      "serverLatencyMs": 460,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -6843,7 +7011,7 @@
           "start": 1.48,
           "end": 1.74,
           "speaker_label": "speaker_0",
-          "confidence": 0.835270211411272
+          "confidence": 0.8521437889662113
         },
         {
           "word": "in",
@@ -6878,7 +7046,7 @@
           "start": 3.44,
           "end": 3.82,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         },
         {
           "word": "proving",
@@ -6906,7 +7074,7 @@
           "start": 5.34,
           "end": 5.4,
           "speaker_label": "speaker_0",
-          "confidence": 0.7334469562242892
+          "confidence": 0.835270211411272
         },
         {
           "word": "Bitter",
@@ -6934,7 +7102,7 @@
           "start": 6.72,
           "end": 7.16,
           "speaker_label": "speaker_0",
-          "confidence": 0.835270211411272
+          "confidence": 0.9417645335842487
         },
         {
           "word": "rules",
@@ -6955,7 +7123,7 @@
           "start": 7.8,
           "end": 8.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.9704455335485082
         }
       ],
       "hasGenerationReceipt": true
@@ -6964,17 +7132,19 @@
       "clipId": "noisy-03",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:50.995Z",
+      "receiptSha256": "9d4c974f17cc004aaf8e96eca32dcc4e660481e2a61fe2f33dea5fa81a4afa47",
       "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the bitter lesson beats fragile rules on Pitchrail.",
-      "wallMs": 2065.47,
-      "billedCostUsd": 0.002517,
+      "wallMs": 2518.21,
+      "billedCostUsd": 0.003732,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1893,
-      "generationTimeMs": 2011,
+      "serverLatencyMs": 2015,
+      "generationTimeMs": 2461,
       "tokensPrompt": 343,
-      "tokensCompletion": 267,
-      "tokensReasoning": 239,
+      "tokensCompletion": 429,
+      "tokensReasoning": 401,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -6983,13 +7153,15 @@
       "clipId": "noisy-03",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:52.072Z",
+      "receiptSha256": "e8770bd534f81f95b0123c3f6a1a429e396606252cbc81eea53a126ff93dad8a",
       "text": "Proviso caught a missing guard in Cantrip before Pala merged, proving again that The Bitter Lesson beats fragile rules on pitch rail",
-      "wallMs": 599.43,
+      "wallMs": 1076.38,
       "billedCostUsd": 0.000525207,
       "billedSeconds": 8.5943125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 500,
+      "serverLatencyMs": 987,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -7044,7 +7216,7 @@
           "start": 2,
           "end": 2.5,
           "speaker_label": "speaker_0",
-          "confidence": 0.9231163463866358
+          "confidence": 0.8958341352965282
         },
         {
           "word": "before",
@@ -7058,14 +7230,14 @@
           "start": 3.06,
           "end": 3.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.4106557527523455
+          "confidence": 0.6703200460356393
         },
         {
           "word": "merged,",
           "start": 3.44,
           "end": 3.82,
           "speaker_label": "speaker_0",
-          "confidence": 0.4867522559599717
+          "confidence": 0.38674102345450123
         },
         {
           "word": "proving",
@@ -7128,7 +7300,7 @@
           "start": 7.26,
           "end": 7.58,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.8693582353988059
         },
         {
           "word": "on",
@@ -7149,7 +7321,7 @@
           "start": 8.08,
           "end": 8.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
+          "confidence": 0.8607079764250578
         }
       ],
       "hasGenerationReceipt": true
@@ -7158,14 +7330,16 @@
       "clipId": "noisy-03",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
-      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail.",
-      "wallMs": 1346.72,
+      "completedAt": "2026-12-21T19:41:53.746Z",
+      "receiptSha256": "da5581e19b0bf3f6ce8475a8597dbcc0c10a21cd8ade4a315a60f37140147074",
+      "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that The Bitter Lesson beats fragile rules on PitchRail.",
+      "wallMs": 1670.93,
       "billedCostUsd": 0.000834,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1150,
-      "generationTimeMs": 1289,
+      "serverLatencyMs": 1174,
+      "generationTimeMs": 1604,
       "tokensPrompt": 416,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -7177,14 +7351,16 @@
       "clipId": "noisy-03",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Proviso caught a missing guard in Cantrip before Parla merged, proving again that the bitter lesson beats fragile rules on Pitchrail.",
-      "wallMs": 1191.19,
+      "completedAt": "2026-12-21T19:41:55.029Z",
+      "receiptSha256": "1952733aaf4815504d27cc9d4622b1293c27a9a77303220125cfeeb29c5263e7",
+      "text": "Proviso caught a missing guard in Cantrip before Parla merged, proving again that the bitter lesson beats fragile rules on pitch rail.",
+      "wallMs": 1277.45,
       "billedCostUsd": 0.0007245,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 998,
-      "generationTimeMs": 1107,
+      "serverLatencyMs": 1041,
+      "generationTimeMs": 1160,
       "tokensPrompt": 343,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -7196,14 +7372,16 @@
       "clipId": "noisy-04",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:41:56.169Z",
+      "receiptSha256": "c6f884aee659dd8df524a7039394e05736f63c9128bc04ac14979bf088f33dc9",
       "text": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 1338.8,
+      "wallMs": 1136.56,
       "billedCostUsd": 0.000774,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1156,
-      "generationTimeMs": 1266,
+      "serverLatencyMs": 915,
+      "generationTimeMs": 1020,
       "tokensPrompt": 381,
       "tokensCompletion": 27,
       "tokensReasoning": 0,
@@ -7215,13 +7393,15 @@
       "clipId": "noisy-04",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:41:56.881Z",
+      "receiptSha256": "cea6bb34060475e347d3d1bf104fbbf2d8d3c0a978f56c70b0b2d227f31f04dc",
       "text": "Phaedrus asked whether Mirrodin should mirror Frantic Alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 732.57,
+      "wallMs": 710.48,
       "billedCostUsd": 0.000560325,
       "billedSeconds": 7.471,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 628,
+      "serverLatencyMs": 453,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -7355,17 +7535,19 @@
       "clipId": "noisy-04",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:00.332Z",
+      "receiptSha256": "67986dd7116ab5e9e766db22fe6cb1131959fee9891fae04970e61afb8552434",
       "text": "Phaedrus asked whether Mirrodin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 3030.82,
-      "billedCostUsd": 0.0054945,
+      "wallMs": 3074.51,
+      "billedCostUsd": 0.003957,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2003,
-      "generationTimeMs": 4369,
+      "serverLatencyMs": 2342,
+      "generationTimeMs": 3392,
       "tokensPrompt": 308,
-      "tokensCompletion": 671,
-      "tokensReasoning": 645,
+      "tokensCompletion": 466,
+      "tokensReasoning": 440,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -7374,14 +7556,16 @@
       "clipId": "noisy-04",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:02.250Z",
+      "receiptSha256": "2d4a089738cc845c624920f9f5cff8507c0f8748be12bd4592863db8f896494a",
       "text": "Phaedrus asked whether Myriddin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
-      "wallMs": 1643.74,
+      "wallMs": 1913.18,
       "billedCostUsd": 0.000657,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1231,
-      "generationTimeMs": 1546,
+      "serverLatencyMs": 1432,
+      "generationTimeMs": 1733,
       "tokensPrompt": 308,
       "tokensCompletion": 26,
       "tokensReasoning": 0,
@@ -7393,13 +7577,15 @@
       "clipId": "noisy-04",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:42:03.238Z",
+      "receiptSha256": "6992ab2f05e426569e4a98a70a0e480596db01479704dcbd98bdcfb64bb1f193",
       "text": "Phaedrus asked whether Miradin should mirror frantic alerts into Supercortex before Persephone cuts the weekly release tag",
-      "wallMs": 749.19,
+      "wallMs": 987.28,
       "billedCostUsd": 0.000456561,
       "billedSeconds": 7.471,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 582,
+      "serverLatencyMs": 702,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -7433,7 +7619,7 @@
           "start": 1.34,
           "end": 1.82,
           "speaker_label": "speaker_0",
-          "confidence": 0.4065696597405991
+          "confidence": 0.43171052342907973
         },
         {
           "word": "should",
@@ -7533,19 +7719,21 @@
       "clipId": "memo-01",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Cantrip captured the Manaburn design review cleanly. PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 723.64,
+      "completedAt": "2026-12-21T19:42:04.017Z",
+      "receiptSha256": "ab5c3234533619869e6d635639a199c147aa4a6a4ffd74427502a744061321fb",
+      "text": "Cantrip captured the Manaburn design review cleanly. PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex",
+      "wallMs": 778.03,
       "billedCostUsd": 0.000662203,
       "billedSeconds": 8.829375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 575,
+      "serverLatencyMs": 613,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9184049963951111,
+      "languageConfidence": 0.9331615567207336,
       "words": [
         {
           "word": "Cantrip",
@@ -7564,7 +7752,7 @@
         {
           "word": "the",
           "start": 1,
-          "end": 1.08,
+          "end": 1.1,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -7594,7 +7782,7 @@
           "start": 2.42,
           "end": 2.86,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 0.9801986733067553
         },
         {
           "word": "PitchRail",
@@ -7626,175 +7814,7 @@
         },
         {
           "word": "and",
-          "start": 5.56,
-          "end": 5.66,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Simulacra",
-          "start": 5.76,
-          "end": 6.38,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "posted",
-          "start": 6.54,
-          "end": 6.86,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "the",
-          "start": 6.9,
-          "end": 7,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "proof",
-          "start": 7.06,
-          "end": 7.26,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "bundle",
-          "start": 7.34,
-          "end": 7.62,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "to",
-          "start": 7.68,
-          "end": 7.8,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Supercortex.",
-          "start": 7.84,
-          "end": 8.62,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
-        }
-      ],
-      "hasGenerationReceipt": true
-    },
-    {
-      "clipId": "memo-01",
-      "armId": "scribe-v2",
-      "model": "elevenlabs/scribe-v2",
-      "text": "Cantrip captured the Mana Burn design review cleanly. Pitch Rail rendered without overflow, and Simulacra posted the proof bundle to Supercortex",
-      "wallMs": 639,
-      "billedCostUsd": 0.000539572,
-      "billedSeconds": 8.829375,
-      "servedModel": "elevenlabs/scribe-v2-20260929",
-      "provider": "ElevenLabs",
-      "serverLatencyMs": 560,
-      "generationTimeMs": null,
-      "tokensPrompt": null,
-      "tokensCompletion": null,
-      "tokensReasoning": null,
-      "language": "eng",
-      "languageConfidence": 0.9434858560562134,
-      "words": [
-        {
-          "word": "Cantrip",
-          "start": 0.1,
-          "end": 0.5,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "captured",
-          "start": 0.62,
-          "end": 0.96,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "the",
-          "start": 1,
-          "end": 1.1,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Mana",
-          "start": 1.18,
-          "end": 1.38,
-          "speaker_label": "speaker_0",
-          "confidence": 0.8869204367171575
-        },
-        {
-          "word": "Burn",
-          "start": 1.42,
-          "end": 1.6,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
-        },
-        {
-          "word": "design",
-          "start": 1.66,
-          "end": 2,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "review",
-          "start": 2.06,
-          "end": 2.3,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "cleanly.",
-          "start": 2.42,
-          "end": 2.86,
-          "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
-        },
-        {
-          "word": "Pitch",
-          "start": 3.34,
-          "end": 3.54,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "Rail",
-          "start": 3.58,
-          "end": 3.82,
-          "speaker_label": "speaker_0",
-          "confidence": 0.6065306597126334
-        },
-        {
-          "word": "rendered",
-          "start": 3.96,
-          "end": 4.24,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "without",
-          "start": 4.3,
-          "end": 4.6,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "overflow,",
-          "start": 4.7,
-          "end": 5.16,
-          "speaker_label": "speaker_0",
-          "confidence": 1
-        },
-        {
-          "word": "and",
-          "start": 5.56,
+          "start": 5.58,
           "end": 5.66,
           "speaker_label": "speaker_0",
           "confidence": 1
@@ -7853,16 +7873,188 @@
     },
     {
       "clipId": "memo-01",
+      "armId": "scribe-v2",
+      "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:42:04.810Z",
+      "receiptSha256": "eda42573be73c97f914b460051f89f9d97473790418ec8019bbe471cccf84c81",
+      "text": "Cantrip captured the Mana Burn design review cleanly. Pitch Rail rendered without overflow, and Simulacra posted the proof bundle to Supercortex",
+      "wallMs": 792.83,
+      "billedCostUsd": 0.000539572,
+      "billedSeconds": 8.829375,
+      "servedModel": "elevenlabs/scribe-v2-20260929",
+      "provider": "ElevenLabs",
+      "serverLatencyMs": 505,
+      "generationTimeMs": null,
+      "tokensPrompt": null,
+      "tokensCompletion": null,
+      "tokensReasoning": null,
+      "language": "eng",
+      "languageConfidence": 0.9434858560562134,
+      "words": [
+        {
+          "word": "Cantrip",
+          "start": 0.1,
+          "end": 0.5,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "captured",
+          "start": 0.62,
+          "end": 0.96,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "the",
+          "start": 1,
+          "end": 1.1,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Mana",
+          "start": 1.18,
+          "end": 1.38,
+          "speaker_label": "speaker_0",
+          "confidence": 0.8521437889662113
+        },
+        {
+          "word": "Burn",
+          "start": 1.42,
+          "end": 1.6,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9801986733067553
+        },
+        {
+          "word": "design",
+          "start": 1.66,
+          "end": 2,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "review",
+          "start": 2.06,
+          "end": 2.3,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "cleanly.",
+          "start": 2.42,
+          "end": 2.86,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9900498337491681
+        },
+        {
+          "word": "Pitch",
+          "start": 3.34,
+          "end": 3.54,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Rail",
+          "start": 3.58,
+          "end": 3.82,
+          "speaker_label": "speaker_0",
+          "confidence": 0.7046880897187134
+        },
+        {
+          "word": "rendered",
+          "start": 3.96,
+          "end": 4.24,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "without",
+          "start": 4.3,
+          "end": 4.6,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "overflow,",
+          "start": 4.7,
+          "end": 5.16,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "and",
+          "start": 5.56,
+          "end": 5.66,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Simulacra",
+          "start": 5.76,
+          "end": 6.38,
+          "speaker_label": "speaker_0",
+          "confidence": 0.9900498337491681
+        },
+        {
+          "word": "posted",
+          "start": 6.54,
+          "end": 6.86,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "the",
+          "start": 6.9,
+          "end": 7,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "proof",
+          "start": 7.06,
+          "end": 7.26,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "bundle",
+          "start": 7.34,
+          "end": 7.62,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "to",
+          "start": 7.68,
+          "end": 7.8,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        },
+        {
+          "word": "Supercortex",
+          "start": 7.84,
+          "end": 8.62,
+          "speaker_label": "speaker_0",
+          "confidence": 1
+        }
+      ],
+      "hasGenerationReceipt": true
+    },
+    {
+      "clipId": "memo-01",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Cantrip captured the Manaburn design review cleanly. Pitch rail rendered without overflow, and Simulacra posted the proof bundle to Super Cortex.",
-      "wallMs": 1288.9,
+      "completedAt": "2026-12-21T19:42:06.258Z",
+      "receiptSha256": "dcf6035827da5c2ba5cc90d3d497e2f8cf37f0ecaa3419f2e5829e1e88573b1e",
+      "text": "Cantrip captured the Manaburn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+      "wallMs": 1442.74,
       "billedCostUsd": 0.0007485,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1096,
-      "generationTimeMs": 1220,
+      "serverLatencyMs": 1121,
+      "generationTimeMs": 1264,
       "tokensPrompt": 349,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -7874,17 +8066,19 @@
       "clipId": "memo-01",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Cantrip captured the Manaburn design review cleanly, Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 3038.01,
-      "billedCostUsd": 0.0052335,
+      "completedAt": "2026-12-21T19:42:10.035Z",
+      "receiptSha256": "c7abe66d241b0f87a3486993647a1e8f147fa7e4dfc438beb7e329a95e9b95a5",
+      "text": "Cantrip captured the Manaburn design review cleanly. Pitchrail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+      "wallMs": 3186.19,
+      "billedCostUsd": 0.0045585,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1858,
-      "generationTimeMs": 3789,
+      "serverLatencyMs": 1853,
+      "generationTimeMs": 3564,
       "tokensPrompt": 349,
-      "tokensCompletion": 628,
-      "tokensReasoning": 598,
+      "tokensCompletion": 538,
+      "tokensReasoning": 508,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -7893,14 +8087,16 @@
       "clipId": "memo-01",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
-      "text": "Cantrip captured the Manaburn design review cleanly. PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
-      "wallMs": 1621.77,
+      "completedAt": "2026-12-21T19:42:11.812Z",
+      "receiptSha256": "9c09583150f27f55083fbb967d07197b2d92b321903b637506cfb98d1278f0de",
+      "text": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+      "wallMs": 1772.03,
       "billedCostUsd": 0.000858,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1181,
-      "generationTimeMs": 1547,
+      "serverLatencyMs": 1199,
+      "generationTimeMs": 1494,
       "tokensPrompt": 422,
       "tokensCompletion": 30,
       "tokensReasoning": 0,
@@ -7912,13 +8108,15 @@
       "clipId": "memo-02",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:42:12.580Z",
+      "receiptSha256": "91dce255e562ca13fdf13c6b934ab12a7b3531387ddc5eacb78ddaf899faa371",
       "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
-      "wallMs": 631.43,
+      "wallMs": 766.94,
       "billedCostUsd": 0.00062106,
       "billedSeconds": 8.2808125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 401,
+      "serverLatencyMs": 441,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -7994,7 +8192,7 @@
           "start": 3.9,
           "end": 4.019,
           "speaker_label": "speaker_0",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9900498337491681
         },
         {
           "word": "Phaedrus",
@@ -8029,7 +8227,7 @@
           "start": 5.4,
           "end": 5.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.9139311852712282
+          "confidence": 0.8780954309205613
         },
         {
           "word": "Bitter",
@@ -8071,7 +8269,7 @@
           "start": 7.62,
           "end": 8.06,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.9607894391523232
         }
       ],
       "hasGenerationReceipt": true
@@ -8080,17 +8278,19 @@
       "clipId": "memo-02",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:15.501Z",
+      "receiptSha256": "f7fe6e0c3aea33b2a52a657749e44246665adbcaadac59540b953c49d4454b14",
       "text": "Load the Moku and Frantic session logs into DuckDB, so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 3030.21,
-      "billedCostUsd": 0.006165,
+      "wallMs": 2911.86,
+      "billedCostUsd": 0.0035625,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1716,
-      "generationTimeMs": 4709,
+      "serverLatencyMs": 2018,
+      "generationTimeMs": 2738,
       "tokensPrompt": 335,
-      "tokensCompletion": 755,
-      "tokensReasoning": 726,
+      "tokensCompletion": 408,
+      "tokensReasoning": 379,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -8099,13 +8299,15 @@
       "clipId": "memo-02",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:42:16.344Z",
+      "receiptSha256": "689ab6d41c67f75d86ac1ec4ca05c3b2a11f047f3463eaf06489424a0180a483",
       "text": "Load the MOCU and Frantic session logs into DuckDB so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 731.34,
+      "wallMs": 841.85,
       "billedCostUsd": 0.000506049,
       "billedSeconds": 8.2808125,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 590,
+      "serverLatencyMs": 485,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -8132,7 +8334,7 @@
           "start": 0.54,
           "end": 0.92,
           "speaker_label": "speaker_0",
-          "confidence": 0.8105842459701871
+          "confidence": 0.7633794943368531
         },
         {
           "word": "and",
@@ -8146,7 +8348,7 @@
           "start": 1.26,
           "end": 1.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.951229424500714
         },
         {
           "word": "session",
@@ -8181,14 +8383,14 @@
           "start": 3.9,
           "end": 4.019,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "Phaedrus",
           "start": 4.1,
           "end": 4.52,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.9607894391523232
         },
         {
           "word": "can",
@@ -8267,14 +8469,16 @@
       "clipId": "memo-02",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Load the Moku and frantic session logs into DuckDB so Phaedrus can test whether the bitter lesson holds across smaller models.",
-      "wallMs": 1383.18,
+      "completedAt": "2026-12-21T19:42:17.621Z",
+      "receiptSha256": "3c5fb20140a3c1213f8be1ecb265328c95f57a889101beb2f03bfd7148deca52",
+      "text": "Load the moku and frantic session logs into DuckDB so Faedrus can test whether the bitter lesson holds across smaller models.",
+      "wallMs": 1273.53,
       "billedCostUsd": 0.000705,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1164,
-      "generationTimeMs": 1303,
+      "serverLatencyMs": 982,
+      "generationTimeMs": 1089,
       "tokensPrompt": 335,
       "tokensCompletion": 27,
       "tokensReasoning": 0,
@@ -8286,14 +8490,16 @@
       "clipId": "memo-02",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:19.297Z",
+      "receiptSha256": "ee6ab522c506dda75583e70b3cf4c8ca20b7ac1459f464365523d928b8332684",
       "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
-      "wallMs": 1726.43,
+      "wallMs": 1671,
       "billedCostUsd": 0.000822,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1179,
-      "generationTimeMs": 1642,
+      "serverLatencyMs": 1152,
+      "generationTimeMs": 1402,
       "tokensPrompt": 408,
       "tokensCompletion": 28,
       "tokensReasoning": 0,
@@ -8305,19 +8511,21 @@
       "clipId": "dialogue-01",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
-      "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes. Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile",
-      "wallMs": 1129.63,
+      "completedAt": "2026-12-21T19:42:20.538Z",
+      "receiptSha256": "4ce12090114889df2fe953c5847512b4083aba64e5df673e3f95a6d03683a9f6",
+      "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes. Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile.",
+      "wallMs": 1238.19,
       "billedCostUsd": 0.001650014,
       "billedSeconds": 22.0001875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 980,
+      "serverLatencyMs": 857,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9284791946411133,
+      "languageConfidence": 0.9221944212913513,
       "words": [
         {
           "word": "Did",
@@ -8408,7 +8616,7 @@
           "start": 5.44,
           "end": 5.8,
           "speaker_label": "speaker_1",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9704455335485082
         },
         {
           "word": "Proviso",
@@ -8433,7 +8641,7 @@
         },
         {
           "word": "both",
-          "start": 7.52,
+          "start": 7.5,
           "end": 7.74,
           "speaker_label": "speaker_1",
           "confidence": 1
@@ -8520,7 +8728,7 @@
           "start": 12.2,
           "end": 12.66,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "dictation",
@@ -8546,7 +8754,7 @@
         {
           "word": "the",
           "start": 14.42,
-          "end": 14.54,
+          "end": 14.52,
           "speaker_label": "speaker_0",
           "confidence": 1
         },
@@ -8562,7 +8770,7 @@
           "start": 15.08,
           "end": 15.26,
           "speaker_label": "speaker_0",
-          "confidence": 0.9900498337491681
+          "confidence": 1
         },
         {
           "word": "alerts?",
@@ -8663,11 +8871,11 @@
           "confidence": 1
         },
         {
-          "word": "mobile",
+          "word": "mobile.",
           "start": 21.36,
           "end": 21.76,
           "speaker_label": "speaker_1",
-          "confidence": 1
+          "confidence": 0.9139311852712282
         }
       ],
       "hasGenerationReceipt": true
@@ -8676,13 +8884,15 @@
       "clipId": "dialogue-01",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Did Overmind finish the spellbook verification for Mana Burn and Moku this morning? Yes. Proviso and Miradin both passed, and Persephone is ready for the release tag. What about Camtrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitch Rail cleared every visual check on mobile.",
-      "wallMs": 780.77,
+      "completedAt": "2026-12-21T19:42:21.497Z",
+      "receiptSha256": "86b6bf4f11b8a826618e4c01dbd603b7bb72b9e1a6538f34271a4b30381d2dcf",
+      "text": "Did Overmind finish the spellbook verification for Mana Burn and Moku this morning? Yes. Proviso and Miradin both passed, and Persephone is ready for the release tag. What about Camtrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile.",
+      "wallMs": 957.37,
       "billedCostUsd": 0.001344455,
       "billedSeconds": 22.0001875,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 674,
+      "serverLatencyMs": 669,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -8723,7 +8933,7 @@
           "start": 1.52,
           "end": 1.92,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9139311852712282
         },
         {
           "word": "verification",
@@ -8744,14 +8954,14 @@
           "start": 2.98,
           "end": 3.18,
           "speaker_label": "speaker_0",
-          "confidence": 0.8105842459701871
+          "confidence": 0.7710515858035663
         },
         {
           "word": "Burn",
           "start": 3.22,
           "end": 3.48,
           "speaker_label": "speaker_0",
-          "confidence": 0.7261490370736909
+          "confidence": 0.8521437889662113
         },
         {
           "word": "and",
@@ -8765,7 +8975,7 @@
           "start": 3.76,
           "end": 4.12,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.9801986733067553
         },
         {
           "word": "this",
@@ -8786,7 +8996,7 @@
           "start": 5.44,
           "end": 5.8,
           "speaker_label": "speaker_1",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9139311852712282
         },
         {
           "word": "Proviso",
@@ -8807,11 +9017,11 @@
           "start": 6.92,
           "end": 7.36,
           "speaker_label": "speaker_1",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9231163463866358
         },
         {
           "word": "both",
-          "start": 7.5,
+          "start": 7.52,
           "end": 7.74,
           "speaker_label": "speaker_1",
           "confidence": 1
@@ -8898,7 +9108,7 @@
           "start": 12.2,
           "end": 12.66,
           "speaker_label": "speaker_0",
-          "confidence": 0.8869204367171575
+          "confidence": 0.835270211411272
         },
         {
           "word": "dictation",
@@ -8933,14 +9143,14 @@
           "start": 14.6,
           "end": 15,
           "speaker_label": "speaker_0",
-          "confidence": 0.794533602503334
+          "confidence": 0.8780954309205613
         },
         {
           "word": "queue",
           "start": 15.08,
           "end": 15.26,
           "speaker_label": "speaker_0",
-          "confidence": 0.9417645335842487
+          "confidence": 0.9139311852712282
         },
         {
           "word": "alerts?",
@@ -8954,7 +9164,7 @@
           "start": 16.46,
           "end": 16.84,
           "speaker_label": "speaker_1",
-          "confidence": 0.8521437889662113
+          "confidence": 0.9231163463866358
         },
         {
           "word": "stayed",
@@ -8973,7 +9183,7 @@
         {
           "word": "on",
           "start": 17.76,
-          "end": 17.9,
+          "end": 17.86,
           "speaker_label": "speaker_1",
           "confidence": 1
         },
@@ -8999,18 +9209,11 @@
           "confidence": 1
         },
         {
-          "word": "Pitch",
+          "word": "Pitchrail",
           "start": 19.14,
-          "end": 19.34,
-          "speaker_label": "speaker_1",
-          "confidence": 0.9704455335485082
-        },
-        {
-          "word": "Rail",
-          "start": 19.4,
           "end": 19.62,
           "speaker_label": "speaker_1",
-          "confidence": 0.4360492863215356
+          "confidence": 0.7557837414557255
         },
         {
           "word": "cleared",
@@ -9028,7 +9231,7 @@
         },
         {
           "word": "visual",
-          "start": 20.52,
+          "start": 20.54,
           "end": 20.84,
           "speaker_label": "speaker_1",
           "confidence": 1
@@ -9052,7 +9255,7 @@
           "start": 21.36,
           "end": 21.76,
           "speaker_label": "speaker_1",
-          "confidence": 0.951229424500714
+          "confidence": 0.9704455335485082
         }
       ],
       "hasGenerationReceipt": true
@@ -9061,16 +9264,18 @@
       "clipId": "dialogue-01",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Did Overmind finish the spellbook verification for Mana Burn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitch Rail cleared every visual check on mobile.",
-      "wallMs": 1664.16,
-      "billedCostUsd": 0.001683,
+      "completedAt": "2026-12-21T19:42:23.477Z",
+      "receiptSha256": "e5731eb2c76067830b008615b86c69bd63af8fe750fa387d488fe9efb43be25f",
+      "text": "Did Overmind finish the spellbook verification for manaburn and moku this morning? Yes. Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about cantrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile.",
+      "wallMs": 1976.07,
+      "billedCostUsd": 0.0016905,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1476,
-      "generationTimeMs": 1597,
+      "serverLatencyMs": 1321,
+      "generationTimeMs": 1677,
       "tokensPrompt": 777,
-      "tokensCompletion": 69,
+      "tokensCompletion": 70,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -9080,17 +9285,19 @@
       "clipId": "dialogue-01",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Did Overmind finish the spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile.",
-      "wallMs": 3048.71,
-      "billedCostUsd": 0.007908,
+      "completedAt": "2026-12-21T19:42:30.055Z",
+      "receiptSha256": "982865d2a50eba63f7e95673e96ea2402a0f03d7d61f85351106c5f1fcf074d2",
+      "text": "Did Overmind finish the spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile.",
+      "wallMs": 3350.11,
+      "billedCostUsd": 0.0094155,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2149,
-      "generationTimeMs": 5116,
+      "serverLatencyMs": 2085,
+      "generationTimeMs": 6221,
       "tokensPrompt": 777,
-      "tokensCompletion": 899,
-      "tokensReasoning": 829,
+      "tokensCompletion": 1100,
+      "tokensReasoning": 1029,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -9099,14 +9306,16 @@
       "clipId": "dialogue-01",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:32.032Z",
+      "receiptSha256": "6d3c60fcb4df54f59c96b68adfb94d0d62c1e26b6a1a32267308e43430fc0952",
       "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile.",
-      "wallMs": 1509.15,
+      "wallMs": 1972.37,
       "billedCostUsd": 0.0018075,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1067,
-      "generationTimeMs": 1422,
+      "serverLatencyMs": 1214,
+      "generationTimeMs": 1566,
       "tokensPrompt": 850,
       "tokensCompletion": 71,
       "tokensReasoning": 0,
@@ -9118,17 +9327,19 @@
       "clipId": "dialogue-02",
       "armId": "gemini-helium-default",
       "model": "google/gemini-helium",
-      "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaylee already exported the Parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 3053.23,
-      "billedCostUsd": 0.006198,
+      "completedAt": "2026-12-21T19:42:40.081Z",
+      "receiptSha256": "e2a868b5cf22cb7736c3bfdf19c3579e31503f9c9b010337110c4eaed1bee972",
+      "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaylee already exported the Parler logs and updated the Super Cortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
+      "wallMs": 3285.16,
+      "billedCostUsd": 0.0109605,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 2474,
-      "generationTimeMs": 4109,
+      "serverLatencyMs": 2032,
+      "generationTimeMs": 7734,
       "tokensPrompt": 777,
-      "tokensCompletion": 671,
-      "tokensReasoning": 602,
+      "tokensCompletion": 1306,
+      "tokensReasoning": 1237,
       "finishReason": "stop",
       "words": [],
       "hasGenerationReceipt": true
@@ -9137,26 +9348,28 @@
       "clipId": "dialogue-02",
       "armId": "scribe-v2",
       "model": "elevenlabs/scribe-v2",
-      "text": "Phaedrus wants the Maelstrom and scry numbers joined inside DuckDB before noon. Kaylee already exported the parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the bitter lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 963.8,
+      "completedAt": "2026-12-21T19:42:41.584Z",
+      "receiptSha256": "019cec3d553f0428fe12e8b35c51036ce741d5ff33c48f27ef5febfeb44098ea",
+      "text": "Phaedrus wants the Maelstrom and scry numbers joined inside DuckDB before noon. Kaylee already exported the parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
+      "wallMs": 1501.46,
       "billedCostUsd": 0.001347648,
       "billedSeconds": 22.0524375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 851,
+      "serverLatencyMs": 1153,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
       "tokensReasoning": null,
       "language": "eng",
-      "languageConfidence": 0.9424207806587219,
+      "languageConfidence": 0.9469935297966003,
       "words": [
         {
           "word": "Phaedrus",
           "start": 0.12,
           "end": 0.46,
           "speaker_label": "speaker_0",
-          "confidence": 0.9704455335485082
+          "confidence": 0.951229424500714
         },
         {
           "word": "wants",
@@ -9191,14 +9404,14 @@
           "start": 1.66,
           "end": 1.96,
           "speaker_label": "speaker_0",
-          "confidence": 0.8436648165963837
+          "confidence": 0.7633794943368531
         },
         {
           "word": "numbers",
           "start": 2.04,
           "end": 2.36,
           "speaker_label": "speaker_0",
-          "confidence": 0.9607894391523232
+          "confidence": 0.7557837414557255
         },
         {
           "word": "joined",
@@ -9233,14 +9446,14 @@
           "start": 4.38,
           "end": 4.7,
           "speaker_label": "speaker_0",
-          "confidence": 0.951229424500714
+          "confidence": 0.9417645335842487
         },
         {
           "word": "Kaylee",
           "start": 5.36,
           "end": 5.72,
           "speaker_label": "speaker_1",
-          "confidence": 0.7788007830714049
+          "confidence": 0.8436648165963837
         },
         {
           "word": "already",
@@ -9268,7 +9481,7 @@
           "start": 6.98,
           "end": 7.26,
           "speaker_label": "speaker_1",
-          "confidence": 0.9801986733067553
+          "confidence": 0.9704455335485082
         },
         {
           "word": "logs",
@@ -9303,7 +9516,7 @@
           "start": 8.84,
           "end": 9.58,
           "speaker_label": "speaker_1",
-          "confidence": 0.9704455335485082
+          "confidence": 0.951229424500714
         },
         {
           "word": "brief.",
@@ -9324,7 +9537,7 @@
           "start": 10.86,
           "end": 11.42,
           "speaker_label": "speaker_0",
-          "confidence": 0.9048374180359595
+          "confidence": 0.9323938199059483
         },
         {
           "word": "flag",
@@ -9366,7 +9579,7 @@
           "start": 13.44,
           "end": 14.1,
           "speaker_label": "speaker_0",
-          "confidence": 1
+          "confidence": 0.9900498337491681
         },
         {
           "word": "during",
@@ -9427,7 +9640,7 @@
         {
           "word": "and",
           "start": 17.74,
-          "end": 17.92,
+          "end": 17.9,
           "speaker_label": "speaker_1",
           "confidence": 1
         },
@@ -9439,16 +9652,16 @@
           "confidence": 1
         },
         {
-          "word": "bitter",
+          "word": "Bitter",
           "start": 18.16,
           "end": 18.4,
           "speaker_label": "speaker_1",
-          "confidence": 0.5945205479701944
+          "confidence": 0.559898366565402
         },
         {
-          "word": "lesson",
+          "word": "Lesson",
           "start": 18.46,
-          "end": 18.76,
+          "end": 18.74,
           "speaker_label": "speaker_1",
           "confidence": 1
         },
@@ -9508,14 +9721,16 @@
       "clipId": "dialogue-02",
       "armId": "gemini-helium-minimal-glossary",
       "model": "google/gemini-helium",
+      "completedAt": "2026-12-21T19:42:43.544Z",
+      "receiptSha256": "e87dcfcbf3f7edf33af2ebd6d35aa1a8abc4b4ad230ff0e1f93cc16dcf82fd95",
       "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaylee already exported the Parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 1547.42,
+      "wallMs": 1958.69,
       "billedCostUsd": 0.0017925,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1112,
-      "generationTimeMs": 1451,
+      "serverLatencyMs": 1257,
+      "generationTimeMs": 1601,
       "tokensPrompt": 850,
       "tokensCompletion": 69,
       "tokensReasoning": 0,
@@ -9527,13 +9742,15 @@
       "clipId": "dialogue-02",
       "armId": "scribe-v2-keyterms",
       "model": "elevenlabs/scribe-v2",
+      "completedAt": "2026-12-21T19:42:44.549Z",
+      "receiptSha256": "ed09a9243f8290ea47ba07e57d7fb74f974a2360145ac3ed87add9c34dd149f6",
       "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaylee already exported the Parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 1002.14,
+      "wallMs": 1003.93,
       "billedCostUsd": 0.001653932,
       "billedSeconds": 22.0524375,
       "servedModel": "elevenlabs/scribe-v2-20260929",
       "provider": "ElevenLabs",
-      "serverLatencyMs": 875,
+      "serverLatencyMs": 787,
       "generationTimeMs": null,
       "tokensPrompt": null,
       "tokensCompletion": null,
@@ -9623,7 +9840,7 @@
           "start": 4.38,
           "end": 4.7,
           "speaker_label": "speaker_0",
-          "confidence": 0.9323938199059483
+          "confidence": 0.9231163463866358
         },
         {
           "word": "Kaylee",
@@ -9658,7 +9875,7 @@
           "start": 6.98,
           "end": 7.26,
           "speaker_label": "speaker_1",
-          "confidence": 0.8869204367171575
+          "confidence": 0.8105842459701871
         },
         {
           "word": "logs",
@@ -9812,7 +10029,7 @@
           "start": 17.08,
           "end": 17.32,
           "speaker_label": "speaker_1",
-          "confidence": 0.9704455335485082
+          "confidence": 0.951229424500714
         },
         {
           "word": "and",
@@ -9898,16 +10115,18 @@
       "clipId": "dialogue-02",
       "armId": "gemini-helium-minimal",
       "model": "google/gemini-helium",
-      "text": "Fadris wants the maelstrom and scry numbers joined inside DuckDB before noon. Kayley already exported the parlor logs and updated the super cortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all and the bitter lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 1688.28,
-      "billedCostUsd": 0.0016605,
+      "completedAt": "2026-12-21T19:42:46.426Z",
+      "receiptSha256": "815366384e1265d2e32248a7cecfb073701679eaf133bd9a48ad39eeb9bab7b4",
+      "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaley already exported the Parler logs and updated the SuperCortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the bitter lesson review stayed clean with zero extra scaffolding.",
+      "wallMs": 1870.02,
+      "billedCostUsd": 0.0016905,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1263,
-      "generationTimeMs": 1614,
+      "serverLatencyMs": 1207,
+      "generationTimeMs": 1568,
       "tokensPrompt": 777,
-      "tokensCompletion": 66,
+      "tokensCompletion": 70,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -9918,16 +10137,18 @@
     {
       "clipId": "dialogue-01",
       "model": "google/gemini-helium",
-      "text": "Speaker A: Did Overmind finish the spellbook verification for manaburn and moku this morning?\nSpeaker B: Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag.\nSpeaker A: What about cantrip dictation latency and the frantic queue alerts?\nSpeaker B: Cantrip stayed fast on short clips, and Pitch Rail cleared every visual check on mobile.",
-      "wallMs": 1616.92,
-      "billedCostUsd": 0.0018105,
+      "completedAt": "2026-12-21T19:42:48.389Z",
+      "receiptSha256": "3230b05afce36a014501350b8b08cd63e9154636e65e6052c43f5888b34c75b1",
+      "text": "Speaker A: Did Overmind finish the spellbook verification for mana burn and Moku this morning?\nSpeaker B: Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag.\nSpeaker A: What about cantrip dictation latency and the frantic queue alerts?\nSpeaker B: Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile.",
+      "wallMs": 1959.39,
+      "billedCostUsd": 0.001803,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1074,
-      "generationTimeMs": 1524,
+      "serverLatencyMs": 1318,
+      "generationTimeMs": 1772,
       "tokensPrompt": 782,
-      "tokensCompletion": 85,
+      "tokensCompletion": 84,
       "tokensReasoning": 0,
       "finishReason": "stop",
       "words": [],
@@ -9936,14 +10157,16 @@
     {
       "clipId": "dialogue-02",
       "model": "google/gemini-helium",
-      "text": "Speaker A: Phaedrus wants the Maelstrom and scry numbers joined inside DuckDB before noon.\nSpeaker B: Kaley already exported the Parler logs and updated the super cortex brief.\nSpeaker A: Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough?\nSpeaker B: No issues at all, and the bitter lesson review stayed clean with zero extra scaffolding.",
-      "wallMs": 1517.9,
+      "completedAt": "2026-12-21T19:42:50.187Z",
+      "receiptSha256": "e3dbe330febe55973e68573b23ddbf31e8cec06dc2a0341bb27bfee1097223a5",
+      "text": "Speaker A: Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon.\nSpeaker B: Kaley already exported the Parler logs and updated the Super Cortex brief.\nSpeaker A: Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough?\nSpeaker B: No issues at all, and the bitter lesson review stayed clean with zero extra scaffolding.",
+      "wallMs": 1792.7,
       "billedCostUsd": 0.0017955,
       "billedSeconds": null,
       "servedModel": "google/gemini-helium-20261218",
       "provider": "Google",
-      "serverLatencyMs": 1019,
-      "generationTimeMs": 1438,
+      "serverLatencyMs": 1055,
+      "generationTimeMs": 1458,
       "tokensPrompt": 782,
       "tokensCompletion": 83,
       "tokensReasoning": 0,
