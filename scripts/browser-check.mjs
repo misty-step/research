@@ -39,21 +39,81 @@ async function check(width, colorScheme) {
     await page.screenshot({ path: out + '/' + [label, width, colorScheme].join('-') + '.png', ...opts })
   }
 
+  const LIGHT_SLASHES = ['rgb(23, 23, 23)', 'rgb(68, 64, 60)', 'rgb(5, 98, 239)']
+  const DARK_SLASHES = ['rgb(245, 245, 244)', 'rgb(168, 162, 158)', 'rgb(77, 141, 255)']
+
+  async function assertHeaderMarkAndChrome(label, expectedScheme) {
+    const info = await page.evaluate(() => {
+      const nav = document.querySelector('header nav')
+      const brand = nav.querySelector('a.brand')
+      const polygons = [...brand.querySelectorAll('svg.brand-mark polygon')]
+      const fills = polygons.map((p) => getComputedStyle(p).fill)
+      const items = [...nav.children].map((el) => {
+        const r = el.getBoundingClientRect()
+        return {
+          tag: el.tagName,
+          text: el.innerText.trim().replace(/\s+/g, ' '),
+          top: r.top,
+          bottom: r.bottom,
+          centerY: (r.top + r.bottom) / 2,
+          width: r.width,
+          height: r.height,
+          right: r.right,
+        }
+      })
+      return {
+        brandText: brand.innerText.trim().replace(/\s+/g, ' '),
+        polygonCount: polygons.length,
+        fills,
+        items,
+        navHeight: nav.getBoundingClientRect().height,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }
+    })
+    assert.equal(info.brandText, 'Misty Step Research', `${label} brand text mismatch: ${info.brandText}`)
+    assert.equal(info.polygonCount, 3, `${label} must render 3 canonical slash polygons inline`)
+    assert.deepEqual(
+      info.fills,
+      expectedScheme === 'dark' ? DARK_SLASHES : LIGHT_SLASHES,
+      `${label} (${width} ${expectedScheme}) mark slash fills mismatch`,
+    )
+    assert.ok(info.scrollWidth <= info.innerWidth, `${label} (${width} ${expectedScheme}) horizontal overflow`)
+    const centers = info.items.map((i) => i.centerY)
+    assert.ok(
+      Math.max(...centers) - Math.min(...centers) <= 2,
+      `${label} (${width} ${expectedScheme}) header must stay single-row: ${JSON.stringify(info.items)}`,
+    )
+    for (const item of info.items) {
+      assert.ok(item.height >= 44, `${label} (${width}) header tap target height < 44px: ${JSON.stringify(item)}`)
+      assert.ok(item.width >= 44, `${label} (${width}) header tap target width < 44px: ${JSON.stringify(item)}`)
+      assert.ok(item.right <= info.innerWidth + 0.5, `${label} (${width}) header item clipped right: ${JSON.stringify(item)}`)
+    }
+  }
+
   await page.goto('/')
   await capture('index')
+  await assertHeaderMarkAndChrome('index-initial', colorScheme)
   assert.equal(await loc('.card figure').count(), experiments.length)
   const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
   const start = await bg()
   const other = colorScheme === 'light' ? 'dark' : 'light'
   await page.emulateMedia({ colorScheme: other })
   assert.notEqual(await bg(), start)
+  await assertHeaderMarkAndChrome('index-os-switch', other)
   for (const mode of ['light', 'dark', 'system']) {
     await loc('#rj-theme-toggle').press('Enter')
     assert.equal(await loc('#rj-theme-toggle').getAttribute('data-theme-mode'), mode)
-    if (mode === 'light') await page.reload()
+    const activeScheme = mode === 'system' ? other : mode
+    await assertHeaderMarkAndChrome(`index-toggle-${mode}`, activeScheme)
+    if (mode === 'light') {
+      await page.reload()
+      await assertHeaderMarkAndChrome('index-reload-light', 'light')
+    }
   }
   await page.emulateMedia({ colorScheme })
   assert.equal(await bg(), start)
+  await assertHeaderMarkAndChrome('index-restored', colorScheme)
 
   for (const e of experiments) {
     const path = '/experiments/' + e.slug
@@ -121,6 +181,7 @@ async function check(width, colorScheme) {
   await loc('header [href="/radar"]').click()
   await page.waitForURL('**/radar')
   await capture('radar')
+  await assertHeaderMarkAndChrome('radar', colorScheme)
   assert.equal(await loc('header [href="/radar"]').innerText(), 'Radar')
   assert.equal(await loc('h1').innerText(), 'Radar')
   assert.ok((await page.title()).startsWith('Radar'), 'document title starts with title-case Radar')
@@ -300,12 +361,21 @@ async function check(width, colorScheme) {
   await loc('#entry-deepseek-v4-1-flash a[href="/experiments/openrouter-value-bench"]').click()
   await page.waitForURL('**/experiments/openrouter-value-bench')
 
-  // 10. Legal routes
+  // 10. Legal routes + adaptive Light/Dark SVG favicon verification
   for (const path of ['/privacy', '/terms']) {
     await page.goto(path)
     assert.ok(await loc('h1').isVisible())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
+  await page.goto('/favicon.svg')
+  const favFills = await page.evaluate(() =>
+    [...document.querySelectorAll('polygon')].map((p) => getComputedStyle(p).fill),
+  )
+  assert.deepEqual(
+    favFills,
+    colorScheme === 'dark' ? DARK_SLASHES : LIGHT_SLASHES,
+    `/favicon.svg (${colorScheme}) adaptive polygon fills mismatch`,
+  )
   await page.close()
   console.log(
     width,

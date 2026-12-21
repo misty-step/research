@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from '../scripts/build.mjs'
 import { startServer } from '../scripts/serve.mjs'
+import { MISTY_STEP_MARK } from '../src/brand.mjs'
 import { experiments, checkExperiment } from '../src/data/experiments.mjs'
 import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_RINGS } from '../src/data/radar.mjs'
 import { routes } from '../src/routes.mjs'
@@ -24,8 +25,8 @@ test('build generates all routes, ledgers, fonts, and strict headers cleanly', (
     'assets/js/chrome.mjs',
     'assets/manaburn/theme-init.js',
     'assets/manaburn/fonts/instrument-serif-latin-400-normal.woff2',
-    'assets/manaburn/mark.svg',
-    'assets/manaburn/mark-dark.svg',
+    'assets/manaburn/fonts/ibm-plex-sans-latin-600-normal.woff2',
+    'favicon.svg',
   ])
     assert.ok(existsSync(join(DIST, file)), file)
   assert.match(readFileSync(join(DIST, '_headers'), 'utf8'), /script-src 'self'/)
@@ -287,6 +288,62 @@ test('anti-slop and legal compliance checks on rendered HTML', () => {
   assert.ok(termsHtml.includes('MIT License'))
 })
 
+test('canonical Misty Step inline header mark and adaptive Light/Dark favicon match Manaburn', () => {
+  const expectedLight = ['#171717', '#44403C', '#0562EF']
+  const expectedDark = ['#F5F5F4', '#A8A29E', '#4D8DFF']
+  assert.equal(MISTY_STEP_MARK.viewBox, '0 0 32 32')
+  assert.equal(MISTY_STEP_MARK.slashes.length, 3)
+  assert.deepEqual(
+    MISTY_STEP_MARK.slashes.map((s) => s.light),
+    expectedLight,
+  )
+  assert.deepEqual(
+    MISTY_STEP_MARK.slashes.map((s) => s.dark),
+    expectedDark,
+  )
+
+  const faviconSvg = readFileSync(join(DIST, 'favicon.svg'), 'utf8')
+  assert.ok(faviconSvg.includes('viewBox="0 0 32 32"'), 'favicon must use canonical 32x32 viewBox')
+  assert.ok(
+    faviconSvg.includes('@media (prefers-color-scheme:dark)'),
+    'favicon must embed dark-mode color-scheme media query',
+  )
+  for (const [idx, slash] of MISTY_STEP_MARK.slashes.entries()) {
+    assert.ok(faviconSvg.includes(`points="${slash.points}"`), `favicon missing canonical slash ${idx} geometry`)
+    assert.ok(faviconSvg.includes(slash.light), `favicon missing Light fill ${slash.light}`)
+    assert.ok(faviconSvg.includes(slash.dark), `favicon missing Dark fill ${slash.dark}`)
+  }
+
+  const css = readFileSync(join(DIST, 'assets', 'research.css'), 'utf8')
+  assert.ok(!css.includes('mark.svg') && !css.includes('mark-dark.svg'), 'CSS must not use legacy background-image marks')
+  assert.match(css, /--ms-slash-0:\s*light-dark\(#171717,\s*#f5f5f4\)/i)
+  assert.match(css, /--ms-slash-1:\s*light-dark\(#44403c,\s*#a8a29e\)/i)
+  assert.match(css, /--ms-slash-2:\s*light-dark\(#0562ef,\s*#4d8dff\)/i)
+
+  const htmlFiles = [
+    'index.html',
+    'radar.html',
+    'privacy.html',
+    'terms.html',
+    '404.html',
+    ...experiments.map((p) => `experiments/${p.slug}.html`),
+  ]
+  for (const f of htmlFiles) {
+    const html = readFileSync(join(DIST, f), 'utf8')
+    assert.ok(
+      html.includes('<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">'),
+      `${f} must link adaptive /favicon.svg`,
+    )
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'))
+    assert.ok(header.includes('<svg class="brand-mark" viewBox="0 0 32 32"'), `${f} header must render inline Misty Step SVG`)
+    for (const slash of MISTY_STEP_MARK.slashes) {
+      assert.ok(header.includes(`points="${slash.points}"`), `${f} header SVG missing canonical slash points`)
+    }
+    assert.ok(header.includes('Misty Step') && header.includes('Research'), `${f} header must pair mark with Misty Step Research`)
+    assert.ok(!/>\s*RESEARCH\s*</.test(header), `${f} header must not render bare all-caps RESEARCH`)
+  }
+})
+
 test('Cloudflare Worker /api/health contract validates environment and release', async () => {
   const valid = buildHealthPayload({
     ENVIRONMENT: 'production',
@@ -343,6 +400,12 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
       const r = await fetch(`${base}${path}`)
       assert.equal(r.status, 200, `expected 200 on ${path}, got ${r.status}`)
     }
+
+    const fav = await fetch(`${base}/favicon.svg`)
+    assert.equal(fav.status, 200, 'expected 200 on /favicon.svg')
+    assert.ok(fav.headers.get('content-type')?.includes('image/svg+xml'), 'expected image/svg+xml for /favicon.svg')
+    const favText = await fav.text()
+    assert.ok(favText.includes('@media (prefers-color-scheme:dark)') && favText.includes('#4D8DFF'))
 
     const r404 = await fetch(`${base}/does-not-exist-xyz`)
     assert.equal(r404.status, 404)

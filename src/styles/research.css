@@ -1,4 +1,7 @@
 :root {
+  --ms-slash-0: light-dark(#171717, #f5f5f4); /* manaburn-allow-hex */
+  --ms-slash-1: light-dark(#44403c, #a8a29e); /* manaburn-allow-hex */
+  --ms-slash-2: light-dark(#0562ef, #4d8dff); /* manaburn-allow-hex */
   --blue: light-dark(#305c96, #96baff);
   --passive: light-dark(#d5d3c9, #38414e);
   --focus: var(--mb-accent-text);
@@ -135,23 +138,57 @@ footer a:first-child {
   justify-content: flex-start;
 }
 .brand {
-  font: 500 17px var(--mb-mono);
-  letter-spacing: 0.11em;
   margin-right: auto;
-  gap: 14px;
+  gap: 9px;
+  white-space: nowrap;
+  color: var(--mb-ink);
 }
-.brand span {
-  width: 34px;
-  height: 34px;
-  background: center/contain no-repeat url('/assets/manaburn/mark.svg');
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: block;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mb-theme='light']) .brand span {
-    background-image: url('/assets/manaburn/mark-dark.svg');
+.brand-mark .ms-slash-0 {
+  fill: var(--ms-slash-0);
+}
+.brand-mark .ms-slash-1 {
+  fill: var(--ms-slash-1);
+}
+.brand-mark .ms-slash-2 {
+  fill: var(--ms-slash-2);
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+.brand-parent {
+  font: 600 21px/1 var(--mb-sans);
+  letter-spacing: -0.04em;
+  color: var(--mb-ink);
+}
+.brand-pillar {
+  font: 400 21px/1 var(--mb-sans);
+  letter-spacing: -0.02em;
+  color: var(--mb-muted);
+}
+.brand:hover,
+.brand:focus-visible {
+  color: var(--mb-ink);
+}
+.brand:hover .brand-parent,
+.brand:focus-visible .brand-parent,
+.brand:hover .brand-pillar,
+.brand:focus-visible .brand-pillar {
+  color: var(--focus);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-parent,
+  .brand-pillar {
+    transition: color var(--mb-tint-time) var(--mb-ease-out);
   }
-}
-[data-mb-theme='dark'] .brand span {
-  background-image: url('/assets/manaburn/mark-dark.svg');
 }
 [aria-current] {
   text-decoration: underline;
@@ -547,16 +584,28 @@ pre {
   footer {
     gap: 12px;
     height: 60px;
-    font-size: 13px;
+    font-size: 13.5px;
   }
   .brand {
     gap: 8px;
-    font-size: 14px;
-    letter-spacing: 0.06em;
   }
-  .brand span {
-    width: 26px;
-    height: 26px;
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-lockup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .brand-parent {
+    font-size: 15px;
+    letter-spacing: -0.035em;
+  }
+  .brand-pillar {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
   .heading {
     gap: 8px;
