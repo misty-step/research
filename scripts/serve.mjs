@@ -4,8 +4,7 @@ import { extname, join, normalize } from 'node:path'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
-import { buildHealthPayload } from '../src/worker.mjs'
-import { handleBeacon } from '../src/telemetry.mjs'
+import worker, { buildHealthPayload } from '../src/worker.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const DIST = join(ROOT, 'dist')
@@ -46,14 +45,23 @@ export function startServer({ port = PORT, host = HOST } = {}) {
       'X-Frame-Options': 'DENY',
     }
 
-    if (pathname === '/api/t') {
-      // Same handler as the Worker; a local preview is never production, so nothing is forwarded.
+    if (pathname === '/api/t' || pathname === '/api/t/preview-5xx') {
+      // Same Worker entry as production; a local preview is never production, so nothing is forwarded.
       const chunks = []
       req.on('data', (c) => chunks.push(c))
       req.on('end', async () => {
         const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
         const request = new Request(url, { method: req.method, headers: req.headers, body: hasBody ? Buffer.concat(chunks) : undefined })
-        const response = await handleBeacon(request, { ENVIRONMENT: process.env.ENVIRONMENT || 'preview' }, null)
+        const response = await worker.fetch(
+          request,
+          {
+            ENVIRONMENT: process.env.ENVIRONMENT || 'preview',
+            RELEASE: release,
+            SERVICE_NAME: 'research',
+            ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) },
+          },
+          null,
+        )
         res.writeHead(response.status, { ...baseHeaders, ...Object.fromEntries(response.headers) })
         res.end(Buffer.from(await response.arrayBuffer()))
       })

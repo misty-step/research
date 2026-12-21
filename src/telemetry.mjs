@@ -44,15 +44,15 @@ export function scrub(text, max = 300) {
   return String(text ?? '')
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
     .replace(/(https?:\/\/[^\s?#'")]+)[?#][^\s'")]*/gi, '$1')
+    .replace(/\b(bearer|basic)\s+[^\s,;'")]+/gi, '$1 [redacted]')
     .replace(
-      /\b((?:api[_-]?)?key|token|access[_-]?token|secret|password|passwd|pwd|auth|authorization|session|sid|sig|signature|code|dsn)(\s*[=:]\s*)("[^"]*"|'[^']*'|[^\s&,;'")]+)/gi,
+      /\b((?:api[_-]?)?key|token|access[_-]?token|secret|password|passwd|pwd|auth|authorization|session|sid|sig|signature|code|dsn)(\s*[=:]\s*)(?:(?:bearer|basic)\s+)?("[^"]*"|'[^']*'|[^\s&,;'")]+)/gi,
       '$1$2[redacted]',
     )
-    .replace(/\b(bearer|basic)\s+[^\s,;'")]+/gi, '$1 [redacted]')
     .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
     .replace(/(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{20,}/g, '[redacted]')
     .replace(/[A-Za-z0-9_-]{32,}/g, '[redacted]')
-    .replace(/\+?\d[\d\s().-]{5,}\d/g, (m) => (m.replace(/\D/g, '').length >= 6 ? '[number]' : m))
+    .replace(/(?:\+?\d|\(\d)[\d\s().-]{5,}\d/g, (m) => (m.replace(/\D/g, '').length >= 6 ? '[number]' : m))
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max)
@@ -134,7 +134,7 @@ export function posthogPayload(env, beacon, userAgent = '', now = new Date()) {
   if (beacon.error) properties.error_kind = beacon.error.kind
   if (env.RELEASE) properties.release = String(env.RELEASE)
   return {
-    api_key: env.POSTHOG_API_KEY,
+    api_key: typeof env.POSTHOG_API_KEY === 'string' ? env.POSTHOG_API_KEY.trim() : env.POSTHOG_API_KEY,
     event: beacon.event,
     distinct_id: beacon.visit,
     timestamp: now.toISOString(),
@@ -145,10 +145,24 @@ export function posthogPayload(env, beacon, userAgent = '', now = new Date()) {
 /** Resolve a Sentry DSN into its envelope endpoint, or null if malformed. */
 export function sentryEndpoint(dsn) {
   try {
-    const u = new URL(dsn)
+    const u = new URL(String(dsn || '').trim())
     const projectId = u.pathname.replace(/^\/+|\/+$/g, '')
     if (u.protocol !== 'https:' || !u.username || !/^\d+$/.test(projectId)) return null
     return `${u.origin}/api/${projectId}/envelope/`
+  } catch {
+    return null
+  }
+}
+
+/** Build the X-Sentry-Auth header from a Sentry DSN, or null if malformed. */
+export function sentryAuthHeader(dsn) {
+  try {
+    const u = new URL(String(dsn || '').trim())
+    const projectId = u.pathname.replace(/^\/+|\/+$/g, '')
+    if (u.protocol !== 'https:' || !u.username || !/^\d+$/.test(projectId)) return null
+    const parts = ['sentry_version=7', 'sentry_client=research-worker/1.0', `sentry_key=${u.username}`]
+    if (u.password) parts.push(`sentry_secret=${u.password}`)
+    return `Sentry ${parts.join(', ')}`
   } catch {
     return null
   }
@@ -200,18 +214,39 @@ export function sentryEnvelope(env, report, userAgent = '', now = new Date()) {
   }
   return (
     [
-      JSON.stringify({ event_id: eventId, sent_at: now.toISOString(), dsn: env.SENTRY_DSN }),
+      JSON.stringify({ event_id: eventId, sent_at: now.toISOString(), dsn: typeof env.SENTRY_DSN === 'string' ? env.SENTRY_DSN.trim() : env.SENTRY_DSN }),
       JSON.stringify({ type: 'event' }),
       JSON.stringify(event),
     ].join('\n') + '\n'
   )
 }
 
-function post(fetchImpl, url, body, contentType) {
+/** Preview-only dry-run PostHog inspection receipt (never accesses secrets). */
+export function dryRunPosthog(env, beacon, userAgent = '', optedOut = false, now = new Date()) {
+  if (optedOut) {
+    return { endpoint: POSTHOG_CAPTURE_URL, opted_out: true, payload: null }
+  }
+  const safeEnv = { ENVIRONMENT: env?.ENVIRONMENT, RELEASE: env?.RELEASE }
+  const { api_key: _omit, ...payload } = posthogPayload(safeEnv, beacon, userAgent, now)
+  return { endpoint: POSTHOG_CAPTURE_URL, opted_out: false, payload }
+}
+
+/** Preview-only dry-run Sentry envelope inspection receipt (never accesses secrets). */
+export function dryRunSentry(env, report, userAgent = '', now = new Date()) {
+  const safeEnv = { ENVIRONMENT: env?.ENVIRONMENT, RELEASE: env?.RELEASE, SENTRY_DSN: '[redacted]' }
+  const raw = sentryEnvelope(safeEnv, report, userAgent, now)
+  const [header, item, event] = raw.trim().split('\n').map((line) => JSON.parse(line))
+  return {
+    content_type: 'application/x-sentry-envelope',
+    envelope: { header, item, event },
+  }
+}
+
+function post(fetchImpl, url, body, contentType, extraHeaders = {}) {
   return fetchImpl(url, {
     method: 'POST',
     redirect: 'manual',
-    headers: { 'Content-Type': contentType },
+    headers: { 'Content-Type': contentType, ...extraHeaders },
     body,
     signal: AbortSignal.timeout(3000),
   })
@@ -222,11 +257,17 @@ function post(fetchImpl, url, body, contentType) {
 /** Queue a sanitized error to Sentry if delivery is allowed. Never throws. */
 export function reportError(request, env, ctx, report, fetchImpl = fetch) {
   try {
-    if (suppressionReason(env, request.url) || !env.SENTRY_DSN || !ctx?.waitUntil) return false
-    const endpoint = sentryEndpoint(env.SENTRY_DSN)
-    if (!endpoint) return false
+    const dsn = typeof env?.SENTRY_DSN === 'string' ? env.SENTRY_DSN.trim() : ''
+    if (suppressionReason(env, request.url) || !dsn || !ctx?.waitUntil) return false
+    const endpoint = sentryEndpoint(dsn)
+    const auth = sentryAuthHeader(dsn)
+    if (!endpoint || !auth) return false
     const ua = request.headers.get('User-Agent') || ''
-    ctx.waitUntil(post(fetchImpl, endpoint, sentryEnvelope(env, report, ua), 'application/x-sentry-envelope'))
+    ctx.waitUntil(
+      post(fetchImpl, endpoint, sentryEnvelope({ ...env, SENTRY_DSN: dsn }, report, ua), 'application/x-sentry-envelope', {
+        'X-Sentry-Auth': auth,
+      }),
+    )
     return true
   } catch {
     return false
@@ -258,13 +299,19 @@ export async function handleBeacon(request, env, ctx, fetchImpl = fetch) {
   }
 
   const suppressed = suppressionReason(env, request.url)
+  const ua = request.headers.get('User-Agent') || ''
+  const optedOut = request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1'
   const delivered = []
   if (!suppressed && ctx?.waitUntil) {
-    const ua = request.headers.get('User-Agent') || ''
-    const optedOut = request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1'
-    if (env.POSTHOG_API_KEY && !optedOut) {
+    const apiKey = typeof env?.POSTHOG_API_KEY === 'string' ? env.POSTHOG_API_KEY.trim() : ''
+    if (apiKey && !optedOut) {
       ctx.waitUntil(
-        post(fetchImpl, POSTHOG_CAPTURE_URL, JSON.stringify(posthogPayload(env, beacon, ua)), 'application/json'),
+        post(
+          fetchImpl,
+          POSTHOG_CAPTURE_URL,
+          JSON.stringify(posthogPayload({ ...env, POSTHOG_API_KEY: apiKey }, beacon, ua)),
+          'application/json',
+        ),
       )
       delivered.push('posthog')
     }
@@ -275,10 +322,20 @@ export async function handleBeacon(request, env, ctx, fetchImpl = fetch) {
       delivered.push('sentry')
     }
   }
+  const dryRun = suppressed
+    ? {
+        posthog: dryRunPosthog(env, beacon, ua, optedOut),
+        sentry:
+          beacon.event === 'browser_error'
+            ? dryRunSentry(env, { origin: 'browser', path: beacon.path, ...beacon.error }, ua)
+            : null,
+        worker_5xx_probe: '/api/t/preview-5xx',
+      }
+    : null
   return reply(202, {
     ok: true,
     event: beacon.event,
     delivered,
-    ...(suppressed ? { suppressed } : {}),
+    ...(suppressed ? { suppressed, dry_run: dryRun } : {}),
   })
 }

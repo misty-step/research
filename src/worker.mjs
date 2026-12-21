@@ -5,7 +5,7 @@
  * /llms.txt, /openapi.json and /api/* ledgers. Static pages and / skip the Worker.
  */
 
-import { handleBeacon, reportError, scrub } from './telemetry.mjs'
+import { dryRunSentry, handleBeacon, reportError, scrub, suppressionReason } from './telemetry.mjs'
 
 const ALLOWED_ENVIRONMENTS = new Set(['production', 'preview', 'development'])
 const RELEASE_RE = /^[a-f0-9]{7,40}$|^v\d+\.\d+\.\d+(-[a-z0-9.]+)?$|^dev$/i
@@ -43,6 +43,14 @@ async function route(request, env, ctx) {
   const { pathname } = url
 
   if (pathname === '/api/t') return handleBeacon(request, env, ctx)
+
+  if (pathname === '/api/t/preview-5xx' && suppressionReason(env, request.url)) {
+    const sample = url.searchParams.get('sample')?.slice(0, 500)
+    throw new TypeError(
+      sample ||
+        'Preview 5xx check for reader@example.invalid token=secret12345678901234567890 phone=+1-202-555-0143 https://research.mistystep.io/radar?q=private',
+    )
+  }
 
   if (pathname === '/api/health') {
     return Response.json(buildHealthPayload(env), {
@@ -125,15 +133,28 @@ export default {
       }
       return response
     } catch (err) {
-      reportError(request, env, ctx, {
+      const report = {
         origin: 'worker',
         type: scrub(err?.name || 'Error', 60),
         message: scrub(err?.message) || 'Uncaught Worker error',
         path,
         status: 500,
-      })
+      }
+      reportError(request, env, ctx, report)
+      const suppressed = suppressionReason(env, request.url)
+      const ua = request.headers.get('User-Agent') || ''
       return Response.json(
-        { ok: false, error: 'internal_error' },
+        {
+          ok: false,
+          error: 'internal_error',
+          ...(suppressed
+            ? {
+                suppressed,
+                delivered: [],
+                dry_run: { sentry: dryRunSentry(env, report, ua) },
+              }
+            : {}),
+        },
         { status: 500, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } },
       )
     }

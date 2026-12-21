@@ -442,9 +442,30 @@ try {
   assert.ok(errBeacon, 'browser_error beacon sent')
   assert.equal(errBeacon.error.type, 'TypeError')
   for (const leak of ['555', 'example only', 'jane', 'phone', 'password']) assert.ok(!JSON.stringify(errBeacon).includes(leak), `error beacon leaked ${leak}`)
+  const dryRunRes = await fetch(`${baseURL}/api/t`, {
+    method: 'POST',
+    headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-Simulacra/1.0', Connection: 'close' },
+    body: JSON.stringify(errBeacon),
+  })
+  assert.equal(dryRunRes.status, 202)
+  const errReceipt = await dryRunRes.json()
+  assert.equal(errReceipt.suppressed, 'non-production')
+  assert.equal(errReceipt.dry_run.posthog.payload.properties.$host, 'research.mistystep.io')
+  assert.equal(errReceipt.dry_run.posthog.payload.properties.traffic_source, 'simulacra')
+  assert.equal(errReceipt.dry_run.sentry.envelope.event.tags.origin, 'browser')
+  assert.equal(errReceipt.dry_run.worker_5xx_probe, '/api/t/preview-5xx')
+  const probe5xx = await fetch(`${baseURL}/api/t/preview-5xx`, {
+    headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-QA/1.0', Connection: 'close' },
+  })
+  assert.equal(probe5xx.status, 500)
+  const probe5xxBody = await probe5xx.json()
+  assert.equal(probe5xxBody.dry_run.sentry.envelope.event.tags.origin, 'worker')
+  assert.equal(probe5xxBody.dry_run.sentry.envelope.event.tags.traffic_source, 'qa')
+  assert.ok(!JSON.stringify(probe5xxBody).includes('reader@example.invalid'))
   await errPage.close()
   console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, no Referer, no query text, zero cookies)`)
 } finally {
   await browser.close()
+  srv.closeAllConnections?.()
   srv.close()
 }

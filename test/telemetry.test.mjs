@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import worker from '../src/worker.mjs'
-import { handleBeacon, parseBeacon, posthogPayload, scrub, sentryEndpoint, trafficSource } from '../src/telemetry.mjs'
+import { handleBeacon, parseBeacon, posthogPayload, scrub, sentryAuthHeader, sentryEndpoint, trafficSource } from '../src/telemetry.mjs'
 
 const SITE = 'https://research.mistystep.io'
 const VISIT = '0123456789abcdef0123456789abcdef'
@@ -172,6 +172,15 @@ test('browser_error beacons reach Sentry as a sanitized envelope', async () => {
   const sentry = h.calls.find((c) => c.url.includes('sentry.io'))
   assert.equal(sentry.url, 'https://o4500000000000000.ingest.us.sentry.io/api/4500000000000001/envelope/')
   assert.equal(sentry.init.headers['Content-Type'], 'application/x-sentry-envelope')
+  assert.equal(
+    sentry.init.headers['X-Sentry-Auth'],
+    'Sentry sentry_version=7, sentry_client=research-worker/1.0, sentry_key=abc123def456',
+  )
+  assert.equal(
+    sentryAuthHeader(DSN),
+    'Sentry sentry_version=7, sentry_client=research-worker/1.0, sentry_key=abc123def456',
+  )
+  assert.equal(sentryAuthHeader('http://k@sentry.example/1'), null)
   const [header, item, raw] = sentry.body.trim().split('\n')
   assert.equal(JSON.parse(header).dsn, DSN)
   assert.deepEqual(JSON.parse(item), { type: 'event' })
@@ -270,6 +279,8 @@ test('Worker error text is scrubbed of emails, phones, secrets, long codes and q
     ['api_key: abc123 and session=xyz', 'api_key: [redacted] and session=[redacted]'],
     ['fetch https://research.mistystep.io/radar?q=sample-private failed', 'fetch https://research.mistystep.io/radar failed'],
     ['Authorization failed for Bearer abc.def.ghi', 'Authorization failed for Bearer [redacted]'],
+    ['Authorization: Bearer shorttok', 'Authorization: [redacted]'],
+    ['Call (202) 555-0143 now', 'Call [number] now'],
     ['order 1234567 missing', 'order [number] missing'],
     ['id a1b2c3d4e5f6g7h8i9j0k1l2 gone', 'id [redacted] gone'],
     ['Invalid phone: +1 (202) 555-0143; password: "example only"', 'Invalid phone: [number]; password: [redacted]'],
@@ -281,4 +292,180 @@ test('Worker error text is scrubbed of emails, phones, secrets, long codes and q
     assert.equal(scrub(keep), keep)
   }
   assert.equal(scrub('x'.repeat(500)).length <= 300, true)
+})
+
+test('preview-only dry-run receipt on /api/t exposes PostHog scoping, UA tagging and Sentry envelope without leaking secrets', async () => {
+  const host = 'https://preview-research.misty-step.workers.dev'
+
+  const hQa = harness()
+  const resQa = await handleBeacon(
+    beacon(
+      { event: 'experiment_viewed', path: '/experiments/review-topology-bakeoff', visit: VISIT },
+      { host, headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-QA/2.0' } },
+    ),
+    PROD,
+    hQa.ctx,
+    hQa.fetchImpl,
+  )
+  await hQa.settle()
+  assert.equal(resQa.status, 202)
+  assert.equal(hQa.calls.length, 0)
+  const qaBody = await resQa.json()
+  assert.equal(qaBody.suppressed, 'non-production-host')
+  assert.deepEqual(qaBody.delivered, [])
+  assert.equal(qaBody.dry_run.worker_5xx_probe, '/api/t/preview-5xx')
+  assert.equal(qaBody.dry_run.sentry, null)
+  assert.equal(qaBody.dry_run.posthog.opted_out, false)
+  assert.equal(qaBody.dry_run.posthog.endpoint, 'https://us.i.posthog.com/i/v0/e/')
+  assert.equal(qaBody.dry_run.posthog.payload.event, 'experiment_viewed')
+  assert.equal(qaBody.dry_run.posthog.payload.distinct_id, VISIT)
+  assert.equal('api_key' in qaBody.dry_run.posthog.payload, false)
+  assert.deepEqual(qaBody.dry_run.posthog.payload.properties, {
+    $host: 'research.mistystep.io',
+    $pathname: '/experiments/review-topology-bakeoff',
+    $current_url: 'https://research.mistystep.io/experiments/review-topology-bakeoff',
+    project: 'research',
+    repo: 'misty-step/research',
+    environment: 'production',
+    visit_id: VISIT,
+    $process_person_profile: false,
+    $geoip_disable: true,
+    traffic_source: 'qa',
+    experiment: 'review-topology-bakeoff',
+    release: 'abcdef1',
+  })
+  assert.ok(!JSON.stringify(qaBody).includes(PROD.POSTHOG_API_KEY), 'dry_run must never leak POSTHOG_API_KEY')
+  assert.ok(!JSON.stringify(qaBody).includes(PROD.SENTRY_DSN), 'dry_run must never leak SENTRY_DSN')
+
+  const hSim = harness()
+  const resSim = await handleBeacon(
+    beacon(
+      {
+        event: 'browser_error',
+        path: '/radar',
+        visit: VISIT,
+        error: {
+          kind: 'error',
+          type: 'TypeError',
+          message: 'secret password="hunter2" jane@example.com +1 (202) 555-0143',
+          source: '/assets/js/radar-app.mjs',
+          line: 19,
+          column: 4,
+        },
+      },
+      { host, headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-Simulacra/1.0' } },
+    ),
+    PROD,
+    hSim.ctx,
+    hSim.fetchImpl,
+  )
+  await hSim.settle()
+  assert.equal(hSim.calls.length, 0)
+  const simBody = await resSim.json()
+  assert.equal(simBody.dry_run.posthog.payload.properties.traffic_source, 'simulacra')
+  assert.equal(simBody.dry_run.sentry.content_type, 'application/x-sentry-envelope')
+  assert.equal(simBody.dry_run.sentry.envelope.header.dsn, '[redacted]')
+  assert.deepEqual(simBody.dry_run.sentry.envelope.item, { type: 'event' })
+  const simEvent = simBody.dry_run.sentry.envelope.event
+  assert.equal(simEvent.tags.project, 'research')
+  assert.equal(simEvent.tags.origin, 'browser')
+  assert.equal(simEvent.tags.traffic_source, 'simulacra')
+  assert.equal(
+    simEvent.exception.values[0].value,
+    'TypeError in /assets/js/radar-app.mjs:19:4 (error text withheld for privacy)',
+  )
+  const simRaw = JSON.stringify(simBody)
+  for (const leak of [PROD.POSTHOG_API_KEY, PROD.SENTRY_DSN, 'hunter2', 'jane@example.com', '555']) {
+    assert.ok(!simRaw.includes(leak), `dry_run leaked ${leak}`)
+  }
+
+  const hGpc = harness()
+  const resGpc = await handleBeacon(
+    beacon({ event: '$pageview', path: '/', visit: VISIT }, { host, headers: { 'Sec-GPC': '1' } }),
+    PROD,
+    hGpc.ctx,
+    hGpc.fetchImpl,
+  )
+  const gpcBody = await resGpc.json()
+  assert.equal(gpcBody.dry_run.posthog.opted_out, true)
+  assert.equal(gpcBody.dry_run.posthog.payload, null)
+
+  // Production responses must never include dry_run.
+  const hProd = harness()
+  const resProd = await handleBeacon(beacon({ event: '$pageview', path: '/', visit: VISIT }), PROD, hProd.ctx, hProd.fetchImpl)
+  await hProd.settle()
+  const prodBody = await resProd.json()
+  assert.equal('dry_run' in prodBody, false)
+  assert.equal('suppressed' in prodBody, false)
+})
+
+test('preview-only /api/t/preview-5xx exposes scrubbed Worker Sentry envelope on non-prod and 404s in production', async () => {
+  const realFetch = globalThis.fetch
+  const calls = []
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), body: init.body })
+    return new Response('{}')
+  }
+  try {
+    const pending = []
+    const ctx = { waitUntil: (p) => pending.push(p) }
+    const env = { ...PROD, ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } }
+
+    const previewRes = await worker.fetch(
+      new Request('https://preview-research.misty-step.workers.dev/api/t/preview-5xx', {
+        headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-QA/1.0' },
+      }),
+      env,
+      ctx,
+    )
+    await Promise.all(pending)
+    assert.equal(previewRes.status, 500)
+    assert.equal(calls.length, 0, 'preview 5xx must not send to Sentry')
+    const previewBody = await previewRes.json()
+    assert.equal(previewBody.ok, false)
+    assert.equal(previewBody.error, 'internal_error')
+    assert.equal(previewBody.suppressed, 'non-production-host')
+    assert.deepEqual(previewBody.delivered, [])
+    assert.equal(previewBody.dry_run.sentry.envelope.header.dsn, '[redacted]')
+    const ev = previewBody.dry_run.sentry.envelope.event
+    assert.equal(ev.tags.project, 'research')
+    assert.equal(ev.tags.origin, 'worker')
+    assert.equal(ev.tags.status, '500')
+    assert.equal(ev.tags.traffic_source, 'qa')
+    assert.equal(ev.request.url, 'https://research.mistystep.io/api/t/preview-5xx')
+    assert.equal(
+      ev.exception.values[0].value,
+      'Preview 5xx check for [email] token=[redacted] phone=[number] https://research.mistystep.io/radar',
+    )
+    const previewRaw = JSON.stringify(previewBody)
+    for (const leak of [PROD.SENTRY_DSN, 'reader@example.invalid', 'secret123456', '555-0143', 'q=private']) {
+      assert.ok(!previewRaw.includes(leak), `preview 5xx leaked ${leak}`)
+    }
+
+    // Custom ?sample=... is also scrubbed and query string never leaks into request.url.
+    const customRes = await worker.fetch(
+      new Request(
+        'https://preview-research.misty-step.workers.dev/api/t/preview-5xx?sample=' +
+          encodeURIComponent('Crash Authorization: Bearer topsecret alice@example.com (202) 555-0143'),
+      ),
+      env,
+      ctx,
+    )
+    assert.equal(customRes.status, 500)
+    const customBody = await customRes.json()
+    assert.equal(customBody.dry_run.sentry.envelope.event.request.url, 'https://research.mistystep.io/api/t/preview-5xx')
+    assert.equal(
+      customBody.dry_run.sentry.envelope.event.exception.values[0].value,
+      'Crash Authorization: [redacted] [email] [number]',
+    )
+
+    // In production on research.mistystep.io, /api/t/preview-5xx must be disabled (404, zero Sentry calls).
+    const prodRes = await worker.fetch(new Request(`${SITE}/api/t/preview-5xx`), env, ctx)
+    await Promise.all(pending)
+    assert.equal(prodRes.status, 404)
+    assert.equal((await prodRes.json()).error, 'not_found')
+    assert.equal(calls.length, 0, 'production /api/t/preview-5xx must not trigger Sentry')
+  } finally {
+    globalThis.fetch = realFetch
+  }
 })
