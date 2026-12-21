@@ -136,6 +136,22 @@ function initEvidenceControls() {
       }
     }
   }
+
+  for (const blindRoot of document.querySelectorAll('[data-blind-root]')) {
+    const toggle = blindRoot.querySelector('[data-blind-toggle]')
+    const key = blindRoot.querySelector('[data-blind-key]')
+    const codes = [...blindRoot.querySelectorAll('[data-blind-code]')]
+    if (!toggle) continue
+    toggle.addEventListener('click', () => {
+      const revealed = toggle.getAttribute('aria-pressed') !== 'true'
+      toggle.setAttribute('aria-pressed', String(revealed))
+      toggle.textContent = revealed ? 'Hide models' : 'Reveal models'
+      if (key) key.hidden = !revealed
+      for (const el of codes) {
+        el.textContent = revealed ? el.getAttribute('data-blind-reveal') : el.getAttribute('data-blind-code')
+      }
+    })
+  }
 }
 
 // First-party, cookie-free telemetry: closed event names, the page's canonical path and a

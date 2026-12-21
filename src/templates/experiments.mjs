@@ -5,7 +5,10 @@ const url = (e) => '/experiments/' + e.slug
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 
 function formatMetric(value, unit, digits) {
-  return (unit === '$' ? '$' : '') + value.toFixed(digits) + (unit === 'ms' ? ' ms' : unit === '%' ? '%' : '')
+  if (unit && unit.startsWith('$')) return '$' + value.toFixed(digits) + unit.slice(1)
+  if (unit === '%') return value.toFixed(digits) + '%'
+  if (unit) return value.toFixed(digits) + ' ' + unit
+  return value.toFixed(digits)
 }
 
 function metricPrice(e, row, style) {
@@ -100,9 +103,12 @@ function renderRangePlot(e, key, metric, compact) {
   const defaultRow = e.series.find((r) => r.highlight) || e.series[0]
   const defaultReadout = metric.inspect?.[defaultRow.label] || ''
 
+  const lowLabel = metric.low_label || 'Median (p50)'
+  const highLabel = metric.high_label || '95th percentile (p95)'
+  const lowShort = metric.low_short || 'p50'
   const legend = compact
     ? ''
-    : `<div class="range-legend" aria-hidden="true"><span><i class="range-mark-low"></i>Median (p50)</span><span><i class="range-mark-high"></i>95th percentile (p95)</span></div>`
+    : `<div class="range-legend" aria-hidden="true"><span><i class="range-mark-low"></i>${esc(lowLabel)}</span><span><i class="range-mark-high"></i>${esc(highLabel)}</span></div>`
 
   const rows = e.series
     .map((row, i) => {
@@ -116,9 +122,9 @@ function renderRangePlot(e, key, metric, compact) {
       const isDefault = row.label === defaultRow.label
       const lowFmt = low.toFixed(metric.digits)
       const highFmt = high.toFixed(metric.digits)
-      const valSummary = `${lowFmt} / ${highFmt} ${metric.unit}`
+      const unitGap = metric.unit === '%' ? '' : metric.unit ? ' ' : ''
       const deltaNote =
-        over ? `+${Math.round(high - thresh)} ${metric.unit}` : high === 0 ? 'Pass' : 'Within bar'
+        thresh === null ? '' : over ? `+${Math.round(high - thresh)} ${metric.unit}` : high === 0 ? 'Pass' : 'Within bar'
       const warnZone =
         threshPct !== null
           ? `<span class="range-over-zone" style="left:${threshPct}%;width:${100 - threshPct}%" aria-hidden="true"></span><span class="range-thresh" style="left:${threshPct}%" aria-hidden="true"></span>`
@@ -128,20 +134,23 @@ function renderRangePlot(e, key, metric, compact) {
           ? `<span class="range-fill" style="left:0%;width:${highPct}%"></span><span class="range-span" style="left:${lowPct}%;width:${Math.max(0.5, highPct - lowPct)}%"></span>`
           : ''
       const track = `<div class="range-track" aria-hidden="true">${warnZone}${bar}<span class="range-dot-low" style="left:${lowPct}%"></span><span class="range-dot-high" style="left:${highPct}%"></span></div>`
-      const labelHtml = `<span class="range-name" title="${esc(row.model || row.label)}">${esc(row.label)}<small class="${over ? 'is-over' : 'is-pass'}">${deltaNote}</small></span>`
-      const valHtml = `<span class="range-val"><b>${highFmt} ${metric.unit}</b><small>p50 ${lowFmt}</small></span>`
+      const labelHtml = `<span class="range-name" title="${esc(row.model || row.label)}">${esc(row.label)}${
+        deltaNote ? `<small class="${over ? 'is-over' : 'is-pass'}">${deltaNote}</small>` : ''
+      }</span>`
+      const valHtml = `<span class="range-val"><b>${highFmt}${unitGap}${metric.unit}</b><small>${esc(lowShort)} ${lowFmt}${unitGap}${metric.unit === '%' ? '%' : ''}</small></span>`
       if (compact) {
         return `<div class="entry range-entry ${armTone}">${labelHtml}${track}${valHtml}</div>`
       }
-      return `<button type="button" class="entry range-entry ${armTone} is-interactive${isDefault ? ' is-active' : ''}" data-inspect-row data-inspect-text="${esc(note)}" aria-pressed="${isDefault}" aria-label="${esc(row.label)}: p50 ${lowFmt} ${metric.unit}, p95 ${highFmt} ${metric.unit}, ${deltaNote}">${labelHtml}${track}${valHtml}</button>`
+      return `<button type="button" class="entry range-entry ${armTone} is-interactive${isDefault ? ' is-active' : ''}" data-inspect-row data-inspect-text="${esc(note)}" aria-pressed="${isDefault}" aria-label="${esc(row.label)}: ${esc(lowLabel)} ${lowFmt}${unitGap}${metric.unit}, ${esc(highLabel)} ${highFmt}${unitGap}${metric.unit}${deltaNote ? `, ${deltaNote}` : ''}">${labelHtml}${track}${valHtml}</button>`
     })
     .join('')
 
-  const axis = `<div class="range-axis" aria-hidden="true"><span></span><div class="range-ticks"><span style="left:0%">${min}<span class="tick-unit"> ${metric.unit}</span></span>${
+  const axisUnitGap = metric.unit === '%' ? '' : ' '
+  const axis = `<div class="range-axis" aria-hidden="true"><span></span><div class="range-ticks"><span style="left:0%">${min}<span class="tick-unit">${axisUnitGap}${metric.unit}</span></span>${
     threshPct !== null
       ? `<span class="range-tick-thresh" style="left:${threshPct}%">${esc(metric.threshold)} ${metric.unit}<span class="tick-word"> bar</span></span>`
       : ''
-  }<span style="left:100%">${max}<span class="tick-unit"> ${metric.unit}</span></span></div><span></span></div>`
+  }<span style="left:100%">${max}<span class="tick-unit">${axisUnitGap}${metric.unit}</span></span></div><span></span></div>`
 
   const readout =
     !compact && defaultReadout
@@ -304,6 +313,53 @@ function renderSynthesis(e) {
   </section>`
 }
 
+function renderBlindSamples(e) {
+  if (!e.blind_samples) return ''
+  const bs = e.blind_samples
+  const clipsHtml = bs.clips
+    .map(
+      (clip) => `<div class="rj-blind-clip">
+        <div class="rj-blind-clip-head">
+          <h3>${esc(clip.id)}</h3>
+          <span class="rj-blind-cond">${esc(clip.condition)}</span>
+        </div>
+        <p class="rj-blind-ref"><strong>Reference:</strong> ${esc(clip.reference)}</p>
+        <div class="rj-blind-outputs">
+          ${clip.outputs
+            .map(
+              (o) => `<div class="rj-blind-row">
+                <div class="rj-blind-meta">
+                  <code class="rj-blind-code" data-blind-code="${esc(o.codename)}" data-blind-reveal="${esc(o.label)}">${esc(o.codename)}</code>
+                  <span class="rj-blind-stat">${esc(o.summary)}</span>
+                </div>
+                <p class="rj-blind-text">${esc(o.text)}</p>
+              </div>`,
+            )
+            .join('')}
+        </div>
+      </div>`,
+    )
+    .join('')
+
+  const keyHtml = `<dl class="rj-blind-key" data-blind-key hidden>
+    ${bs.unseal_key
+      .map(
+        (k) => `<div class="rj-blind-key-row"><dt><code>${esc(k.codename)}</code></dt><dd>${esc(k.label)} · <code>${esc(k.model)}</code></dd></div>`,
+      )
+      .join('')}
+  </dl>`
+
+  return `<section class="rj-blind" aria-labelledby="blind-heading" data-blind-root>
+    <div class="rj-repro-head">
+      <h2 id="blind-heading">${esc(bs.heading)}</h2>
+      <button type="button" class="rj-repro-copy" data-blind-toggle aria-pressed="false">Reveal models</button>
+    </div>
+    <p class="rj-synth-lead">${esc(bs.lead)}</p>
+    ${keyHtml}
+    <div class="rj-blind-list">${clipsHtml}</div>
+  </section>`
+}
+
 function renderReceiptAndRepro(e) {
   if (!e.receipt && !e.reproduction) return ''
   const receiptHtml = e.receipt
@@ -366,6 +422,11 @@ export function renderExperiment(e) {
     bodyHtml: `
     <article class="workbench">
       <h1>${esc(e.title)}</h1>
+      ${
+        e.testing_banner
+          ? `<div class="rj-testing-bar"><p class="rj-testing-banner"><strong>What we’re testing:</strong> ${esc(e.testing_banner)}</p><a class="rj-full-page-link" href="${url(e)}" target="_blank" rel="noopener">Open Full Page</a></div>`
+          : ''
+      }
       <dl><dt>Hypothesis</dt><dd>${esc(e.hypothesis)}</dd>
       <dt>Verdict</dt><dd><strong>${esc(e.verdict)}.</strong> ${esc(e.takeaway)}</dd></dl>
       <section class="evidence" aria-label="Evidence">
@@ -376,6 +437,7 @@ export function renderExperiment(e) {
       </section>
       ${facts(e)}
       ${renderSynthesis(e)}
+      ${renderBlindSamples(e)}
       ${renderReceiptAndRepro(e)}
       <details><summary>Controls &amp; Method</summary><h2>Controls</h2>${list(e.controls)}<h2>Method &amp; limits</h2>${list(e.method)}</details>
       <details><summary>Raw Ledger</summary>

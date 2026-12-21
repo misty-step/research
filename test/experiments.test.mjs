@@ -16,7 +16,7 @@ const DIST = join(ROOT, 'dist')
 
 test('build generates all routes, ledgers, fonts, and strict headers cleanly', () => {
   const res = build()
-  assert.equal(res.experiments, 5)
+  assert.equal(res.experiments, 6)
   for (const file of [
     'index.html',
     '404.html',
@@ -162,6 +162,42 @@ test('empirical ledgers match verified primary-source counts and findings', () =
       armTrials.reduce((sum, t) => sum + t.liveApiCalls, 0),
       expected.liveApiCalls,
     )
+  }
+
+  const stt = experiments.find((e) => e.slug === 'audio-transcription-model-eval')
+  assert.ok(stt, 'missing audio-transcription-model-eval ledger')
+  assert.equal(stt.verdict, 'Supported')
+  assert.equal(stt.sample_size, 24)
+  assert.equal(stt.trials.length, 120)
+  const sttResults = JSON.parse(
+    readFileSync(join(ROOT, 'evals', 'audio-transcription', 'results', 'results.json'), 'utf8'),
+  )
+  assert.equal(stt.source.receiptAudit.totalLiveSttCalls, 120)
+  assert.equal(stt.source.receiptAudit.uniqueGenerationIds, 122)
+  assert.equal(stt.source.receiptAudit.allCallsHaveGenerationReceipt, true)
+  assert.equal(stt.source.receiptAudit.rawOutputsSha256, sttResults.receiptAudit.rawOutputsSha256)
+  assert.equal(stt.source.receiptAudit.manifestSha256, sttResults.receiptAudit.manifestSha256)
+  assert.ok(!JSON.stringify(stt.trials).includes('gen-'), 'sanitized trials must not leak OpenRouter generation IDs')
+  assert.equal(stt.source.unavailableModels[0].requestedModel, 'google/gemini-transcribe-1')
+  assert.equal(stt.source.unavailableModels[0].status, 'unavailable_in_sandbox')
+  for (const [armId, label] of [
+    ['scribe-v2', 'Scribe v2'],
+    ['scribe-v2-keyterms', 'Scribe + terms'],
+    ['gemini-helium-minimal', 'Helium min'],
+    ['gemini-helium-default', 'Helium default'],
+    ['gemini-helium-minimal-glossary', 'Helium + terms'],
+  ]) {
+    const row = stt.series.find((r) => r.label === label)
+    const expected = sttResults.arms[armId]
+    assert.ok(row, `missing series row ${label}`)
+    assert.equal(row.jargon_exact, expected.jargonExactPct)
+    assert.equal(row.jargon_ci_low, expected.jargonExactCiLow)
+    assert.equal(row.jargon_ci_high, expected.jargonExactCiHigh)
+    assert.equal(row.wer_normalized, expected.werNormalizedPct)
+    assert.equal(row.wer_overall, expected.werOverallPct)
+    assert.equal(row.latency_p50, expected.latencySecPerMinP50)
+    assert.equal(row.latency_p95, expected.latencySecPerMinP95)
+    assert.equal(row.cost_per_hour, expected.estimatedUsdPerHour)
   }
 })
 

@@ -1,0 +1,690 @@
+{
+  "schema": "misty-stt-eval-manifest/v1",
+  "createdAt": "2026-12-21T19:14:34.122Z",
+  "seed": 20261221,
+  "domainTerms": [
+    "Manaburn",
+    "Moku",
+    "Proviso",
+    "Mirrodin",
+    "Persephone",
+    "Overmind",
+    "Spellbook",
+    "Cantrip",
+    "Frantic",
+    "PitchRail",
+    "Maelstrom",
+    "Scry",
+    "Parlor",
+    "Supercortex",
+    "Phaedrus",
+    "Kaylee",
+    "Simulacra",
+    "Bitter Lesson",
+    "LUFS",
+    "DuckDB"
+  ],
+  "ttsGenerator": {
+    "model": "elevenlabs/eleven-v4",
+    "servedModel": "elevenlabs/eleven-v4-20260930",
+    "provider": "ElevenLabs via OpenRouter /api/v1/audio/speech",
+    "totalUtterances": 20,
+    "totalChars": 2227,
+    "totalCostUsd": 0.17816,
+    "disclosure": "Single TTS synthesizer used because OpenRouter workspace guardrails blocked kokoro-82m, deepgram/aura-2, fish-audio, and gemini-3.8-flash-tts (HTTP 404); Fal.ai balance was exhausted (HTTP 403); and OpenAI token was expired (HTTP 401). Mitigated with 6 distinct voices across accents/genders plus deterministic ffmpeg perturbations."
+  },
+  "summary": {
+    "clipCount": 24,
+    "totalDurationSec": 228.5381,
+    "totalDurationMin": 3.809,
+    "conditions": {
+      "clean": 12,
+      "fast_1_25x": 4,
+      "noisy_12db": 4,
+      "compressed_memo": 2,
+      "dialogue_2spk": 2
+    }
+  },
+  "clips": [
+    {
+      "id": "clean-01",
+      "file": "clean-01.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "George",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Manaburn",
+        "Moku",
+        "Proviso",
+        "Mirrodin",
+        "Persephone"
+      ],
+      "wordCount": 20,
+      "durationSec": 9.4041,
+      "sizeBytes": 301008,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "497c1e99756d3796dbc91616186f86c59b05783e93f71ef584bbf598d341797e"
+    },
+    {
+      "id": "clean-02",
+      "file": "clean-02.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "Sarah",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Overmind",
+        "Spellbook",
+        "Cantrip",
+        "Frantic",
+        "PitchRail"
+      ],
+      "wordCount": 20,
+      "durationSec": 8.6727,
+      "sizeBytes": 277604,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "dc72acb319855fa034e4e86762cac041bc5ca6758db19a42c41528e11a1b426e"
+    },
+    {
+      "id": "clean-03",
+      "file": "clean-03.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "Charlie",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Maelstrom",
+        "Scry",
+        "Parlor",
+        "Supercortex",
+        "Phaedrus"
+      ],
+      "wordCount": 19,
+      "durationSec": 8.3592,
+      "sizeBytes": 267572,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "e9a21344634305c2d178b6fef474adcc4d418e2a5c34ec2dcb95f925901b74e1"
+    },
+    {
+      "id": "clean-04",
+      "file": "clean-04.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "Alice",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Kaylee",
+        "Simulacra",
+        "Bitter Lesson",
+        "LUFS",
+        "DuckDB"
+      ],
+      "wordCount": 20,
+      "durationSec": 10.2661,
+      "sizeBytes": 328594,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "19e3d07c0288a67fcafd00f917c998096dcc36167470e68a630886f8fbf38e19"
+    },
+    {
+      "id": "clean-05",
+      "file": "clean-05.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "Liam",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Manaburn",
+        "Overmind",
+        "Maelstrom",
+        "Kaylee",
+        "DuckDB"
+      ],
+      "wordCount": 18,
+      "durationSec": 7.9674,
+      "sizeBytes": 255034,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "3abb610226f4f679968dd1fe4c250f8eb84f83a6860ad1cdaf2452a98c29b5f5"
+    },
+    {
+      "id": "clean-06",
+      "file": "clean-06.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "Matilda",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Moku",
+        "Spellbook",
+        "Scry",
+        "Simulacra",
+        "LUFS"
+      ],
+      "wordCount": 20,
+      "durationSec": 10.449,
+      "sizeBytes": 334446,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "b0948289b084dc86da004e87d6a72999eeb140d54f90369308ca898b9883c38b"
+    },
+    {
+      "id": "clean-07",
+      "file": "clean-07.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "George",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Proviso",
+        "Cantrip",
+        "Parlor",
+        "Bitter Lesson",
+        "PitchRail"
+      ],
+      "wordCount": 21,
+      "durationSec": 8.5943,
+      "sizeBytes": 275096,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "3188cc7ca7ecd7cfa2f5135eb1d2c043c9bf390c72b2cb55168ad6d9a81bcab6"
+    },
+    {
+      "id": "clean-08",
+      "file": "clean-08.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "Sarah",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Mirrodin",
+        "Frantic",
+        "Supercortex",
+        "Phaedrus",
+        "Persephone"
+      ],
+      "wordCount": 17,
+      "durationSec": 7.471,
+      "sizeBytes": 239150,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "146f0d2a6296b967bdb52619e53caf5896b08c803f7797eb08de8f8ec1b1142b"
+    },
+    {
+      "id": "clean-09",
+      "file": "clean-09.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "Charlie",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Manaburn",
+        "Cantrip",
+        "Supercortex",
+        "Simulacra",
+        "PitchRail"
+      ],
+      "wordCount": 19,
+      "durationSec": 8.8294,
+      "sizeBytes": 282618,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "c28153d6abe938da4a4dd19f424b49aeaf4a710d81f936a38103377dd8367890"
+    },
+    {
+      "id": "clean-10",
+      "file": "clean-10.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "Alice",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Moku",
+        "Frantic",
+        "Phaedrus",
+        "Bitter Lesson",
+        "DuckDB"
+      ],
+      "wordCount": 21,
+      "durationSec": 8.2808,
+      "sizeBytes": 265064,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "42ba5e576049f94e484365b50f672296b2917b00a0a0de7c4893b3a1be3137c2"
+    },
+    {
+      "id": "clean-11",
+      "file": "clean-11.wav",
+      "condition": "clean",
+      "useCase": "voice_memo",
+      "voice": "Liam",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Proviso",
+        "Overmind",
+        "Maelstrom",
+        "Parlor",
+        "LUFS"
+      ],
+      "wordCount": 18,
+      "durationSec": 8.1241,
+      "sizeBytes": 260048,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "aad5d416ba65c2452c6b95574e1bfbaca1c41a2f083ecd55bdade5f46e37335a"
+    },
+    {
+      "id": "clean-12",
+      "file": "clean-12.wav",
+      "condition": "clean",
+      "useCase": "voice_dictation",
+      "voice": "Matilda",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -i <raw.mp3> -ar 16000 -ac 1 -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Mirrodin",
+        "Persephone",
+        "Spellbook",
+        "Scry",
+        "Kaylee"
+      ],
+      "wordCount": 16,
+      "durationSec": 7.0792,
+      "sizeBytes": 226612,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "340f2bde1d4cd1b30b90909ddb565a77bd483f785b58f48ed29f783426820eed"
+    },
+    {
+      "id": "fast-01",
+      "file": "fast-01.wav",
+      "condition": "fast_1_25x",
+      "useCase": "voice_dictation",
+      "voice": "George",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-01",
+      "ffmpegCommand": "ffmpeg -i clean-01.wav -af atempo=1.25 -ar 16000 -ac 1 -c:a pcm_s16le fast-01.wav",
+      "terms": [
+        "Manaburn",
+        "Moku",
+        "Proviso",
+        "Mirrodin",
+        "Persephone"
+      ],
+      "wordCount": 20,
+      "durationSec": 7.5299,
+      "sizeBytes": 241034,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "4ccbbbb71997e92ce9e447b3a28167186d95ddc1f016253b4fc11216ec468e14"
+    },
+    {
+      "id": "fast-02",
+      "file": "fast-02.wav",
+      "condition": "fast_1_25x",
+      "useCase": "voice_memo",
+      "voice": "Sarah",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-02",
+      "ffmpegCommand": "ffmpeg -i clean-02.wav -af atempo=1.25 -ar 16000 -ac 1 -c:a pcm_s16le fast-02.wav",
+      "terms": [
+        "Overmind",
+        "Spellbook",
+        "Cantrip",
+        "Frantic",
+        "PitchRail"
+      ],
+      "wordCount": 20,
+      "durationSec": 6.9497,
+      "sizeBytes": 222470,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "fe5eeb76116e74addbf80f5e5e30970b189688e237999995e2ac898a19d39b2b"
+    },
+    {
+      "id": "fast-03",
+      "file": "fast-03.wav",
+      "condition": "fast_1_25x",
+      "useCase": "voice_dictation",
+      "voice": "Charlie",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-03",
+      "ffmpegCommand": "ffmpeg -i clean-03.wav -af atempo=1.25 -ar 16000 -ac 1 -c:a pcm_s16le fast-03.wav",
+      "terms": [
+        "Maelstrom",
+        "Scry",
+        "Parlor",
+        "Supercortex",
+        "Phaedrus"
+      ],
+      "wordCount": 19,
+      "durationSec": 6.6907,
+      "sizeBytes": 214180,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "63cd7a8ce585b8ee60f28c6368ac608b205575b16c7c18a6e3c5618d2d5afb7b"
+    },
+    {
+      "id": "fast-04",
+      "file": "fast-04.wav",
+      "condition": "fast_1_25x",
+      "useCase": "voice_memo",
+      "voice": "Alice",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-04",
+      "ffmpegCommand": "ffmpeg -i clean-04.wav -af atempo=1.25 -ar 16000 -ac 1 -c:a pcm_s16le fast-04.wav",
+      "terms": [
+        "Kaylee",
+        "Simulacra",
+        "Bitter Lesson",
+        "LUFS",
+        "DuckDB"
+      ],
+      "wordCount": 20,
+      "durationSec": 8.226,
+      "sizeBytes": 263310,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "32e2c7d47579b91a6894a6721853afcd9ebf71521692cb9c4140b287ab53014a"
+    },
+    {
+      "id": "noisy-01",
+      "file": "noisy-01.wav",
+      "condition": "noisy_12db",
+      "useCase": "voice_memo",
+      "voice": "Liam",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-05",
+      "ffmpegCommand": "ffmpeg -i clean-05.wav -f lavfi -i anoisesrc=color=pink:sample_rate=16000:amplitude=0.25:seed=20261221:duration=7.9674 -filter_complex \"[1:a]volume=-7.1dB,highpass=f=80,lowpass=f=5000[n];[0:a][n]amix=inputs=2:duration=first:normalize=0[out]\" -map \"[out]\" -ar 16000 -ac 1 -c:a pcm_s16le noisy-01.wav",
+      "terms": [
+        "Manaburn",
+        "Overmind",
+        "Maelstrom",
+        "Kaylee",
+        "DuckDB"
+      ],
+      "wordCount": 18,
+      "durationSec": 7.9674,
+      "sizeBytes": 255034,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "40f0736b25ceb23dda40387270a57b9ff657d4683ef6b1ffec4004096016931d",
+      "measuredSnrDb": 12
+    },
+    {
+      "id": "noisy-02",
+      "file": "noisy-02.wav",
+      "condition": "noisy_12db",
+      "useCase": "voice_dictation",
+      "voice": "Matilda",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-06",
+      "ffmpegCommand": "ffmpeg -i clean-06.wav -f lavfi -i anoisesrc=color=pink:sample_rate=16000:amplitude=0.25:seed=20261222:duration=10.449 -filter_complex \"[1:a]volume=-3.6dB,highpass=f=80,lowpass=f=5000[n];[0:a][n]amix=inputs=2:duration=first:normalize=0[out]\" -map \"[out]\" -ar 16000 -ac 1 -c:a pcm_s16le noisy-02.wav",
+      "terms": [
+        "Moku",
+        "Spellbook",
+        "Scry",
+        "Simulacra",
+        "LUFS"
+      ],
+      "wordCount": 20,
+      "durationSec": 10.449,
+      "sizeBytes": 334446,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "a76a072789508a0856fea6747235ef790afa2c8f1efc3aac8b1a31a77ca4330f",
+      "measuredSnrDb": 11.9
+    },
+    {
+      "id": "noisy-03",
+      "file": "noisy-03.wav",
+      "condition": "noisy_12db",
+      "useCase": "voice_memo",
+      "voice": "George",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-07",
+      "ffmpegCommand": "ffmpeg -i clean-07.wav -f lavfi -i anoisesrc=color=pink:sample_rate=16000:amplitude=0.25:seed=20261223:duration=8.5943 -filter_complex \"[1:a]volume=-4.5dB,highpass=f=80,lowpass=f=5000[n];[0:a][n]amix=inputs=2:duration=first:normalize=0[out]\" -map \"[out]\" -ar 16000 -ac 1 -c:a pcm_s16le noisy-03.wav",
+      "terms": [
+        "Proviso",
+        "Cantrip",
+        "Parlor",
+        "Bitter Lesson",
+        "PitchRail"
+      ],
+      "wordCount": 21,
+      "durationSec": 8.5943,
+      "sizeBytes": 275096,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "5fe373efedd3c09fbc186183eb99b193eee879f823fd20c1c547d0a0eabb6d9b",
+      "measuredSnrDb": 12
+    },
+    {
+      "id": "noisy-04",
+      "file": "noisy-04.wav",
+      "condition": "noisy_12db",
+      "useCase": "voice_dictation",
+      "voice": "Sarah",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-08",
+      "ffmpegCommand": "ffmpeg -i clean-08.wav -f lavfi -i anoisesrc=color=pink:sample_rate=16000:amplitude=0.25:seed=20261224:duration=7.471 -filter_complex \"[1:a]volume=-0.8dB,highpass=f=80,lowpass=f=5000[n];[0:a][n]amix=inputs=2:duration=first:normalize=0[out]\" -map \"[out]\" -ar 16000 -ac 1 -c:a pcm_s16le noisy-04.wav",
+      "terms": [
+        "Mirrodin",
+        "Frantic",
+        "Supercortex",
+        "Phaedrus",
+        "Persephone"
+      ],
+      "wordCount": 17,
+      "durationSec": 7.471,
+      "sizeBytes": 239150,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "7802dc2971792304ec22e4bc4146088f097c528dd3c1447854ece58ce92b49b7",
+      "measuredSnrDb": 11.9
+    },
+    {
+      "id": "memo-01",
+      "file": "memo-01.wav",
+      "condition": "compressed_memo",
+      "useCase": "voice_memo",
+      "voice": "Charlie",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-09",
+      "ffmpegCommand": "ffmpeg -i clean-09.wav -af \"highpass=f=300,lowpass=f=3400\" -c:a libopus -b:a 16k memo-01.ogg && ffmpeg -i memo-01.ogg -ar 16000 -ac 1 -c:a pcm_s16le memo-01.wav",
+      "terms": [
+        "Manaburn",
+        "Cantrip",
+        "Supercortex",
+        "Simulacra",
+        "PitchRail"
+      ],
+      "wordCount": 19,
+      "durationSec": 8.8294,
+      "sizeBytes": 282618,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "409bbb2a444b09087dcd404bc2f4266de39021ac2c14a41ab4293e00facb7a42"
+    },
+    {
+      "id": "memo-02",
+      "file": "memo-02.wav",
+      "condition": "compressed_memo",
+      "useCase": "voice_dictation",
+      "voice": "Alice",
+      "speakers": [
+        "Speaker A"
+      ],
+      "sourceId": "clean-10",
+      "ffmpegCommand": "ffmpeg -i clean-10.wav -af \"highpass=f=300,lowpass=f=3400\" -c:a libopus -b:a 16k memo-02.ogg && ffmpeg -i memo-02.ogg -ar 16000 -ac 1 -c:a pcm_s16le memo-02.wav",
+      "terms": [
+        "Moku",
+        "Frantic",
+        "Phaedrus",
+        "Bitter Lesson",
+        "DuckDB"
+      ],
+      "wordCount": 21,
+      "durationSec": 8.2808,
+      "sizeBytes": 265064,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "19f4107e32302ff50dae5e733ce5efd91c3c357e9df9599b9826fe12e4f86f56"
+    },
+    {
+      "id": "dialogue-01",
+      "file": "dialogue-01.wav",
+      "condition": "dialogue_2spk",
+      "useCase": "voice_memo",
+      "voice": "George + Sarah",
+      "speakers": [
+        "Speaker A",
+        "Speaker B"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -f concat -safe 0 -i <turns_with_350ms_silence.txt> -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Manaburn",
+        "Moku",
+        "Proviso",
+        "Mirrodin",
+        "Persephone",
+        "Overmind",
+        "Spellbook",
+        "Cantrip",
+        "Frantic",
+        "PitchRail"
+      ],
+      "wordCount": 50,
+      "durationSec": 22.0002,
+      "sizeBytes": 704084,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "4781d8689b95f3ec4170098554c342c80bda049791ddd93d7e8b1e4490a24d47"
+    },
+    {
+      "id": "dialogue-02",
+      "file": "dialogue-02.wav",
+      "condition": "dialogue_2spk",
+      "useCase": "voice_memo",
+      "voice": "Liam + Alice",
+      "speakers": [
+        "Speaker A",
+        "Speaker B"
+      ],
+      "sourceId": null,
+      "ffmpegCommand": "ffmpeg -f concat -safe 0 -i <turns_with_350ms_silence.txt> -c:a pcm_s16le <out.wav>",
+      "terms": [
+        "Maelstrom",
+        "Scry",
+        "Parlor",
+        "Supercortex",
+        "Phaedrus",
+        "Kaylee",
+        "Simulacra",
+        "Bitter Lesson",
+        "LUFS",
+        "DuckDB"
+      ],
+      "wordCount": 50,
+      "durationSec": 22.0524,
+      "sizeBytes": 705756,
+      "sampleRate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sha256": "25a5550d26fb4c62306e84643b0712039be7791581c3f523a56e2dd5c8f63001"
+    }
+  ]
+}

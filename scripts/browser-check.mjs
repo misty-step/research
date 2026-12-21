@@ -177,6 +177,41 @@ async function check(width, colorScheme) {
       await loc('[data-copy-target="#repro-commands"]').click()
       assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('evals/bot-bench/run.mts audit'))
     }
+    if (e.slug === 'audio-transcription-model-eval') {
+      // Verify 1-line testing banner, Open Full Page link, interactive charts & blind codename reveal
+      assert.ok(await loc('.rj-testing-banner').isVisible(), 'missing testing banner')
+      assert.ok(await loc('.rj-full-page-link').isVisible(), 'missing Open Full Page link')
+      assert.equal(await loc('.rj-full-page-link').textContent(), 'Open Full Page')
+
+      await loc('.switch button[aria-controls="audio-transcription-model-eval-wer_overall"]').click()
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await capture('stt-wer')
+      await loc('#audio-transcription-model-eval-wer_overall [data-inspect-row]').nth(1).click()
+      assert.ok((await loc('#audio-transcription-model-eval-wer_overall [data-chart-readout]').textContent()).includes('0% normalized word error'))
+
+      await loc('.switch button[aria-controls="audio-transcription-model-eval-latency_p95"]').click()
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await capture('stt-latency')
+
+      await loc('.switch button[aria-controls="audio-transcription-model-eval-cost_per_hour"]').click()
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await capture('stt-cost')
+
+      // Blind codename reveal toggle (starts anonymized, reveals on click, hides on second click)
+      const blindToggle = loc('[data-blind-toggle]')
+      await blindToggle.scrollIntoViewIfNeeded()
+      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'false')
+      assert.equal(await loc('[data-blind-code]').first().textContent(), 'cobalt-meadow')
+      await blindToggle.click()
+      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'true')
+      assert.equal(await loc('[data-blind-code]').first().textContent(), 'Scribe + terms')
+      await capture('stt-blind-revealed')
+      await blindToggle.click()
+      assert.equal(await blindToggle.getAttribute('aria-pressed'), 'false')
+
+      await loc('[data-copy-target="#repro-commands"]').click()
+      assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('evals/audio-transcription/run.mjs audit'))
+    }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
     assert.equal(await loc('details[open]').count(), 2)
     assert.ok(
