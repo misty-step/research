@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import worker from '../src/worker.mjs'
 import { handleBeacon, parseBeacon, posthogPayload, scrub, sentryEndpoint, trafficSource } from '../src/telemetry.mjs'
-import { scrub as browserScrub } from '../src/client/scrub.mjs'
 
 const SITE = 'https://research.mistystep.io'
 const VISIT = '0123456789abcdef0123456789abcdef'
@@ -190,7 +189,8 @@ test('browser_error beacons reach Sentry as a sanitized envelope', async () => {
   for (const leak of ['jane@example.com', 'token=abc', '12345678', 'opaquetoken0', 'Mozilla', 'phc_test_key']) {
     assert.ok(!sentry.body.includes(leak), `envelope leaked ${leak}`)
   }
-  assert.match(ex.value, /\[email\]/)
+  assert.equal(ex.value, 'TypeError in /assets/js/radar-app.mjs:42:7 (error text withheld for privacy)')
+  assert.ok(!sentry.body.includes('Cannot read'), 'browser error text is never forwarded')
   const posthog = JSON.parse(h.calls.find((c) => c.url.includes('posthog')).body)
   assert.ok(!JSON.stringify(posthog).includes('Cannot read'), 'error text stays out of PostHog')
 })
@@ -245,8 +245,26 @@ test('uncaught Worker errors and 5xx responses are reported to Sentry; static pa
   }
 })
 
-test('error text is scrubbed of emails, secrets, long codes and query strings (same rules in browser and Worker)', () => {
-  assert.equal(scrub, browserScrub, 'one scrub implementation for browser and Worker')
+test('browser error beacons keep only a standard type and location, never text', () => {
+  const parsed = parseBeacon(
+    JSON.stringify({
+      event: 'browser_error',
+      path: '/radar',
+      visit: VISIT,
+      error: { type: 'jane@example.com', message: 'Invalid phone: +1 (202) 555-0143; password: "example only"', source: 'https://evil.example/x.js', line: -1 },
+    }),
+  )
+  assert.deepEqual(parsed.error, {
+    kind: 'error',
+    type: 'Error',
+    message: 'Error in page script (error text withheld for privacy)',
+    source: null,
+    line: null,
+    column: null,
+  })
+})
+
+test('Worker error text is scrubbed of emails, phones, secrets, long codes and query strings', () => {
   const cases = [
     ['Error with fake@example.invalid token=abcdef1234567890123456789', 'Error with [email] token=[redacted]'],
     ['api_key: abc123 and session=xyz', 'api_key: [redacted] and session=[redacted]'],
@@ -254,10 +272,12 @@ test('error text is scrubbed of emails, secrets, long codes and query strings (s
     ['Authorization failed for Bearer abc.def.ghi', 'Authorization failed for Bearer [redacted]'],
     ['order 1234567 missing', 'order [number] missing'],
     ['id a1b2c3d4e5f6g7h8i9j0k1l2 gone', 'id [redacted] gone'],
+    ['Invalid phone: +1 (202) 555-0143; password: "example only"', 'Invalid phone: [number]; password: [redacted]'],
+    ["secret='two words' left", 'secret=[redacted] left'],
   ]
   for (const [input, expected] of cases) assert.equal(scrub(input), expected)
   // Ordinary error text stays readable for debugging.
-  for (const keep of ["Unexpected token '<', \"<!doctype \"... is not valid JSON", "Cannot read properties of undefined (reading 'key')"]) {
+  for (const keep of ["Unexpected token '<', \"<!doctype \"... is not valid JSON", "Cannot read properties of undefined (reading 'key')", 'line 12 col 3 v1.2.3']) {
     assert.equal(scrub(keep), keep)
   }
   assert.equal(scrub('x'.repeat(500)).length <= 300, true)

@@ -3,14 +3,11 @@
  *
  * The browser posts a tiny beacon to POST /api/t. Only a closed set of event
  * names, a same-site path, a random per-tab visit ID and (for browser_error) a
- * trimmed error message cross the network. The Worker forwards them to PostHog
- * and Sentry after the response is sent. No cookies, no third-party scripts,
- * no IP, user agent string, referrer or query string is ever forwarded.
+ * standard error type plus file/line/column cross the network — never error
+ * text, which can hold anything. The Worker forwards them to PostHog and Sentry
+ * after the response is sent. No cookies, no third-party scripts, no IP, user
+ * agent string, referrer or query string is ever forwarded.
  */
-
-import { scrub } from './client/scrub.mjs'
-
-export { scrub }
 
 export const TELEMETRY_EVENTS = new Set(['$pageview', 'experiment_viewed', 'radar_viewed', 'browser_error'])
 
@@ -20,6 +17,46 @@ const MAX_BODY_BYTES = 4096
 const PATH_RE = /^\/[A-Za-z0-9._~\-/]{0,199}$/
 const VISIT_RE = /^[a-f0-9-]{16,64}$/
 const SLUG_RE = /^[a-z0-9-]{1,80}$/
+const ERROR_TYPES = new Set([
+  'Error',
+  'TypeError',
+  'RangeError',
+  'ReferenceError',
+  'SyntaxError',
+  'URIError',
+  'EvalError',
+  'AggregateError',
+  'DOMException',
+  'AbortError',
+  'NetworkError',
+  'NotAllowedError',
+  'NotFoundError',
+  'QuotaExceededError',
+  'SecurityError',
+])
+
+/**
+ * Scrub Worker-side error text (server code, not reader input) before Sentry:
+ * emails, phone-like digit runs, key=value secrets, bearer tokens, long codes
+ * and URL queries are removed.
+ */
+export function scrub(text, max = 300) {
+  return String(text ?? '')
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+    .replace(/(https?:\/\/[^\s?#'")]+)[?#][^\s'")]*/gi, '$1')
+    .replace(
+      /\b((?:api[_-]?)?key|token|access[_-]?token|secret|password|passwd|pwd|auth|authorization|session|sid|sig|signature|code|dsn)(\s*[=:]\s*)("[^"]*"|'[^']*'|[^\s&,;'")]+)/gi,
+      '$1$2[redacted]',
+    )
+    .replace(/\b(bearer|basic)\s+[^\s,;'")]+/gi, '$1 [redacted]')
+    .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
+    .replace(/(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{20,}/g, '[redacted]')
+    .replace(/[A-Za-z0-9_-]{32,}/g, '[redacted]')
+    .replace(/\+?\d[\d\s().-]{5,}\d/g, (m) => (m.replace(/\D/g, '').length >= 6 ? '[number]' : m))
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+}
 
 /** Tag studio-owned synthetic traffic so it never reads as real readers. */
 export function trafficSource(userAgent = '') {
@@ -60,14 +97,19 @@ export function parseBeacon(text) {
     clean.experiment = slug
   }
   if (data.event === 'browser_error') {
+    // Error text is never accepted: only a standard type and a location in this site's own code.
     const err = data.error && typeof data.error === 'object' ? data.error : {}
+    const source = typeof err.source === 'string' && PATH_RE.test(err.source) ? err.source : null
+    const line = Number.isInteger(err.line) && err.line >= 0 ? err.line : null
+    const column = Number.isInteger(err.column) && err.column >= 0 ? err.column : null
+    const type = ERROR_TYPES.has(err.type) ? err.type : 'Error'
     clean.error = {
       kind: err.kind === 'unhandledrejection' ? 'unhandledrejection' : 'error',
-      type: scrub(err.type || 'Error', 60).replace(/[^A-Za-z0-9_$.]/g, '') || 'Error',
-      message: scrub(err.message) || 'Unknown browser error',
-      source: typeof err.source === 'string' && PATH_RE.test(err.source) ? err.source : null,
-      line: Number.isInteger(err.line) && err.line >= 0 ? err.line : null,
-      column: Number.isInteger(err.column) && err.column >= 0 ? err.column : null,
+      type,
+      message: `${type} in ${source ? `${source}${line !== null ? `:${line}:${column ?? 0}` : ''}` : 'page script'} (error text withheld for privacy)`,
+      source,
+      line,
+      column,
     }
   }
   return clean

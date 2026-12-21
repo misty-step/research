@@ -418,6 +418,26 @@ try {
     assert.deepEqual(Object.keys(b).sort(), ['event', 'path', 'visit'], `beacon carried extra fields: ${JSON.stringify(b)}`)
     assert.match(b.visit, /^[a-f0-9]{32}$/)
   }
+  // A thrown error carrying sensitive text must report only its type and location.
+  const errPage = await browser.newPage({ baseURL })
+  const errBodies = []
+  await errPage.exposeFunction('__recordBeacon', (body) => errBodies.push(JSON.parse(body)))
+  await errPage.addInitScript(() => {
+    const realFetch = window.fetch.bind(window)
+    window.fetch = (url, init) => {
+      if (url === '/api/t') window.__recordBeacon(init.body)
+      return realFetch(url, init)
+    }
+  })
+  await errPage.goto('/radar')
+  const errAnswered = errPage.waitForResponse((r) => new URL(r.url()).pathname === '/api/t' && r.request().postData()?.includes('browser_error'))
+  await errPage.evaluate(() => setTimeout(() => { throw new TypeError('Invalid phone: +1 (202) 555-0143; password: "example only" jane@example.com') }))
+  assert.equal((await errAnswered).status(), 202)
+  const errBeacon = errBodies.find((b) => b.event === 'browser_error')
+  assert.ok(errBeacon, 'browser_error beacon sent')
+  assert.equal(errBeacon.error.type, 'TypeError')
+  for (const leak of ['555', 'example only', 'jane', 'phone', 'password']) assert.ok(!JSON.stringify(errBeacon).includes(leak), `error beacon leaked ${leak}`)
+  await errPage.close()
   console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, no Referer, no query text, zero cookies)`)
 } finally {
   await browser.close()

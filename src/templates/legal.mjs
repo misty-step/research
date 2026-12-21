@@ -29,7 +29,7 @@ export function renderPrivacyPage() {
         <section>
           <h2>2. Anonymous Page Counts &amp; Error Reports</h2>
           <p>To learn which experiments people read and to catch broken pages, each page sends one short note to this site's own server (<code>/api/t</code>). The note says only which kind of page opened (a page, an experiment, or Radar), its path such as <code>/radar</code>, and a random visit code that your browser forgets when you close the tab. It never includes your name, email, IP address, location, search text or where you came from.</p>
-          <p>Our server passes those counts to PostHog, our product analytics provider, without building a visitor profile and with location lookup turned off. If a page breaks in your browser, the server sends a trimmed error message (with email addresses and long codes removed) to Sentry, our error monitoring provider. If your browser sends a Global Privacy Control or Do Not Track signal, page counts are not passed on.</p>
+          <p>Our server passes those counts to PostHog, our product analytics provider, without building a visitor profile and with location lookup turned off. If a page breaks in your browser, your browser reports only the kind of error and where it happened in our own code (file and line number), never the error's text, and the server passes that to Sentry, our error monitoring provider. If your browser sends a Global Privacy Control or Do Not Track signal, page counts are not passed on.</p>
         </section>
 
         <section>

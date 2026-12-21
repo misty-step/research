@@ -1,5 +1,4 @@
 import { createTheme, THEME_MODES } from '/assets/manaburn/theme.mjs'
-import { scrub } from './scrub.mjs'
 
 const THEME_ICONS = {
   system:
@@ -140,7 +139,8 @@ function initEvidenceControls() {
 }
 
 // First-party, cookie-free telemetry: closed event names, the page path (no query) and a
-// random per-tab visit ID go to this site's own /api/t, plus scrubbed error text. Nothing else leaves.
+// random per-tab visit ID go to this site's own /api/t. Errors send only their type and
+// file/line/column, never their text. Nothing else leaves.
 function initTelemetry() {
   const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')
   let visit
@@ -171,8 +171,7 @@ function initTelemetry() {
     send('browser_error', {
       error: {
         kind,
-        type: scrub(err?.name || 'Error', 60),
-        message: scrub(err?.message ?? err),
+        type: /^[A-Za-z]{1,30}(Error|Exception)$/.test(err?.name) ? err.name : 'Error',
         source,
         line: Number.isInteger(line) ? line : null,
         column: Number.isInteger(column) ? column : null,
@@ -180,7 +179,7 @@ function initTelemetry() {
     })
   }
   window.addEventListener('error', (e) => {
-    if (e.error || e.message) sendError('error', e.error || { message: e.message }, e.filename, e.lineno, e.colno)
+    if (e.error || e.message) sendError('error', e.error, e.filename, e.lineno, e.colno)
   })
   window.addEventListener('unhandledrejection', (e) => sendError('unhandledrejection', e.reason))
 
