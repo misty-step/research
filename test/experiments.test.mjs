@@ -16,7 +16,7 @@ const DIST = join(ROOT, 'dist')
 
 test('build generates all routes, ledgers, fonts, and strict headers cleanly', () => {
   const res = build()
-  assert.equal(res.experiments, 5)
+  assert.equal(res.experiments, 6)
   for (const file of [
     'index.html',
     '404.html',
@@ -162,6 +162,59 @@ test('empirical ledgers match verified primary-source counts and findings', () =
       armTrials.reduce((sum, t) => sum + t.liveApiCalls, 0),
       expected.liveApiCalls,
     )
+  }
+
+  const stt = experiments.find((e) => e.slug === 'audio-transcription-model-eval')
+  assert.ok(stt, 'missing audio-transcription-model-eval ledger')
+  assert.equal(stt.verdict, 'Supported')
+  assert.equal(stt.sample_size, 24)
+  assert.equal(stt.trials.length, 120)
+  const sttResults = JSON.parse(
+    readFileSync(join(ROOT, 'evals', 'audio-transcription', 'results', 'results.json'), 'utf8'),
+  )
+  assert.equal(stt.source.receiptAudit.totalLiveSttCalls, 120)
+  assert.equal(stt.source.receiptAudit.uniqueGenerationIds, 122)
+  assert.equal(stt.source.receiptAudit.uniqueReceiptDigests, 122)
+  assert.equal(stt.source.receiptAudit.allCallsHaveGenerationReceipt, true)
+  assert.equal(stt.source.receiptAudit.rawOutputsSha256, sttResults.receiptAudit.rawOutputsSha256)
+  assert.equal(stt.source.receiptAudit.manifestSha256, sttResults.receiptAudit.manifestSha256)
+  assert.ok(!JSON.stringify(stt.trials).includes('gen-'), 'sanitized trials must not leak OpenRouter generation IDs')
+  const trialDigests = new Set(stt.trials.map((t) => t.receiptSha256))
+  assert.equal(trialDigests.size, 120, 'all 120 STT trials must carry unique 64-hex receiptSha256 digests')
+  assert.ok(
+    stt.trials.every(
+      (t) =>
+        typeof t.reference === 'string' &&
+        t.reference.length > 0 &&
+        typeof t.hypothesis === 'string' &&
+        t.hypothesis.length > 0 &&
+        typeof t.servedModel === 'string' &&
+        /^[a-f0-9]{64}$/.test(t.receiptSha256 || '') &&
+        t.hasGenerationReceipt === true &&
+        typeof t.billedCostUsd === 'number',
+    ),
+    'every STT trial must include full reference, hypothesis, servedModel, unique receiptSha256, receipt flag, and billed cost',
+  )
+  assert.equal(stt.source.unavailableModels[0].requestedModel, 'google/gemini-transcribe-1')
+  assert.equal(stt.source.unavailableModels[0].status, 'unavailable_in_sandbox')
+  for (const [armId, label] of [
+    ['scribe-v2', 'Scribe v2'],
+    ['scribe-v2-keyterms', 'Scribe + terms'],
+    ['gemini-helium-minimal', 'Helium min'],
+    ['gemini-helium-default', 'Helium default'],
+    ['gemini-helium-minimal-glossary', 'Helium + terms'],
+  ]) {
+    const row = stt.series.find((r) => r.label === label)
+    const expected = sttResults.arms[armId]
+    assert.ok(row, `missing series row ${label}`)
+    assert.equal(row.jargon_exact, expected.jargonExactPct)
+    assert.equal(row.jargon_ci_low, expected.jargonExactCiLow)
+    assert.equal(row.jargon_ci_high, expected.jargonExactCiHigh)
+    assert.equal(row.wer_normalized, expected.werNormalizedPct)
+    assert.equal(row.wer_overall, expected.werOverallPct)
+    assert.equal(row.latency_p50, expected.latencySecPerMinP50)
+    assert.equal(row.latency_p95, expected.latencySecPerMinP95)
+    assert.equal(row.cost_per_hour, expected.estimatedUsdPerHour)
   }
 })
 
@@ -411,6 +464,11 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
     assert.equal(r404.status, 404)
     const text404 = await r404.text()
     assert.ok(text404.includes('This citation did not'))
+
+    const wavRes = await fetch(`${base}/artifacts/audio-transcription-model-eval/clips/clean-01.wav`)
+    assert.equal(wavRes.status, 200, 'expected 200 on published WAV clip')
+    assert.ok(wavRes.headers.get('content-type')?.includes('audio/wav'), 'expected audio/wav content-type')
+    assert.ok((await wavRes.arrayBuffer()).byteLength > 100000)
 
     const api404 = await fetch(`${base}/experiments/nope.json`)
     assert.equal(api404.status, 404)

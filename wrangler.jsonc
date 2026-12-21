@@ -12,7 +12,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/experiments/*", "/api/*", "/llms.txt", "/openapi.json"]
+    "run_worker_first": ["/experiments/*", "/artifacts/*", "/api/*", "/llms.txt", "/openapi.json"]
   },
   "vars": {
     "ENVIRONMENT": "production",

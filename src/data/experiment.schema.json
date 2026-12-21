@@ -24,6 +24,7 @@
   "properties": {
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "title": { "$ref": "#/definitions/text" },
+    "testing_banner": { "$ref": "#/definitions/text" },
     "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "hypothesis": { "$ref": "#/definitions/text" },
     "verdict": { "$ref": "#/definitions/text" },
@@ -60,6 +61,9 @@
           "ci_low_field": { "$ref": "#/definitions/text" },
           "ci_high_field": { "$ref": "#/definitions/text" },
           "low_field": { "$ref": "#/definitions/text" },
+          "low_label": { "$ref": "#/definitions/text" },
+          "high_label": { "$ref": "#/definitions/text" },
+          "low_short": { "$ref": "#/definitions/text" },
           "inspect": {
             "type": "object",
             "additionalProperties": { "$ref": "#/definitions/text" }
@@ -166,6 +170,54 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "string" }
+        }
+      }
+    },
+    "blind_samples": {
+      "type": "object",
+      "required": ["heading", "lead", "clips", "unseal_key"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "lead": { "$ref": "#/definitions/text" },
+        "clips": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "condition", "reference", "outputs"],
+            "properties": {
+              "id": { "$ref": "#/definitions/text" },
+              "condition": { "$ref": "#/definitions/text" },
+              "reference": { "$ref": "#/definitions/text" },
+              "outputs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["codename", "label", "summary", "text"],
+                  "properties": {
+                    "codename": { "$ref": "#/definitions/text" },
+                    "label": { "$ref": "#/definitions/text" },
+                    "summary": { "$ref": "#/definitions/text" },
+                    "text": { "$ref": "#/definitions/text" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unseal_key": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["codename", "label", "model"],
+            "properties": {
+              "codename": { "$ref": "#/definitions/text" },
+              "label": { "$ref": "#/definitions/text" },
+              "model": { "$ref": "#/definitions/text" }
+            }
+          }
         }
       }
     },

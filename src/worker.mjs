@@ -102,6 +102,20 @@ async function route(request, env, ctx) {
     return withHeaders(assetResponse, extra)
   }
 
+  if (pathname.endsWith('.wav')) {
+    return withHeaders(assetResponse, {
+      'Content-Type': 'audio/wav',
+      'Access-Control-Allow-Origin': '*',
+    })
+  }
+
+  if (pathname.endsWith('.md')) {
+    return withHeaders(assetResponse, {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+    })
+  }
+
   if (pathname.endsWith('.csv')) {
     const extra = {
       'Content-Type': 'text/csv; charset=utf-8',

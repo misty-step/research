@@ -1,0 +1,622 @@
+{
+  "clean-01": {
+    "id": "clean-01",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Manaburn",
+      "Moku",
+      "Proviso",
+      "Mirrodin",
+      "Persephone"
+    ],
+    "transcript": "Update the Manaburn spacing tokens before shipping the Moku lesson screen, then verify Proviso policy checks across Mirrodin and Persephone.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen, then verify Proviso policy checks across Mirrodin and Persephone."
+      }
+    ]
+  },
+  "clean-02": {
+    "id": "clean-02",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Overmind",
+      "Spellbook",
+      "Cantrip",
+      "Frantic",
+      "PitchRail"
+    ],
+    "transcript": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Sarah",
+        "text": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks."
+      }
+    ]
+  },
+  "clean-03": {
+    "id": "clean-03",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Maelstrom",
+      "Scry",
+      "Parlor",
+      "Supercortex",
+      "Phaedrus"
+    ],
+    "transcript": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Charlie",
+        "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus."
+      }
+    ]
+  },
+  "clean-04": {
+    "id": "clean-04",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Kaylee",
+      "Simulacra",
+      "Bitter Lesson",
+      "LUFS",
+      "DuckDB"
+    ],
+    "transcript": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Alice",
+        "text": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB."
+      }
+    ]
+  },
+  "clean-05": {
+    "id": "clean-05",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Manaburn",
+      "Overmind",
+      "Maelstrom",
+      "Kaylee",
+      "DuckDB"
+    ],
+    "transcript": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Liam",
+        "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB."
+      }
+    ]
+  },
+  "clean-06": {
+    "id": "clean-06",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Moku",
+      "Spellbook",
+      "Scry",
+      "Simulacra",
+      "LUFS"
+    ],
+    "transcript": "Review the Moku coaching rubric in Spellbook, validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Matilda",
+        "text": "Review the Moku coaching rubric in Spellbook, validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS."
+      }
+    ]
+  },
+  "clean-07": {
+    "id": "clean-07",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Proviso",
+      "Cantrip",
+      "Parlor",
+      "Bitter Lesson",
+      "PitchRail"
+    ],
+    "transcript": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail."
+      }
+    ]
+  },
+  "clean-08": {
+    "id": "clean-08",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Mirrodin",
+      "Frantic",
+      "Supercortex",
+      "Phaedrus",
+      "Persephone"
+    ],
+    "transcript": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Sarah",
+        "text": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag."
+      }
+    ]
+  },
+  "clean-09": {
+    "id": "clean-09",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Manaburn",
+      "Cantrip",
+      "Supercortex",
+      "Simulacra",
+      "PitchRail"
+    ],
+    "transcript": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Charlie",
+        "text": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex."
+      }
+    ]
+  },
+  "clean-10": {
+    "id": "clean-10",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Moku",
+      "Frantic",
+      "Phaedrus",
+      "Bitter Lesson",
+      "DuckDB"
+    ],
+    "transcript": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Alice",
+        "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models."
+      }
+    ]
+  },
+  "clean-11": {
+    "id": "clean-11",
+    "condition": "clean",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Proviso",
+      "Overmind",
+      "Maelstrom",
+      "Parlor",
+      "LUFS"
+    ],
+    "transcript": "Overmind queued a blind audit for Proviso and Maelstrom while Parlor normalized the briefing voiceover to broadcast LUFS.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Liam",
+        "text": "Overmind queued a blind audit for Proviso and Maelstrom while Parlor normalized the briefing voiceover to broadcast LUFS."
+      }
+    ]
+  },
+  "clean-12": {
+    "id": "clean-12",
+    "condition": "clean",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "terms": [
+      "Mirrodin",
+      "Persephone",
+      "Spellbook",
+      "Scry",
+      "Kaylee"
+    ],
+    "transcript": "Kaylee updated the Spellbook reference for Scry, then checked Mirrodin and Persephone health endpoints after deployment.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Matilda",
+        "text": "Kaylee updated the Spellbook reference for Scry, then checked Mirrodin and Persephone health endpoints after deployment."
+      }
+    ]
+  },
+  "fast-01": {
+    "id": "fast-01",
+    "condition": "fast_1_25x",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-01",
+    "terms": [
+      "Manaburn",
+      "Moku",
+      "Proviso",
+      "Mirrodin",
+      "Persephone"
+    ],
+    "transcript": "Update the Manaburn spacing tokens before shipping the Moku lesson screen, then verify Proviso policy checks across Mirrodin and Persephone.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen, then verify Proviso policy checks across Mirrodin and Persephone."
+      }
+    ]
+  },
+  "fast-02": {
+    "id": "fast-02",
+    "condition": "fast_1_25x",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-02",
+    "terms": [
+      "Overmind",
+      "Spellbook",
+      "Cantrip",
+      "Frantic",
+      "PitchRail"
+    ],
+    "transcript": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Sarah",
+        "text": "Overmind dispatched the Spellbook sync right after Cantrip finished local dictation, while Frantic and PitchRail passed their nightly smoke checks."
+      }
+    ]
+  },
+  "fast-03": {
+    "id": "fast-03",
+    "condition": "fast_1_25x",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-03",
+    "terms": [
+      "Maelstrom",
+      "Scry",
+      "Parlor",
+      "Supercortex",
+      "Phaedrus"
+    ],
+    "transcript": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Charlie",
+        "text": "Run the Maelstrom match replay and Scry recall grader against Parlor fixtures, then archive the Supercortex summary for Phaedrus."
+      }
+    ]
+  },
+  "fast-04": {
+    "id": "fast-04",
+    "condition": "fast_1_25x",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-04",
+    "terms": [
+      "Kaylee",
+      "Simulacra",
+      "Bitter Lesson",
+      "LUFS",
+      "DuckDB"
+    ],
+    "transcript": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Alice",
+        "text": "Kaylee scheduled a Simulacra walkthrough guided by the Bitter Lesson, checked narration loudness in LUFS, and exported metrics into DuckDB."
+      }
+    ]
+  },
+  "noisy-01": {
+    "id": "noisy-01",
+    "condition": "noisy_12db",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-05",
+    "terms": [
+      "Manaburn",
+      "Overmind",
+      "Maelstrom",
+      "Kaylee",
+      "DuckDB"
+    ],
+    "transcript": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Liam",
+        "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB."
+      }
+    ]
+  },
+  "noisy-02": {
+    "id": "noisy-02",
+    "condition": "noisy_12db",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-06",
+    "terms": [
+      "Moku",
+      "Spellbook",
+      "Scry",
+      "Simulacra",
+      "LUFS"
+    ],
+    "transcript": "Review the Moku coaching rubric in Spellbook, validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Matilda",
+        "text": "Review the Moku coaching rubric in Spellbook, validate Scry grading recall, and confirm Simulacra audio stays level at standard LUFS."
+      }
+    ]
+  },
+  "noisy-03": {
+    "id": "noisy-03",
+    "condition": "noisy_12db",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-07",
+    "terms": [
+      "Proviso",
+      "Cantrip",
+      "Parlor",
+      "Bitter Lesson",
+      "PitchRail"
+    ],
+    "transcript": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "Proviso caught a missing guard in Cantrip before Parlor merged, proving again that the Bitter Lesson beats fragile rules on PitchRail."
+      }
+    ]
+  },
+  "noisy-04": {
+    "id": "noisy-04",
+    "condition": "noisy_12db",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-08",
+    "terms": [
+      "Mirrodin",
+      "Frantic",
+      "Supercortex",
+      "Phaedrus",
+      "Persephone"
+    ],
+    "transcript": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Sarah",
+        "text": "Phaedrus asked whether Mirrodin should mirror Frantic alerts into Supercortex before Persephone cuts the weekly release tag."
+      }
+    ]
+  },
+  "memo-01": {
+    "id": "memo-01",
+    "condition": "compressed_memo",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-09",
+    "terms": [
+      "Manaburn",
+      "Cantrip",
+      "Supercortex",
+      "Simulacra",
+      "PitchRail"
+    ],
+    "transcript": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Charlie",
+        "text": "Cantrip captured the Manaburn design review cleanly, PitchRail rendered without overflow, and Simulacra posted the proof bundle to Supercortex."
+      }
+    ]
+  },
+  "memo-02": {
+    "id": "memo-02",
+    "condition": "compressed_memo",
+    "useCase": "voice_dictation",
+    "speakers": [
+      "Speaker A"
+    ],
+    "sourceId": "clean-10",
+    "terms": [
+      "Moku",
+      "Frantic",
+      "Phaedrus",
+      "Bitter Lesson",
+      "DuckDB"
+    ],
+    "transcript": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Alice",
+        "text": "Load the Moku and Frantic session logs into DuckDB so Phaedrus can test whether the Bitter Lesson holds across smaller models."
+      }
+    ]
+  },
+  "dialogue-01": {
+    "id": "dialogue-01",
+    "condition": "dialogue_2spk",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A",
+      "Speaker B"
+    ],
+    "terms": [
+      "Manaburn",
+      "Moku",
+      "Proviso",
+      "Mirrodin",
+      "Persephone",
+      "Overmind",
+      "Spellbook",
+      "Cantrip",
+      "Frantic",
+      "PitchRail"
+    ],
+    "transcript": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning?",
+        "startSec": 0,
+        "endSec": 4.911
+      },
+      {
+        "speaker": "Speaker B",
+        "voice": "Sarah",
+        "text": "Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag.",
+        "startSec": 5.261,
+        "endSec": 11.139
+      },
+      {
+        "speaker": "Speaker A",
+        "voice": "George",
+        "text": "What about Cantrip dictation latency and the Frantic queue alerts?",
+        "startSec": 11.489,
+        "endSec": 16.008
+      },
+      {
+        "speaker": "Speaker B",
+        "voice": "Sarah",
+        "text": "Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile.",
+        "startSec": 16.358,
+        "endSec": 22
+      }
+    ]
+  },
+  "dialogue-02": {
+    "id": "dialogue-02",
+    "condition": "dialogue_2spk",
+    "useCase": "voice_memo",
+    "speakers": [
+      "Speaker A",
+      "Speaker B"
+    ],
+    "terms": [
+      "Maelstrom",
+      "Scry",
+      "Parlor",
+      "Supercortex",
+      "Phaedrus",
+      "Kaylee",
+      "Simulacra",
+      "Bitter Lesson",
+      "LUFS",
+      "DuckDB"
+    ],
+    "transcript": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon. Kaylee already exported the Parlor logs and updated the Supercortex brief. Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough? No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
+    "turns": [
+      {
+        "speaker": "Speaker A",
+        "voice": "Liam",
+        "text": "Phaedrus wants the Maelstrom and Scry numbers joined inside DuckDB before noon.",
+        "startSec": 0,
+        "endSec": 4.911
+      },
+      {
+        "speaker": "Speaker B",
+        "voice": "Alice",
+        "text": "Kaylee already exported the Parlor logs and updated the Supercortex brief.",
+        "startSec": 5.261,
+        "endSec": 10.172
+      },
+      {
+        "speaker": "Speaker A",
+        "voice": "Liam",
+        "text": "Did Simulacra flag any loudness issues in LUFS during the narrated walkthrough?",
+        "startSec": 10.522,
+        "endSec": 15.668
+      },
+      {
+        "speaker": "Speaker B",
+        "voice": "Alice",
+        "text": "No issues at all, and the Bitter Lesson review stayed clean with zero extra scaffolding.",
+        "startSec": 16.018,
+        "endSec": 22.052
+      }
+    ]
+  }
+}

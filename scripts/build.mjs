@@ -62,6 +62,22 @@ export function build() {
     writeOut(`experiments/${e.slug}.json`, JSON.stringify(e, null, 2) + '\n')
   }
 
+  // 4b. Publish self-contained reproducible proof bundles (JSON, Markdown, and canonical 16 kHz WAV clips)
+  const sttProofDir = join(ROOT, 'evals', 'audio-transcription', 'results')
+  const sttClipsDir = join(ROOT, 'evals', 'audio-transcription', 'clips')
+  const sttProofOut = join(DIST, 'artifacts', 'audio-transcription-model-eval')
+  mkdirSync(sttProofOut, { recursive: true })
+  for (const file of [
+    'clips-manifest.json',
+    'ground-truth.json',
+    'raw-outputs.json',
+    'results.json',
+    'findings.md',
+  ]) {
+    cpSync(join(sttProofDir, file), join(sttProofOut, file))
+  }
+  cpSync(sttClipsDir, join(sttProofOut, 'clips'), { recursive: true })
+
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
   const headers = `/*
   X-Content-Type-Options: nosniff
