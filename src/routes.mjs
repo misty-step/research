@@ -18,6 +18,11 @@ export const routes = {
 for (const e of experiments) {
   routes['/experiments/' + e.slug] = e.title
   routes['/experiments/' + e.slug + '.json'] = e.title + ' · raw ledger'
+  for (const link of e.artifact_links || []) {
+    if (link.startsWith('/artifacts/')) {
+      routes[link] = e.title + ' · ' + link.split('/').pop()
+    }
+  }
 }
 
 export function generateLlmsTxt() {

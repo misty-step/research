@@ -65,25 +65,43 @@ for (const { id, shortLabel } of ARM_ORDER) {
     `${shortLabel}: ${a.latencySecPerMinP50} s/min median and ${a.latencySecPerMinP95} s/min p95 (${a.latencyWallMsP50} ms / ${a.latencyWallMsP95} ms per clip) at $${a.estimatedUsdPerHour.toFixed(3)}/hr billed.`
 }
 
-// Sanitized trials: zero generation IDs, zero secrets, complete per-clip metrics
-const trials = results.perClip.map((t) => ({
-  clipId: t.clipId,
-  condition: t.condition,
-  useCase: t.useCase,
-  durationSec: t.durationSec,
-  armId: t.armId,
-  codename: t.codename,
-  model: t.model,
-  werNormalized: t.werNormalized,
-  werOverall: t.werOverall,
-  jargonExpected: t.jargonExpected,
-  jargonExactHits: t.jargonExactHits,
-  jargonExactPct: t.jargonExactPct,
-  wallMs: t.wallMs,
-  secPerAudioMin: t.secPerAudioMin,
-  billedCostUsd: t.billedCostUsd,
-  terminalPunctMatched: t.formatting.terminalPunctMatched,
-}))
+// Sanitized trials: zero generation IDs, zero secrets, complete per-clip transcripts & per-call provider receipts
+const rawCallMap = new Map(
+  JSON.parse(fs.readFileSync(path.join(RESULTS_DIR, 'raw-outputs.json'), 'utf8')).calls.map((c) => [
+    `${c.clipId}::${c.armId}`,
+    c,
+  ]),
+)
+const trials = results.perClip.map((t) => {
+  const raw = rawCallMap.get(`${t.clipId}::${t.armId}`) || {}
+  return {
+    clipId: t.clipId,
+    condition: t.condition,
+    useCase: t.useCase,
+    durationSec: t.durationSec,
+    armId: t.armId,
+    codename: t.codename,
+    model: t.model,
+    servedModel: raw.servedModel || t.model,
+    provider: raw.provider || 'OpenRouter',
+    hasGenerationReceipt: Boolean(raw.hasGenerationReceipt),
+    werNormalized: t.werNormalized,
+    werOverall: t.werOverall,
+    jargonExpected: t.jargonExpected,
+    jargonExactHits: t.jargonExactHits,
+    jargonExactPct: t.jargonExactPct,
+    wallMs: t.wallMs,
+    serverLatencyMs: t.serverLatencyMs ?? null,
+    secPerAudioMin: t.secPerAudioMin,
+    billedCostUsd: t.billedCostUsd,
+    tokensPrompt: t.tokensPrompt ?? null,
+    tokensCompletion: t.tokensCompletion ?? null,
+    tokensReasoning: t.tokensReasoning ?? null,
+    terminalPunctMatched: t.formatting.terminalPunctMatched,
+    reference: t.reference,
+    hypothesis: t.hypothesis,
+  }
+})
 
 const CONDITION_LABELS = {
   clean: 'Clean studio dictation',
@@ -134,8 +152,8 @@ const ledger = {
   sample_unit: 'speech clips',
   controls: [
     'All five live arms transcribed the exact same 24 mono 16 kHz WAV clips (228.5 s total) across five acoustic conditions: 12 clean studio clips across six distinct voices, 4 fast clips (1.25× tempo), 4 noisy clips (verified +12 dB SNR pink noise), 2 narrowband 16 kbps compressed voice memos, and 2 two-speaker meeting dialogues.',
-    'Arm execution order was shuffled deterministically per clip (seed 20261221) to prevent cache or burst-latency bias across sequential API calls.',
-    'Every arm ran zero-shot with identical unhinted inputs first, then received the exact same 20-term vocabulary list (via native keyterms on Scribe v2 and a single preferred-spelling sentence in the prompt on Helium).',
+    'For every clip, all five arms (both unhinted and vocabulary-hinted) were shuffled together in one deterministic per-clip random order (Mulberry32 PRNG, seed 20261221 + clipIndex × 97) before sequential execution, preventing cache, warm-up, or burst-latency bias between baseline and glossary arms.',
+    'Each live model was evaluated in matched arms within that randomized pool: unhinted zero-shot arms (Scribe v2, Helium minimal, Helium default) alongside vocabulary-hinted arms given the exact same 20-term list (native keyterms parameter on Scribe v2; one preferred-spelling sentence in the prompt on Helium minimal).',
     'google/gemini-transcribe-1 was probed live rather than mocked or interpolated: OpenRouter returned HTTP 400 (does not exist) and HTTP 404 on /endpoints, and no Google AI Studio GEMINI_API_KEY was provisioned in this sandbox.',
   ],
   method: [
@@ -263,6 +281,11 @@ const ledger = {
         mono: true,
       },
       {
+        label: 'Reproducible proof bundle',
+        value: 'Uploaded to Overmind run eb590aa13644ec04 and served directly at /artifacts/audio-transcription-model-eval/ (clips-manifest.json, ground-truth.json, raw-outputs.json, results.json, findings.md)',
+        mono: true,
+      },
+      {
         label: 'clips-manifest SHA-256',
         value: ra.manifestSha256,
         mono: true,
@@ -293,11 +316,11 @@ const ledger = {
   trials,
   artifact_links: [
     '/experiments/audio-transcription-model-eval.json',
-    'https://github.com/misty-step/research/blob/master/evals/audio-transcription/results/findings.md',
-    'https://github.com/misty-step/research/blob/master/evals/audio-transcription/results/results.json',
-    'https://github.com/misty-step/research/blob/master/evals/audio-transcription/results/clips-manifest.json',
-    'https://github.com/misty-step/research/blob/master/evals/audio-transcription/results/ground-truth.json',
-    'https://github.com/misty-step/research/blob/master/evals/audio-transcription/results/raw-outputs.json',
+    '/artifacts/audio-transcription-model-eval/clips-manifest.json',
+    '/artifacts/audio-transcription-model-eval/ground-truth.json',
+    '/artifacts/audio-transcription-model-eval/raw-outputs.json',
+    '/artifacts/audio-transcription-model-eval/results.json',
+    '/artifacts/audio-transcription-model-eval/findings.md',
   ],
   source: {
     schema: results.schema,

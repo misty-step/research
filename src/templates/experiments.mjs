@@ -23,6 +23,9 @@ function formatArtifactLabel(link) {
     const file = path.split('/').pop() || path
     return `${repo}@${sha.slice(0, 8)} · ${file}`
   }
+  if (link.startsWith('/artifacts/') || link.startsWith('/experiments/')) {
+    return link.split('/').pop() || link
+  }
   return link.replace(/^https:\/\//, '')
 }
 

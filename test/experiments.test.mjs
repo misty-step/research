@@ -178,6 +178,19 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(stt.source.receiptAudit.rawOutputsSha256, sttResults.receiptAudit.rawOutputsSha256)
   assert.equal(stt.source.receiptAudit.manifestSha256, sttResults.receiptAudit.manifestSha256)
   assert.ok(!JSON.stringify(stt.trials).includes('gen-'), 'sanitized trials must not leak OpenRouter generation IDs')
+  assert.ok(
+    stt.trials.every(
+      (t) =>
+        typeof t.reference === 'string' &&
+        t.reference.length > 0 &&
+        typeof t.hypothesis === 'string' &&
+        t.hypothesis.length > 0 &&
+        typeof t.servedModel === 'string' &&
+        t.hasGenerationReceipt === true &&
+        typeof t.billedCostUsd === 'number',
+    ),
+    'every STT trial must include full reference, hypothesis, servedModel, receipt flag, and billed cost',
+  )
   assert.equal(stt.source.unavailableModels[0].requestedModel, 'google/gemini-transcribe-1')
   assert.equal(stt.source.unavailableModels[0].status, 'unavailable_in_sandbox')
   for (const [armId, label] of [

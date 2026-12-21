@@ -17,6 +17,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
@@ -89,10 +90,10 @@ export function startServer({ port = PORT, host = HOST } = {}) {
     const safePath = normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '')
     let filePath = join(DIST, safePath)
 
-    if (existsSync(filePath) && statSync(filePath).isDirectory()) {
-      filePath = join(filePath, 'index.html')
-    } else if (existsSync(`${filePath}.html`)) {
+    if (existsSync(`${filePath}.html`)) {
       filePath += '.html'
+    } else if (existsSync(filePath) && statSync(filePath).isDirectory()) {
+      filePath = join(filePath, 'index.html')
     }
 
     if (existsSync(filePath) && statSync(filePath).isFile()) {
