@@ -9,10 +9,10 @@ import { escapeHtml as esc, renderPage } from './layout.mjs'
 // Story order: the two no-hint baselines and the reasoning outlier, then the word-list runs.
 const ARMS = [
   { id: 'scribe-v2', label: 'Scribe v2', head: 'Scribe', sub: 'no list', family: 'scribe', hinted: false },
-  { id: 'gemini-helium-minimal', label: 'Helium min', head: 'Helium', sub: 'min', family: 'helium', hinted: false },
-  { id: 'gemini-helium-default', label: 'Helium default', head: 'Helium', sub: 'default', family: 'helium', hinted: false },
-  { id: 'scribe-v2-keyterms', label: 'Scribe + terms', head: 'Scribe', sub: '+ list', family: 'scribe', hinted: true },
-  { id: 'gemini-helium-minimal-glossary', label: 'Helium + terms', head: 'Helium', sub: '+ list', family: 'helium', hinted: true },
+  { id: 'gemini-helium-minimal', label: 'Helium, minimal reasoning', head: 'Helium', sub: 'minimal', family: 'helium', hinted: false },
+  { id: 'gemini-helium-default', label: 'Helium, default reasoning', head: 'Helium', sub: 'default', family: 'helium', hinted: false },
+  { id: 'scribe-v2-keyterms', label: 'Scribe + word list', head: 'Scribe', sub: '+ list', family: 'scribe', hinted: true },
+  { id: 'gemini-helium-minimal-glossary', label: 'Helium + word list', head: 'Helium', sub: '+ list', family: 'helium', hinted: true },
 ]
 
 const money = (v, d = 2) => '$' + v.toFixed(d)
@@ -45,7 +45,7 @@ function tiles(a) {
     ${tile('Names spelled right', `${k.jargonExactHits} / ${k.jargonExpected}`, `Scribe + word list. Without it: ${s.jargonExactHits} / ${s.jargonExpected}`, 'is-pick')}
     ${tile('Cost per audio hour', money(k.estimatedUsdPerHour), `Scribe + word list, ${money(s.estimatedUsdPerHour)} without`, 'is-pick')}
     ${tile('Wait per audio minute', `${k.latencySecPerMinP50.toFixed(1)} s`, 'Scribe + word list, typical clip', 'is-pick')}
-    ${tile('Helium on default', money(def.estimatedUsdPerHour), 'Real charge, not a math error', 'is-warn')}
+    ${tile('Helium, default reasoning', money(def.estimatedUsdPerHour), 'Real charge, not a math error', 'is-warn')}
   </dl>`
 }
 
@@ -193,7 +193,7 @@ function billingBreakdown(e, a) {
   const d = cost.arms['gemini-helium-default']
   const invoice = table(
     'Invoice by setup, all 24 clips (228.5 s of audio)',
-    ['Setup', 'Calls', 'Input tokens', 'of which audio (est.)', 'of which text (est.)', 'Transcript tokens', 'Reasoning tokens', 'Tokens × price', 'Billed', 'Largest per-call gap', 'Per audio hour'],
+    ['Setup', 'Calls', 'Input tokens', 'of which audio (est.)', 'of which text (est.)', 'Cached tokens billed', 'Transcript tokens', 'Reasoning tokens', 'Tokens × price', 'Billed', 'Largest per-call gap', 'Per audio hour'],
     ARMS.map((arm) => {
       const c = cost.arms[arm.id]
       const tok = (v) => (c.promptTokens ? int(v) : 'n/a')
@@ -203,6 +203,7 @@ function billingBreakdown(e, a) {
         tok(c.promptTokens),
         tok(c.audioTokensEstimate),
         tok(c.textTokensEstimate),
+        tok(Math.round((c.computedUsd - c.billedUsd) / ((p.heliumInputUsdPerMTok - p.heliumCachedUsdPerMTok) / 1e6))),
         tok(c.visibleOutputTokens),
         tok(c.reasoningTokens),
         money(c.computedUsd, 6),
@@ -213,13 +214,24 @@ function billingBreakdown(e, a) {
     }),
   )
   const clips = table(
-    'Helium default, every clip',
+    'Helium, default reasoning: every clip',
     ['Clip', 'Seconds', 'Input', 'Output (all)', 'of which reasoning', 'Billed'],
     e.trials
       .filter((t) => t.armId === 'gemini-helium-default')
       .map((t) => [t.clipId, t.durationSec.toFixed(4), int(t.tokensPrompt), int(t.tokensCompletion), int(t.tokensReasoning), money(t.billedCostUsd, 7)]),
   )
   return `
+    <h3>What is measured and what is not</h3>
+    ${table(
+      'Token counts, by how we know them',
+      ['Quantity', 'Status'],
+      [
+        ['Input, reasoning and transcript tokens per call', 'Measured: from each call’s receipt.'],
+        ['Cached tokens billed', 'Derived exactly from the bill: zero.'],
+        ['Extra input for the word list', 'Measured: 73 tokens a call, the same clips with and without it.'],
+        ['Audio vs instruction text inside input', 'Not recorded and not recoverable from these receipts. The columns marked “est.” are estimates. Both are billed at $1.50 per million, so no dollar figure depends on the split.'],
+      ],
+    )}
     <h3>The equations</h3>
     <pre class="ar-eq" tabindex="0" aria-label="Pricing equations">Helium call   = input tokens × $${p.heliumInputUsdPerMTok.toFixed(2)} / 1,000,000 + output tokens × $${p.heliumOutputUsdPerMTok.toFixed(2)} / 1,000,000
                 output tokens already include reasoning tokens (never added a second time)
@@ -236,7 +248,7 @@ Scribe call    = seconds of audio × $${p.scribeUsdPerAudioSec} (with word list:
         ['Per 1,000 vs per 1,000,000 tokens', 'Per million. Tokens × list price reproduces the bill call by call.'],
         ['Our estimate vs the real charge', 'The cost shown is the billed cost on each OpenRouter receipt, not an estimate.'],
         ['OpenRouter markup over Google', 'None on this route. Google AI Studio and Vertex (global, standard) list $1.50 input and $7.50 output, thinking included.'],
-        ['Cached tokens', 'No discount showed up: every bill equals the full uncached price. Cached counts were not recorded separately.'],
+        ['Cached tokens', 'Zero billed at the cached rate. A cached token costs $0.075 per million instead of $1.50, so even one would lower a bill; every Helium bill equals the full uncached price.'],
         ['Retries or double counting', `The harness does not retry transcription calls. ${e.source.receiptAudit.totalLiveSttCalls} calls have ${e.source.receiptAudit.totalLiveSttCalls} distinct receipts.`],
         ['Audio duration', 'Same 228.5381 s of audio for all five setups, measured from the WAV files. Scribe’s billed seconds total 228.538.'],
         ['Account ledger', `Receipts sum to ${money(e.source.receiptAudit.totalSttSpendUsd + e.source.receiptAudit.diarizationProbeSpendUsd, 6)}; the account balance moved ${money(e.source.receiptAudit.accountUsageDeltaUsd, 6)}.`],
@@ -265,7 +277,7 @@ function costSection(e, a, full) {
     <dl class="ar-proof">
       <div><dt>Reasoning tokens</dt><dd>${int(d.reasoningTokens)}<small>vs ${int(d.visibleOutputTokens)} of transcript</small></dd></div>
       <div><dt>Tokens × list price</dt><dd>${money(d.computedUsd, 6)}<small>billed ${money(d.billedUsd, 6)}</small></dd></div>
-      <div><dt>Minimal, same prompt</dt><dd>${money(min.estimatedUsdPerHour)}<small>${(def.estimatedUsdPerHour / min.estimatedUsdPerHour).toFixed(1)}× cheaper, errors ${min.werNormalizedPct}% vs ${def.werNormalizedPct}%</small></dd></div>
+      <div><dt>Minimal reasoning, same prompt</dt><dd>${money(min.estimatedUsdPerHour)}<small>${(def.estimatedUsdPerHour / min.estimatedUsdPerHour).toFixed(1)}× cheaper, errors ${min.werNormalizedPct}% vs ${def.werNormalizedPct}%</small></dd></div>
     </dl>
     <p class="ar-note">So reasoning did buy accuracy. A word list on minimal reasoning bought more, for about a sixth of the price.</p>
     ${fold(
@@ -385,6 +397,18 @@ function samples(e, blind, full) {
   </div>`
 }
 
+const provenance = (r) =>
+  table(
+    'Who wrote this report (not one of the models tested)',
+    ['Item', 'Record'],
+    [
+      ['Served model', `${r.served_model}, on all ${r.assistant_responses_counted} responses counted when recorded`],
+      ['How that is known', r.served_model_evidence],
+      ['Billing', r.billing_route],
+      ['OpenRouter spend for the rewrite', `$0: ${r.openrouter_use}`],
+    ],
+  )
+
 const list = (notes) => `<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
 
 export function renderAudioReport(e, { full = false } = {}) {
@@ -414,6 +438,10 @@ export function renderAudioReport(e, { full = false } = {}) {
       ${tiles(a)}
       <p class="ar-limit">${e.sample_size} short clips read by synthetic voices, not real microphones. Gemini Transcribe 1 could not be run.</p>
       ${facts(e)}
+      <dl class="ar-terms">
+        <div><dt>Word list</dt><dd>The model is handed our 20 names before it listens.</dd></div>
+        <div><dt>Reasoning</dt><dd>How much Helium “thinks” before answering. Default sends no setting; minimal turns it down as far as it goes. Helium + word list ran on minimal.</dd></div>
+      </dl>
       ${scatter(a)}
       ${matrix(a)}
       ${latency(a)}
@@ -424,7 +452,7 @@ export function renderAudioReport(e, { full = false } = {}) {
         ${fold('findings', 'Written findings', 'Including what could not be run', findings, full)}
         ${fold('samples', 'Blind transcript samples', 'Listen and compare', samples(e, e.blind_samples, full), full)}
         ${fold('method', 'Method and limits', 'Hypothesis, controls, scoring', `<h3>Hypothesis</h3><p>${esc(e.hypothesis)}</p><p><strong>${esc(e.verdict)}.</strong> ${esc(e.takeaway)}</p><h3>Controls</h3>${list(e.controls)}<h3>Method and limits</h3>${list(e.method)}`, full)}
-        ${fold('receipts', 'Receipts and reproduction', 'Digests, spend, commands', renderReceiptAndRepro(e), full)}
+    ${fold('receipts', 'Receipts and reproduction', 'Digests, spend, commands, who wrote this', provenance(e.rewrite) + renderReceiptAndRepro(e), full)}
         ${fold(
           'ledger',
           'Raw data',

@@ -1,4 +1,14 @@
 {
+  "rewrite": {
+    "task": "Cost audit and report rewrite, 2026-12-21",
+    "served_model": "claude-sonnet-5-6",
+    "served_model_evidence": "model field of every assistant response in the authoring session transcript",
+    "assistant_responses_counted": 37,
+    "billing_route": "Claude Max subscription sign-in; no Anthropic API key or alternate base URL set",
+    "openrouter_calls_billed_for_rewrite": 0,
+    "openrouter_use": "public price metadata only (unauthenticated GET requests)",
+    "overmind_run": "560cc58fb5b92a296c8fbfcc50696d97a74da06d03b98eac0c6cdabaf683e5a6"
+  },
   "slug": "audio-transcription-model-eval",
   "title": "Audio transcription eval",
   "testing_banner": "which transcriber spells our 20 studio names right, and at what price.",
@@ -35,10 +45,10 @@
       "ci_low_field": "jargon_ci_low",
       "ci_high_field": "jargon_ci_high",
       "inspect": {
-        "Scribe + terms": "Scribe + terms matched 131 of 131 specialized terms (100%, 95% CI 97.15–100%; case-insensitive 100%).",
-        "Helium + terms": "Helium + terms matched 131 of 131 specialized terms (100%, 95% CI 97.15–100%; case-insensitive 100%).",
-        "Helium default": "Helium default matched 104 of 131 specialized terms (79.39%, 95% CI 71.67–85.43%; case-insensitive 96.18%).",
-        "Helium min": "Helium min matched 80 of 131 specialized terms (61.07%, 95% CI 52.52–68.99%; case-insensitive 84.73%).",
+        "Scribe + word list": "Scribe + word list matched 131 of 131 specialized terms (100%, 95% CI 97.15–100%; case-insensitive 100%).",
+        "Helium + word list": "Helium + word list matched 131 of 131 specialized terms (100%, 95% CI 97.15–100%; case-insensitive 100%).",
+        "Helium, default reasoning": "Helium, default reasoning matched 104 of 131 specialized terms (79.39%, 95% CI 71.67–85.43%; case-insensitive 96.18%).",
+        "Helium, minimal reasoning": "Helium, minimal reasoning matched 80 of 131 specialized terms (61.07%, 95% CI 52.52–68.99%; case-insensitive 84.73%).",
         "Scribe v2": "Scribe v2 matched 83 of 131 specialized terms (63.36%, 95% CI 54.84–71.12%; case-insensitive 83.21%)."
       }
     },
@@ -58,10 +68,10 @@
       "high_label": "Strict error (with punctuation)",
       "low_short": "norm",
       "inspect": {
-        "Scribe + terms": "Scribe + terms: 0.38% normalized word error (2/524 edits) and 9.16% strict error including punctuation and casing (14/24 terminal periods matched).",
-        "Helium + terms": "Helium + terms: 0% normalized word error (0/524 edits) and 2.1% strict error including punctuation and casing (24/24 terminal periods matched).",
-        "Helium default": "Helium default: 1.15% normalized word error (6/524 edits) and 8.59% strict error including punctuation and casing (24/24 terminal periods matched).",
-        "Helium min": "Helium min: 5.34% normalized word error (28/524 edits) and 14.31% strict error including punctuation and casing (24/24 terminal periods matched).",
+        "Scribe + word list": "Scribe + word list: 0.38% normalized word error (2/524 edits) and 9.16% strict error including punctuation and casing (14/24 terminal periods matched).",
+        "Helium + word list": "Helium + word list: 0% normalized word error (0/524 edits) and 2.1% strict error including punctuation and casing (24/24 terminal periods matched).",
+        "Helium, default reasoning": "Helium, default reasoning: 1.15% normalized word error (6/524 edits) and 8.59% strict error including punctuation and casing (24/24 terminal periods matched).",
+        "Helium, minimal reasoning": "Helium, minimal reasoning: 5.34% normalized word error (28/524 edits) and 14.31% strict error including punctuation and casing (24/24 terminal periods matched).",
         "Scribe v2": "Scribe v2: 6.49% normalized word error (34/524 edits) and 18.32% strict error including punctuation and casing (9/24 terminal periods matched)."
       }
     },
@@ -81,10 +91,10 @@
       "high_label": "95th percentile (p95)",
       "low_short": "p50",
       "inspect": {
-        "Scribe + terms": "Scribe + terms: 4.62 s/min median and 6.45 s/min p95 (662 ms / 1022 ms per clip) at $0.270/hr billed.",
-        "Helium + terms": "Helium + terms: 10.17 s/min median and 13.71 s/min p95 (1477 ms / 1959 ms per clip) at $0.344/hr billed.",
-        "Helium default": "Helium default: 21.1 s/min median and 27.21 s/min p95 (3034 ms / 3350 ms per clip) at $2.047/hr billed.",
-        "Helium min": "Helium min: 9.48 s/min median and 14.56 s/min p95 (1434 ms / 1913 ms per clip) at $0.301/hr billed.",
+        "Scribe + word list": "Scribe + word list: 4.62 s/min median and 6.45 s/min p95 (662 ms / 1022 ms per clip) at $0.270/hr billed.",
+        "Helium + word list": "Helium + word list: 10.17 s/min median and 13.71 s/min p95 (1477 ms / 1959 ms per clip) at $0.344/hr billed.",
+        "Helium, default reasoning": "Helium, default reasoning: 21.1 s/min median and 27.21 s/min p95 (3034 ms / 3350 ms per clip) at $2.047/hr billed.",
+        "Helium, minimal reasoning": "Helium, minimal reasoning: 9.48 s/min median and 14.56 s/min p95 (1434 ms / 1913 ms per clip) at $0.301/hr billed.",
         "Scribe v2": "Scribe v2: 5.01 s/min median and 7.93 s/min p95 (761 ms / 1156 ms per clip) at $0.220/hr billed."
       }
     },
@@ -99,7 +109,7 @@
   },
   "series": [
     {
-      "label": "Scribe + terms",
+      "label": "Scribe + word list",
       "model": "elevenlabs/scribe-v2-20260929",
       "highlight": true,
       "jargon_exact": 100,
@@ -114,7 +124,7 @@
       "terminal_punct_pct": 58.3
     },
     {
-      "label": "Helium + terms",
+      "label": "Helium + word list",
       "model": "google/gemini-helium-20261218",
       "highlight": false,
       "jargon_exact": 100,
@@ -129,7 +139,7 @@
       "terminal_punct_pct": 100
     },
     {
-      "label": "Helium default",
+      "label": "Helium, default reasoning",
       "model": "google/gemini-helium-20261218",
       "highlight": false,
       "jargon_exact": 79.39,
@@ -144,7 +154,7 @@
       "terminal_punct_pct": 100
     },
     {
-      "label": "Helium min",
+      "label": "Helium, minimal reasoning",
       "model": "google/gemini-helium-20261218",
       "highlight": false,
       "jargon_exact": 61.07,
@@ -178,6 +188,7 @@
     "pricing": {
       "heliumInputUsdPerMTok": 1.5,
       "heliumOutputUsdPerMTok": 7.5,
+      "heliumCachedUsdPerMTok": 0.075,
       "scribeUsdPerAudioSec": 0.0000611111111111,
       "scribeKeytermsUsdPerAudioSec": 0.000075,
       "geminiAudioTokensPerSec": 32
@@ -322,13 +333,13 @@
         "outputs": [
           {
             "codename": "cobalt-meadow",
-            "label": "Scribe + terms",
+            "label": "Scribe + word list",
             "summary": "0% norm WER · 10% strict · 5/5 terms",
             "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone."
           },
           {
             "codename": "velvet-cove",
-            "label": "Helium + terms",
+            "label": "Helium + word list",
             "summary": "0% norm WER · 10% strict · 5/5 terms",
             "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Mirrodin and Persephone."
           },
@@ -340,13 +351,13 @@
           },
           {
             "codename": "ochre-ridge",
-            "label": "Helium min",
+            "label": "Helium, minimal reasoning",
             "summary": "15% norm WER · 20% strict · 2/5 terms",
             "text": "Update the mana burn spacing tokens before shipping the Moku lesson screen, then verify proviso policy checks across Miridan and Persephone."
           },
           {
             "codename": "silver-brook",
-            "label": "Helium default",
+            "label": "Helium, default reasoning",
             "summary": "5% norm WER · 15% strict · 4/5 terms",
             "text": "Update the Manaburn spacing tokens before shipping the Moku lesson screen. Then verify Proviso policy checks across Miridin and Persephone."
           }
@@ -359,25 +370,25 @@
         "outputs": [
           {
             "codename": "ochre-ridge",
-            "label": "Helium min",
+            "label": "Helium, minimal reasoning",
             "summary": "5.56% norm WER · 11.11% strict · 4/5 terms",
             "text": "After refreshing Manaburn from Master, Overmind verified the Maelstrom benchmark while Kayleigh queried the archived timings in DuckDB."
           },
           {
             "codename": "silver-brook",
-            "label": "Helium default",
+            "label": "Helium, default reasoning",
             "summary": "0% norm WER · 0% strict · 5/5 terms",
             "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB."
           },
           {
             "codename": "cobalt-meadow",
-            "label": "Scribe + terms",
+            "label": "Scribe + word list",
             "summary": "0% norm WER · 5.56% strict · 5/5 terms",
             "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB"
           },
           {
             "codename": "velvet-cove",
-            "label": "Helium + terms",
+            "label": "Helium + word list",
             "summary": "0% norm WER · 0% strict · 5/5 terms",
             "text": "After refreshing Manaburn from master, Overmind verified the Maelstrom benchmark while Kaylee queried the archived timings in DuckDB."
           },
@@ -396,7 +407,7 @@
         "outputs": [
           {
             "codename": "cobalt-meadow",
-            "label": "Scribe + terms",
+            "label": "Scribe + word list",
             "summary": "0% norm WER · 2% strict · 11/11 terms",
             "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes. Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile."
           },
@@ -408,19 +419,19 @@
           },
           {
             "codename": "ochre-ridge",
-            "label": "Helium min",
+            "label": "Helium, minimal reasoning",
             "summary": "0% norm WER · 14% strict · 5/11 terms",
             "text": "Did Overmind finish the spellbook verification for manaburn and moku this morning? Yes. Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about cantrip dictation latency and the frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile."
           },
           {
             "codename": "silver-brook",
-            "label": "Helium default",
+            "label": "Helium, default reasoning",
             "summary": "0% norm WER · 4% strict · 9/11 terms",
             "text": "Did Overmind finish the spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and Pitchrail cleared every visual check on mobile."
           },
           {
             "codename": "velvet-cove",
-            "label": "Helium + terms",
+            "label": "Helium + word list",
             "summary": "0% norm WER · 0% strict · 11/11 terms",
             "text": "Did Overmind finish the Spellbook verification for Manaburn and Moku this morning? Yes, Proviso and Mirrodin both passed, and Persephone is ready for the release tag. What about Cantrip dictation latency and the Frantic queue alerts? Cantrip stayed fast on short clips, and PitchRail cleared every visual check on mobile."
           }
@@ -430,22 +441,22 @@
     "unseal_key": [
       {
         "codename": "cobalt-meadow",
-        "label": "Scribe + terms",
+        "label": "Scribe + word list",
         "model": "elevenlabs/scribe-v2-20260929"
       },
       {
         "codename": "velvet-cove",
-        "label": "Helium + terms",
+        "label": "Helium + word list",
         "model": "google/gemini-helium-20261218"
       },
       {
         "codename": "silver-brook",
-        "label": "Helium default",
+        "label": "Helium, default reasoning",
         "model": "google/gemini-helium-20261218"
       },
       {
         "codename": "ochre-ridge",
-        "label": "Helium min",
+        "label": "Helium, minimal reasoning",
         "model": "google/gemini-helium-20261218"
       },
       {
@@ -4004,7 +4015,8 @@
     "/artifacts/audio-transcription-model-eval/ground-truth.json",
     "/artifacts/audio-transcription-model-eval/raw-outputs.json",
     "/artifacts/audio-transcription-model-eval/results.json",
-    "/artifacts/audio-transcription-model-eval/findings.md"
+    "/artifacts/audio-transcription-model-eval/findings.md",
+    "/artifacts/audio-transcription-model-eval/rewrite-provenance.json"
   ],
   "source": {
     "schema": "misty-stt-eval-results/v1",

@@ -75,6 +75,7 @@ export function build() {
     'raw-outputs.json',
     'results.json',
     'findings.md',
+    'rewrite-provenance.json',
   ]) {
     cpSync(join(sttProofDir, file), join(sttProofOut, file))
   }

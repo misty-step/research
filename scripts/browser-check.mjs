@@ -184,7 +184,7 @@ async function check(width, colorScheme) {
       // A point and its legend row select together and update the sentence under the chart
       await loc('.ar-key[data-inspect-key="gemini-helium-default"]').click()
       assert.equal(await loc('.ar-point[data-inspect-key="gemini-helium-default"]').getAttribute('aria-pressed'), 'true')
-      assert.ok((await loc('[data-chart-readout]').textContent()).includes('Scribe + terms is cheaper and more accurate'))
+      assert.ok((await loc('[data-chart-readout]').textContent()).includes('Scribe + word list is cheaper and more accurate'))
       assert.equal(await loc('.ar-matrix tbody tr').count(), 20)
       await loc('#billing > summary').press('Enter')
       assert.ok((await loc('#billing .ar-eq').textContent()).includes('$0.129954'))
@@ -200,7 +200,7 @@ async function check(width, colorScheme) {
       const blindToggle = loc('[data-blind-toggle]')
       assert.equal(await loc('[data-blind-code]').first().textContent(), 'cobalt-meadow')
       await blindToggle.click()
-      assert.equal(await loc('[data-blind-code]').first().textContent(), 'Scribe + terms')
+      assert.equal(await loc('[data-blind-code]').first().textContent(), 'Scribe + word list')
       await capture('stt-blind-revealed')
       await blindToggle.click()
       await loc('#receipts > summary').press('Enter')

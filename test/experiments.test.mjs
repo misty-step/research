@@ -199,10 +199,10 @@ test('empirical ledgers match verified primary-source counts and findings', () =
   assert.equal(stt.source.unavailableModels[0].status, 'unavailable_in_sandbox')
   for (const [armId, label] of [
     ['scribe-v2', 'Scribe v2'],
-    ['scribe-v2-keyterms', 'Scribe + terms'],
-    ['gemini-helium-minimal', 'Helium min'],
-    ['gemini-helium-default', 'Helium default'],
-    ['gemini-helium-minimal-glossary', 'Helium + terms'],
+    ['scribe-v2-keyterms', 'Scribe + word list'],
+    ['gemini-helium-minimal', 'Helium, minimal reasoning'],
+    ['gemini-helium-default', 'Helium, default reasoning'],
+    ['gemini-helium-minimal-glossary', 'Helium + word list'],
   ]) {
     const row = stt.series.find((r) => r.label === label)
     const expected = sttResults.arms[armId]

@@ -1,0 +1,10 @@
+{
+  "task": "Cost audit and report rewrite, 2026-12-21",
+  "served_model": "claude-sonnet-5-6",
+  "served_model_evidence": "model field of every assistant response in the authoring session transcript",
+  "assistant_responses_counted": 37,
+  "billing_route": "Claude Max subscription sign-in; no Anthropic API key or alternate base URL set",
+  "openrouter_calls_billed_for_rewrite": 0,
+  "openrouter_use": "public price metadata only (unauthenticated GET requests)",
+  "overmind_run": "560cc58fb5b92a296c8fbfcc50696d97a74da06d03b98eac0c6cdabaf683e5a6"
+}

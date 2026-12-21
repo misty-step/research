@@ -24,10 +24,10 @@ const findings = fs
 fs.writeFileSync(findingsPath, findings, 'utf8')
 
 const ARM_ORDER = [
-  { id: 'scribe-v2-keyterms', shortLabel: 'Scribe + terms', highlight: true },
-  { id: 'gemini-helium-minimal-glossary', shortLabel: 'Helium + terms', highlight: false },
-  { id: 'gemini-helium-default', shortLabel: 'Helium default', highlight: false },
-  { id: 'gemini-helium-minimal', shortLabel: 'Helium min', highlight: false },
+  { id: 'scribe-v2-keyterms', shortLabel: 'Scribe + word list', highlight: true },
+  { id: 'gemini-helium-minimal-glossary', shortLabel: 'Helium + word list', highlight: false },
+  { id: 'gemini-helium-default', shortLabel: 'Helium, default reasoning', highlight: false },
+  { id: 'gemini-helium-minimal', shortLabel: 'Helium, minimal reasoning', highlight: false },
   { id: 'scribe-v2', shortLabel: 'Scribe v2', highlight: false },
 ]
 
@@ -139,7 +139,10 @@ const helDef = results.arms['gemini-helium-default']
 const helGlos = results.arms['gemini-helium-minimal-glossary']
 const ra = results.receiptAudit
 
+const rewrite = JSON.parse(fs.readFileSync(path.join(RESULTS_DIR, 'rewrite-provenance.json'), 'utf8'))
+
 const ledger = {
+  rewrite,
   slug: 'audio-transcription-model-eval',
   title: 'Audio transcription eval',
   testing_banner:
@@ -337,6 +340,7 @@ const ledger = {
     '/artifacts/audio-transcription-model-eval/raw-outputs.json',
     '/artifacts/audio-transcription-model-eval/results.json',
     '/artifacts/audio-transcription-model-eval/findings.md',
+    '/artifacts/audio-transcription-model-eval/rewrite-provenance.json',
   ],
   source: {
     schema: results.schema,

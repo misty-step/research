@@ -387,6 +387,7 @@ export function deterministicShuffle(items, seed) {
 export const PRICING = Object.freeze({
   heliumInputUsdPerMTok: 1.5,
   heliumOutputUsdPerMTok: 7.5,
+  heliumCachedUsdPerMTok: 0.075,
   scribeUsdPerAudioSec: 0.0000611111111111,
   scribeKeytermsUsdPerAudioSec: 0.000075,
   geminiAudioTokensPerSec: 32,
