@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { renderAdaptiveFaviconSvg } from '../src/brand.mjs'
 import { experiments } from '../src/data/experiments.mjs'
 import { getRadarPayload } from '../src/data/radar.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
@@ -29,8 +30,6 @@ export function build() {
   for (const file of [
     'manaburn.css',
     'primitives.css',
-    'mark.svg',
-    'mark-dark.svg',
     'theme.mjs',
     'theme-init.js',
   ]) {
@@ -38,9 +37,10 @@ export function build() {
   }
   cpSync(join(MANABURN_SRC, 'fonts'), join(mbOut, 'fonts'), { recursive: true })
 
-  // 2. Copy research styles, client ESM modules, and favicon
+  // 2. Copy research styles, client ESM modules, and adaptive Light/Dark favicon
   cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
+  writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
   writeOut('index.html', renderHomePage())
@@ -68,6 +68,11 @@ export function build() {
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+/favicon.svg
+  Content-Type: image/svg+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
 
 /assets/*.mjs
   Content-Type: text/javascript; charset=utf-8
