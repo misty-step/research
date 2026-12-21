@@ -11,10 +11,10 @@ export function renderPrivacyPage() {
       </nav>
       <section class="rj-hero">
         <h1 class="rj-experiment-hero-title">Privacy Policy</h1>
-        <p class="rj-hero-lead">Plain-English disclosure of what research.mistystep.io collects (almost nothing) and how to contact Misty Step.</p>
+        <p class="rj-hero-lead">Plain-English disclosure of what research.mistystep.io collects (anonymous page counts and error reports, nothing personal) and how to contact Misty Step.</p>
         <div class="rj-ledger-strip">
           <span class="rj-ledger-fact"><strong>Operator</strong> Misty Step</span>
-          <span class="rj-ledger-fact"><strong>Effective</strong> December 20, 2026</span>
+          <span class="rj-ledger-fact"><strong>Effective</strong> December 21, 2026</span>
           <span class="rj-ledger-fact"><strong>Contact</strong> ${escapeHtml(META.contact)}</span>
         </div>
       </section>
@@ -23,32 +23,39 @@ export function renderPrivacyPage() {
         <section>
           <h2>1. Zero Accounts, Zero Tracking Pixels</h2>
           <p>Misty Step Research (<code>research.mistystep.io</code>) is an open-access scientific publication. You can read every experiment, use every interactive chart, browse Radar, and download all JSON raw ledgers without creating an account, signing in, or providing personal information.</p>
-          <p>This site does not load third-party advertising networks, Meta Pixel, Google Ads tags, or cross-site tracking cookies. All fonts are self-hosted directly on this domain.</p>
+          <p>This site does not load third-party advertising networks, Meta Pixel, Google Ads tags, analytics scripts, or cookies of any kind. All fonts and scripts are self-hosted directly on this domain.</p>
         </section>
 
         <section>
-          <h2>2. Local Browser Storage</h2>
+          <h2>2. Anonymous Page Counts &amp; Error Reports</h2>
+          <p>To learn which experiments people read and to catch broken pages, each page sends one short note to this site's own server (<code>/api/t</code>). The note says only which kind of page opened (a page, an experiment, or Radar), its path such as <code>/radar</code>, and a random visit code that your browser forgets when you close the tab. It never includes your name, email, IP address, location, search text or where you came from.</p>
+          <p>Our server passes those counts to PostHog, our product analytics provider, without building a visitor profile and with location lookup turned off. If a page breaks in your browser, your browser reports only the kind of error and where it happened in our own code (file and line number), never the error's text, and the server passes that to Sentry, our error monitoring provider. If your browser sends a Global Privacy Control or Do Not Track signal, page counts are not passed on.</p>
+        </section>
+
+        <section>
+          <h2>3. Local Browser Storage</h2>
           <p>If you manually toggle the Light or Dark appearance control, your browser saves a single local preference key (<code>manaburn.theme</code>) in <code>localStorage</code> so your reading theme persists across pages. Switching back to System removes that key. This value never leaves your device.</p>
+          <p>The random visit code from section 2 is kept in <code>sessionStorage</code> under <code>research.visit</code>, so pages read in one tab count as one visit. Your browser deletes it when the tab closes.</p>
         </section>
 
         <section>
-          <h2>3. Infrastructure Logs</h2>
+          <h2>4. Infrastructure Logs</h2>
           <p>This service runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata (such as IP address, user agent, requested path, and status code) strictly to deliver pages, protect against abuse, and monitor service availability (<code>/api/health</code>). Misty Step does not sell or share visitor logs with third-party data brokers.</p>
         </section>
 
         <section>
-          <h2>4. Published Research Datasets</h2>
+          <h2>5. Published Research Datasets</h2>
           <p>All published benchmark datasets and raw ledgers contain evaluation telemetry, anonymized model outputs, and curated engineering or game benchmarks. They contain no private customer records, credentials, or personal contact lists.</p>
         </section>
 
         <section>
-          <h2>5. Requests &amp; Data Deletion</h2>
+          <h2>6. Requests &amp; Data Deletion</h2>
           <p>If you email us or have any privacy question or deletion request, contact <a href="mailto:${escapeHtml(META.contact)}">${escapeHtml(META.contact)}</a> with the subject line <strong>Data Deletion Request</strong>. Misty Step responds to and completes verified deletion requests within 30 days.</p>
         </section>
 
         <section>
-          <h2>6. Changes to This Policy</h2>
-          <p>If we ever add optional accounts, newsletter signups, or product analytics to <code>research.mistystep.io</code>, we will update this page with the new effective date before enabling them.</p>
+          <h2>7. Changes to This Policy</h2>
+          <p>If we ever add optional accounts, newsletter signups, or collect anything beyond the anonymous counts above, we will update this page with the new effective date before enabling them.</p>
         </section>
       </div>
     </div>

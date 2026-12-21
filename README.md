@@ -14,4 +14,8 @@ Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/e
 
 ## Local development
 
-Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision. See [DESIGN.md](DESIGN.md) and [LICENSE](LICENSE).
+Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision.
+
+## Telemetry
+
+Pages send anonymous, cookie-free beacons to `POST /api/t` (`$pageview`, `experiment_viewed`, `radar_viewed`, `browser_error`). The Worker forwards them to PostHog and Sentry only in production on `research.mistystep.io` with `POSTHOG_API_KEY` and `SENTRY_DSN` set; local, preview and `*.workers.dev` requests are accepted and never forwarded. Visits from `MistyStep-Simulacra` or `MistyStep-QA` user agents are tagged with `traffic_source`. See `src/telemetry.mjs` and [Privacy](https://research.mistystep.io/privacy). See [DESIGN.md](DESIGN.md) and [LICENSE](LICENSE).

@@ -1,8 +1,11 @@
 /**
  * Misty Step Research — Cloudflare Worker Entry
- * Serves /api/health dynamically with release SHA and enforces clean headers
- * across route-generated /llms.txt, /openapi.json, /api/* ledgers, and static assets.
+ * Serves /api/health dynamically with release SHA, accepts first-party telemetry
+ * beacons at POST /api/t, and enforces clean headers across route-generated
+ * /llms.txt, /openapi.json and /api/* ledgers. Static pages and / skip the Worker.
  */
+
+import { dryRunSentry, handleBeacon, reportError, scrub, suppressionReason } from './telemetry.mjs'
 
 const ALLOWED_ENVIRONMENTS = new Set(['production', 'preview', 'development'])
 const RELEASE_RE = /^[a-f0-9]{7,40}$|^v\d+\.\d+\.\d+(-[a-z0-9.]+)?$|^dev$/i
@@ -35,73 +38,125 @@ function withHeaders(response, extraHeaders) {
   })
 }
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url)
-    const { pathname } = url
+async function route(request, env, ctx) {
+  const url = new URL(request.url)
+  const { pathname } = url
 
-    if (pathname === '/api/health') {
-      return Response.json(buildHealthPayload(env), {
+  if (pathname === '/api/t') return handleBeacon(request, env, ctx)
+
+  if (pathname === '/api/t/preview-5xx' && suppressionReason(env, request.url)) {
+    const sample = url.searchParams.get('sample')?.slice(0, 500)
+    throw new TypeError(
+      sample ||
+        'Preview 5xx check for reader@example.invalid token=secret12345678901234567890 phone=+1-202-555-0143 https://research.mistystep.io/radar?q=private',
+    )
+  }
+
+  if (pathname === '/api/health') {
+    return Response.json(buildHealthPayload(env), {
+      headers: {
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': '*',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    })
+  }
+
+  const assetResponse = await env.ASSETS.fetch(request)
+
+  if ((pathname.startsWith('/api/') || pathname.endsWith('.json')) && assetResponse.status === 404) {
+    return Response.json(
+      {
+        ok: false,
+        error: 'not_found',
+        path: pathname,
+        index: '/llms.txt',
+      },
+      {
+        status: 404,
         headers: {
           'Cache-Control': 'no-store',
           'Access-Control-Allow-Origin': '*',
           'X-Content-Type-Options': 'nosniff',
         },
-      })
+      },
+    )
+  }
+
+  if (pathname === '/llms.txt') {
+    return withHeaders(assetResponse, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+    })
+  }
+
+  if (pathname === '/openapi.json' || pathname.endsWith('.json')) {
+    const extra = {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
     }
+    if (url.searchParams.get('download') === '1') {
+      const filename = pathname.split('/').pop() || 'ledger.json'
+      extra['Content-Disposition'] = `attachment; filename="${filename}"`
+    }
+    return withHeaders(assetResponse, extra)
+  }
 
-    const assetResponse = await env.ASSETS.fetch(request)
+  if (pathname.endsWith('.csv')) {
+    const extra = {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+    }
+    if (url.searchParams.get('download') === '1') {
+      const filename = pathname.split('/').pop() || 'ledger.csv'
+      extra['Content-Disposition'] = `attachment; filename="${filename}"`
+    }
+    return withHeaders(assetResponse, extra)
+  }
 
-    if ((pathname.startsWith('/api/') || pathname.endsWith('.json')) && assetResponse.status === 404) {
+  return assetResponse
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname.slice(0, 200)
+    try {
+      const response = await route(request, env, ctx)
+      if (response.status >= 500) {
+        reportError(request, env, ctx, {
+          origin: 'worker',
+          type: 'WorkerResponseError',
+          message: `HTTP ${response.status} on ${path}`,
+          path,
+          status: response.status,
+        })
+      }
+      return response
+    } catch (err) {
+      const report = {
+        origin: 'worker',
+        type: scrub(err?.name || 'Error', 60),
+        message: scrub(err?.message) || 'Uncaught Worker error',
+        path,
+        status: 500,
+      }
+      reportError(request, env, ctx, report)
+      const suppressed = suppressionReason(env, request.url)
+      const ua = request.headers.get('User-Agent') || ''
       return Response.json(
         {
           ok: false,
-          error: 'not_found',
-          path: pathname,
-          index: '/llms.txt',
+          error: 'internal_error',
+          ...(suppressed
+            ? {
+                suppressed,
+                delivered: [],
+                dry_run: { sentry: dryRunSentry(env, report, ua) },
+              }
+            : {}),
         },
-        {
-          status: 404,
-          headers: {
-            'Cache-Control': 'no-store',
-            'Access-Control-Allow-Origin': '*',
-            'X-Content-Type-Options': 'nosniff',
-          },
-        },
+        { status: 500, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } },
       )
     }
-
-    if (pathname === '/llms.txt') {
-      return withHeaders(assetResponse, {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      })
-    }
-
-    if (pathname === '/openapi.json' || pathname.endsWith('.json')) {
-      const extra = {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      }
-      if (url.searchParams.get('download') === '1') {
-        const filename = pathname.split('/').pop() || 'ledger.json'
-        extra['Content-Disposition'] = `attachment; filename="${filename}"`
-      }
-      return withHeaders(assetResponse, extra)
-    }
-
-    if (pathname.endsWith('.csv')) {
-      const extra = {
-        'Content-Type': 'text/csv; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      }
-      if (url.searchParams.get('download') === '1') {
-        const filename = pathname.split('/').pop() || 'ledger.csv'
-        extra['Content-Disposition'] = `attachment; filename="${filename}"`
-      }
-      return withHeaders(assetResponse, extra)
-    }
-
-    return assetResponse
   },
 }

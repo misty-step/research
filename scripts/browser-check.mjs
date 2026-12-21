@@ -14,6 +14,7 @@ const browser = await chromium.launch({
   args: ['--no-sandbox'],
 })
 const errors = []
+const beacons = []
 
 async function check(width, colorScheme) {
   const page = await browser.newPage({
@@ -26,6 +27,23 @@ async function check(width, colorScheme) {
   page.on('pageerror', (err) => errors.push(err.message))
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
+  })
+  await page.exposeFunction('__recordBeacon', (body) => beacons.push(JSON.parse(body)))
+  await page.addInitScript(() => {
+    const realFetch = window.fetch.bind(window)
+    window.fetch = (url, init) => {
+      if (url === '/api/t') window.__recordBeacon(init.body)
+      return realFetch(url, init)
+    }
+  })
+  page.on('request', async (r) => {
+    if (new URL(r.url()).pathname !== '/api/t') return
+    const headers = await r.allHeaders().catch(() => ({}))
+    if (headers.referer) errors.push(`beacon sent Referer ${headers.referer}`)
+    if (headers.cookie) errors.push('beacon sent a cookie')
+  })
+  page.on('response', (r) => {
+    if (new URL(r.url()).pathname === '/api/t' && r.status() !== 202) errors.push(`beacon ${r.status()}`)
   })
   const loc = (selector) => page.locator(selector)
 
@@ -376,6 +394,12 @@ async function check(width, colorScheme) {
     colorScheme === 'dark' ? DARK_SLASHES : LIGHT_SLASHES,
     `/favicon.svg (${colorScheme}) adaptive polygon fills mismatch`,
   )
+  // Search text in the address bar must never reach the beacon (no Referer, path only).
+  const radarBeacon = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/t')
+  await page.goto('/radar?q=sample-private')
+  await radarBeacon
+  assert.ok(!JSON.stringify(beacons).includes('sample-private'), 'beacon leaked Radar search text')
+  assert.deepEqual(await page.context().cookies(), [], 'site must set zero cookies')
   await page.close()
   console.log(
     width,
@@ -387,7 +411,61 @@ async function check(width, colorScheme) {
 try {
   for (const width of [1280, 390]) for (const scheme of ['light', 'dark']) await check(width, scheme)
   assert.deepEqual(errors, [])
+  // First-party telemetry: every page sends only event, path and a random visit code to /api/t (202 above).
+  const seen = new Set(beacons.map((b) => b.event))
+  for (const event of ['$pageview', 'experiment_viewed', 'radar_viewed']) assert.ok(seen.has(event), `missing ${event} beacon`)
+  for (const b of beacons) {
+    assert.deepEqual(Object.keys(b).sort(), ['event', 'path', 'visit'], `beacon carried extra fields: ${JSON.stringify(b)}`)
+    assert.match(b.visit, /^[a-f0-9]{32}$/)
+  }
+  // A thrown error carrying sensitive text must report only its type and location.
+  const errPage = await browser.newPage({ baseURL })
+  const errBodies = []
+  await errPage.exposeFunction('__recordBeacon', (body) => errBodies.push(JSON.parse(body)))
+  await errPage.addInitScript(() => {
+    const realFetch = window.fetch.bind(window)
+    window.fetch = (url, init) => {
+      if (url === '/api/t') window.__recordBeacon(init.body)
+      return realFetch(url, init)
+    }
+  })
+  // A made-up address reports as /404: typed text never leaves the page.
+  const typedAnswered = errPage.waitForResponse((r) => new URL(r.url()).pathname === '/api/t')
+  await errPage.goto('/jane-doe-555-0143')
+  await typedAnswered
+  assert.deepEqual(errBodies.map((b) => b.path), ['/404'])
+  await errPage.goto('/radar')
+  const errAnswered = errPage.waitForResponse((r) => new URL(r.url()).pathname === '/api/t' && r.request().postData()?.includes('browser_error'))
+  await errPage.evaluate(() => setTimeout(() => { throw new TypeError('Invalid phone: +1 (202) 555-0143; password: "example only" jane@example.com') }))
+  assert.equal((await errAnswered).status(), 202)
+  const errBeacon = errBodies.find((b) => b.event === 'browser_error')
+  assert.ok(errBeacon, 'browser_error beacon sent')
+  assert.equal(errBeacon.error.type, 'TypeError')
+  for (const leak of ['555', 'example only', 'jane', 'phone', 'password']) assert.ok(!JSON.stringify(errBeacon).includes(leak), `error beacon leaked ${leak}`)
+  const dryRunRes = await fetch(`${baseURL}/api/t`, {
+    method: 'POST',
+    headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-Simulacra/1.0', Connection: 'close' },
+    body: JSON.stringify(errBeacon),
+  })
+  assert.equal(dryRunRes.status, 202)
+  const errReceipt = await dryRunRes.json()
+  assert.equal(errReceipt.suppressed, 'non-production')
+  assert.equal(errReceipt.dry_run.posthog.payload.properties.$host, 'research.mistystep.io')
+  assert.equal(errReceipt.dry_run.posthog.payload.properties.traffic_source, 'simulacra')
+  assert.equal(errReceipt.dry_run.sentry.envelope.event.tags.origin, 'browser')
+  assert.equal(errReceipt.dry_run.worker_5xx_probe, '/api/t/preview-5xx')
+  const probe5xx = await fetch(`${baseURL}/api/t/preview-5xx`, {
+    headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-QA/1.0', Connection: 'close' },
+  })
+  assert.equal(probe5xx.status, 500)
+  const probe5xxBody = await probe5xx.json()
+  assert.equal(probe5xxBody.dry_run.sentry.envelope.event.tags.origin, 'worker')
+  assert.equal(probe5xxBody.dry_run.sentry.envelope.event.tags.traffic_source, 'qa')
+  assert.ok(!JSON.stringify(probe5xxBody).includes('reader@example.invalid'))
+  await errPage.close()
+  console.log('PASS: telemetry beacons', [...seen].join(', '), `(${beacons.length} sent, all 202, no Referer, no query text, zero cookies)`)
 } finally {
   await browser.close()
+  srv.closeAllConnections?.()
   srv.close()
 }
