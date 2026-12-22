@@ -37,7 +37,7 @@ export function renderApiPage() {
       <h2>Experiments</h2>
       ${list(experiments.map((e) => `<li><a href="/api/experiments/${e.slug}"><code>${e.slug}</code></a><span class="verdict">${esc(e.verdict)}</span></li>`))}
       <h2>Not yet published</h2>
-      ${list(NOT_PUBLISHED.map((n) => `<li><a href="/api/experiments/${n.slug}"><code>${n.slug}</code></a><span>No results</span></li>`))}
+      ${list(NOT_PUBLISHED.map((n) => `<li><a href="/api/experiments/${n.slug}"><code>${n.slug}</code></a><span>Pending results</span></li>`))}
       <p>GET and HEAD only. An unknown slug returns a JSON 404.</p>
     </article>`,
   })

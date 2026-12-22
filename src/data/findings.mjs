@@ -105,12 +105,12 @@ export const NOT_PUBLISHED = [
     slug: 'wave1-visual-wide-aperture',
     title: 'Wave-1 Track A: visual wide-aperture prompt',
     status: 'not_published',
-    reason: 'No results source was available when this API was published. Nothing is known here about scores or a winner.',
+    reason: 'Pending: final unsealed results have not been published. No scores, arms or winner are given here.',
   },
   {
     slug: 'lever-blind-taste-test',
     title: 'LEVER-1..4 clean-room blind taste test',
     status: 'not_published',
-    reason: 'No results or owner rulings were available when this API was published. Treat any comparison as undecided.',
+    reason: 'Pending: final unsealed results and owner rulings have not been published. Treat the comparison as undecided.',
   },
 ]
