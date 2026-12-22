@@ -10,7 +10,7 @@ Report: https://research.mistystep.io/experiments/claude-56-effort-and-pdf-eval
 | Policy runs | `python3 run_pdf.py 1,2 4`, then `3,4,5,6,7,8` and `9,…,16` | Claude Code on a subscription |
 | Longest pair, three repeats | `python3 run_stress.py` | Claude Code on a subscription |
 | Blind code review | `python3 grade_code.py 1,2 3` | Codex CLI, Antigravity CLI |
-| Policy adjudication | `python3 grade_pdf.py 4 '*__r1'`, `python3 grade_iso.py`, `python3 grade_extras.py` | Codex CLI |
+| Policy adjudication | `python3 grade_pdf.py 4 '*__r1'`, `python3 grade_iso.py`, `python3 grade_extras.py`, `python3 grade_forms.py` | Codex CLI |
 | Copy public inputs and outputs | `python3 publish.py results` | no |
 
 The runners expect a scratch tree at `/bench`: `base/<task>` is the repository at the parent of the merged commit, `hidden/<task>` its later tests, `gold/<task>` the merged diff, `prompts/`, and `pdf/<pair>`. The agents run as a separate `bench` user that cannot read the answers or reach GitHub. `checks.sh` runs the hidden tests and regression checks. Every unfixed base must fail it and every merged fix must pass it before a run counts.

@@ -97,6 +97,17 @@ for u,v in(('opus-low','opus-medium'),('opus-low','opus-high'),('sonnet-low','so
 gr=[x['grader'] for x in pdf if x['grader']]; bymodel['adjudicated']=len(gr); bymodel['adjudicator_agrees']=sum(x['agrees'] for x in gr); bymodel['adjudicator_false_alarms']=sum(x['false_alarms'] for x in gr)
 al=[x for v in XL.values() for x in v]
 extra=dict(items=sum(x['items'] for x in pdf),extras=len(al),repeats=sum(bool(x['repeats']) for x in al),other_real=sum(not x['repeats'] for x in al),invented=sum(not(x['quotes_real'] and x['text_differs']) for x in al),wrong_detail=sum(x['label']!='real' for x in al),judge_fakes=len(XF),judge_fakes_caught=sum(i['label']=='false' for i in XF),iso_false_opus=sum(v['false_alarms'] for g in isog for k,v in g['arms'].items() if 'opus' in k),iso_false_sonnet=sum(v['false_alarms'] for g in isog for k,v in g['arms'].items() if 'sonnet' in k),iso_items_opus=sum(x['items'] for x in iso if 'opus' in x['arm']),iso_items_sonnet=sum(x['items'] for x in iso if 'sonnet' in x['arm']))
+import score_forms as SF, run_pdf as RP
+HAND={('iso-cg0001-2001-2007','sonnet-low'):[9],('iso-cg0001-2001-2007','sonnet-medium'):[9],('iso-cp0010-1995-2000','sonnet-low'):[16],('iso-cp0010-1995-2000','sonnet-high'):[16],('iso-cp0010-1995-2000','sonnet-medium'):[1]}   # reported, but quoted from a neighbouring passage; read by hand
+forms=[]
+for g in json.load(open('/bench/out/gforms.json')):
+    p=g['pair']; A_,B_=map(SF.text,RP.PAIRS[p]); K=SF.key(A_,B_); cov=[m for m,x in enumerate(g['labels']) if x['label']=='coverage']; ar_={}
+    for f in sorted(glob.glob(f'/bench/out/pdf/{p}__*__r1.json')):
+        it,_=parse(json.load(open(f))['text']); e_,n_=([SF.words(x[s]) for x in it if x.get(s)] for s in('expiring_quote','renewal_quote')); arm=f.split('__')[1]
+        rule={m for m in cov if SF.side(e_,A_,*K[m][:2]) or SF.side(n_,B_,*K[m][2:])}; hand=set(HAND.get((p,arm),[]))-rule
+        ar_[arm]=dict(matched_by_quote=len(rule),read_by_hand=len(hand),found=len(rule|hand))
+    forms.append(dict(pair=p,served=g['served'],wording_changes=len(K),coverage_changes=len(cov),labels=[dict(n=m,label=x['label'],why=x['why']) for m,x in enumerate(g['labels'])],arms=ar_))
+for a_ in arms: a_['forms']=dict(found=sum(f['arms'][a_['arm']]['found'] for f in forms),coverage_changes=sum(f['coverage_changes'] for f in forms))
 ctl={}
 for k in('merged-fix','known-bad'):
     v=[x['score'] for x in graderrows if x['arm']==k]; ctl[k]=dict(n=len(v),mean=r2(st.mean(v)) if v else None,scores=sorted(v))
@@ -107,8 +118,14 @@ for f in glob.glob('/bench/out/pdf/*.jsonl')+glob.glob('/bench/out/code/*.jsonl'
             try: util.append(json.loads(l)['rate_limit_info']['unifiedWindows']['seven_day']['utilization'])
             except Exception: pass
 served={}
-for x in [y for y in prov if y['kind']!='pdf-format-check']: served[(x['requested_model'],x['effort'],x['kind'],x['served_model'])]=served.get((x['requested_model'],x['effort'],x['kind'],x['served_model']),0)+1
-out=dict(arms=arms,extra_items=extra,by_model=bymodel,review_pairs=pairs_,by_document=bydoc,format_check=dict(runs=len(fmt),complete=sum(x['found']==x['planted'] for x in fmt),short=sum(x['found']<x['planted'] for x in fmt),malformed=sum(not x['returned'] for x in fmt),responses=sum(x['kind']=='pdf-format-check' for x in prov),worst_pair_runs=sum(x['pair']=='orchard-foods' for x in fmt),worst_pair_unusable=sum(x['pair']=='orchard-foods' and x['found']<x['planted'] for x in fmt),trials=fmt),code_trials=code,pdf_trials=pdf,iso_trials=iso,iso_pooled=isog,review_controls=ctl,reviews=graderrows,served=[dict(requested=k[0],effort=k[1],kind=k[2],served=k[3],responses=v) for k,v in sorted(served.items())],
+for x in prov: served[(x['requested_model'],x['effort'],x['kind'],x['served_model'])]=served.get((x['requested_model'],x['effort'],x['kind'],x['served_model']),0)+1
+S_=[(r['model'],r['result']) for d_ in('pdf','schema') for r in [json.load(open(f)) for f in glob.glob(f'/bench/out/{d_}/*.json')]]
+raw_=lambda m,u:(sum(u.get(k) or 0 for k in('input_tokens','cache_creation_input_tokens','cache_read_input_tokens'))*PRICE[m][0]+u['output_tokens']*PRICE[m][3])/1e6
+pts=round(100*max(util))-round(100*min(util)); cached=sum(x['list_usd'] for x in code)+sum(r.get('total_cost_usd') or 0 for _,r in S_); full=sum(x['list_usd_uncached'] for x in code)+sum(raw_(m,r['usage']) for m,r in S_)
+rng=lambda lo,hi:[r2(100*pts*v,1) for v in sorted((lo,hi))]
+for a_ in arms: a_['plan']=dict(per_100_coding_pct=rng(a_['code']['list_usd_mean']/cached,a_['code']['list_usd_uncached_mean']/full),per_100_policies_pct=rng(a_['pdf']['list_usd_cold_mean']/cached,a_['pdf']['list_usd_cold_mean']/full),policy_input_tokens_p50=st.median(x['input_tokens'] for x in pdf if x['arm']==a_['arm']))
+plan=dict(points_moved=pts,list_usd_cached=r2(cached),list_usd_uncached=r2(full))
+out=dict(arms=arms,real_forms=forms,plan_use=plan,extra_items=extra,by_model=bymodel,review_pairs=pairs_,by_document=bydoc,format_check=dict(runs=len(fmt),complete=sum(x['found']==x['planted'] for x in fmt),short=sum(x['found']<x['planted'] for x in fmt),malformed=sum(not x['returned'] for x in fmt),responses=sum(x['kind']=='pdf-format-check' for x in prov),worst_pair_runs=sum(x['pair']=='orchard-foods' for x in fmt),worst_pair_unusable=sum(x['pair']=='orchard-foods' and x['found']<x['planted'] for x in fmt),trials=fmt),code_trials=code,pdf_trials=pdf,iso_trials=iso,iso_pooled=isog,review_controls=ctl,reviews=graderrows,served=[dict(requested=k[0],effort=k[1],kind=k[2],served=k[3],responses=v) for k,v in sorted(served.items())],
   totals=dict(code_runs=len(code),pdf_runs=len(pdf)+len(iso),claude_responses=sum(x['kind']!='pdf-format-check' for x in prov),all_responses=len(prov),mismatched=sum(not x['match'] for x in prov),fallback_credits=sum(x['fallback_credit'] is not None for x in prov),code_list_usd=r2(sum(x['list_usd'] for x in code)),code_list_usd_uncached=r2(sum(x['list_usd_uncached'] for x in code)),pdf_list_usd_uncached=r2(sum(x['list_usd_cold'] for x in pdf+iso)),list_usd_equivalent=r2(sum(x['list_usd_with_repair'] for x in code)+sum(x['list_usd_cold'] for x in pdf+iso)),weekly_limit_pct=[r2(100*min(util),0),r2(100*max(util),0)] if util else None))
 json.dump(out,open(f'{O}/results.json','w'),indent=1); open(f'{O}/provenance.jsonl','w').write(''.join(json.dumps(x)+'\n' for x in prov))
 for a in arms: print(json.dumps(a))

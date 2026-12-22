@@ -34,15 +34,15 @@ On tests, they tie: 36 of 36 for Opus and 36 of 36 for Sonnet. In blind review O
 
 ### Is low or medium effort enough for Opus 5.6? Yes.
 
-Yes, on these tasks. Opus scored 4.38 at low, 4.33 at medium and 4.21 at high, while the price rose from $0.88 to $1.29 and model time from 107 to 153 seconds. All three found every planted policy change. This agrees with Anthropic’s advice to start low.
+Yes, on these tasks. Opus scored 4.38 at low, 4.33 at medium and 4.21 at high, while the price rose from $0.88 to $1.29 and model time from 107 to 153 seconds. All three found every planted policy change and every coverage change in two real forms. This agrees with Anthropic’s advice to start low.
 
 ### Can they read a long policy without leaving things out? Mostly.
 
-Opus found 1168 of 1168 planted changes at low effort and never stopped short. Sonnet stopped after the first change 3 times in 201 runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. Counting malformed files too, 15 of its 207 files were unusable as returned; Opus had 0 in 207. The trouble clusters: 10 of the 15 came from one policy pair, and 4 of 7 pairs had any. Expect the rate to depend on the document.
+Opus found 1168 of 1168 planted changes at low effort and never stopped short. Sonnet stopped after the first change 3 times in 201 runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. On two pairs of real published forms, all six setups found all 31 coverage changes. Counting malformed files too, 15 of its 207 files were unusable as returned; Opus had 0 in 207. The trouble clusters: 10 of the 15 came from one policy pair, and 4 of 7 pairs had any. Expect the rate to depend on the document.
 
 ### Do they report changes that are not there? Rarely.
 
-On the five planted pairs, no. We checked all 357 items that matched no planted change, out of 7,316 listed. None was invented; 5 got a dollar total wrong. Real published forms were harder: a GPT reviewer called 13 of 163 Opus items and 10 of 182 Sonnet items unsupported or misdescribed. Have a person check each quoted passage before acting on it.
+On the five planted pairs, no. We checked all 357 items that matched no planted change, out of 7,316 listed. None was invented; 5 described a real change but got a dollar total wrong. Real published forms were harder: a GPT reviewer called 13 of 163 Opus items and 10 of 182 Sonnet items unsupported or misdescribed. Have a person check each quoted passage before acting on it.
 
 ### Can Sonnet’s file problem be fixed? Yes, here.
 
@@ -70,19 +70,21 @@ We re-ran Sonnet with the output format enforced by the tool instead of only des
 - Policies: five fictional commercial policy pairs, 41 to 92 pages per pair, built with Proviso’s generator, with 16 or 48 planted changes each. The wording is realistic, but these are not customer documents.
 - Repeats grew in stages, always equally for all setups: 2 planned, 6 more after we saw two short reports, then 8 more fixed in advance. The longest pair ran 3 times. We did not stop early or drop a run.
 - The format follow-up was planned after seeing which pair failed most, so part of its improvement could be luck evening out.
-- Reports also listed 357 items that match no planted change. A text check found every one quotes wording that really differs between the two years: 185 repeat a planted change and 172 are other real differences, such as a new endorsement’s own headings clause. GPT-6.3 Astra then judged each against the policy pages, with 40 false claims mixed in to test it. It caught all 40, and faulted 5 real items for overstating a dollar total. We added up that total ourselves and it was right.
+- Reports also listed 357 items that match no planted change. A text check found every one quotes wording that really differs between the two years: 185 repeat a planted change and 172 are other real differences, such as a new endorsement’s own headings clause. GPT-6.3 Astra then judged each against the policy pages, with 40 false claims mixed in to test it. It caught all 40, and faulted 5 items that describe a real change but overstate the building values behind it. We added up the schedule ourselves: the judge was right and those 5 items were wrong.
 - One Opus medium coding answer passed every test but crashes when a sentence is added at the end of a policy. A GPT reviewer spotted it and we reproduced it. We ran the same check on the other 11 answers to that task and none crashed. We did not hunt for hidden faults in the other five tasks.
 - A malformed file was repaired by our scorer, so its changes still count as found. A program reading it directly would have failed.
-- Real published insurance forms have no answer key. GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. It marked 13 of 163 Opus items and 10 of 182 Sonnet items as unsupported or misdescribed. That is one reviewer and one run per setup, and we did not check its rulings.
+- Real forms, missed changes: two pairs of published insurance forms, one run per setup. The answer key uses no Claude model: a word-by-word comparison found 79 differences and GPT-6.3 Astra, without seeing any report, marked 31 as changing cover. The rest were layout or tidy-ups. Matching quotes found 181 of the 186 setup-and-change pairs. We read the other five by hand: each change was reported, but quoted from a neighbouring passage.
+- These forms are public, so the models may have seen them in training. They also lack the front pages and schedules of a customer’s policy. We had no real customer renewals to test, so treat the result as evidence about real wording, not about a real renewal file.
+- Real forms, false claims: GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. It marked 13 of 163 Opus items and 10 of 182 Sonnet items as unsupported or misdescribed. That is one reviewer and one run per setup, and we did not check its rulings.
 - Coding prices are what Claude Code itself reports at Anthropic’s public rates. It re-reads the same project many times, and those repeats are billed at a cached rate of 5% of the normal input price. The public rates are $4 in, $0.20 cached and $20 out per million tokens for Opus 5.6, and $2, $0.10 and $10 for Sonnet 5.6; saving text to the cache costs $8 and $4.
 - Without the cached rate, a coding task would cost $1.53 on Opus low and $1.59 on Sonnet high, so Sonnet high’s saving disappears. Sonnet medium ($0.74) and low ($0.65) stay at about half of Opus low or less. Every setup is priced both ways in the coding table.
 - Policy prices leave out caching on purpose: each policy is read once, and repeats of our test would otherwise look cheaper than real use.
-- Anthropic does not publish how a subscription limit is counted. List price is our stand-in for how fast each setup uses it.
+- Anthropic shows plan use only as a whole percentage for the whole account, so no setup’s use can be measured directly. All our runs together moved the weekly figure from 12% to 18%. The plan-use table splits those 6 points by list price, with and without the cached rate, which gives the range shown. Other work on the account may be in there too, so real use may be lower. Rounding alone could move every figure by about a sixth.
 - Only low, medium and high were tested. Higher settings, much larger coding jobs and scanned paper documents were not.
 
 ## Receipts
 
-- Claude runs: 72 coding and 414 policy, 1007 responses
+- Claude runs: 72 coding and 414 policy, plus 60 format follow-ups: 1067 responses
 - Format follow-up: 60 more Sonnet runs, counted separately
 - Answered by another model: 0
 - Extra spend on Claude: $0: a flat Claude Max subscription, with paid overage switched off

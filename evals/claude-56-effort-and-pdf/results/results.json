@@ -57,6 +57,21 @@
     "quotes": 94,
     "quotes_verbatim": 94,
     "quotes_right_page": 94
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     3.0,
+     4.1
+    ],
+    "per_100_policies_pct": [
+     1.1,
+     2.7
+    ],
+    "policy_input_tokens_p50": 120681
    }
   },
   {
@@ -115,6 +130,21 @@
     "quotes": 80,
     "quotes_verbatim": 79,
     "quotes_right_page": 79
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     3.5,
+     4.4
+    ],
+    "per_100_policies_pct": [
+     1.1,
+     2.7
+    ],
+    "policy_input_tokens_p50": 120681
    }
   },
   {
@@ -173,6 +203,21 @@
     "quotes": 89,
     "quotes_verbatim": 89,
     "quotes_right_page": 89
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     5.4,
+     6.0
+    ],
+    "per_100_policies_pct": [
+     1.2,
+     2.7
+    ],
+    "policy_input_tokens_p50": 120681
    }
   },
   {
@@ -232,6 +277,21 @@
     "quotes": 90,
     "quotes_verbatim": 90,
     "quotes_right_page": 90
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     1.3,
+     1.5
+    ],
+    "per_100_policies_pct": [
+     0.6,
+     1.3
+    ],
+    "policy_input_tokens_p50": 120685
    }
   },
   {
@@ -290,6 +350,21 @@
     "quotes": 83,
     "quotes_verbatim": 83,
     "quotes_right_page": 83
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     1.5,
+     1.7
+    ],
+    "per_100_policies_pct": [
+     0.6,
+     1.4
+    ],
+    "policy_input_tokens_p50": 120685
    }
   },
   {
@@ -348,9 +423,510 @@
     "quotes": 94,
     "quotes_verbatim": 94,
     "quotes_right_page": 93
+   },
+   "forms": {
+    "found": 31,
+    "coverage_changes": 31
+   },
+   "plan": {
+    "per_100_coding_pct": [
+     2.9,
+     3.1
+    ],
+    "per_100_policies_pct": [
+     0.6,
+     1.5
+    ],
+    "policy_input_tokens_p50": 120685
    }
   }
  ],
+ "real_forms": [
+  {
+   "pair": "iso-cg0001-2001-2007",
+   "served": [
+    "gpt-6.3-astra"
+   ],
+   "wording_changes": 27,
+   "coverage_changes": 13,
+   "labels": [
+    {
+     "n": 0,
+     "label": "coverage",
+     "why": "Expands pollution exception to cooling, dehumidifying and personal water heating equipment."
+    },
+    {
+     "n": 1,
+     "label": "coverage",
+     "why": "Extends auto exclusion exception to machinery on vehicles subject to compulsory insurance laws."
+    },
+    {
+     "n": 2,
+     "label": "coverage",
+     "why": "Broadens war exclusion beyond liability assumed under contract."
+    },
+    {
+     "n": 3,
+     "label": "coverage",
+     "why": "Adds electronic data and unlawful distribution exclusions."
+    },
+    {
+     "n": 4,
+     "label": "wording",
+     "why": "Clarifies that the intellectual property exclusion preserves existing advertising idea coverage."
+    },
+    {
+     "n": 5,
+     "label": "coverage",
+     "why": "Extends pollution exclusion to statutory and regulatory requirements."
+    },
+    {
+     "n": 6,
+     "label": "coverage",
+     "why": "Adds war and unlawful distribution exclusions for personal and advertising injury."
+    },
+    {
+     "n": 7,
+     "label": "coverage",
+     "why": "Expands athletics exclusion to instruction, practice, physical exercises and games."
+    },
+    {
+     "n": 8,
+     "label": "wording",
+     "why": "Removes redundant war exclusion already incorporated through Coverage A exclusions."
+    },
+    {
+     "n": 9,
+     "label": "coverage",
+     "why": "Narrows supplementary payments from all taxed costs to court costs."
+    },
+    {
+     "n": 10,
+     "label": "coverage",
+     "why": "Expressly excludes taxed attorneys\u2019 fees and expenses from supplementary payments."
+    },
+    {
+     "n": 11,
+     "label": "coverage",
+     "why": "Removes insured status for permissive mobile equipment drivers and certain responsible parties."
+    },
+    {
+     "n": 12,
+     "label": "wording",
+     "why": "Adds a descriptive word to an existing cross-reference."
+    },
+    {
+     "n": 13,
+     "label": "layout",
+     "why": "Column reordering restores the existing each occurrence limit provision."
+    },
+    {
+     "n": 14,
+     "label": "wording",
+     "why": "Adds a descriptive word to an existing cross-reference."
+    },
+    {
+     "n": 15,
+     "label": "coverage",
+     "why": "Extends excess insurance treatment to products and completed operations."
+    },
+    {
+     "n": 16,
+     "label": "coverage",
+     "why": "Expands auto definition to vehicles subject to compulsory motor vehicle insurance laws."
+    },
+    {
+     "n": 17,
+     "label": "wording",
+     "why": "Clarifies an existing coverage territory cross-reference."
+    },
+    {
+     "n": 18,
+     "label": "wording",
+     "why": "Clarifies an existing coverage territory cross-reference."
+    },
+    {
+     "n": 19,
+     "label": "wording",
+     "why": "Clarifies an existing coverage territory cross-reference."
+    },
+    {
+     "n": 20,
+     "label": "layout",
+     "why": "Scrambled columns interleave insured contract definitions with existing worldwide internet coverage."
+    },
+    {
+     "n": 21,
+     "label": "wording",
+     "why": "Clarifies an existing coverage territory cross-reference."
+    },
+    {
+     "n": 22,
+     "label": "layout",
+     "why": "Existing mobile equipment categories return to their proper sequence after column extraction."
+    },
+    {
+     "n": 23,
+     "label": "coverage",
+     "why": "Reclassifies vehicles subject to compulsory insurance laws as autos instead of mobile equipment."
+    },
+    {
+     "n": 24,
+     "label": "layout",
+     "why": "Unrelated mobile equipment text was interleaved with personal injury offenses."
+    },
+    {
+     "n": 25,
+     "label": "layout",
+     "why": "The your work heading was incorrectly extracted within the product definition."
+    },
+    {
+     "n": 26,
+     "label": "layout",
+     "why": "The your work heading returns to its corresponding definition."
+    }
+   ],
+   "arms": {
+    "opus-high": {
+     "matched_by_quote": 13,
+     "read_by_hand": 0,
+     "found": 13
+    },
+    "opus-low": {
+     "matched_by_quote": 13,
+     "read_by_hand": 0,
+     "found": 13
+    },
+    "opus-medium": {
+     "matched_by_quote": 13,
+     "read_by_hand": 0,
+     "found": 13
+    },
+    "sonnet-high": {
+     "matched_by_quote": 13,
+     "read_by_hand": 0,
+     "found": 13
+    },
+    "sonnet-low": {
+     "matched_by_quote": 12,
+     "read_by_hand": 1,
+     "found": 13
+    },
+    "sonnet-medium": {
+     "matched_by_quote": 12,
+     "read_by_hand": 1,
+     "found": 13
+    }
+   }
+  },
+  {
+   "pair": "iso-cp0010-1995-2000",
+   "served": [
+    "gpt-6.3-astra"
+   ],
+   "wording_changes": 52,
+   "coverage_changes": 18,
+   "labels": [
+    {
+     "n": 0,
+     "label": "wording",
+     "why": "Conjunction moves to accommodate the new trailer exception."
+    },
+    {
+     "n": 1,
+     "label": "coverage",
+     "why": "Adds an exception for qualifying nonowned detached trailers."
+    },
+    {
+     "n": 2,
+     "label": "wording",
+     "why": "Adds cross-references to debris removal limitations."
+    },
+    {
+     "n": 3,
+     "label": "wording",
+     "why": "The same 25% debris removal limitation is restated later."
+    },
+    {
+     "n": 4,
+     "label": "wording",
+     "why": "Reorganizes existing deductible and additional limit provisions and clarifies the coverage name."
+    },
+    {
+     "n": 5,
+     "label": "layout",
+     "why": "Pollutant testing provisions and preservation heading appear elsewhere in the new extraction."
+    },
+    {
+     "n": 6,
+     "label": "wording",
+     "why": "Consolidates existing debris removal limits and adds explanatory calculation examples."
+    },
+    {
+     "n": 7,
+     "label": "coverage",
+     "why": "Adds limited coverage for increased construction costs resulting from ordinance enforcement."
+    },
+    {
+     "n": 8,
+     "label": "wording",
+     "why": "Clarifies that existing building insurance is necessary for the extension."
+    },
+    {
+     "n": 9,
+     "label": "wording",
+     "why": "Explicitly identifies newly acquired property within the existing acquired-location extension."
+    },
+    {
+     "n": 10,
+     "label": "coverage",
+     "why": "Adds covered locations and newly acquired property while expressly excluding trade shows."
+    },
+    {
+     "n": 11,
+     "label": "coverage",
+     "why": "Excludes specified temporarily held personal property of others."
+    },
+    {
+     "n": 12,
+     "label": "wording",
+     "why": "Supplies the grammatical subject for the revised termination provision."
+    },
+    {
+     "n": 13,
+     "label": "coverage",
+     "why": "Changes when the 30-day extension begins for construction projects."
+    },
+    {
+     "n": 14,
+     "label": "coverage",
+     "why": "Changes when additional premium starts accruing for newly constructed property."
+    },
+    {
+     "n": 15,
+     "label": "layout",
+     "why": "Fire belongs to the outdoor property peril list in another column."
+    },
+    {
+     "n": 16,
+     "label": "coverage",
+     "why": "Extends personal effects coverage to members and managers."
+    },
+    {
+     "n": 17,
+     "label": "coverage",
+     "why": "Removes the exclusion of stock from off-premises coverage."
+    },
+    {
+     "n": 18,
+     "label": "coverage",
+     "why": "Adds qualifying leased storage locations, fairs, trade shows and exhibitions."
+    },
+    {
+     "n": 19,
+     "label": "coverage",
+     "why": "Adds an exception for property held by salespersons at qualifying events."
+    },
+    {
+     "n": 20,
+     "label": "layout",
+     "why": "Explosion already appears in the old extracted outdoor property peril list."
+    },
+    {
+     "n": 21,
+     "label": "coverage",
+     "why": "Creates conditional excess coverage for nonowned detached trailers with a $5,000 default limit."
+    },
+    {
+     "n": 22,
+     "label": "wording",
+     "why": "Restates deductible calculations and relocates existing preservation and deductible provisions."
+    },
+    {
+     "n": 23,
+     "label": "layout",
+     "why": "Debris removal limits and deductible provisions reappear elsewhere in the revised form."
+    },
+    {
+     "n": 24,
+     "label": "layout",
+     "why": "The second example heading moves beside its example."
+    },
+    {
+     "n": 25,
+     "label": "wording",
+     "why": "Clarifies applicable valuation provisions alongside a displaced loss-reporting duty."
+    },
+    {
+     "n": 26,
+     "label": "layout",
+     "why": "The valuation heading was interleaved with the vacancy section."
+    },
+    {
+     "n": 27,
+     "label": "coverage",
+     "why": "Applies the whole-building vacancy test to general lessees."
+    },
+    {
+     "n": 28,
+     "label": "coverage",
+     "why": "Revises the vacancy threshold and specifies qualifying occupancy and use."
+    },
+    {
+     "n": 29,
+     "label": "layout",
+     "why": "The underinsurance example heading moved between extracted columns."
+    },
+    {
+     "n": 30,
+     "label": "layout",
+     "why": "Example heading and calculation step labels appear in different extraction order."
+    },
+    {
+     "n": 31,
+     "label": "wording",
+     "why": "Adds a linking verb without changing the illustrative property value."
+    },
+    {
+     "n": 32,
+     "label": "layout",
+     "why": "Currency formatting changes while both example amounts remain identical."
+    },
+    {
+     "n": 33,
+     "label": "layout",
+     "why": "Records valuation text and calculation labels move around the unchanged loss amount."
+    },
+    {
+     "n": 34,
+     "label": "layout",
+     "why": "Interleaved valuation and coinsurance provisions separate from the unchanged example calculations."
+    },
+    {
+     "n": 35,
+     "label": "layout",
+     "why": "The records reproduction provision moves from an earlier extraction position."
+    },
+    {
+     "n": 36,
+     "label": "layout",
+     "why": "Property value and coinsurance percentage move into the table\u2019s numeric column."
+    },
+    {
+     "n": 37,
+     "label": "layout",
+     "why": "The $200,000 example limit appears later among grouped table values."
+    },
+    {
+     "n": 38,
+     "label": "layout",
+     "why": "The $250 deductible appears later among grouped table values."
+    },
+    {
+     "n": 39,
+     "label": "layout",
+     "why": "The extraction groups previously interspersed example values together."
+    },
+    {
+     "n": 40,
+     "label": "layout",
+     "why": "Mortgageholder provisions separate from the reordered coinsurance example table."
+    },
+    {
+     "n": 41,
+     "label": "layout",
+     "why": "Step labels move while calculation amounts and results remain unchanged."
+    },
+    {
+     "n": 42,
+     "label": "wording",
+     "why": "Clarifies how declarations identify applicable optional coverages."
+    },
+    {
+     "n": 43,
+     "label": "layout",
+     "why": "The example heading appears earlier in the new extraction."
+    },
+    {
+     "n": 44,
+     "label": "layout",
+     "why": "The same limit and day count move after the calculation."
+    },
+    {
+     "n": 45,
+     "label": "layout",
+     "why": "Table values regroup without changing the calculated $3,200 increase."
+    },
+    {
+     "n": 46,
+     "label": "coverage",
+     "why": "Expressly exempts tenants\u2019 improvements from the exclusion for others\u2019 personal property."
+    },
+    {
+     "n": 47,
+     "label": "coverage",
+     "why": "Specifies proportional valuation and bars payment when others fund repairs or replacement."
+    },
+    {
+     "n": 48,
+     "label": "coverage",
+     "why": "Removes the general same-premises restriction, retaining a separate building-specific limitation."
+    },
+    {
+     "n": 49,
+     "label": "coverage",
+     "why": "Removes the express requirement that the insured personally incur replacement expenditures."
+    },
+    {
+     "n": 50,
+     "label": "wording",
+     "why": "Clarifies the existing original-premises cost benchmark for buildings rebuilt elsewhere."
+    },
+    {
+     "n": 51,
+     "label": "coverage",
+     "why": "Adds optional replacement cost coverage for others\u2019 property subject to contractual liability limits."
+    }
+   ],
+   "arms": {
+    "opus-high": {
+     "matched_by_quote": 18,
+     "read_by_hand": 0,
+     "found": 18
+    },
+    "opus-low": {
+     "matched_by_quote": 18,
+     "read_by_hand": 0,
+     "found": 18
+    },
+    "opus-medium": {
+     "matched_by_quote": 18,
+     "read_by_hand": 0,
+     "found": 18
+    },
+    "sonnet-high": {
+     "matched_by_quote": 17,
+     "read_by_hand": 1,
+     "found": 18
+    },
+    "sonnet-low": {
+     "matched_by_quote": 17,
+     "read_by_hand": 1,
+     "found": 18
+    },
+    "sonnet-medium": {
+     "matched_by_quote": 17,
+     "read_by_hand": 1,
+     "found": 18
+    }
+   }
+  }
+ ],
+ "plan_use": {
+  "points_moved": 6,
+  "list_usd_cached": 127.95,
+  "list_usd_uncached": 305.29
+ },
  "extra_items": {
   "items": 7316,
   "extras": 357,
@@ -19103,6 +19679,13 @@
   },
   {
    "requested": "claude-sonnet-5-6",
+   "effort": "high",
+   "kind": "pdf-format-check",
+   "served": "claude-sonnet-5-6",
+   "responses": 20
+  },
+  {
+   "requested": "claude-sonnet-5-6",
    "effort": "low",
    "kind": "code",
    "served": "claude-sonnet-5-6",
@@ -19117,6 +19700,13 @@
   },
   {
    "requested": "claude-sonnet-5-6",
+   "effort": "low",
+   "kind": "pdf-format-check",
+   "served": "claude-sonnet-5-6",
+   "responses": 20
+  },
+  {
+   "requested": "claude-sonnet-5-6",
    "effort": "medium",
    "kind": "code",
    "served": "claude-sonnet-5-6",
@@ -19128,6 +19718,13 @@
    "kind": "pdf",
    "served": "claude-sonnet-5-6",
    "responses": 69
+  },
+  {
+   "requested": "claude-sonnet-5-6",
+   "effort": "medium",
+   "kind": "pdf-format-check",
+   "served": "claude-sonnet-5-6",
+   "responses": 20
   }
  ],
  "totals": {

@@ -60,6 +60,14 @@ test('every published report and diff is the one that was scored', () => {
   for (const r of rows('coding-diffs.jsonl')) assert.ok(scored.has(sha(r.diff)))
 })
 
+test('real-form recall and the provenance table count everything', () => {
+  for (const g of s.real_forms) {
+    assert.equal(g.coverage_changes, g.labels.filter((l) => l.label === 'coverage').length)
+    for (const a of Object.values(g.arms)) assert.ok(a.found === a.matched_by_quote + a.read_by_hand && a.found <= g.coverage_changes)
+  }
+  assert.equal(sum(s.served, (r) => r.responses), s.totals.all_responses)
+})
+
 test('every unplanted item was judged, and the judge caught the planted false claims', () => {
   const x = s.extra_items
   assert.equal(sum(s.pdf_trials, (t) => t.extras.length), x.extras)

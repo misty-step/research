@@ -62,3 +62,12 @@
   .ef-matrix td small { font-size: 9.5px; }
   .ar .ef-matrix th:first-child { width: 27%; }
 }
+
+/* Small marks with the letter outside, so near-equal setups stay readable at phone width. */
+.ar .ar-point.ef-mark { width: 12px; height: 12px; border: 0; }
+.ar .ar-point.ef-mark::after { inset: -8px; }
+.ar-point.ef-mark span { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; font: 600 12px/1 var(--mb-mono); color: var(--mb-ink); }
+.ar-point.ef-at-medium span { bottom: auto; top: calc(100% + 5px); }
+/* Sonnet rises steeply, so its low label sits below and its medium label above. */
+.ar-point.ef-sonnet.ef-at-low span { bottom: auto; top: calc(100% + 5px); }
+.ar-point.ef-sonnet.ef-at-medium span { top: auto; bottom: calc(100% + 4px); }

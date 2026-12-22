@@ -45,7 +45,7 @@ function curve({ id, title, sub, arms, x, y, xDomain, yDomain, xTicks, yTicks, x
           ${arms
             .map(
               (a) =>
-                `<button ${attrs(a)} class="ar-point ef-mark ef-${fam(a)}${a === active ? ' is-active' : ''}" style="left:${px(x(a))}%;top:${py(y(a))}%" aria-label="${esc(describe(a))}">${a.effort[0].toUpperCase()}</button>`,
+                `<button ${attrs(a)} class="ar-point ef-mark ef-at-${a.effort} ef-${fam(a)}${a === active ? ' is-active' : ''}" style="left:${px(x(a))}%;top:${py(y(a))}%" aria-label="${esc(describe(a))}"><span>${a.effort[0].toUpperCase()}</span></button>`,
             )
             .join('')}
         </div>
@@ -124,18 +124,32 @@ function speed(s) {
   </figure>`
 }
 
+function planUse(s) {
+  const pct = (v) => (v[0] === v[1] ? `${v[0].toFixed(1)}%` : `${v[0].toFixed(1)}–${v[1].toFixed(1)}%`)
+  return `<section class="ar-figure" id="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h">How much of a plan does it use?</h2>
+    <p class="ar-lead">An estimate of the weekly Claude Max limit used by 100 jobs. Anthropic shows only one whole-number percentage for the account, so this cannot be measured per setup.</p>
+    ${table(
+      'Estimated share of the weekly limit, and typical tokens per job',
+      ['Setup', '100 coding tasks', '100 policy pairs', 'Coding tokens in / out', 'Policy tokens in / out'],
+      s.arms.map((a) => [name(a), pct(a.plan.per_100_coding_pct), pct(a.plan.per_100_policies_pct), `${int(a.code.input_tokens_p50)} / ${int(a.code.output_tokens_p50)}`, `${int(a.plan.policy_input_tokens_p50)} / ${int(a.pdf.output_tokens_p50)}`]),
+    )}
+    <p class="ar-note">All our runs together moved the limit by ${s.plan_use.points_moved} points. We split that by list price. The range shows re-read text counted at the cached rate and in full.</p>
+  </section>`
+}
+
 function served(s) {
   const rows = new Map()
   for (const r of s.served) {
     const key = [r.requested, r.effort, r.served].join()
-    const row = rows.get(key) || { ...r, code: 0, pdf: 0 }
+    const row = rows.get(key) || { ...r, code: 0, pdf: 0, 'pdf-format-check': 0 }
     row[r.kind] += r.responses
     rows.set(key, row)
   }
   return table(
     'Model asked for against the model that answered',
-    ['Asked for', 'Answered by', 'Coding', 'Policies', 'Match'],
-    [...rows.values()].sort((a, b) => a.requested.localeCompare(b.requested) || EFFORTS.indexOf(a.effort) - EFFORTS.indexOf(b.effort)).map((r) => [`${r.requested} (${r.effort})`, r.served, int(r.code), int(r.pdf), r.requested === r.served ? 'Yes' : 'NO']),
+    ['Asked for', 'Answered by', 'Coding', 'Policies', 'Format follow-up', 'Match'],
+    [...rows.values()].sort((a, b) => a.requested.localeCompare(b.requested) || EFFORTS.indexOf(a.effort) - EFFORTS.indexOf(b.effort)).map((r) => [`${r.requested} (${r.effort})`, r.served, int(r.code), int(r.pdf), int(r['pdf-format-check']), r.requested === r.served ? 'Yes' : 'NO']),
   )
 }
 
@@ -204,7 +218,12 @@ function policyTables(s) {
     s.pairs.map((p) => [p.name, `${p.pages[0]} + ${p.pages[1]}`, String(p.planted), String(p.decoys)]),
   )}
   ${table(
-    'Real published insurance forms (no answer key: a second vendor pooled every claim and checked it against the text)',
+    'Real published forms: coverage changes found (key from a word-by-word comparison, not from the reports)',
+    ['Form', 'Setup', 'Found', 'Matched by quote', 'Confirmed by hand'],
+    s.real_forms.flatMap((g) => s.arms.map((a) => [docName(s, g.pair), name(a), `${g.arms[a.arm].found}/${g.coverage_changes}`, String(g.arms[a.arm].matched_by_quote), String(g.arms[a.arm].read_by_hand)])),
+  )}
+  ${table(
+    'Real published forms: finer points and false alarms (no fixed key: a second vendor pooled every claim and checked it against the text)',
     ['Form', 'Setup', 'Changes found', 'False alarms'],
     s.iso_pooled.flatMap((g) => s.arms.map((a) => [g.name, name(a), `${g.arms[a.arm].found}/${g.pooled}`, String(g.arms[a.arm].false_alarms)])),
   )}
@@ -291,9 +310,10 @@ export function renderEffortReport(e, { full = false } = {}) {
       ${matrix(s)}
       ${reliability(s)}
       ${speed(s)}
+      ${planUse(s)}
       <section class="ar-figure" id="served" aria-labelledby="served-h">
         <h2 id="served-h">Did we get the model we asked for? ${s.totals.mismatched ? 'Not always.' : 'Yes, every time.'}</h2>
-        <p class="ar-lead">${int(s.totals.claude_responses)} responses, ${s.totals.mismatched || 'no'} substitutions. Anthropic can hand a request to another model for safety reasons, so each response’s own model name was checked.</p>
+        <p class="ar-lead">${int(s.totals.all_responses)} responses, ${s.totals.mismatched || 'no'} substitutions. Anthropic can hand a request to another model for safety reasons, so each response’s own model name was checked.</p>
         ${served(s)}
       </section>
       <section class="ar-record" aria-labelledby="record-h">

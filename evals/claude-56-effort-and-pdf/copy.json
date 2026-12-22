@@ -25,14 +25,16 @@
   "Policies: five fictional commercial policy pairs, 41 to 92 pages per pair, built with Proviso’s generator, with 16 or 48 planted changes each. The wording is realistic, but these are not customer documents.",
   "Repeats grew in stages, always equally for all setups: 2 planned, 6 more after we saw two short reports, then 8 more fixed in advance. The longest pair ran 3 times. We did not stop early or drop a run.",
   "The format follow-up was planned after seeing which pair failed most, so part of its improvement could be luck evening out.",
-  "Reports also listed {extra_items.extras} items that match no planted change. A text check found every one quotes wording that really differs between the two years: {extra_items.repeats} repeat a planted change and {extra_items.other_real} are other real differences, such as a new endorsement’s own headings clause. GPT-6.3 Astra then judged each against the policy pages, with {extra_items.judge_fakes} false claims mixed in to test it. It caught all {extra_items.judge_fakes_caught}, and faulted {extra_items.wrong_detail} real items for overstating a dollar total. We added up that total ourselves and it was right.",
+  "Reports also listed {extra_items.extras} items that match no planted change. A text check found every one quotes wording that really differs between the two years: {extra_items.repeats} repeat a planted change and {extra_items.other_real} are other real differences, such as a new endorsement’s own headings clause. GPT-6.3 Astra then judged each against the policy pages, with {extra_items.judge_fakes} false claims mixed in to test it. It caught all {extra_items.judge_fakes_caught}, and faulted {extra_items.wrong_detail} items that describe a real change but overstate the building values behind it. We added up the schedule ourselves: the judge was right and those {extra_items.wrong_detail} items were wrong.",
   "One Opus medium coding answer passed every test but crashes when a sentence is added at the end of a policy. A GPT reviewer spotted it and we reproduced it. We ran the same check on the other 11 answers to that task and none crashed. We did not hunt for hidden faults in the other five tasks.",
   "A malformed file was repaired by our scorer, so its changes still count as found. A program reading it directly would have failed.",
-  "Real published insurance forms have no answer key. GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. It marked {extra_items.iso_false_opus} of {extra_items.iso_items_opus} Opus items and {extra_items.iso_false_sonnet} of {extra_items.iso_items_sonnet} Sonnet items as unsupported or misdescribed. That is one reviewer and one run per setup, and we did not check its rulings.",
+  "Real forms, missed changes: two pairs of published insurance forms, one run per setup. The answer key uses no Claude model: a word-by-word comparison found 79 differences and GPT-6.3 Astra, without seeing any report, marked 31 as changing cover. The rest were layout or tidy-ups. Matching quotes found 181 of the 186 setup-and-change pairs. We read the other five by hand: each change was reported, but quoted from a neighbouring passage.",
+  "These forms are public, so the models may have seen them in training. They also lack the front pages and schedules of a customer’s policy. We had no real customer renewals to test, so treat the result as evidence about real wording, not about a real renewal file.",
+  "Real forms, false claims: GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. It marked {extra_items.iso_false_opus} of {extra_items.iso_items_opus} Opus items and {extra_items.iso_false_sonnet} of {extra_items.iso_items_sonnet} Sonnet items as unsupported or misdescribed. That is one reviewer and one run per setup, and we did not check its rulings.",
   "Coding prices are what Claude Code itself reports at Anthropic’s public rates. It re-reads the same project many times, and those repeats are billed at a cached rate of 5% of the normal input price. The public rates are $4 in, $0.20 cached and $20 out per million tokens for Opus 5.6, and $2, $0.10 and $10 for Sonnet 5.6; saving text to the cache costs $8 and $4.",
   "Without the cached rate, a coding task would cost ${opus-low.code.list_usd_uncached_mean:.2f} on Opus low and ${sonnet-high.code.list_usd_uncached_mean:.2f} on Sonnet high, so Sonnet high’s saving disappears. Sonnet medium (${sonnet-medium.code.list_usd_uncached_mean:.2f}) and low (${sonnet-low.code.list_usd_uncached_mean:.2f}) stay at about half of Opus low or less. Every setup is priced both ways in the coding table.",
   "Policy prices leave out caching on purpose: each policy is read once, and repeats of our test would otherwise look cheaper than real use.",
-  "Anthropic does not publish how a subscription limit is counted. List price is our stand-in for how fast each setup uses it.",
+  "Anthropic shows plan use only as a whole percentage for the whole account, so no setup’s use can be measured directly. All our runs together moved the weekly figure from 12% to 18%. The plan-use table splits those {plan_use.points_moved} points by list price, with and without the cached rate, which gives the range shown. Other work on the account may be in there too, so real use may be lower. Rounding alone could move every figure by about a sixth.",
   "Only low, medium and high were tested. Higher settings, much larger coding jobs and scanned paper documents were not."
  ],
  "synthesis": {
@@ -49,19 +51,19 @@
     "label": "Is low or medium effort enough for Opus 5.6?",
     "status": "Yes",
     "tone": "supported",
-    "body": "Yes, on these tasks. Opus scored {opus-low.code.review_mean:.2f} at low, {opus-medium.code.review_mean:.2f} at medium and {opus-high.code.review_mean:.2f} at high, while the price rose from ${opus-low.code.list_usd_mean:.2f} to ${opus-high.code.list_usd_mean:.2f} and model time from {opus-low.code.model_sec_p50:.0f} to {opus-high.code.model_sec_p50:.0f} seconds. All three found every planted policy change. This agrees with Anthropic’s advice to start low."
+    "body": "Yes, on these tasks. Opus scored {opus-low.code.review_mean:.2f} at low, {opus-medium.code.review_mean:.2f} at medium and {opus-high.code.review_mean:.2f} at high, while the price rose from ${opus-low.code.list_usd_mean:.2f} to ${opus-high.code.list_usd_mean:.2f} and model time from {opus-low.code.model_sec_p50:.0f} to {opus-high.code.model_sec_p50:.0f} seconds. All three found every planted policy change and every coverage change in two real forms. This agrees with Anthropic’s advice to start low."
    },
    {
     "label": "Can they read a long policy without leaving things out?",
     "status": "Mostly",
     "tone": "supported",
-    "body": "Opus found {opus-low.pdf.found} of {opus-low.pdf.planted} planted changes at low effort and never stopped short. Sonnet stopped after the first change {by_model.sonnet.collapsed} times in {by_model.sonnet.pdf_runs} runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. Counting malformed files too, {by_model.sonnet.unusable} of its {by_model.sonnet.files} files were unusable as returned; Opus had {by_model.opus.unusable} in {by_model.opus.files}. The trouble clusters: {by_model.worst_doc.sonnet} of the {by_model.sonnet.unusable} came from one policy pair, and {by_model.sonnet.documents_with_failure} of {by_model.documents} pairs had any. Expect the rate to depend on the document."
+    "body": "Opus found {opus-low.pdf.found} of {opus-low.pdf.planted} planted changes at low effort and never stopped short. Sonnet stopped after the first change {by_model.sonnet.collapsed} times in {by_model.sonnet.pdf_runs} runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. On two pairs of real published forms, all six setups found all {opus-low.forms.coverage_changes} coverage changes. Counting malformed files too, {by_model.sonnet.unusable} of its {by_model.sonnet.files} files were unusable as returned; Opus had {by_model.opus.unusable} in {by_model.opus.files}. The trouble clusters: {by_model.worst_doc.sonnet} of the {by_model.sonnet.unusable} came from one policy pair, and {by_model.sonnet.documents_with_failure} of {by_model.documents} pairs had any. Expect the rate to depend on the document."
    },
    {
     "label": "Do they report changes that are not there?",
     "status": "Rarely",
     "tone": "supported",
-    "body": "On the five planted pairs, no. We checked all {extra_items.extras} items that matched no planted change, out of {extra_items.items:,} listed. None was invented; {extra_items.wrong_detail} got a dollar total wrong. Real published forms were harder: a GPT reviewer called {extra_items.iso_false_opus} of {extra_items.iso_items_opus} Opus items and {extra_items.iso_false_sonnet} of {extra_items.iso_items_sonnet} Sonnet items unsupported or misdescribed. Have a person check each quoted passage before acting on it."
+    "body": "On the five planted pairs, no. We checked all {extra_items.extras} items that matched no planted change, out of {extra_items.items:,} listed. None was invented; {extra_items.wrong_detail} described a real change but got a dollar total wrong. Real published forms were harder: a GPT reviewer called {extra_items.iso_false_opus} of {extra_items.iso_items_opus} Opus items and {extra_items.iso_false_sonnet} of {extra_items.iso_items_sonnet} Sonnet items unsupported or misdescribed. Have a person check each quoted passage before acting on it."
    },
    {
     "label": "Can Sonnet’s file problem be fixed?",
@@ -76,7 +78,7 @@
   "facts": [
    {
     "label": "Claude runs",
-    "value": "{totals.code_runs} coding and {totals.pdf_runs} policy, {totals.claude_responses} responses"
+    "value": "{totals.code_runs} coding and {totals.pdf_runs} policy, plus {format_check.runs} format follow-ups: {totals.all_responses} responses"
    },
    {
     "label": "Format follow-up",
@@ -129,7 +131,7 @@
    "point": "Opus 5.6 on low effort.",
    "rest": "Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format."
   },
-  "limit": "Six coding changes, each tried twice per setup, and seven policy pairs. Enough to choose a default, not to rank close scores.",
+  "limit": "Six coding changes, each tried twice per setup, and seven policy pairs: five generated, two real published forms, no customer files. Enough to choose a default, not to rank close scores.",
   "quality_note": "Gaps under about half a point are a tie at this sample size. Prices count re-read text at the cached rate; without it, Opus low is ${opus-low.code.list_usd_uncached_mean:.2f} and Sonnet high ${sonnet-high.code.list_usd_uncached_mean:.2f}.",
   "tiles": [
    {
@@ -223,7 +225,7 @@
     "repo": "private"
    }
   ],
-  "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. {by_model.worst_doc.sonnet} of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, {format_check.complete} of {format_check.runs} follow-up runs were complete. No setup invented a change on these pairs. On two real published forms, not charted here, a reviewer faulted about 1 item in 15.",
+  "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. {by_model.worst_doc.sonnet} of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, {format_check.complete} of {format_check.runs} follow-up runs were complete. No setup invented a change on these pairs. On two pairs of real published forms, not charted here, every setup found all {opus-low.forms.coverage_changes} coverage changes, though a reviewer faulted about 1 item in 15.",
   "matrix_note": "Passing is not proof: one Opus medium answer to the policy diff task passed every test, yet crashes when a sentence is added at the end of a policy."
  }
 }
