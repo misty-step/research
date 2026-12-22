@@ -1,0 +1,41 @@
+{
+  "count": 221,
+  "done": true,
+  "elapsed_sec": 1603.7,
+  "katago_binary": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+  "model": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+  "smoke_200v_9x9_sec": 7.398,
+  "by_board_size": {
+    "9": 170,
+    "13": 45,
+    "19": 6
+  },
+  "by_rank_tier": {
+    "10k": 208,
+    "5k": 9,
+    "3d+": 2,
+    "1k": 2
+  },
+  "by_tactical_tag": {
+    "tesuji": 33,
+    "life-and-death": 95,
+    "semeai": 76,
+    "ladder-net": 3,
+    "atari-capture": 13,
+    "endgame": 1
+  },
+  "by_source": {
+    "template:corner_net_geta": 2,
+    "template:connect_under_monkey": 2,
+    "selfplay_9x9": 169,
+    "selfplay_13x13": 44,
+    "selfplay_19x19": 4
+  },
+  "avg_winrate_gap": 0.5406,
+  "avg_winrate_lead_vs_pass": 0.8473,
+  "avg_traps_per_puzzle": 2.89,
+  "reject_stats": {
+    "best_losing": 48,
+    "ambiguous_gap_lt_25": 69
+  }
+}
