@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderAdaptiveFaviconSvg } from '../src/brand.mjs'
-import { experiments } from '../src/data/experiments.mjs'
+import { experiments, hasFullPage } from '../src/data/experiments.mjs'
 import { getRadarPayload } from '../src/data/radar.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
 import { renderHomePage } from '../src/templates/experiments.mjs'
@@ -40,14 +40,14 @@ export function build() {
   // 2. Copy research styles, client ESM modules, and adaptive Light/Dark favicon
   cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
-  cpSync(join(ROOT, 'src', 'styles', 'audio-report.css'), join(DIST, 'assets', 'audio-report.css'))
+  for (const css of ['audio-report.css', 'effort-report.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
   writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
   writeOut('index.html', renderHomePage())
   for (const e of experiments) {
     writeOut(`experiments/${e.slug}.html`, renderExperiment(e))
-    if (e.cost_audit) writeOut(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
+    if (hasFullPage(e)) writeOut(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
   }
   writeOut('radar.html', renderRadarPage())
   writeOut('privacy.html', renderPrivacyPage())
@@ -80,6 +80,8 @@ export function build() {
     cpSync(join(sttProofDir, file), join(sttProofOut, file))
   }
   cpSync(sttClipsDir, join(sttProofOut, 'clips'), { recursive: true })
+
+  cpSync(join(ROOT, 'evals', 'claude-56-effort-and-pdf', 'results'), join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval'), { recursive: true })
 
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
   const headers = `/*

@@ -1,5 +1,6 @@
 import { experiments, outcomes } from '../data/experiments.mjs'
 import { renderAudioReport } from './audio-report.mjs'
+import { renderEffortReport } from './effort-report.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
 const url = (e) => '/experiments/' + e.slug
@@ -370,6 +371,7 @@ export function renderHomePage() {
 
 export function renderExperiment(e, options) {
   if (e.cost_audit) return renderAudioReport(e, options)
+  if (e.effort_sweep) return renderEffortReport(e, options)
   const measures = Object.entries(e.metrics)
   const list = (notes) => `<ul>${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>`
   const json = url(e) + '.json'

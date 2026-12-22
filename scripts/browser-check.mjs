@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { startServer } from './serve.mjs'
-import { experiments } from '../src/data/experiments.mjs'
+import { experiments, hasFullPage } from '../src/data/experiments.mjs'
 
 const out = process.env.PROOF_DIR || '/tmp/research-proofs'
 mkdirSync(out, { recursive: true })
@@ -139,7 +139,7 @@ async function check(width, colorScheme) {
     await page.waitForURL('**' + path)
     await capture(e.slug)
     assert.ok(
-      await loc(e.cost_audit ? '.ar-tiles' : 'figure:visible .plot').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
+      await loc(hasFullPage(e) ? '.ar-tiles' : 'figure:visible .plot').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
     )
     const verdictStyle = await loc('.workbench .facts .verdict').evaluate((el) => {
       const s = getComputedStyle(el)
@@ -209,8 +209,26 @@ async function check(width, colorScheme) {
       for (const summary of await loc('summary').all())
         if ((await summary.evaluate((el) => el.parentElement.open)) === true) await summary.press('Enter')
     }
+    if (e.effort_sweep) {
+      await capture('effort-top')
+      await capture('effort-full-length', { fullPage: true })
+      const arm = e.effort_sweep.arms.find((a) => a.arm === 'sonnet-medium')
+      await loc('.ar-key[data-inspect-key="sonnet-medium"]').click()
+      assert.equal(await loc('.ar-point[data-inspect-key="sonnet-medium"]').getAttribute('aria-pressed'), 'true')
+      assert.ok((await loc('[data-chart-readout]').textContent()).includes(`Sonnet medium: ${arm.code.review_mean.toFixed(2)} out of 5`))
+      assert.equal(await loc('.ef-matrix tbody tr').count(), 6)
+      assert.equal(await loc('.ef-runs i').count(), e.effort_sweep.pdf_trials.length)
+      assert.equal(await loc('.ef-runs i.is-short').count(), e.effort_sweep.pdf_trials.filter((t) => t.found < t.planted).length)
+      await loc('.rj-full-page-link').click()
+      await page.waitForURL('**/full')
+      assert.equal(await loc('header nav').count(), 0)
+      assert.equal(await loc('details.ar-fold[open]').count(), 6)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'full page overflows')
+      await loc('.rj-full-page-link').click()
+      await page.waitForURL('**/' + e.slug)
+    }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
-    assert.equal(await loc('details[open]').count(), e.cost_audit ? 7 : 2)
+    assert.equal(await loc('details[open]').count(), hasFullPage(e) ? 7 : 2)
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `${e.slug} (${width} ${colorScheme}) horizontal overflow with details open`,

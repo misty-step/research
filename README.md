@@ -14,6 +14,8 @@ Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/e
 
 The audio transcription eval has its own report layout (`src/templates/audio-report.mjs`), used by any ledger with a `cost_audit`. After changing scoring or prices, run `node evals/audio-transcription/run.mjs recompute evals/audio-transcription/results` then `node evals/audio-transcription/export-ledger.mjs`. Neither calls an API.
 
+The Claude 5.6 effort eval also has its own layout (`src/templates/effort-report.mjs`), used by any ledger with an `effort_sweep`. Run `python3 evals/claude-56-effort-and-pdf/export-ledger.py` after editing its `copy.json` or results; see that folder's README.
+
 ## Local development
 
 Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision.

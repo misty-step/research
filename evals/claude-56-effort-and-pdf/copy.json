@@ -1,0 +1,210 @@
+{
+ "title": "Claude Opus 5.6 or Sonnet 5.6, and how hard should it think?",
+ "testing_banner": "whether the cheaper Claude model, or a lower thinking setting, does our real coding and insurance work just as well.",
+ "date": "2026-12-22",
+ "hypothesis": "Opus 5.6 at low or medium effort matches high effort on real work, and Sonnet 5.6 matches Opus on enough of it to save most of the price.",
+ "verdict": "Supported",
+ "takeaway": "Opus 5.6 on low effort matched higher settings. Sonnet 5.6 cost less but sometimes returned unusable files.",
+ "controls": [
+  "The same six coding changes and the same policy pairs for all six setups, in shuffled order, with the setups interleaved so they shared the same machine load.",
+  "Every coding task was proven first: the unfixed code failed the hidden tests and the real merged fix passed them.",
+  "Coding agents ran as a separate user with no access to GitHub, the answers or the hidden tests.",
+  "Reviewers came from two other companies (GPT-6.3 Astra and Gemini 4 Neon). They saw random codes in shuffled order, never a model name or a test result.",
+  "Every review batch also held the change people really merged and a copy with a planted bug, unlabeled. The planted-bug copies averaged {review_controls.known-bad.mean:.1f} out of 5.",
+  "Each policy pair included harmless rewordings, such as “sixty (60) days” becoming “60 days”, to catch false alarms. Nobody fell for one.",
+  "The policy scorer was tested by breaking a good report four ways. It caught the missing item, the altered quote, the wrong amount and the false alarm.",
+  "The model that answered was read from every response, not assumed."
+ ],
+ "method": [
+  "Coding: six merged changes from six Misty Step projects, two each in Go, TypeScript and Rust. Each agent got the project as it was before the change and a written request. Each setup did each task twice. A failed attempt would have received the test output and one repair turn; none was needed.",
+  "Hidden tests are the ones that shipped with the real change, plus the project’s own checks. One shipped test in the card-game project failed even with the merged fix, because of a 50-step limit in a test helper. We raised it to 500 for everyone.",
+  "Every attempt passed, so the tests could not separate the setups. The review score does that job, and it is an opinion: GPT marked about a point lower than Gemini on the same code.",
+  "Twelve scores per setup is a small sample. Treat gaps under about half a point as a tie. The paired table shows how uneven each comparison really was.",
+  "In one batch Gemini mixed up the merged change with its near-identical planted-bug copy. That lowers the merged change’s average; it did not touch any Claude score.",
+  "The change people really merged averaged only {review_controls.merged-fix.mean:.1f}, below all six setups. So the score shows what these two reviewers prefer, not proof that a model’s code beats the team’s.",
+  "Policies: five fictional commercial policy pairs, 41 to 92 pages per pair, built with Proviso’s generator, with 16 or 48 planted changes each. The wording is realistic, but these are not customer documents.",
+  "Repeats grew in stages, always equally for all setups: 2 planned, 6 more after we saw two short reports, then 8 more fixed in advance. The longest pair ran 3 times. We did not stop early or drop a run.",
+  "The format follow-up was planned after seeing which pair failed most, so part of its improvement could be luck evening out.",
+  "A malformed file was repaired by our scorer, so its changes still count as found. A program reading it directly would have failed.",
+  "Real published insurance forms have no answer key. GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. That is one reviewer and one run per setup.",
+  "List price uses Anthropic’s public rates: $4 in and $20 out per million tokens for Opus 5.6, $2 and $10 for Sonnet 5.6. Policy prices assume nothing was cached, so later repeats do not look cheaper than they are.",
+  "Anthropic does not publish how a subscription limit is counted. List price is our stand-in for how fast each setup uses it.",
+  "Only low, medium and high were tested. Higher settings, much larger coding jobs and scanned paper documents were not."
+ ],
+ "synthesis": {
+  "heading": "Answers to the three questions",
+  "lead": "Every setup passed every hidden test and nearly every policy report was complete. The differences are in review quality, price and whether the file is usable.",
+  "items": [
+   {
+    "label": "Where does Sonnet match Opus, and where does Opus earn its price?",
+    "status": "Split",
+    "tone": "inconclusive",
+    "body": "On tests, they tie: {by_model.opus.pass_first} of {by_model.opus.code_runs} for Opus and {by_model.sonnet.pass_first} of {by_model.sonnet.code_runs} for Sonnet. In blind review Opus low averaged {opus-low.code.review_mean:.2f} and Sonnet high {sonnet-high.code.review_mean:.2f}, at ${opus-low.code.list_usd_mean:.2f} and ${sonnet-high.code.list_usd_mean:.2f} a task. Sonnet low is cheapest at ${sonnet-low.code.list_usd_mean:.2f} but scored {sonnet-low.code.review_mean:.2f}. On policies both found the changes; Opus earns its price by always returning a usable file."
+   },
+   {
+    "label": "Is low or medium effort enough for Opus 5.6?",
+    "status": "Yes",
+    "tone": "supported",
+    "body": "Yes, on these tasks. Opus scored {opus-low.code.review_mean:.2f} at low, {opus-medium.code.review_mean:.2f} at medium and {opus-high.code.review_mean:.2f} at high, while the price rose from ${opus-low.code.list_usd_mean:.2f} to ${opus-high.code.list_usd_mean:.2f} and model time from {opus-low.code.model_sec_p50:.0f} to {opus-high.code.model_sec_p50:.0f} seconds. All three found every planted policy change. This agrees with Anthropic’s advice to start low."
+   },
+   {
+    "label": "Can they read a long policy without leaving things out?",
+    "status": "Mostly",
+    "tone": "supported",
+    "body": "Opus found {opus-low.pdf.found} of {opus-low.pdf.planted} planted changes at low effort and never stopped short. Sonnet stopped after the first change {by_model.sonnet.collapsed} times in {by_model.sonnet.pdf_runs} runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. Counting malformed files too, {by_model.sonnet.unusable} of its {by_model.sonnet.files} files were unusable as returned; Opus had {by_model.opus.unusable} in {by_model.opus.files}. The trouble clusters: {by_model.worst_doc.sonnet} of the {by_model.sonnet.unusable} came from one policy pair, and {by_model.sonnet.documents_with_failure} of {by_model.documents} pairs had any. Expect the rate to depend on the document."
+   },
+   {
+    "label": "Can Sonnet’s file problem be fixed?",
+    "status": "Yes, here",
+    "tone": "supported",
+    "body": "We re-ran Sonnet with the output format enforced by the tool instead of only described in the prompt, mostly on the pair that failed most. {format_check.complete} of {format_check.runs} reports came back valid and complete. On that worst pair, unusable files went from {by_model.worst_doc.sonnet} in {by_model.worst_doc.runs} to {format_check.worst_pair_unusable} in {format_check.worst_pair_runs}. Opus was not re-run, because it had nothing to fix."
+   }
+  ]
+ },
+ "receipt": {
+  "heading": "What ran",
+  "facts": [
+   {
+    "label": "Claude runs",
+    "value": "{totals.code_runs} coding and {totals.pdf_runs} policy, {totals.claude_responses} responses"
+   },
+   {
+    "label": "Format follow-up",
+    "value": "{format_check.runs} more Sonnet runs, counted separately"
+   },
+   {
+    "label": "Answered by another model",
+    "value": "{totals.mismatched}"
+   },
+   {
+    "label": "Extra spend on Claude",
+    "value": "$0: a flat Claude Max subscription, with paid overage switched off"
+   },
+   {
+    "label": "Same tokens at list price",
+    "value": "${totals.list_usd_equivalent:.0f}, uncached"
+   },
+   {
+    "label": "Claude Code version",
+    "value": "2.1.354",
+    "mono": true
+   },
+   {
+    "label": "Reviewers",
+    "value": "gpt-6.3-astra (confirmed in its session log) and gemini-4-neon (as requested; its tool does not report the answering model)"
+   },
+   {
+    "label": "Policy scoring cross-check",
+    "value": "GPT-6.3 Astra agreed with the scorer on every planted change in {by_model.adjudicator_agrees} of {by_model.adjudicated} reports"
+   },
+   {
+    "label": "Who ran this",
+    "value": "Claude Opus 5.6 at high effort wrote the harness, analysis and report. It is one of the models tested, so scoring was left to rules and to other companies’ models."
+   }
+  ]
+ },
+ "reproduction": {
+  "heading": "Check the numbers",
+  "note": "The first two commands call no model. The runners need a Claude subscription and the task folders described in the README.",
+  "commands": [
+   "git clone https://github.com/misty-step/research && cd research",
+   "python3 evals/claude-56-effort-and-pdf/export-ledger.py",
+   "node --test test/effort-eval.test.mjs"
+  ]
+ },
+ "sweep": {
+  "focus": "opus-low",
+  "answer": {
+   "lead": "Start with",
+   "point": "Opus 5.6 on low effort.",
+   "rest": "Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format."
+  },
+  "limit": "Six coding changes, each tried twice per setup, and seven policy pairs. Enough to choose a default, not to rank close scores.",
+  "quality_note": "Gaps under about half a point are a tie at this sample size.",
+  "tiles": [
+   {
+    "label": "Passed the hidden tests",
+    "value": "{totals.code_runs} / {totals.code_runs}",
+    "note": "Every setup, first try. Tests alone cannot pick a winner"
+   },
+   {
+    "label": "Opus low, blind review",
+    "value": "{opus-low.code.review_mean:.1f} / 5",
+    "note": "High effort: {opus-high.code.review_mean:.1f}, at {opus-low.code.high_effort_price_ratio}× the price",
+    "tone": "is-pick"
+   },
+   {
+    "label": "Price per coding task",
+    "value": "${sonnet-low.code.list_usd_mean:.2f}",
+    "note": "Sonnet low. Opus low is ${opus-low.code.list_usd_mean:.2f}; Sonnet low scored {sonnet-low.code.review_mean:.1f}"
+   },
+   {
+    "label": "Unusable policy files",
+    "value": "{by_model.sonnet.unusable} / {by_model.sonnet.files}",
+    "note": "Sonnet. Opus had {by_model.opus.unusable} in {by_model.opus.files}",
+    "tone": "is-warn"
+   }
+  ],
+  "routes": [
+   {
+    "job": "Everyday coding",
+    "pick": "Opus 5.6, low effort",
+    "why": "It had the best average review, and higher effort added price and time without a better score."
+   },
+   {
+    "job": "Coding when the plan is running low",
+    "pick": "Sonnet 5.6, high effort",
+    "why": "It scored close to Opus low for about two-thirds of the price. Lower Sonnet settings are cheaper still, but reviewers found more to fix."
+   },
+   {
+    "job": "Policy comparisons",
+    "pick": "Opus 5.6, low effort",
+    "why": "It found every planted change and returned a usable file every time."
+   },
+   {
+    "job": "High volumes of policies on a budget",
+    "pick": "Sonnet 5.6, low effort, with a fixed output format",
+    "why": "About half the price for the same findings. Have the tool enforce the format; do not just ask for it in the prompt."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "go-proviso",
+    "short": "Policy diff engine",
+    "lang": "Go",
+    "repo": "private"
+   },
+   {
+    "id": "go-scry",
+    "short": "Exact-recall checker",
+    "lang": "Go",
+    "repo": "misty-step/scry@56147060"
+   },
+   {
+    "id": "ts-maelstrom",
+    "short": "Card-game rules",
+    "lang": "TypeScript",
+    "repo": "misty-step/maelstrom@4477b46"
+   },
+   {
+    "id": "ts-cloudpost",
+    "short": "Power-grid data cache",
+    "lang": "TypeScript",
+    "repo": "misty-step/cloudpost@d22549d"
+   },
+   {
+    "id": "rs-landmark",
+    "short": "Release-note writer",
+    "lang": "Rust",
+    "repo": "misty-step/landmark@07bfaf3"
+   },
+   {
+    "id": "rs-inventory",
+    "short": "Photo redraw",
+    "lang": "Rust",
+    "repo": "private"
+   }
+  ],
+  "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. {by_model.worst_doc.sonnet} of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, {format_check.complete} of {format_check.runs} follow-up runs were complete. Two more pairs of real published forms are in the record, not in this chart."
+ }
+}

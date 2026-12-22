@@ -41,3 +41,7 @@ Following Rogo semantic spacing and Manaburn tokens:
 ## Audio transcription report
 
 Text is the last resort: headline numbers, chart, name matrix and bars come first; the complete record stays on the page in folds, and `/full` opens them all. Blue is Scribe and vermilion is Helium; solid marks had the word list, hollow ones did not. Chart labels are HTML so they stay 11px or larger on phones. Scatter points are numbered and keyed to a list because four of five setups sit close together.
+
+## Effort sweep report
+
+Reuses the audio report's parts. Vermilion is Opus and blue is Sonnet; L, M and H mark the effort. Policy runs are drawn one mark per run so a rare bad file is never averaged away. Picks come before charts because readers arrive to choose a setting.
