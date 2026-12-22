@@ -209,7 +209,7 @@
    "point": "Opus 5.6 on low effort.",
    "rest": "Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format."
   },
-  "limit": "We used five generated policy pairs and two pairs of published insurance forms, plus six real code changes, each tried twice per setup. Enough to choose a default, not to rank close scores.",
+  "limit": "The policy test used five generated policy pairs and two pairs of public insurance forms. The coding test used six real code changes, each tried twice per setup; two come from private projects, so their code is not published. Enough to choose a default, not to rank close scores.",
   "quality_note": "Gaps under about half a point are a tie at this sample size. Prices count re-read text at the cached rate; without it, Opus low is $1.53 and Sonnet high $1.59.",
   "tiles": [
    {
