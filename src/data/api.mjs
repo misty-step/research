@@ -163,6 +163,9 @@ function details(e) {
   return out
 }
 
+/** Keys a comparison row by document slug. A proposal that does not address it gets null. */
+const bySlug = (row) => Object.fromEntries(voices.map((v) => [v.slug, row[v.id] ?? null]))
+
 const documentLinks = (slug, file) => ({
   page: `${ORIGIN}/experiments/${slug}`,
   api: `${ORIGIN}/api/experiments/${slug}`,
@@ -204,13 +207,15 @@ function councilRecord() {
       id: c.id,
       idea: c.idea,
       detail: c.detail,
-      stated_by: voices.filter((v) => c[v.id]).map((v) => v.slug),
-      unanimous: voices.every((v) => c[v.id]),
+      stated_by: voices.filter((v) => c.quotes[v.id]).map((v) => v.slug),
+      unanimous: voices.every((v) => c.quotes[v.id]),
+      quotes: bySlug(c.quotes),
     })),
     disagreements: COUNCIL.disagreements.map((d) => ({
       id: d.id,
       question: d.question,
-      positions: Object.fromEntries(voices.map((v) => [v.slug, d[v.id]])),
+      positions: bySlug(d.positions),
+      quotes: bySlug(d.quotes),
     })),
     limitations: COUNCIL.limitations,
     links: documentLinks(COUNCIL_SLUG),

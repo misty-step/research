@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import Ajv from 'ajv'
 import { build } from '../scripts/build.mjs'
 import { detailPayloads, listPayload } from '../src/data/api.mjs'
-import { COUNCIL_SLUG, documents, voices } from '../src/data/council.mjs'
+import { COUNCIL, COUNCIL_SLUG, documents, voices } from '../src/data/council.mjs'
 import schema from '../src/data/experiments-api.schema.json' with { type: 'json' }
 import ledger from '../src/data/ledgers/overmind-intent-ergonomics.json' with { type: 'json' }
 import pkg from '../package.json' with { type: 'json' }
@@ -45,6 +45,16 @@ test('every word of every document reaches its page', () => {
     const have = new Set(page.split(' '))
     assert.deepEqual([...new Set(words)].filter((w) => !have.has(w)), [], d.slug)
   }
+})
+
+test('every answer in the comparison is backed by words in that proposal', () => {
+  const flat = (s) => s.replace(/\s+/g, ' ')
+  for (const row of [...COUNCIL.consensus, ...COUNCIL.disagreements])
+    for (const v of voices) {
+      if (row.quotes[v.id]) assert.ok(flat(v.markdown).includes(row.quotes[v.id]), `${row.id}: ${v.id}`)
+      else assert.equal(row.positions, undefined, `${row.id}: ${v.id} has a position but no quote`)
+    }
+  assert.deepEqual(COUNCIL.consensus.filter((c) => !voices.every((v) => c.quotes[v.id])).map((c) => c.id), ['keys'])
 })
 
 test('one call returns positions, agreement, differences and full texts', () => {

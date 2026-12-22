@@ -86,3 +86,5 @@
 }
 .cn-releases .eg-note { margin-bottom: 8px; }
 .cn-releases details { margin-top: 16px; }
+.cn-quotes h3 { margin: var(--mb-gap-groups) 0 8px; }
+.cn .cn-quotes .cn-terms > div { grid-template-columns: 14ch minmax(0, 1fr); }

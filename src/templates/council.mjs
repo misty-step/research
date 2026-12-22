@@ -27,6 +27,8 @@ function renderMarkdown(markdown) {
   return { html: marked.parse(markdown, { renderer, gfm: true }), headings }
 }
 
+const quote = (words) => renderMarkdown(words).html.replace(/^<p>|<\/p>\s*$/g, '')
+
 const mark = (yes) =>
   yes ? '<i class="cn-yes" aria-hidden="true"></i><span class="sr-only">Yes</span>' : '<i class="cn-no" aria-hidden="true"></i><span class="cn-unsaid">Not said</span>'
 
@@ -34,7 +36,7 @@ function matrix({ compact = false } = {}) {
   return `<table class="cn-matrix${compact ? ' is-compact' : ''}">
     <thead><tr><th scope="col">What they propose</th>${voices.map((v) => `<th scope="col">${esc(v.voice.replace(/^(GPT-6\.3|Gemini 4) /, ''))}</th>`).join('')}</tr></thead>
     <tbody>${COUNCIL.consensus
-      .map((c) => `<tr><th scope="row">${esc(c.idea)}${compact ? '' : `<small>${esc(c.detail)}</small>`}</th>${voices.map((v) => `<td>${mark(c[v.id])}</td>`).join('')}</tr>`)
+      .map((c) => `<tr><th scope="row">${esc(c.idea)}${compact ? '' : `<small>${esc(c.detail)}</small>`}</th>${voices.map((v) => `<td>${mark(c.quotes[v.id])}</td>`).join('')}</tr>`)
       .join('')}</tbody></table>`
 }
 
@@ -47,7 +49,7 @@ export function renderCouncilCard() {
 }
 
 export function renderCouncilPage() {
-  const everyone = COUNCIL.consensus.filter((c) => voices.every((v) => c[v.id])).length
+  const everyone = COUNCIL.consensus.filter((c) => voices.every((v) => c.quotes[v.id])).length
   const board = documents.find((d) => d.id === 'shared-board')
   return renderPage({
     title: COUNCIL.title,
@@ -63,8 +65,11 @@ export function renderCouncilPage() {
       <section aria-labelledby="why"><h2 id="why">Why we asked</h2><p>${esc(COUNCIL.background)}</p></section>
       <section aria-labelledby="differ"><h2 id="differ">Where they part ways</h2>
         ${COUNCIL.disagreements
-          .map((d) => `<div class="cn-split"><h3>${esc(d.question)}</h3><dl>${voices.map((v) => `<div><dt>${esc(v.voice)}</dt><dd>${esc(d[v.id])}</dd></div>`).join('')}</dl></div>`)
+          .map((d) => `<div class="cn-split"><h3>${esc(d.question)}</h3><dl>${voices.map((v) => `<div><dt>${esc(v.voice)}</dt><dd>${esc(d.positions[v.id])}</dd></div>`).join('')}</dl></div>`)
           .join('')}
+        <details class="cn-quotes"><summary>The words behind each answer</summary>${[...COUNCIL.consensus, ...COUNCIL.disagreements]
+          .map((r) => `<h3>${esc(r.idea || r.question)}</h3><dl class="cn-terms">${voices.map((v) => `<div><dt>${esc(v.voice)}</dt><dd>${r.quotes[v.id] ? `“${quote(r.quotes[v.id])}”` : 'Not said'}</dd></div>`).join('')}</dl>`)
+          .join('')}</details>
       </section>
       <section aria-labelledby="read"><h2 id="read">Read each proposal</h2>
         <div class="cn-docs">${voices.map(docCard).join('')}</div>
