@@ -2,6 +2,12 @@
 
 Misty Step Research is pre-1.0. Pages, fields and links can still change, so versions stay at `v0` until the owner graduates it. The releases below that were tagged `v1.0.0` to `v2.9.0` were never a promise of stability. Their tags stay so old links keep working; `v0.10.0` follows `v2.9.0`.
 
+## v0.12.0 · 2026-12-22
+
+Two follow-up results. The design critic now reads screenshots with three image models as well as page structure. Its best version picked 96 of 105 past winners, against 91 for the earlier critic, but nearly all of the gain comes from one large contest, so we call it inconclusive. Two of its keep-or-reject scores are marked invalid because of a known bug. The Go puzzle bank grew from 221 to 475 puzzles, graded from 25k to 3d+. None broke the file's own checks. The older puzzles carry different grades than in our first report, and the page says so.
+
+Technical: `sources/export-ledgers.mjs` also builds the `taste-critic-stage2` and `moku-katago-puzzles-v2` ledgers; added `src/templates/{taste2,puzzle2}-report.mjs` and tests that compare every published score with the source files. The first two reports link to their follow-ups. Refreshed `@misty-step/manaburn` to `2b073825`.
+
 ## v0.11.0 · 2026-12-22
 
 Two new results. The first asks whether image models can predict which of two designs wins a blind comparison. They helped on some rounds and hurt on others, and no version clearly beat the critic we already had. One attempt, a small trained network, was plainly worse. The second describes 221 Go puzzles that the program KataGo checked for one clearly best move. By search effort, 208 of them are the easiest grade, and no person has rated them yet. Both reports say where their own numbers mislead: the critic's larger benchmark adds 12 pairs on which every version has the same score, the one that 50/50 guesses would get.

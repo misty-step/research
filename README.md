@@ -22,7 +22,7 @@ The Claude 5.6 effort eval also has its own layout (`src/templates/effort-report
 
 The architecture proposals live in `sources/ousterhout-council/` and are summarised in `src/data/council.mjs`. A test pins each file's hash. The Overmind agent trials are in [evals/overmind-ergonomics](evals/overmind-ergonomics/README.md).
 
-The design-critic and Go puzzle ledgers are built from the files in `sources/taste-critic-stage1/` and `sources/moku-katago-puzzles/`. Run `node sources/export-ledgers.mjs` after changing either; do not edit those two ledgers by hand.
+The two design-critic and two Go puzzle ledgers are built from the files in `sources/taste-critic-stage1/`, `sources/taste-critic-stage2/`, `sources/moku-katago-puzzles/` and `sources/moku-katago-puzzles-v2/`. Run `node sources/export-ledgers.mjs` after changing any of them; do not edit those ledgers by hand.
 
 ## Versions
 

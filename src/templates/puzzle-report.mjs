@@ -9,15 +9,16 @@ const LETTERS = 'ABCDEFGHJKLMNOPQRST'
 const win = (v) => Math.round(v * 100) + '%'
 const points = (v) => (v * 100).toFixed(2)
 
-const THEMES = {
+export const THEMES = {
   'life-and-death': ['Life and death', 'save or kill a group'],
   semeai: ['Capturing race', 'semeai'],
   tesuji: ['Clever local move', 'tesuji'],
   'atari-capture': ['Direct capture', 'atari'],
   'ladder-net': ['Ladder or net', 'chase or trap stones'],
   endgame: ['Endgame', 'final points'],
+  ko: ['Ko', 'repeated capture'],
 }
-const SOURCES = {
+export const SOURCES = {
   selfplay_9x9: ['KataGo self-play', '9×9'],
   selfplay_13x13: ['KataGo self-play', '13×13'],
   selfplay_19x19: ['KataGo self-play', '19×19'],
@@ -25,9 +26,9 @@ const SOURCES = {
   'template:connect_under_monkey': ['Classic pattern', 'connect underneath'],
 }
 const GRADES = { '10k': ['10k', '4 looks'], '5k': ['5k', '16 looks'], '1k': ['1k', '64 looks'], '3d+': ['3d+', 'more than 64 looks'] }
-const SIZES = { 9: ['9×9', 'small'], 13: ['13×13', 'medium'], 19: ['19×19', 'full size'] }
+export const SIZES = { 9: ['9×9', 'small'], 13: ['13×13', 'medium'], 19: ['19×19', 'full size'] }
 
-function bars(title, counts, names, total) {
+export function bars(title, counts, names, total) {
   // Grades run easiest to hardest; everything else runs largest to smallest.
   const rows = names === GRADES ? Object.keys(GRADES).map((k) => [k, counts[k]]) : Object.entries(counts).sort((x, y) => y[1] - x[1])
   return `<figure class="pz-bars"><figcaption>${esc(title)}</figcaption>
@@ -76,6 +77,7 @@ export function renderPuzzleReport(e) {
       <p class="cn-answer">${esc(e.takeaway)}</p>
       <section class="evidence" aria-label="Puzzles by grade">${graphic(e, 'puzzles')}</section>
       ${facts(e)}
+      <p class="pz-note">A bigger bank is out: <a href="/experiments/moku-katago-puzzles-v2">475 Go puzzles</a>.</p>
       <p class="pz-note">In Go, “k” grades are for learners and “d” grades are for experts. A 10k puzzle is easier than a 1k one.</p>
 
       <section aria-labelledby="example"><h2 id="example">One puzzle from the bank</h2>

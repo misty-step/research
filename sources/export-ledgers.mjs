@@ -1,5 +1,5 @@
 /**
- * Builds the Taste Critic and Go puzzle ledgers from the committed result files beside this script.
+ * Builds the four Taste Critic and Go puzzle ledgers from the committed result files beside this script.
  * Run `node sources/export-ledgers.mjs` after changing either source; a test fails if a ledger drifts.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)))
 const RESEARCH = 'https://github.com/misty-step/research/blob/2a95964'
+const RESEARCH_2 = 'https://github.com/misty-step/research/blob/fa60400'
 const MOKU = 'https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c'
 const pct = (fraction) => Number((fraction * 100).toFixed(2))
 
@@ -182,6 +183,155 @@ export function goPuzzles() {
   }
 }
 
+// Every version in the Stage 2 file. `chart: true` rows are drawn; the simple averages appear in the tables.
+const VARIANTS_2 = {
+  stage2_triple_dom_weighted: ['3+page, weighted', 'Three image models and page structure, with the inputs weighted', true],
+  stage2_triple_dom_joint: ['3 models + page', 'One model trained on three image models and page structure', true],
+  stage0_dom: ['Earlier critic', 'Page structure only, no image models', true],
+  dinov2_cls: ['DINOv2, summary', 'DINOv2-Large alone, one summary per screenshot', true],
+  dinov2_cls_patch: ['DINOv2, patches', 'DINOv2-Large alone, the summary plus small image patches', true],
+  openclip: ['OpenCLIP only', 'One image model', true],
+  stage2_triple_vision: ['3 image models', 'DINOv2-Large, SigLIP 2 and OpenCLIP, no page structure', true],
+  stage1_dual_vision: ['2 image models', 'SigLIP 2 and OpenCLIP, the pair from our first test', true],
+  siglip2: ['SigLIP 2 only', 'One image model', true],
+  stage1_late_dom_dual_50_50: ['Average: page, 2 models', 'Half the earlier critic, half the two image models'],
+  stage2_late_4way_dom15_logit: ['Average: page counts more', 'Four critics averaged, one of them counting 1.5 times'],
+  stage2_late_dom_triple_50_50: ['Average: page, 3 models', 'Half the earlier critic, half the three image models'],
+  stage2_late_4way_prob: ['Average of four', 'Four critics averaged equally, by probability'],
+  stage2_late_4way_logit: ['Average of four, logit', 'Four critics averaged equally, by log-odds'],
+}
+
+export function tasteCritic2() {
+  const src = read('taste-critic-stage2/stage2_metrics.json')
+  const files = { b: src.benchmark_b_expanded_10arena, a: src.benchmark_a_stage0_9arena }
+  const added = files.b.bradley_terry_loao.stage0_dom.per_arena.wave2_lean_arena.n_pairs
+  const benchmarks = Object.fromEntries(
+    Object.entries(files).map(([id, b]) => [
+      id,
+      // Source numbers, verbatim, keyed by the names in the source file.
+      { name: b.name, rounds: b.n_arenas, designs: b.n_labeled_specimens, pairs: b.n_pairs, variants: b.bradley_terry_loao, pass_kill: b.pass_kill_loao },
+    ]),
+  )
+  const measures = (id) => {
+    const { pairs } = benchmarks[id]
+    const B = `Benchmark ${id.toUpperCase()}`
+    return {
+      [`${id}_pairs`]: { label: `${B}: winners picked, out of ${pairs} pairs`, short: 'Pairs', unit: '', digits: 0, style: 'bar', total: pairs },
+      [`${id}_micro`]: { label: `${B}: share of all pairs right (micro)`, short: 'Micro', unit: '%', digits: 2, style: 'bar' },
+      [`${id}_macro`]: { label: `${B}: average across rounds (macro)`, short: 'Round avg.', unit: '%', digits: 2, style: 'bar' },
+      [`${id}_ece_raw`]: { label: `${B}: confidence error before correction (raw ECE), lower is better`, short: 'Confidence error', unit: '', digits: 4, style: 'bar' },
+      [`${id}_log_loss_iso`]: { label: `${B}: log-loss after isotonic correction, lower is better`, short: 'Log-loss', unit: '', digits: 4, style: 'bar' },
+      [`${id}_brier_iso`]: { label: `${B}: Brier score after isotonic correction, lower is better`, short: 'Brier', unit: '', digits: 4, style: 'bar' },
+    }
+  }
+  const series = Object.entries(VARIANTS_2)
+    .filter(([, [, , chart]]) => chart)
+    .map(([key, [label]]) => ({
+      label,
+      model: key,
+      ...(key.startsWith('stage2_triple_dom') ? { highlight: true } : {}),
+      ...Object.fromEntries(
+        Object.entries(files).flatMap(([id, b]) => {
+          const v = b.bradley_terry_loao[key]
+          return [
+            [`${id}_pairs`, v.n_correct],
+            [`${id}_micro`, pct(v.pair_acc_micro)],
+            [`${id}_macro`, pct(v.pair_acc_macro_arena)],
+            [`${id}_ece_raw`, v.ece_raw],
+            [`${id}_log_loss_iso`, v.pair_log_loss_iso],
+            [`${id}_brier_iso`, v.brier_iso],
+          ]
+        }),
+      ),
+    }))
+  const best = files.b.bradley_terry_loao.stage2_triple_dom_weighted.n_correct
+  const r = src.receipt
+  return {
+    slug: 'taste-critic-stage2',
+    title: 'Does a third image model make a better design critic?',
+    date: '2026-12-22',
+    hypothesis: 'Adding DINOv2-Large to our two image models and page structure helps the critic pick more past winners.',
+    verdict: 'Inconclusive',
+    takeaway: `Three image models plus page structure picked ${best} of ${files.b.n_pairs} winners. The earlier critic picked ${files.b.bradley_terry_loao.stage0_dom.n_correct}.`,
+    sample_size: files.b.n_pairs,
+    sample_unit: `design pairs, ${files.a.n_pairs} in Benchmark A`,
+    controls: [
+      'Every version was scored on the same pairs within each benchmark.',
+      'Each round was predicted by a model that had not trained on that round.',
+      'The earlier critic was refitted and scored the same way.',
+    ],
+    method: [
+      'Each critic scores two designs and predicts which one won. The score is fitted with a Bradley-Terry model, which turns wins and losses into strengths.',
+      `Benchmark A has ${files.a.n_labeled_specimens} designs, ${files.a.n_arenas} rounds and ${files.a.n_pairs} pairs. Benchmark B adds one round of ${files.b.n_labeled_specimens - files.a.n_labeled_specimens} designs and ${added} pairs.`,
+      'A second test asks each critic whether a single design was kept or rejected. It covers every design in the benchmark.',
+      'Confidence error is expected calibration error (ECE): the gap between how sure a critic says it is and how often it is right.',
+      'Temperature and isotonic correction adjust stated confidence after training. The file does not say which pairs they were fitted on.',
+    ],
+    metrics: { ...measures('b'), ...measures('a') },
+    series,
+    trials: [],
+    summary: { receipt: r },
+    taste_critic: { variants: Object.fromEntries(Object.entries(VARIANTS_2).map(([k, [label, about]]) => [k, [label, about]])), rounds: ROUNDS, benchmarks },
+    receipt: {
+      heading: 'The GPU run',
+      facts: [
+        { label: 'GPU', value: `${r.gpu_name}, ${r.vram_gb} GB memory (${r.peak_vram_gb} GB used at peak)` },
+        { label: 'Number format', value: r.dtype.replace('torch.', ''), mono: true },
+        { label: 'Total time', value: `${r.elapsed_sec} seconds, ${r.capture_stats.elapsed_sec} of them taking screenshots` },
+        { label: 'Screenshots', value: `${r.capture_stats.live_fullres} full-size live captures. ${r.capture_stats.thumb_fallback} thumbnails used instead, ${r.capture_stats.failed.length} failed.` },
+        ...['DINOv2-Large', 'SigLIP 2', 'OpenCLIP'].map((label, i) => ({ label, value: r.backbones[i], mono: true, break_all: true })),
+      ],
+    },
+    artifact_links: ['/experiments/taste-critic-stage2.json', `${RESEARCH_2}/sources/taste-critic-stage2/stage2_metrics.json`],
+  }
+}
+
+export function goPuzzles2() {
+  const stats = read('moku-katago-puzzles-v2/moku_stats_v2.json')
+  const grades = ['25k', '15k', '10k', '5k', '1k', '3d+']
+  const older = (all, added) => Object.fromEntries(Object.entries(all).map(([k, n]) => [k, n - (added[k] || 0)]))
+  return {
+    slug: 'moku-katago-puzzles-v2',
+    title: `${stats.total_count} Go puzzles, from beginner to expert grades`,
+    date: '2026-12-22',
+    hypothesis: 'KataGo can more than double our puzzle bank and spread it across more grades without breaking its own checks.',
+    verdict: 'Baseline only',
+    takeaway: `The bank grew from ${stats.v1_imported_count} to ${stats.total_count} puzzles across six grades, with ${stats.gate_violations} breaking the file’s own checks.`,
+    sample_size: stats.total_count,
+    sample_unit: 'puzzles',
+    controls: ['One KataGo version and one network are named for the whole bank.', 'The same checks are reported for old and new puzzles.'],
+    method: [
+      `The bank holds ${stats.v1_imported_count} puzzles from our first bank and ${stats.v2_new_count} new ones.`,
+      'Each puzzle passed one of two checks: the right move led on win chance, or it led on expected points.',
+      'A trap is a wrong move that KataGo checked. Every new puzzle has at least two.',
+      'Counts for older puzzles are the total minus the new ones. The file gives both.',
+      'The file does not define the grades, the themes or the limits used by each check.',
+    ],
+    metrics: { puzzles: { label: 'Puzzles by grade, easiest first', short: 'Puzzles', unit: '', digits: 0, style: 'bar' } },
+    series: grades.map((g) => ({ label: g, puzzles: stats.by_rank_tier[g], new_puzzles: stats.by_rank_tier_v2_new[g] })),
+    trials: [],
+    summary: stats,
+    puzzle_bank: {
+      older_puzzles: {
+        by_rank_tier: older(stats.by_rank_tier, stats.by_rank_tier_v2_new),
+        by_board_size: older(stats.by_board_size, stats.by_board_size_v2_new),
+      },
+      first_report_grades: read('moku-katago-puzzles/moku_stats.json').by_rank_tier,
+    },
+    receipt: {
+      heading: 'The GPU run',
+      facts: [
+        { label: 'GPU', value: stats.gpu_info },
+        { label: 'Total time', value: `${stats.elapsed_sec.toLocaleString('en-US')} seconds` },
+        { label: 'Speed test on 9×9', value: `${stats.smoke_200v_9x9_sec} seconds` },
+        { label: 'KataGo build', value: stats.katago_binary, mono: true, break_all: true },
+        { label: 'Network', value: stats.model, mono: true, break_all: true },
+      ],
+    },
+    artifact_links: ['/experiments/moku-katago-puzzles-v2.json', `${RESEARCH_2}/sources/moku-katago-puzzles-v2/moku_stats_v2.json`],
+  }
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1])
-  for (const ledger of [tasteCritic(), goPuzzles()])
+  for (const ledger of [tasteCritic(), goPuzzles(), tasteCritic2(), goPuzzles2()])
     writeFileSync(new URL(`../src/data/ledgers/${ledger.slug}.json`, import.meta.url), JSON.stringify(ledger, null, 2) + '\n')

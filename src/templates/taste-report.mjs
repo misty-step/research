@@ -7,8 +7,8 @@ const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}<
 const p2 = (v) => v.toFixed(2) + '%'
 const COIN_FLIP = Math.log(2)
 
-function chart(e, id) {
-  const keys = ['pairs', 'macro', 'log_loss', 'lever2_pairs'].map((k) => `${id}_${k}`)
+export function chart(e, id, measures = ['pairs', 'macro', 'log_loss', 'lever2_pairs']) {
+  const keys = measures.map((k) => `${id}_${k}`)
   return `<section class="evidence" aria-label="Benchmark ${id.toUpperCase()} chart">
     ${keys.map((key, i) => graphic(e, key, i)).join('')}
     <div class="switch" role="group" aria-label="Compare measures in Benchmark ${id.toUpperCase()}">
@@ -110,7 +110,8 @@ export function renderTasteReport(e) {
         ${scores(e, 'b')}
       </section>
 
-      <section aria-labelledby="limits"><h2 id="limits">What this does not show</h2>${list(FINDINGS[e.slug].limitations)}</section>
+      <section aria-labelledby="limits"><h2 id="limits">What this does not show</h2>${list(FINDINGS[e.slug].limitations)}
+        <p class="pz-after">We have since added a third image model. <a href="/experiments/taste-critic-stage2">See the next test</a>.</p></section>
       ${renderReceiptAndRepro(e)}
       <details><summary>Controls and method</summary><h3>Controls</h3>${list(e.controls)}<h3>Method</h3>${list(e.method)}
         <h3>Names in the results file</h3><dl class="tc-names">${Object.entries(e.taste_critic.variants).map(([key, [label, about]]) => `<div><dt>${esc(key)}</dt><dd>${esc(label)}. ${esc(about)}.</dd></div>`).join('')}</dl></details>

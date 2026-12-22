@@ -4,6 +4,37 @@
  * it). Numbers come from the ledger, never from here.
  */
 export const FINDINGS = {
+  'taste-critic-stage2': {
+    varied: ['which image models read the screenshots', 'whether page structure is used too', 'how the inputs are combined'],
+    better: Object.fromEntries(['b', 'a'].flatMap((b) => [[`${b}_pairs`, 'higher'], [`${b}_micro`, 'higher'], [`${b}_macro`, 'higher'], [`${b}_ece_raw`, 'lower'], [`${b}_log_loss_iso`, 'lower'], [`${b}_brier_iso`, 'lower']])),
+    winner: {
+      arms: [],
+      statement: 'No proven winner. Three image models plus page structure picked the most winners in both benchmarks, but nearly all the gain is in one round, Wave 1.',
+    },
+    limitations: [
+      'We could not test whether the gains are luck. The results file has no pair-by-pair answers.',
+      'The gain sits in one contest. Outside Wave 1, the new critics and the earlier one are within one pair of each other in Benchmark A.',
+      'The 12 pairs Benchmark B adds do not tell the versions apart. All 14 scored 12 of 12 with a log-loss of 0.6931, which is what 50/50 guesses score.',
+      'Benchmarks A and B use different test sets. Their scores must not be subtracted from each other.',
+      'The file gives each version a fitting strength but not how it was chosen. If it was chosen on these same pairs, the scores are flattering.',
+      'The two averaged keep-or-reject scores are invalid because of a known bug. They need a clean rerun.',
+      'The results file names each version but does not describe its inputs. Our plain names follow those labels.',
+    ],
+  },
+  'moku-katago-puzzles-v2': {
+    varied: [],
+    better: {},
+    winner: { arms: [], statement: 'No comparison: this describes one puzzle bank.' },
+    limitations: [
+      'The results file has no ratings from people. Grades are KataGo-based labels, not proof of how hard a player finds a puzzle.',
+      'Grades cannot be compared with our first report. The same 221 puzzles carry different grades here, and the file does not say why.',
+      'Hard puzzles are rare: 5 of 475 are graded 3d+, and 7 use a full 19×19 board.',
+      'The smallest win-chance lead is slightly negative (−0.0167). The file does not say which puzzle it belongs to.',
+      'The file does not say which puzzles each average covers.',
+      'The file names no second program that checked KataGo’s answers.',
+      'A third batch, aiming for 750 to 1,000 or more puzzles, is running separately and is not counted here.',
+    ],
+  },
   'taste-critic-stage1': {
     varied: ['what the critic looks at (page structure, screenshots or both)', 'how the two are combined'],
     better: Object.fromEntries(['a', 'b'].flatMap((b) => [[`${b}_pairs`, 'higher'], [`${b}_micro`, 'higher'], [`${b}_macro`, 'higher'], [`${b}_log_loss`, 'lower'], [`${b}_lever2_pairs`, 'higher'], [`${b}_lever2`, 'higher']])),

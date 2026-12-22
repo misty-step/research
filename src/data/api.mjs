@@ -31,6 +31,7 @@ function armSample(e, row) {
     'real-icp-buyer-simulacra': [5, 'simulated buyers'],
     'overmind-intent-ergonomics': [60, 'requests'],
     'moku-katago-puzzles': [row.puzzles, 'puzzles'],
+    'moku-katago-puzzles-v2': [row.puzzles, 'puzzles'],
   }[e.slug]
   return fixed ? [{ n: fixed[0], unit: fixed[1] }] : []
 }

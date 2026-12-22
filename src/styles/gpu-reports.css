@@ -18,6 +18,10 @@
 .tc-rounds .is-down b { color: var(--mb-accent-text); font-weight: 600; }
 .tc-warn { padding: var(--mb-card-padding); border: 1px dashed var(--mb-accent); border-radius: var(--mb-card-radius); background: var(--mb-surface); }
 .tc-warn p { margin-top: 4px; }
+.tc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--mb-gap-regions); align-items: start; }
+.tc-invalid td b { color: var(--mb-muted); text-decoration: line-through; }
+.tc-invalid code { font-size: 12px; overflow-wrap: anywhere; }
+.cn .pz-after { margin-top: var(--mb-gap-sections); }
 .cn .tc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mb-gap-siblings); margin: var(--mb-gap-groups) 0 0; }
 .tc-tiles > div { padding: var(--mb-card-padding); background: var(--mb-surface); border: var(--line); border-radius: var(--mb-card-radius); }
 .cn .tc-tiles dd b { display: block; margin: 4px 0; font: 400 30px/1.05 var(--mb-mono); color: var(--mb-ink); text-align: left; }
@@ -62,6 +66,6 @@
   .tc-scores thead th + th { padding-left: 6px; }
   .tc-scores td b { font-size: 12.5px; }
   .tc-scores td { padding-left: 4px; }
-  .cn .tc-tiles, .pz-example, .pz-grid { grid-template-columns: minmax(0, 1fr); }
+  .cn .tc-tiles, .tc-pair, .pz-example, .pz-grid { grid-template-columns: minmax(0, 1fr); }
   .cn .pz-funnel-key { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }

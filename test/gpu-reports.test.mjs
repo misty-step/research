@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { goPuzzles, tasteCritic } from '../sources/export-ledgers.mjs'
+import { goPuzzles, goPuzzles2, tasteCritic, tasteCritic2 } from '../sources/export-ledgers.mjs'
 import { detailPayloads, listPayload } from '../src/data/api.mjs'
 import { experiments } from '../src/data/experiments.mjs'
 import { renderExperiment } from '../src/templates/experiments.mjs'
@@ -73,4 +73,60 @@ test('the Go report and API match the stats file, and the example is a legal pos
   assert.equal(new Set(stones).size, stones.length)
   for (const move of [p.solution_move, ...p.traps.map((t) => t.move)]) assert.ok(!stones.includes(move), move)
   assert.ok(p.traps[0].policy > p.solution_policy && p.traps[0].fooled_low_visit_at, 'the quick look preferred the first trap')
+})
+
+const metrics2 = json('sources/taste-critic-stage2/stage2_metrics.json')
+const stats2 = json('sources/moku-katago-puzzles-v2/moku_stats_v2.json')
+const stage2 = { a: metrics2.benchmark_a_stage0_9arena, b: metrics2.benchmark_b_expanded_10arena }
+
+test('the second pair of ledgers is exactly what the exporter builds, with source tables verbatim', () => {
+  assert.deepEqual(find('taste-critic-stage2'), JSON.parse(JSON.stringify(tasteCritic2())))
+  assert.deepEqual(find('moku-katago-puzzles-v2'), JSON.parse(JSON.stringify(goPuzzles2())))
+  const { benchmarks: b } = detailPayloads()['taste-critic-stage2'].details
+  for (const id of ['a', 'b']) {
+    assert.deepEqual(b[id].variants, stage2[id].bradley_terry_loao)
+    assert.deepEqual(b[id].pass_kill, stage2[id].pass_kill_loao)
+  }
+  assert.deepEqual(listPayload().experiments.find((e) => e.slug === 'moku-katago-puzzles-v2').summary, stats2)
+})
+
+test('the Stage 2 report shows every score, and its claims hold in the source file', () => {
+  const page = text('taste-critic-stage2')
+  for (const b of Object.values(stage2)) {
+    for (const v of Object.values(b.bradley_terry_loao)) {
+      assert.ok(page.includes(`${(v.pair_acc_micro * 100).toFixed(2)}% ${v.n_correct}/${v.n_total}`))
+      assert.ok(page.includes((v.pair_acc_macro_arena * 100).toFixed(2) + '%') && page.includes(v.ece_raw.toFixed(4)))
+      if (v.brier_iso) assert.ok(page.includes(`${v.pair_log_loss_iso.toFixed(4)} ${v.brier_iso.toFixed(4)}`))
+    }
+    for (const v of Object.values(b.pass_kill_loao)) assert.ok(page.includes(v.roc_auc.toFixed(4)) && page.includes(v.acc.toFixed(4)))
+    const valid = Object.entries(b.pass_kill_loao).filter(([k]) => !k.startsWith('stage2_pk_late')).map(([, v]) => v.roc_auc)
+    assert.equal(b.pass_kill_loao.stage2_triple_dom_joint.roc_auc, Math.max(...valid))
+    const raw = Object.values(b.bradley_terry_loao).map((v) => v.ece_raw)
+    assert.equal(b.bradley_terry_loao.stage2_triple_vision.ece_raw, Math.min(...raw))
+    assert.ok(b.bradley_terry_loao.stage2_triple_vision.ece_temp > b.bradley_terry_loao.stage2_triple_vision.ece_raw)
+    for (const k of ['joint', 'weighted']) {
+      const v = b.bradley_terry_loao['stage2_triple_dom_' + k]
+      assert.ok(v.ece_temp < v.ece_raw && v.ece_iso < v.ece_raw)
+    }
+  }
+  for (const v of Object.values(stage2.b.bradley_terry_loao)) {
+    assert.equal(v.per_arena.wave2_lean_arena.acc, 1)
+    assert.equal(v.per_arena.wave2_lean_arena.log_loss, Number(Math.LN2.toFixed(4)))
+  }
+  assert.match(page, /best version has 84 of 93 and the earlier critic 79/)
+  assert.match(page, /got 57 and 58 right against 52\. On the other 35 pairs they got 26 and 24, against 25/)
+  assert.match(page, /eval_pk_late_fusion , has a known indexing bug/)
+})
+
+test('the second Go report matches its stats file and says what it cannot explain', () => {
+  for (const g of ['by_board_size', 'by_rank_tier', 'by_tactical_tag', 'by_source', 'by_gate_type'])
+    assert.equal(Object.values(stats2[g]).reduce((a, b) => a + b, 0), stats2.total_count, g)
+  const page = text('moku-katago-puzzles-v2')
+  const e = find('moku-katago-puzzles-v2')
+  assert.deepEqual(e.series.map((r) => [r.label, r.puzzles]), [['25k', 115], ['15k', 136], ['10k', 138], ['5k', 57], ['1k', 24], ['3d+', 5]])
+  assert.deepEqual(e.puzzle_bank.older_puzzles.by_board_size, stats.by_board_size)
+  for (const n of ['0.4899', '6.97', '2.92', '2.94', '−0.0167', '1,218.8 seconds', '7.839', stats2.katago_binary, stats2.model]) assert.ok(page.includes(n), n)
+  for (const n of [...Object.values(stats2.by_tactical_tag), ...Object.values(stats2.reject_stats), 444, 31]) assert.ok(page.includes(` ${n} `), String(n))
+  assert.match(page, /208 of the same 221 puzzles at 10k\. This file puts 45 there and 153 in two easier grades/)
+  assert.match(page, /running separately and is not counted here/)
 })

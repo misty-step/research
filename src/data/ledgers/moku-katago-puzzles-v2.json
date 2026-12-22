@@ -1,0 +1,189 @@
+{
+  "slug": "moku-katago-puzzles-v2",
+  "title": "475 Go puzzles, from beginner to expert grades",
+  "date": "2026-12-22",
+  "hypothesis": "KataGo can more than double our puzzle bank and spread it across more grades without breaking its own checks.",
+  "verdict": "Baseline only",
+  "takeaway": "The bank grew from 221 to 475 puzzles across six grades, with 0 breaking the file’s own checks.",
+  "sample_size": 475,
+  "sample_unit": "puzzles",
+  "controls": [
+    "One KataGo version and one network are named for the whole bank.",
+    "The same checks are reported for old and new puzzles."
+  ],
+  "method": [
+    "The bank holds 221 puzzles from our first bank and 254 new ones.",
+    "Each puzzle passed one of two checks: the right move led on win chance, or it led on expected points.",
+    "A trap is a wrong move that KataGo checked. Every new puzzle has at least two.",
+    "Counts for older puzzles are the total minus the new ones. The file gives both.",
+    "The file does not define the grades, the themes or the limits used by each check."
+  ],
+  "metrics": {
+    "puzzles": {
+      "label": "Puzzles by grade, easiest first",
+      "short": "Puzzles",
+      "unit": "",
+      "digits": 0,
+      "style": "bar"
+    }
+  },
+  "series": [
+    {
+      "label": "25k",
+      "puzzles": 115,
+      "new_puzzles": 25
+    },
+    {
+      "label": "15k",
+      "puzzles": 136,
+      "new_puzzles": 73
+    },
+    {
+      "label": "10k",
+      "puzzles": 138,
+      "new_puzzles": 93
+    },
+    {
+      "label": "5k",
+      "puzzles": 57,
+      "new_puzzles": 40
+    },
+    {
+      "label": "1k",
+      "puzzles": 24,
+      "new_puzzles": 18
+    },
+    {
+      "label": "3d+",
+      "puzzles": 5,
+      "new_puzzles": 5
+    }
+  ],
+  "trials": [],
+  "summary": {
+    "version": "moku-katago-v2",
+    "total_count": 475,
+    "v1_imported_count": 221,
+    "v2_new_count": 254,
+    "done": true,
+    "elapsed_sec": 1218.8,
+    "gpu_info": "Tesla T4, 15360 MiB",
+    "katago_binary": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+    "model": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+    "smoke_200v_9x9_sec": 7.839,
+    "by_board_size": {
+      "9": 350,
+      "13": 118,
+      "19": 7
+    },
+    "by_board_size_v2_new": {
+      "9": 180,
+      "13": 73,
+      "19": 1
+    },
+    "by_rank_tier": {
+      "25k": 115,
+      "15k": 136,
+      "10k": 138,
+      "5k": 57,
+      "1k": 24,
+      "3d+": 5
+    },
+    "by_rank_tier_v2_new": {
+      "10k": 93,
+      "25k": 25,
+      "5k": 40,
+      "15k": 73,
+      "1k": 18,
+      "3d+": 5
+    },
+    "by_tactical_tag": {
+      "tesuji": 58,
+      "life-and-death": 189,
+      "semeai": 173,
+      "ladder-net": 8,
+      "atari-capture": 31,
+      "endgame": 14,
+      "ko": 2
+    },
+    "by_gate_type": {
+      "winrate": 444,
+      "score_lead": 31
+    },
+    "by_source": {
+      "template:corner_net_geta": 2,
+      "template:connect_under_monkey": 2,
+      "selfplay_9x9": 349,
+      "selfplay_13x13": 117,
+      "selfplay_19x19": 5
+    },
+    "winrate_gap_min": -0.0167,
+    "winrate_gap_avg": 0.4899,
+    "score_lead_gap_avg": 6.97,
+    "avg_traps_per_puzzle": 2.92,
+    "avg_traps_v2_new": 2.94,
+    "gate_violations": 0,
+    "v2_new_lt2_traps": 0,
+    "reject_stats": {
+      "ambiguous_or_losing": 218,
+      "too_few_moves": 19,
+      "lt_2_verified_traps": 2
+    }
+  },
+  "puzzle_bank": {
+    "older_puzzles": {
+      "by_rank_tier": {
+        "25k": 90,
+        "15k": 63,
+        "10k": 45,
+        "5k": 17,
+        "1k": 6,
+        "3d+": 0
+      },
+      "by_board_size": {
+        "9": 170,
+        "13": 45,
+        "19": 6
+      }
+    },
+    "first_report_grades": {
+      "10k": 208,
+      "5k": 9,
+      "3d+": 2,
+      "1k": 2
+    }
+  },
+  "receipt": {
+    "heading": "The GPU run",
+    "facts": [
+      {
+        "label": "GPU",
+        "value": "Tesla T4, 15360 MiB"
+      },
+      {
+        "label": "Total time",
+        "value": "1,218.8 seconds"
+      },
+      {
+        "label": "Speed test on 9×9",
+        "value": "7.839 seconds"
+      },
+      {
+        "label": "KataGo build",
+        "value": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+        "mono": true,
+        "break_all": true
+      },
+      {
+        "label": "Network",
+        "value": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+        "mono": true,
+        "break_all": true
+      }
+    ]
+  },
+  "artifact_links": [
+    "/experiments/moku-katago-puzzles-v2.json",
+    "https://github.com/misty-step/research/blob/fa60400/sources/moku-katago-puzzles-v2/moku_stats_v2.json"
+  ]
+}

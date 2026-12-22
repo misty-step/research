@@ -53,3 +53,5 @@ The council page leads with an agreement table: a filled dot means the proposal 
 ## Design critic and Go puzzles
 
 The two critic benchmarks never share a chart or a table, because their test sets differ. Each has its own switch. The round-by-round table shows pairs won and lost, so an average cannot hide that a lead rests on two pairs. The Go report draws one real position before any statistics; the wooden board keeps its colour in both themes, and blue marks the answer while vermilion marks the traps.
+
+The second critic report leads with the larger benchmark because it holds the headline, and says straight after that 12 of its pairs are ties. Results known to be wrong are struck through in a warning box, never in a ranked table. The second Go report splits every count into old and new puzzles.
