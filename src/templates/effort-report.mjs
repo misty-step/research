@@ -241,13 +241,14 @@ function policyTables(s) {
 
 const FILE_GROUPS = [
   ['Results and model reports', (f) => !f.includes('/')],
-  ['The policies', (f) => f.startsWith('policies/')],
+  ['The generated policies', (f) => f.startsWith('policies/')],
   ['Prompts and scripts', (f) => f.startsWith('harness/')],
 ]
 function sourceFiles(e, json) {
   const root = `/artifacts/${e.slug}/`
   const all = e.artifact_links.filter((l) => l !== json).map((l) => l.slice(root.length))
-  return FILE_GROUPS.map(([title, match]) => `<h3>${title}</h3><div class="artifact-links">${all.filter(match).map((f) => `<a class="artifact-link" href="${root}${esc(f)}">${esc(f.split('/').pop())}</a>`).join('')}</div>`).join('')
+  const forms = `<h3>The published insurance forms</h3><div class="artifact-links">${e.effort_sweep.forms.map((f) => `<a class="artifact-link" href="${esc(f.url)}" rel="noopener">${esc(f.url.split('/').pop())}</a>`).join('')}</div><p class="ar-note">Hosted by an insurance agents’ association. Checksums are in published-forms.json.</p>`
+  return forms + FILE_GROUPS.map(([title, match]) => `<h3>${title}</h3><div class="artifact-links">${all.filter(match).map((f) => `<a class="artifact-link" href="${root}${esc(f)}">${esc(f.split('/').pop())}</a>`).join('')}</div>`).join('')
 }
 
 export function renderEffortReport(e, { full = false } = {}) {
@@ -277,7 +278,7 @@ export function renderEffortReport(e, { full = false } = {}) {
       </div>
       <p class="ar-answer">${esc(s.answer.lead)} <em>${esc(s.answer.point)}</em> ${esc(s.answer.rest)}</p>
       ${tiles(s.tiles)}
-      <p class="ar-limit">${esc(s.limit)}</p>
+      <p class="ar-limit"><strong>${esc(s.limit_lead)}</strong> ${esc(s.limit)}</p>
       ${facts(e)}
       <dl class="ar-terms">
         <div><dt>Effort</dt><dd>A setting for how much the model thinks and checks. We ran low, medium and high.</dd></div>

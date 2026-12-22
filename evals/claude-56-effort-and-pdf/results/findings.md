@@ -1,6 +1,6 @@
 # Claude Opus 5.6 or Sonnet 5.6, and how hard should it think?
 
-> **What we're testing:** whether the cheaper Claude model, or a lower thinking setting, does our real coding and insurance work just as well.
+> **What we're testing:** whether the cheaper Claude model, or a lower thinking setting, does as well on real code changes and on comparing insurance policies.
 
 **Start with Opus 5.6 on low effort.** Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format.
 
@@ -10,8 +10,8 @@
 
 - **Everyday coding:** Opus 5.6, low effort. It had the best average review, and higher effort added price and time without a better score.
 - **Coding when the plan is running low:** Sonnet 5.6, high effort. It scored close to Opus low for about two-thirds of the price. That saving relies on re-read text being cheap; if your plan counts it in full, use Sonnet medium, which costs about half as much as Opus low.
-- **Policy comparisons:** Opus 5.6, low effort. It found every planted change and returned a usable file every time.
-- **High volumes of policies on a budget:** Sonnet 5.6, low effort, with a fixed output format. About half the price for the same findings. Have the tool enforce the format; do not just ask for it in the prompt.
+- **Policy comparisons:** Opus 5.6, low effort. It found every planted change and returned a usable file every time. Those were generated policies and published forms, so check it on a few of your own renewals first.
+- **High volumes of policies on a budget:** Sonnet 5.6, low effort, with a fixed output format. About half the price for the same findings, with the same caution about real renewals. Have the tool enforce the format; do not just ask for it in the prompt.
 
 ## Results
 
@@ -62,6 +62,7 @@ We re-ran Sonnet with the output format enforced by the tool instead of only des
 ## Method and limits
 
 - Coding: six merged changes from six Misty Step projects, two each in Go, TypeScript and Rust. Each agent got the project as it was before the change and a written request. Each setup did each task twice. A failed attempt would have received the test output and one repair turn; none was needed.
+- Two of the six coding tasks are private, so their requests, code and review comments are withheld. The pick does not depend on them: on the four public tasks alone, Opus scored 4.56 at low, 4.38 at medium and 4.31 at high; Sonnet scored 3.94, 4.25 and 4.56.
 - Hidden tests are the ones that shipped with the real change, plus the project’s own checks. One shipped test in the card-game project failed even with the merged fix, because of a 50-step limit in a test helper. We raised it to 500 for everyone.
 - Every attempt passed, so the tests could not separate the setups. The review score does that job, and it is an opinion: GPT marked about a point lower than Gemini on the same code.
 - Twelve scores per setup is a small sample. Treat gaps under about half a point as a tie. The paired table shows how uneven each comparison really was.

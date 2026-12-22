@@ -71,3 +71,8 @@
 /* Sonnet rises steeply, so its low label sits below and its medium label above. */
 .ar-point.ef-sonnet.ef-at-low span { bottom: auto; top: calc(100% + 5px); }
 .ar-point.ef-sonnet.ef-at-medium span { top: auto; bottom: calc(100% + 4px); }
+
+@media (max-width: 720px) {
+  .ar .ef-matrix thead th { font-size: 9.5px; letter-spacing: -0.02em; }
+}
+.ar .ar-limit strong { color: var(--mb-ink); }

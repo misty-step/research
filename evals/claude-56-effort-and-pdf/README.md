@@ -17,6 +17,6 @@ The runners expect a scratch tree at `/bench`: `base/<task>` is the repository a
 
 `results/policies/` holds the ten policy PDFs and `results/planted-changes.json` the answer key. `policy-reports.jsonl`, `format-follow-up-reports.jsonl` and `coding-diffs.jsonl` hold what the models returned; each row's hash matches `results.json`. `extra-items-judged.jsonl` holds every reported item that matched no planted change, with the judge's ruling. The coding tasks' starting and merged commits are in `copy.json`.
 
-Kept out: change requests, diffs and review comments from two private repositories, the generator that made the policies, and reports on two copyrighted ISO forms (hashes only).
+Kept out: change requests, diffs and review comments from two private repositories, the generator that made the policies, and reports on two copyrighted ISO form pairs (hashes only). `results/published-forms.json` links to those forms with checksums.
 
 `copy.json` holds the prose. Figures inside it are `{setup.path}` references into `results/results.json`.

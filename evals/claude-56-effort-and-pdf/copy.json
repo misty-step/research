@@ -1,8 +1,8 @@
 {
  "title": "Claude Opus 5.6 or Sonnet 5.6, and how hard should it think?",
- "testing_banner": "whether the cheaper Claude model, or a lower thinking setting, does our real coding and insurance work just as well.",
+ "testing_banner": "whether the cheaper Claude model, or a lower thinking setting, does as well on real code changes and on comparing insurance policies.",
  "date": "2026-12-22",
- "hypothesis": "Opus 5.6 at low or medium effort matches high effort on real work, and Sonnet 5.6 matches Opus on enough of it to save most of the price.",
+ "hypothesis": "Opus 5.6 at low or medium effort matches high effort on real code changes and policy comparisons, and Sonnet 5.6 matches Opus on enough of them to save most of the price.",
  "verdict": "Supported",
  "takeaway": "Opus 5.6 on low effort matched higher settings. Sonnet 5.6 cost less but sometimes returned unusable files.",
  "controls": [
@@ -17,6 +17,7 @@
  ],
  "method": [
   "Coding: six merged changes from six Misty Step projects, two each in Go, TypeScript and Rust. Each agent got the project as it was before the change and a written request. Each setup did each task twice. A failed attempt would have received the test output and one repair turn; none was needed.",
+  "Two of the six coding tasks are private, so their requests, code and review comments are withheld. The pick does not depend on them: on the four public tasks alone, Opus scored {opus-low.code.public_review_mean:.2f} at low, {opus-medium.code.public_review_mean:.2f} at medium and {opus-high.code.public_review_mean:.2f} at high; Sonnet scored {sonnet-low.code.public_review_mean:.2f}, {sonnet-medium.code.public_review_mean:.2f} and {sonnet-high.code.public_review_mean:.2f}.",
   "Hidden tests are the ones that shipped with the real change, plus the project’s own checks. One shipped test in the card-game project failed even with the merged fix, because of a 50-step limit in a test helper. We raised it to 500 for everyone.",
   "Every attempt passed, so the tests could not separate the setups. The review score does that job, and it is an opinion: GPT marked about a point lower than Gemini on the same code.",
   "Twelve scores per setup is a small sample. Treat gaps under about half a point as a tie. The paired table shows how uneven each comparison really was.",
@@ -117,7 +118,7 @@
  },
  "reproduction": {
   "heading": "Check the numbers",
-  "note": "These commands call no model. To run it again you need a Claude subscription. The policies, prompts, scripts and exact starting commits are under Raw data. Two of the six coding tasks come from private projects, so their code is not published.",
+  "note": "These commands call no model. To run it again you need a Claude subscription. The policies, prompts, scripts and exact starting commits are under Raw data. Anyone can repeat four of the six coding tasks and all seven policy pairs. The published insurance forms are copyrighted, so we link to them with checksums instead of copying them. The other two coding tasks come from private projects.",
   "commands": [
    "git clone https://github.com/misty-step/research && cd research",
    "python3 evals/claude-56-effort-and-pdf/export-ledger.py",
@@ -131,7 +132,7 @@
    "point": "Opus 5.6 on low effort.",
    "rest": "Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format."
   },
-  "limit": "Six coding changes, each tried twice per setup, and seven policy pairs: five generated, two real published forms, no customer files. Enough to choose a default, not to rank close scores.",
+  "limit": "We used five generated policy pairs and two pairs of published insurance forms, plus six real code changes, each tried twice per setup. Enough to choose a default, not to rank close scores.",
   "quality_note": "Gaps under about half a point are a tie at this sample size. Prices count re-read text at the cached rate; without it, Opus low is ${opus-low.code.list_usd_uncached_mean:.2f} and Sonnet high ${sonnet-high.code.list_usd_uncached_mean:.2f}.",
   "tiles": [
    {
@@ -171,12 +172,12 @@
    {
     "job": "Policy comparisons",
     "pick": "Opus 5.6, low effort",
-    "why": "It found every planted change and returned a usable file every time."
+    "why": "It found every planted change and returned a usable file every time. Those were generated policies and published forms, so check it on a few of your own renewals first."
    },
    {
     "job": "High volumes of policies on a budget",
     "pick": "Sonnet 5.6, low effort, with a fixed output format",
-    "why": "About half the price for the same findings. Have the tool enforce the format; do not just ask for it in the prompt."
+    "why": "About half the price for the same findings, with the same caution about real renewals. Have the tool enforce the format; do not just ask for it in the prompt."
    }
   ],
   "tasks": [
@@ -226,6 +227,7 @@
    }
   ],
   "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. {by_model.worst_doc.sonnet} of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, {format_check.complete} of {format_check.runs} follow-up runs were complete. No setup invented a change on these pairs. On two pairs of real published forms, not charted here, every setup found all {opus-low.forms.coverage_changes} coverage changes, though a reviewer faulted about 1 item in 15.",
-  "matrix_note": "Passing is not proof: one Opus medium answer to the policy diff task passed every test, yet crashes when a sentence is added at the end of a policy."
+  "matrix_note": "Passing is not proof: one Opus medium answer to the policy diff task passed every test, yet crashes when a sentence is added at the end of a policy.",
+  "limit_lead": "Not tested on customers’ renewal files."
  }
 }
