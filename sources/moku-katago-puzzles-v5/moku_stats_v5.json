@@ -1,0 +1,111 @@
+{
+  "version": "moku-katago-v5",
+  "total_count": 1044,
+  "v4_imported_count": 936,
+  "v5_new_count": 108,
+  "done": true,
+  "elapsed_sec": 1087.1,
+  "gpu_info": "Tesla T4, 15360 MiB",
+  "katago_binary": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50.zip",
+  "model": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+  "smoke_200v_9x9_sec": 9.315,
+  "distinct_visits_per_sec": 136.0,
+  "engine_starts": 1,
+  "engine_error_restarts": 0,
+  "by_board_size": {
+    "9": 359,
+    "13": 441,
+    "19": 244
+  },
+  "by_board_size_v5_new": {
+    "13": 55,
+    "19": 53
+  },
+  "by_rank_tier": {
+    "25k": 167,
+    "15k": 281,
+    "10k": 339,
+    "5k": 179,
+    "1k": 61,
+    "3d+": 17
+  },
+  "by_rank_tier_v5_new": {
+    "25k": 10,
+    "15k": 26,
+    "10k": 40,
+    "5k": 21,
+    "1k": 7,
+    "3d+": 4
+  },
+  "rank_x_board_size": {
+    "9": {
+      "25k": 73,
+      "15k": 102,
+      "10k": 108,
+      "5k": 51,
+      "1k": 21,
+      "3d+": 4
+    },
+    "13": {
+      "25k": 66,
+      "15k": 86,
+      "10k": 158,
+      "5k": 93,
+      "1k": 32,
+      "3d+": 6
+    },
+    "19": {
+      "25k": 28,
+      "15k": 93,
+      "10k": 73,
+      "5k": 35,
+      "1k": 8,
+      "3d+": 7
+    }
+  },
+  "by_tactical_tag": {
+    "tesuji": 157,
+    "life-and-death": 337,
+    "semeai": 435,
+    "ladder-net": 13,
+    "atari-capture": 76,
+    "endgame": 21,
+    "ko": 5
+  },
+  "by_tactical_tag_v5_new": {
+    "atari-capture": 4,
+    "life-and-death": 31,
+    "semeai": 52,
+    "tesuji": 18,
+    "ladder-net": 2,
+    "ko": 1
+  },
+  "by_gate_type": {
+    "winrate": 708,
+    "score_lead": 336
+  },
+  "by_gate_type_v5_new": {
+    "winrate": 45,
+    "score_lead": 63
+  },
+  "winrate_gap_min": -0.017,
+  "winrate_gap_avg": 0.3461,
+  "score_lead_gap_avg": 8.9,
+  "avg_traps_per_puzzle": 2.94,
+  "avg_traps_v5_new": 2.96,
+  "avg_solution_policy_v5_new": 0.5284,
+  "gate_violations": 0,
+  "v5_new_lt2_traps": 0,
+  "candidate_tier_counts": {
+    "easy": 240,
+    "med": 109,
+    "hard_flip": 81,
+    "hard_low_prior": 17,
+    "hard_ko_lad": 43
+  },
+  "reject_stats": {
+    "ambiguous_or_losing": 227,
+    "too_few_moves": 8,
+    "lt_2_verified_traps": 1
+  }
+}
