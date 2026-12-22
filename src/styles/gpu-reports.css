@@ -1,0 +1,67 @@
+/* Design-critic and Go puzzle reports. Loaded after council.css. */
+.tc .evidence, .tc .tc-warn, .tc-scores { margin-top: var(--mb-gap-groups); }
+.cn > .evidence { margin-top: var(--mb-gap-groups); }
+.tc .plot .entry { grid-template-columns: 17ch 1fr 7ch; }
+.tc-scores { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tc-scores caption { text-align: left; font-size: 14px; color: var(--mb-muted); padding-bottom: 8px; }
+.tc-scores thead th { font: 400 13px/1.3 var(--mb-mono); color: var(--mb-muted); vertical-align: bottom; padding-bottom: 8px; }
+.tc-scores thead th, .tc-scores td { text-align: right; }
+.tc-scores thead small { display: block; }
+.tc-scores tbody tr { border-top: var(--line); }
+.tc-scores tbody th { text-align: left; font-weight: 500; line-height: 1.3; padding: 8px 8px 8px 0; }
+.tc-scores td { padding: 8px 0 8px 8px; }
+.tc-scores td b { font: 400 13px/1.35 var(--mb-mono); }
+.tc-scores td small { display: block; font: 400 12px/1.3 var(--mb-mono); color: var(--mb-muted); }
+.tc-scores .is-best b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tc-rounds + p { margin-top: var(--mb-gap-sections); }
+.tc-rounds .is-up b { color: var(--blue); font-weight: 600; }
+.tc-rounds .is-down b { color: var(--mb-accent-text); font-weight: 600; }
+.tc-warn { padding: var(--mb-card-padding); border: 1px dashed var(--mb-accent); border-radius: var(--mb-card-radius); background: var(--mb-surface); }
+.tc-warn p { margin-top: 4px; }
+.cn .tc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mb-gap-siblings); margin: var(--mb-gap-groups) 0 0; }
+.tc-tiles > div { padding: var(--mb-card-padding); background: var(--mb-surface); border: var(--line); border-radius: var(--mb-card-radius); }
+.cn .tc-tiles dd b { display: block; margin: 4px 0; font: 400 30px/1.05 var(--mb-mono); color: var(--mb-ink); text-align: left; }
+.tc-tiles small { display: block; font-size: 14px; line-height: 1.35; color: var(--mb-muted); }
+.cn .tc-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 8px 0 0; }
+.tc-names dt { overflow-wrap: anywhere; }
+
+.pz-example { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--mb-gap-sections); align-items: center; }
+.pz-board { width: 100%; border: var(--line); border-radius: var(--mb-card-radius); background: light-dark(#e3cfa4, #a98a56); } /* manaburn-allow-hex: a wooden board */
+.pz-board path { stroke: #3c2f1a; stroke-width: 0.03; } /* manaburn-allow-hex */
+.pz-board .is-black { fill: #17150f; } /* manaburn-allow-hex */
+.pz-board .is-white { fill: #fbf9f3; stroke: #3c2f1a; stroke-width: 0.03; } /* manaburn-allow-hex */
+.pz-board text { font: 600 0.55px/1 var(--mb-sans); text-anchor: middle; fill: #fff; } /* manaburn-allow-hex */
+.pz-board .is-answer circle { fill: #1d5aa0; } /* manaburn-allow-hex */
+.pz-board .is-trap circle { fill: #b32d10; } /* manaburn-allow-hex */
+.pz .tc-scores tbody i { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; color: #fff; font: 600 13px/1 var(--mb-sans); background: #b32d10; } /* manaburn-allow-hex */
+.pz .tc-scores .is-answer i { background: #1d5aa0; } /* manaburn-allow-hex */
+.cn .pz-note { margin-top: var(--mb-gap-siblings); font-size: 14px; color: var(--mb-muted); }
+
+.pz-funnel { display: flex; gap: 2px; height: 32px; }
+.pz .is-kept { --fill: var(--blue); }
+.pz .is-close { --fill: var(--mb-accent); }
+.pz .is-losing { --fill: var(--passive); }
+.pz-funnel i { border-radius: 2px; }
+.cn .pz-funnel-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mb-gap-groups); margin: 12px 0 0; }
+.pz-funnel-key dt { display: flex; align-items: center; gap: 8px; }
+.pz-funnel-key dt i { width: 12px; height: 12px; border-radius: 2px; }
+.pz-funnel-key b { display: block; font: 400 24px/1.2 var(--mb-mono); text-align: left; }
+
+.pz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mb-gap-sections) var(--mb-gap-regions); }
+.pz-bars figcaption { font: 600 16px/1.35 var(--mb-sans); color: var(--mb-ink); }
+.cn .pz-bars dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 8px 0 0; }
+.cn .pz-bars dt { font: 400 15px/1.35 var(--mb-sans); color: var(--mb-ink); }
+.pz-bars dt small { font-size: 14px; color: var(--mb-muted); }
+.pz-bars dd { --fill: var(--blue); display: grid; grid-template-columns: 1fr 4ch; gap: 8px; align-items: center; }
+.pz-bars dd b { font: 400 13px/1 var(--mb-mono); }
+
+@media (max-width: 720px) {
+  .tc .plot .entry { grid-template-columns: 16ch 1fr 6ch; }
+  .tc-scores { font-size: 14px; }
+  .tc-scores thead th { font-size: 11px; white-space: nowrap; }
+  .tc-scores thead th + th { padding-left: 6px; }
+  .tc-scores td b { font-size: 12.5px; }
+  .tc-scores td { padding-left: 4px; }
+  .cn .tc-tiles, .pz-example, .pz-grid { grid-template-columns: minmax(0, 1fr); }
+  .cn .pz-funnel-key { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

@@ -77,8 +77,10 @@ function initCopyButtons() {
 
 function initEvidenceControls() {
   const controls = [...document.querySelectorAll('.switch button')]
+  // A page can hold several charts; each switch changes only its own.
   const activateMetric = (id) => {
-    for (const other of controls) {
+    const group = controls.find((c) => c.getAttribute('aria-controls') === id)?.closest('.switch')
+    for (const other of group?.querySelectorAll('button') || []) {
       const match = other.getAttribute('aria-controls') === id
       other.setAttribute('aria-pressed', String(match))
       const fig = document.getElementById(other.getAttribute('aria-controls'))

@@ -45,7 +45,7 @@ export function build() {
   // 2. Copy research styles, client ESM modules, and adaptive Light/Dark favicon
   cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
-  for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
+  for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css', 'gpu-reports.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
   writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)

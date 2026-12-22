@@ -1,0 +1,178 @@
+{
+  "from": "https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c/data/puzzles/moku_verified_puzzles.json",
+  "bank_sha256": "82f7603cbab2ffc39cfc9fb00583ed32c5ac07bd95a497f201c1f7a785a9abdc",
+  "gate": {
+    "winrate_best_min": 0.5,
+    "winrate_gap_vs_second_min": 0.25,
+    "winrate_lead_vs_pass_min": 0.35,
+    "trap_drop_min": 0.2,
+    "hv_visits": {
+      "9x9": 400,
+      "13x13": 400,
+      "19x19": 300
+    }
+  },
+  "puzzles_where_quick_guess_preferred_a_trap": 20,
+  "puzzle": {
+    "id": "moku-9x9-5dd36e0040",
+    "board_size": 9,
+    "to_play": "B",
+    "komi": 6.5,
+    "initial_stones": [
+      [
+        "B",
+        "D8"
+      ],
+      [
+        "B",
+        "E8"
+      ],
+      [
+        "W",
+        "F8"
+      ],
+      [
+        "B",
+        "B7"
+      ],
+      [
+        "W",
+        "E7"
+      ],
+      [
+        "B",
+        "G7"
+      ],
+      [
+        "W",
+        "B6"
+      ],
+      [
+        "B",
+        "C6"
+      ],
+      [
+        "B",
+        "D6"
+      ],
+      [
+        "W",
+        "E6"
+      ],
+      [
+        "W",
+        "G6"
+      ],
+      [
+        "B",
+        "H6"
+      ],
+      [
+        "W",
+        "B5"
+      ],
+      [
+        "W",
+        "C5"
+      ],
+      [
+        "W",
+        "E5"
+      ],
+      [
+        "B",
+        "G5"
+      ],
+      [
+        "W",
+        "D4"
+      ],
+      [
+        "B",
+        "E4"
+      ],
+      [
+        "B",
+        "F4"
+      ],
+      [
+        "W",
+        "D3"
+      ],
+      [
+        "W",
+        "E3"
+      ],
+      [
+        "B",
+        "D2"
+      ]
+    ],
+    "solution_move": "F3",
+    "solution_pv": [
+      "F3",
+      "B8",
+      "C8",
+      "A7",
+      "F7",
+      "E2"
+    ],
+    "solution_policy": 0.2835,
+    "winrate_best": 0.8547,
+    "winrate_second": 0.2791,
+    "winrate_gap": 0.5756,
+    "winrate_pass": 0.0016,
+    "winrate_lead_vs_pass": 0.8531,
+    "score_lead_best": 3.52,
+    "score_lead_second": -1.43,
+    "solve_visits": 16,
+    "rank_tier": "5k",
+    "tactical_tag": "life-and-death",
+    "traps": [
+      {
+        "move": "D5",
+        "policy": 0.5151,
+        "winrate": 0.26,
+        "winrate_drop": 0.5947,
+        "fooled_low_visit_at": 4,
+        "refutation_pv": [
+          "B8",
+          "C8",
+          "A7",
+          "C7",
+          "G8"
+        ]
+      },
+      {
+        "move": "F7",
+        "policy": 0.155,
+        "winrate": 0.1296,
+        "winrate_drop": 0.7252,
+        "fooled_low_visit_at": null,
+        "refutation_pv": [
+          "F3",
+          "G3",
+          "G2",
+          "D5",
+          "H3"
+        ]
+      },
+      {
+        "move": "B8",
+        "policy": 0.0197,
+        "winrate": 0.0572,
+        "winrate_drop": 0.7976,
+        "fooled_low_visit_at": null,
+        "refutation_pv": [
+          "D5",
+          "F3",
+          "E2",
+          "F2",
+          "F1"
+        ]
+      }
+    ],
+    "source": "selfplay_9x9",
+    "verified_by": "katago-hv-400"
+  }
+}

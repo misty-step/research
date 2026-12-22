@@ -195,6 +195,7 @@
             }
           }
         },
+        "summary": { "type": "object", "description": "Run-wide figures, copied unchanged from the source result file." },
         "metric_leaders": {
           "type": "object",
           "additionalProperties": {

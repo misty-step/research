@@ -140,7 +140,7 @@ async function check(width, colorScheme) {
     await page.waitForURL('**' + path)
     await capture(e.slug)
     assert.ok(
-      await loc(hasFullPage(e) ? '.ar-tiles' : 'figure:visible .plot').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
+      await loc(hasFullPage(e) ? '.ar-tiles' : 'figure:visible .plot').first().evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
     )
     const verdictStyle = await loc('.workbench .facts .verdict').evaluate((el) => {
       const s = getComputedStyle(el)
@@ -152,7 +152,9 @@ async function check(width, colorScheme) {
 
     for (const button of await loc('.switch button').all()) {
       await button.press('Enter')
-      assert.equal(await loc('.evidence figure:visible').getAttribute('id'), await button.getAttribute('aria-controls'))
+      assert.ok(await loc('#' + (await button.getAttribute('aria-controls'))).isVisible())
+      // Every chart on the page still shows exactly one measure.
+      assert.equal(await loc('.evidence figure:visible').count(), await loc('.evidence').count())
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     }
     if (e.slug === 'maelstrom-system1-bot-eval') {
@@ -488,7 +490,11 @@ async function check(width, colorScheme) {
 }
 
 try {
-  for (const width of [1280, 390]) for (const scheme of ['light', 'dark']) await check(width, scheme)
+  // CHECK_ONLY=390-dark runs one combination, so the four can run side by side on separate displays.
+  const only = process.env.CHECK_ONLY
+  assert.ok(!only || /^(1280|390)-(light|dark)$/.test(only), `Unknown CHECK_ONLY ${only}`)
+  for (const width of [1280, 390])
+    for (const scheme of ['light', 'dark']) if (!only || only === `${width}-${scheme}`) await check(width, scheme)
   assert.deepEqual(errors, [])
   // First-party telemetry: every page sends only event, path and a random visit code to /api/t (202 above).
   const seen = new Set(beacons.map((b) => b.event))
@@ -520,7 +526,10 @@ try {
   const errBeacon = errBodies.find((b) => b.event === 'browser_error')
   assert.ok(errBeacon, 'browser_error beacon sent')
   assert.equal(errBeacon.error.type, 'TypeError')
-  for (const leak of ['555', 'example only', 'jane', 'phone', 'password']) assert.ok(!JSON.stringify(errBeacon).includes(leak), `error beacon leaked ${leak}`)
+  // The visit code is random hex and can contain 555 by chance, so check its shape and search the rest.
+  assert.match(errBeacon.visit, /^[a-f0-9]{32}$/)
+  const said = JSON.stringify({ ...errBeacon, visit: undefined })
+  for (const leak of ['555', 'example only', 'jane', 'phone', 'password']) assert.ok(!said.includes(leak), `error beacon leaked ${leak}: ${said}`)
   const dryRunRes = await fetch(`${baseURL}/api/t`, {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0 MistyStep-Simulacra/1.0', Connection: 'close' },

@@ -18,6 +18,8 @@ function armSample(e, row) {
       { n: arm.iso.runs, unit: 'published-form comparison runs' },
     ]
   }
+  if (e.taste_critic)
+    return Object.entries(e.taste_critic.benchmarks).map(([id, b]) => ({ n: b.pairs, unit: `design pairs in Benchmark ${id.toUpperCase()}` }))
   const fixed = {
     'audio-transcription-model-eval': [24, 'speech clips'],
     'review-topology-bakeoff': [90, 'reviews'],
@@ -28,6 +30,7 @@ function armSample(e, row) {
     'wave1-go-prompt-sweep': [4, 'Go builds'],
     'real-icp-buyer-simulacra': [5, 'simulated buyers'],
     'overmind-intent-ergonomics': [60, 'requests'],
+    'moku-katago-puzzles': [row.puzzles, 'puzzles'],
   }[e.slug]
   return fixed ? [{ n: fixed[0], unit: fixed[1] }] : []
 }
@@ -101,6 +104,7 @@ export function record(e) {
     arms: arms(e),
     winner: { arm_ids: winners, statement: f.winner.statement },
     metric_leaders: leaders(e, f.better),
+    ...(e.summary ? { summary: e.summary } : {}),
     limitations: f.limitations,
     method: e.method,
     provenance: provenance(e),
@@ -153,6 +157,8 @@ function details(e) {
     out.arms = e.effort_sweep.arms.map(({ arm, ...rest }) => ({ arm_id: arm, ...rest }))
   }
   if (e.ergonomics) Object.assign(out, e.ergonomics)
+  if (e.taste_critic) Object.assign(out, e.taste_critic)
+  if (e.puzzle_bank) Object.assign(out, e.puzzle_bank)
   if (e.slug === 'wave1-go-prompt-sweep')
     out.observations = e.trials.map((t) => ({
       arm_id: slugify(e.series.find((r) => r.prompt_bytes === t.prompt_bytes).label),

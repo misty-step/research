@@ -2481,10 +2481,13 @@ pre {
 .artifact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 0 16px;
   margin: 12px 0 8px;
 }
 .artifact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font: 500 13px/1.3 var(--mb-mono);
   color: var(--blue);
   text-decoration: underline;
@@ -2658,3 +2661,14 @@ pre {
 .api-page .api-list li { max-width: none; width: 100%; }
 .api-page .rj-repro pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .api-page .api-list li > span { margin-left: auto; }
+.group3 {
+  --fill: var(--mb-ink);
+}
+.evidence .units-plot {
+  column-gap: 16px;
+}
+.matrix.is-dense {
+  grid-template-columns: repeat(17, 1fr);
+  grid-row: span 4;
+  gap: 2px;
+}

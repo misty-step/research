@@ -2,6 +2,12 @@
 
 Misty Step Research is pre-1.0. Pages, fields and links can still change, so versions stay at `v0` until the owner graduates it. The releases below that were tagged `v1.0.0` to `v2.9.0` were never a promise of stability. Their tags stay so old links keep working; `v0.10.0` follows `v2.9.0`.
 
+## v0.11.0 · 2026-12-22
+
+Two new results. The first asks whether image models can predict which of two designs wins a blind comparison. They helped on some rounds and hurt on others, and no version clearly beat the critic we already had. One attempt, a small trained network, was plainly worse. The second describes 221 Go puzzles that the program KataGo checked for one clearly best move. By search effort, 208 of them are the easiest grade, and no person has rated them yet. Both reports say where their own numbers mislead: the critic's larger benchmark contains 12 pairs that every version guessed at 50/50 and was credited for.
+
+Technical: added `sources/export-ledgers.mjs`, which builds the `taste-critic-stage1` and `moku-katago-puzzles` ledgers from the committed result files; `src/templates/{taste,puzzle}-report.mjs`; `src/styles/gpu-reports.css`; `test/gpu-reports.test.mjs`. API records may carry `summary`, an unchanged copy of a run's own totals. Bars with a stated total are drawn against that total, a page can hold more than one chart switch, and source-file links are 44px tall. `@misty-step/manaburn` is already at latest master.
+
 ## v0.10.0 · 2026-12-22
 
 Two new things to read. First, four AI models each proposed how to know that a release is really live. All four said nobody should be able to declare it; you can see where they agree, where they differ, and read every proposal in full. Second, we tested whether agents new to our build system can run it. With a short guide they handled 60 of 60 requests; without it, 50. Adding one pointer to error replies got them to 57, which could still be luck. The guide did not clearly help agents write better product promises. The report lists six fixes, one of them tested. Version numbers now start with 0, because the site is still changing, and every release is listed at `research.mistystep.io/releases`.

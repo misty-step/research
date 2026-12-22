@@ -49,3 +49,7 @@ Reuses the audio report's parts. Vermilion is Opus and blue is Sonnet; L, M and 
 ## Proposals and agent trials
 
 The council page leads with an agreement table: a filled dot means the proposal says it, a dashed ring means it does not. Differences sit side by side, one question at a time. Full texts read at 68 characters, and wide code and tables scroll inside themselves. Agent trials show one dot per session, so six attempts read as six marks; hollow vermilion rings are the misses.
+
+## Design critic and Go puzzles
+
+The two critic benchmarks never share a chart or a table, because their test sets differ. Each has its own switch. The round-by-round table shows pairs won and lost, so an average cannot hide that a lead rests on two pairs. The Go report draws one real position before any statistics; the wooden board keeps its colour in both themes, and blue marks the answer while vermilion marks the traps.

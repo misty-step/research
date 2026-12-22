@@ -3,6 +3,8 @@ import { renderAudioReport } from './audio-report.mjs'
 import { renderCouncilCard } from './council.mjs'
 import { renderEffortReport } from './effort-report.mjs'
 import { renderErgonomicsReport } from './ergonomics-report.mjs'
+import { renderPuzzleReport } from './puzzle-report.mjs'
+import { renderTasteReport } from './taste-report.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
 const url = (e) => '/experiments/' + e.slug
@@ -247,7 +249,7 @@ export function graphic(e, key, index = 0, { compact = false } = {}) {
     </figure>`
   }
 
-  const max = Math.max(...e.series.map((row) => row[key])) || 1
+  const max = total || Math.max(...e.series.map((row) => row[key])) || 1
   const rows = e.series
     .map((row, i) => {
       const value = row[key]
@@ -271,7 +273,7 @@ export function graphic(e, key, index = 0, { compact = false } = {}) {
     .join('')
   const units =
     style === 'units'
-      ? `<div class="matrix">${e.series.map((row, i) => repeat(row[key], () => `<i class="group${i}"></i>`)).join('')}</div>`
+      ? `<div class="matrix${total > 100 ? ' is-dense' : ''}">${e.series.map((row, i) => repeat(row[key], () => `<i class="group${i}"></i>`)).join('')}</div>`
       : ''
   return `<figure id="${e.slug}-${key}" ${index ? 'hidden' : ''}>
     <figcaption>${esc(label)}${captionExtra}</figcaption>
@@ -374,6 +376,8 @@ export function renderExperiment(e, options) {
   if (e.cost_audit) return renderAudioReport(e, options)
   if (e.effort_sweep) return renderEffortReport(e, options)
   if (e.ergonomics) return renderErgonomicsReport(e)
+  if (e.taste_critic) return renderTasteReport(e)
+  if (e.puzzle_bank) return renderPuzzleReport(e)
   const measures = Object.entries(e.metrics)
   const list = (notes) => `<ul>${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>`
   const json = url(e) + '.json'

@@ -1,0 +1,1873 @@
+{
+  "slug": "taste-critic-stage1",
+  "title": "Can image models predict which design wins?",
+  "date": "2026-12-22",
+  "hypothesis": "Adding image models helps a critic pick the winner of past design comparisons more often.",
+  "verdict": "Inconclusive",
+  "takeaway": "Image features helped on some rounds and hurt on others. No version clearly beat the earlier critic.",
+  "sample_size": 105,
+  "sample_unit": "design pairs",
+  "controls": [
+    "Every version was scored on the same pairs within each benchmark.",
+    "Each round was predicted by a model that had not trained on that round.",
+    "The earlier critic was refitted and scored the same way."
+  ],
+  "method": [
+    "Each critic scores two designs and predicts which one won. The score is fitted with a Bradley-Terry model, which turns wins and losses into strengths.",
+    "Benchmark A has 46 designs, 9 rounds and 93 pairs. Benchmark B adds one round of 6 designs and 12 pairs.",
+    "Fitting strength was chosen by round average on the same pairs reported here, so scores are somewhat flattering. The adapter and the 50/50 blend list no such search."
+  ],
+  "metrics": {
+    "a_pairs": {
+      "label": "Benchmark A: winners picked, out of 93 pairs",
+      "short": "Pairs",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 93
+    },
+    "a_micro": {
+      "label": "Benchmark A: share of all pairs right (micro)",
+      "short": "Micro",
+      "unit": "%",
+      "digits": 2,
+      "style": "bar"
+    },
+    "a_macro": {
+      "label": "Benchmark A: average across rounds, each round counted equally (macro)",
+      "short": "Round avg.",
+      "unit": "%",
+      "digits": 2,
+      "style": "bar"
+    },
+    "a_log_loss": {
+      "label": "Benchmark A: log-loss. Lower is better; always guessing 50/50 scores 0.693",
+      "short": "Log-loss",
+      "unit": "",
+      "digits": 4,
+      "style": "bar"
+    },
+    "a_lever2_pairs": {
+      "label": "Benchmark A: LEVER-2, a round with only two pairs",
+      "short": "LEVER-2",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 2
+    },
+    "a_lever2": {
+      "label": "Benchmark A: LEVER-2 accuracy",
+      "short": "LEVER-2 %",
+      "unit": "%",
+      "digits": 1,
+      "style": "bar"
+    },
+    "b_pairs": {
+      "label": "Benchmark B: winners picked, out of 105 pairs",
+      "short": "Pairs",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 105
+    },
+    "b_micro": {
+      "label": "Benchmark B: share of all pairs right (micro)",
+      "short": "Micro",
+      "unit": "%",
+      "digits": 2,
+      "style": "bar"
+    },
+    "b_macro": {
+      "label": "Benchmark B: average across rounds, each round counted equally (macro)",
+      "short": "Round avg.",
+      "unit": "%",
+      "digits": 2,
+      "style": "bar"
+    },
+    "b_log_loss": {
+      "label": "Benchmark B: log-loss. Lower is better; always guessing 50/50 scores 0.693",
+      "short": "Log-loss",
+      "unit": "",
+      "digits": 4,
+      "style": "bar"
+    },
+    "b_lever2_pairs": {
+      "label": "Benchmark B: LEVER-2, a round with only two pairs",
+      "short": "LEVER-2",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 2
+    },
+    "b_lever2": {
+      "label": "Benchmark B: LEVER-2 accuracy",
+      "short": "LEVER-2 %",
+      "unit": "%",
+      "digits": 1,
+      "style": "bar"
+    }
+  },
+  "series": [
+    {
+      "label": "Earlier critic",
+      "model": "stage0_control",
+      "highlight": true,
+      "a_pairs": 77,
+      "a_micro": 82.8,
+      "a_macro": 76.17,
+      "a_log_loss": 0.5014,
+      "a_lever2_pairs": 1,
+      "a_lever2": 50,
+      "b_pairs": 91,
+      "b_micro": 86.67,
+      "b_macro": 78.48,
+      "b_log_loss": 0.5158,
+      "b_lever2_pairs": 1,
+      "b_lever2": 50,
+      "b_pairs_without_added": 79
+    },
+    {
+      "label": "Both image models",
+      "model": "stage1a_vision_ens",
+      "a_pairs": 74,
+      "a_micro": 79.57,
+      "a_macro": 82.15,
+      "a_log_loss": 0.5512,
+      "a_lever2_pairs": 2,
+      "a_lever2": 100,
+      "b_pairs": 86,
+      "b_micro": 81.9,
+      "b_macro": 83.94,
+      "b_log_loss": 0.5697,
+      "b_lever2_pairs": 2,
+      "b_lever2": 100,
+      "b_pairs_without_added": 74
+    },
+    {
+      "label": "SigLIP 2 only",
+      "model": "stage1a_siglip2",
+      "a_pairs": 71,
+      "a_micro": 76.34,
+      "a_macro": 80.65,
+      "a_log_loss": 0.5275,
+      "a_lever2_pairs": 2,
+      "a_lever2": 100,
+      "b_pairs": 83,
+      "b_micro": 79.05,
+      "b_macro": 82.59,
+      "b_log_loss": 0.55,
+      "b_lever2_pairs": 2,
+      "b_lever2": 100,
+      "b_pairs_without_added": 71
+    },
+    {
+      "label": "OpenCLIP only",
+      "model": "stage1a_openclip",
+      "a_pairs": 76,
+      "a_micro": 81.72,
+      "a_macro": 79.68,
+      "a_log_loss": 0.6534,
+      "a_lever2_pairs": 2,
+      "a_lever2": 100,
+      "b_pairs": 88,
+      "b_micro": 83.81,
+      "b_macro": 81.71,
+      "b_log_loss": 0.6595,
+      "b_lever2_pairs": 2,
+      "b_lever2": 100,
+      "b_pairs_without_added": 76
+    },
+    {
+      "label": "50/50 blend",
+      "model": "stage1b_late_fusion_50_50",
+      "a_pairs": 79,
+      "a_micro": 84.95,
+      "a_macro": 76.55,
+      "a_log_loss": 0.4929,
+      "a_lever2_pairs": 1,
+      "a_lever2": 50,
+      "b_pairs": 94,
+      "b_micro": 89.52,
+      "b_macro": 80.49,
+      "b_log_loss": 0.5294,
+      "b_lever2_pairs": 1,
+      "b_lever2": 50,
+      "b_pairs_without_added": 82
+    },
+    {
+      "label": "Joint model",
+      "model": "stage1b_multimodal_joint",
+      "a_pairs": 79,
+      "a_micro": 84.95,
+      "a_macro": 77.75,
+      "a_log_loss": 0.5728,
+      "a_lever2_pairs": 1,
+      "a_lever2": 50,
+      "b_pairs": 90,
+      "b_micro": 85.71,
+      "b_macro": 78.31,
+      "b_log_loss": 0.5462,
+      "b_lever2_pairs": 1,
+      "b_lever2": 50,
+      "b_pairs_without_added": 78
+    },
+    {
+      "label": "Joint, page-heavy",
+      "model": "stage1b_multimodal_dom_heavy",
+      "a_pairs": 78,
+      "a_micro": 83.87,
+      "a_macro": 75.89,
+      "a_log_loss": 0.5445,
+      "a_lever2_pairs": 1,
+      "a_lever2": 50,
+      "b_pairs": 91,
+      "b_micro": 86.67,
+      "b_macro": 78.48,
+      "b_log_loss": 0.5264,
+      "b_lever2_pairs": 1,
+      "b_lever2": 50,
+      "b_pairs_without_added": 79
+    },
+    {
+      "label": "Trained adapter",
+      "model": "stage1c_gpu_adapter",
+      "a_pairs": 67,
+      "a_micro": 72.04,
+      "a_macro": 66.03,
+      "a_log_loss": 1.0912,
+      "a_lever2_pairs": 1,
+      "a_lever2": 50,
+      "b_pairs": 81,
+      "b_micro": 77.14,
+      "b_macro": 74.6,
+      "b_log_loss": 1.0042,
+      "b_lever2_pairs": 1,
+      "b_lever2": 50,
+      "b_pairs_without_added": 69
+    }
+  ],
+  "trials": [],
+  "summary": {
+    "receipt": {
+      "gpu_name": "Tesla T4",
+      "vram_gb": 14.56,
+      "peak_vram_allocated_gb": 5.67,
+      "dtype": "torch.bfloat16",
+      "elapsed_sec": 794.6,
+      "siglip_model": "google/siglip2-so400m-patch14-384",
+      "openclip_model": "ViT-SO400M-14-SigLIP-384:webli",
+      "capture_stats": {
+        "live_fullres": 59,
+        "thumb_fallback": 0,
+        "mobile_live": 59,
+        "wave2_live": 6,
+        "failed": [],
+        "elapsed_sec": 352
+      }
+    },
+    "added_round": {
+      "designs": 6,
+      "pairs": 12
+    }
+  },
+  "taste_critic": {
+    "variants": {
+      "stage0_control": [
+        "Earlier critic",
+        "The version we had before, without image models"
+      ],
+      "stage1a_vision_ens": [
+        "Both image models",
+        "SigLIP 2 and OpenCLIP together"
+      ],
+      "stage1a_siglip2": [
+        "SigLIP 2 only",
+        "One image model"
+      ],
+      "stage1a_openclip": [
+        "OpenCLIP only",
+        "The other image model"
+      ],
+      "stage1b_late_fusion_50_50": [
+        "50/50 blend",
+        "Averages the earlier critic with the image models"
+      ],
+      "stage1b_multimodal_joint": [
+        "Joint model",
+        "One model trained on both kinds of input"
+      ],
+      "stage1b_multimodal_dom_heavy": [
+        "Joint, page-heavy",
+        "The joint model, leaning on page structure"
+      ],
+      "stage1c_gpu_adapter": [
+        "Trained adapter",
+        "A small network trained on the image features"
+      ]
+    },
+    "rounds": {
+      "blitz_1_manaburn": "Blitz 1",
+      "blitz_7_sound": "Blitz 7",
+      "lever_1_overmind": "LEVER-1",
+      "lever_2_manaburn": "LEVER-2",
+      "lever_3_spellbook": "LEVER-3",
+      "lever_4_supercortex": "LEVER-4",
+      "report_craft": "Report craft",
+      "spellbook_r3_pair": "Spellbook round 3",
+      "wave1_track_a": "Wave 1",
+      "wave2_lean_arena": "Wave 2"
+    },
+    "benchmarks": {
+      "a": {
+        "name": "stage0_9arena_exact",
+        "rounds": 9,
+        "designs": 46,
+        "pairs": 93,
+        "variants": {
+          "stage0_control": {
+            "C": 0.03,
+            "pair_acc_micro": 0.828,
+            "pair_acc_macro_arena": 0.7617,
+            "pair_log_loss": 0.5014,
+            "n_correct": 77,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.625,
+                "log_loss": 0.6516
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.7869
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.0867
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 3.2939
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4824
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.2893
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.4769
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4055
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.8966,
+                "log_loss": 0.3923
+              }
+            },
+            "grid": [
+              {
+                "C": 0.01,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.757,
+                "pair_log_loss": 0.4961,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.03,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7617,
+                "pair_log_loss": 0.5014,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.05,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7617,
+                "pair_log_loss": 0.5221,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.7527,
+                "pair_acc_macro_arena": 0.666,
+                "pair_log_loss": 0.5712,
+                "n_correct": 70,
+                "n_total": 93,
+                "binom_p_vs_50": 0.000001
+              },
+              {
+                "C": 0.5,
+                "pair_acc_micro": 0.7204,
+                "pair_acc_macro_arena": 0.6603,
+                "pair_log_loss": 0.7382,
+                "n_correct": 67,
+                "n_total": 93,
+                "binom_p_vs_50": 0.000013
+              }
+            ]
+          },
+          "stage1a_siglip2": {
+            "C": 10,
+            "pair_acc_micro": 0.7634,
+            "pair_acc_macro_arena": 0.8065,
+            "pair_log_loss": 0.5275,
+            "n_correct": 71,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6002
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.8333,
+                "log_loss": 0.5993
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.1553
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3317
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.5175
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4188
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.5,
+                "log_loss": 0.6988
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6055
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.7586,
+                "log_loss": 0.5113
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.7634,
+                "pair_acc_macro_arena": 0.7363,
+                "pair_log_loss": 0.665,
+                "n_correct": 71,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.7527,
+                "pair_acc_macro_arena": 0.7344,
+                "pair_log_loss": 0.6365,
+                "n_correct": 70,
+                "n_total": 93,
+                "binom_p_vs_50": 0.000001
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.7634,
+                "pair_acc_macro_arena": 0.7529,
+                "pair_log_loss": 0.5956,
+                "n_correct": 71,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.7634,
+                "pair_acc_macro_arena": 0.8065,
+                "pair_log_loss": 0.5583,
+                "n_correct": 71,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.7634,
+                "pair_acc_macro_arena": 0.8065,
+                "pair_log_loss": 0.5275,
+                "n_correct": 71,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1a_openclip": {
+            "C": 0.1,
+            "pair_acc_micro": 0.8172,
+            "pair_acc_macro_arena": 0.7968,
+            "pair_log_loss": 0.6534,
+            "n_correct": 76,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.625,
+                "log_loss": 0.6839
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.6658
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.5823
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.5707
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.5926
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.6257
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.6524
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6483
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.8793,
+                "log_loss": 0.6581
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8172,
+                "pair_acc_macro_arena": 0.7968,
+                "pair_log_loss": 0.6534,
+                "n_correct": 76,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.8065,
+                "pair_acc_macro_arena": 0.7829,
+                "pair_log_loss": 0.6156,
+                "n_correct": 75,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.8065,
+                "pair_acc_macro_arena": 0.7829,
+                "pair_log_loss": 0.5649,
+                "n_correct": 75,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.8065,
+                "pair_acc_macro_arena": 0.7949,
+                "pair_log_loss": 0.521,
+                "n_correct": 75,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8065,
+                "pair_acc_macro_arena": 0.7949,
+                "pair_log_loss": 0.4817,
+                "n_correct": 75,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1a_vision_ens": {
+            "C": 1,
+            "pair_acc_micro": 0.7957,
+            "pair_acc_macro_arena": 0.8215,
+            "pair_log_loss": 0.5512,
+            "n_correct": 74,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6525
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.6252
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3264
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.405
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4624
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4621
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.6621
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.5998
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.8103,
+                "log_loss": 0.5357
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.7957,
+                "pair_acc_macro_arena": 0.7559,
+                "pair_log_loss": 0.6391,
+                "n_correct": 74,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.8065,
+                "pair_acc_macro_arena": 0.7698,
+                "pair_log_loss": 0.5989,
+                "n_correct": 75,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.7957,
+                "pair_acc_macro_arena": 0.8215,
+                "pair_log_loss": 0.5512,
+                "n_correct": 74,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.7849,
+                "pair_acc_macro_arena": 0.8076,
+                "pair_log_loss": 0.5148,
+                "n_correct": 73,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.7849,
+                "pair_acc_macro_arena": 0.8076,
+                "pair_log_loss": 0.4817,
+                "n_correct": 73,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1b_multimodal_joint": {
+            "C": 0.1,
+            "pair_acc_micro": 0.8495,
+            "pair_acc_macro_arena": 0.7775,
+            "pair_log_loss": 0.5728,
+            "n_correct": 79,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6246
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.6603
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4104
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 0.8224
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4355
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.5348
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.5333
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4948
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.9138,
+                "log_loss": 0.5755
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8495,
+                "pair_acc_macro_arena": 0.7775,
+                "pair_log_loss": 0.5728,
+                "n_correct": 79,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7451,
+                "pair_log_loss": 0.5254,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7451,
+                "pair_log_loss": 0.4902,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.6914,
+                "pair_log_loss": 0.4746,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8387,
+                "pair_acc_macro_arena": 0.6933,
+                "pair_log_loss": 0.473,
+                "n_correct": 78,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1b_multimodal_dom_heavy": {
+            "C": 0.1,
+            "pair_acc_micro": 0.8387,
+            "pair_acc_macro_arena": 0.7589,
+            "pair_log_loss": 0.5445,
+            "n_correct": 78,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6034
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.6738
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3522
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 1.0844
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.3999
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4917
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.4727
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4296
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.9138,
+                "log_loss": 0.5412
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8387,
+                "pair_acc_macro_arena": 0.7589,
+                "pair_log_loss": 0.5445,
+                "n_correct": 78,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7451,
+                "pair_log_loss": 0.5058,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.8387,
+                "pair_acc_macro_arena": 0.747,
+                "pair_log_loss": 0.4922,
+                "n_correct": 78,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7284,
+                "pair_log_loss": 0.5032,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.828,
+                "pair_acc_macro_arena": 0.7284,
+                "pair_log_loss": 0.5321,
+                "n_correct": 77,
+                "n_total": 93,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1c_gpu_adapter": {
+            "pair_acc_micro": 0.7204,
+            "pair_acc_macro_arena": 0.6603,
+            "pair_log_loss": 1.0912,
+            "n_correct": 67,
+            "n_total": 93,
+            "binom_p_vs_50": 0.000013,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.5,
+                "log_loss": 1.9368
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 1.695
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.0014
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 1.2165
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.8388
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 0.4022
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.9472
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 3.454
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.7759,
+                "log_loss": 0.6662
+              }
+            }
+          },
+          "stage1b_late_fusion_50_50": {
+            "pair_acc_micro": 0.8495,
+            "pair_acc_macro_arena": 0.7655,
+            "pair_log_loss": 0.4929,
+            "n_correct": 79,
+            "n_total": 93,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.625,
+                "log_loss": 0.6391
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.6874
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.1991
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 0.8184
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.461
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3719
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.5339
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4868
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.931,
+                "log_loss": 0.4554
+              }
+            }
+          }
+        }
+      },
+      "b": {
+        "name": "expanded_10arena_with_wave2",
+        "rounds": 10,
+        "designs": 52,
+        "pairs": 105,
+        "variants": {
+          "stage0_control": {
+            "C": 0.01,
+            "pair_acc_micro": 0.8667,
+            "pair_acc_macro_arena": 0.7848,
+            "pair_log_loss": 0.5158,
+            "n_correct": 91,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.5652
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.719
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.167
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 2.0144
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4123
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3246
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.43
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.3595
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.931,
+                "log_loss": 0.4511
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.01,
+                "pair_acc_micro": 0.8667,
+                "pair_acc_macro_arena": 0.7848,
+                "pair_log_loss": 0.5158,
+                "n_correct": 91,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.03,
+                "pair_acc_micro": 0.8571,
+                "pair_acc_macro_arena": 0.7831,
+                "pair_log_loss": 0.5123,
+                "n_correct": 90,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.05,
+                "pair_acc_micro": 0.8286,
+                "pair_acc_macro_arena": 0.7671,
+                "pair_log_loss": 0.5259,
+                "n_correct": 87,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8095,
+                "pair_acc_macro_arena": 0.7303,
+                "pair_log_loss": 0.5631,
+                "n_correct": 85,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.5,
+                "pair_acc_micro": 0.7714,
+                "pair_acc_macro_arena": 0.6977,
+                "pair_log_loss": 0.7008,
+                "n_correct": 81,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1a_siglip2": {
+            "C": 10,
+            "pair_acc_micro": 0.7905,
+            "pair_acc_macro_arena": 0.8259,
+            "pair_log_loss": 0.55,
+            "n_correct": 83,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6015
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.8333,
+                "log_loss": 0.601
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.1592
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3362
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.5176
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4206
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.5,
+                "log_loss": 0.6989
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6046
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.7586,
+                "log_loss": 0.5172
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.7905,
+                "pair_acc_macro_arena": 0.7627,
+                "pair_log_loss": 0.6696,
+                "n_correct": 83,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.781,
+                "pair_acc_macro_arena": 0.7609,
+                "pair_log_loss": 0.645,
+                "n_correct": 82,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.7905,
+                "pair_acc_macro_arena": 0.7776,
+                "pair_log_loss": 0.6089,
+                "n_correct": 83,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.7905,
+                "pair_acc_macro_arena": 0.8259,
+                "pair_log_loss": 0.5756,
+                "n_correct": 83,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.7905,
+                "pair_acc_macro_arena": 0.8259,
+                "pair_log_loss": 0.55,
+                "n_correct": 83,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1a_openclip": {
+            "C": 0.1,
+            "pair_acc_micro": 0.8381,
+            "pair_acc_macro_arena": 0.8171,
+            "pair_log_loss": 0.6595,
+            "n_correct": 88,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.625,
+                "log_loss": 0.6842
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.6668
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.5859
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.575
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.596
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.6281
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.6537
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6499
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.8793,
+                "log_loss": 0.6598
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8381,
+                "pair_acc_macro_arena": 0.8171,
+                "pair_log_loss": 0.6595,
+                "n_correct": 88,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.8286,
+                "pair_acc_macro_arena": 0.8046,
+                "pair_log_loss": 0.6269,
+                "n_correct": 87,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.8286,
+                "pair_acc_macro_arena": 0.8046,
+                "pair_log_loss": 0.5827,
+                "n_correct": 87,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.8286,
+                "pair_acc_macro_arena": 0.8154,
+                "pair_log_loss": 0.5431,
+                "n_correct": 87,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8286,
+                "pair_acc_macro_arena": 0.8154,
+                "pair_log_loss": 0.5074,
+                "n_correct": 87,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1a_vision_ens": {
+            "C": 1,
+            "pair_acc_micro": 0.819,
+            "pair_acc_macro_arena": 0.8394,
+            "pair_log_loss": 0.5697,
+            "n_correct": 86,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6532
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.6264
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3312
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4091
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.465
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.465
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.6616
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6002
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.8103,
+                "log_loss": 0.539
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.819,
+                "pair_acc_macro_arena": 0.7803,
+                "pair_log_loss": 0.6473,
+                "n_correct": 86,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.819,
+                "pair_acc_macro_arena": 0.7803,
+                "pair_log_loss": 0.612,
+                "n_correct": 86,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.819,
+                "pair_acc_macro_arena": 0.8394,
+                "pair_log_loss": 0.5697,
+                "n_correct": 86,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.8095,
+                "pair_acc_macro_arena": 0.8269,
+                "pair_log_loss": 0.5368,
+                "n_correct": 85,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8095,
+                "pair_acc_macro_arena": 0.8269,
+                "pair_log_loss": 0.507,
+                "n_correct": 85,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1b_multimodal_joint": {
+            "C": 0.3,
+            "pair_acc_micro": 0.8571,
+            "pair_acc_macro_arena": 0.7831,
+            "pair_log_loss": 0.5462,
+            "n_correct": 90,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6121
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.6849
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3036
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 1.0503
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4134
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4669
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.503
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4553
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.9138,
+                "log_loss": 0.5084
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8476,
+                "pair_acc_macro_arena": 0.7813,
+                "pair_log_loss": 0.5896,
+                "n_correct": 89,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.8571,
+                "pair_acc_macro_arena": 0.7831,
+                "pair_log_loss": 0.5462,
+                "n_correct": 90,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.8667,
+                "pair_acc_macro_arena": 0.774,
+                "pair_log_loss": 0.5124,
+                "n_correct": 91,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.8667,
+                "pair_acc_macro_arena": 0.774,
+                "pair_log_loss": 0.4958,
+                "n_correct": 91,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8667,
+                "pair_acc_macro_arena": 0.774,
+                "pair_log_loss": 0.4913,
+                "n_correct": 91,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1b_multimodal_dom_heavy": {
+            "C": 0.3,
+            "pair_acc_micro": 0.8667,
+            "pair_acc_macro_arena": 0.7848,
+            "pair_log_loss": 0.5264,
+            "n_correct": 91,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.598
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 0.7246
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.2311
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 1.5426
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4158
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.4135
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.4548
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4021
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.931,
+                "log_loss": 0.4684
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            },
+            "grid": [
+              {
+                "C": 0.1,
+                "pair_acc_micro": 0.8571,
+                "pair_acc_macro_arena": 0.7831,
+                "pair_log_loss": 0.5639,
+                "n_correct": 90,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 0.3,
+                "pair_acc_micro": 0.8667,
+                "pair_acc_macro_arena": 0.7848,
+                "pair_log_loss": 0.5264,
+                "n_correct": 91,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 1,
+                "pair_acc_micro": 0.8476,
+                "pair_acc_macro_arena": 0.7706,
+                "pair_log_loss": 0.5093,
+                "n_correct": 89,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 3,
+                "pair_acc_micro": 0.8571,
+                "pair_acc_macro_arena": 0.7573,
+                "pair_log_loss": 0.5141,
+                "n_correct": 90,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              },
+              {
+                "C": 10,
+                "pair_acc_micro": 0.8381,
+                "pair_acc_macro_arena": 0.7539,
+                "pair_log_loss": 0.5355,
+                "n_correct": 88,
+                "n_total": 105,
+                "binom_p_vs_50": 0
+              }
+            ]
+          },
+          "stage1c_gpu_adapter": {
+            "pair_acc_micro": 0.7714,
+            "pair_acc_macro_arena": 0.746,
+            "pair_log_loss": 1.0042,
+            "n_correct": 81,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.5,
+                "log_loss": 1.4245
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.5,
+                "log_loss": 1.5105
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 2.7046
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 1.4368
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.2188
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 1.494
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 3.4545
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.7931,
+                "log_loss": 0.5672
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            }
+          },
+          "stage1b_late_fusion_50_50": {
+            "pair_acc_micro": 0.8952,
+            "pair_acc_macro_arena": 0.8049,
+            "pair_log_loss": 0.5294,
+            "n_correct": 94,
+            "n_total": 105,
+            "binom_p_vs_50": 0,
+            "per_arena": {
+              "blitz_1_manaburn": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.6057
+              },
+              "blitz_7_sound": {
+                "n_pairs": 6,
+                "acc": 0.6667,
+                "log_loss": 0.6641
+              },
+              "lever_1_overmind": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.2452
+              },
+              "lever_2_manaburn": {
+                "n_pairs": 2,
+                "acc": 0.5,
+                "log_loss": 0.7796
+              },
+              "lever_3_spellbook": {
+                "n_pairs": 3,
+                "acc": 0.6667,
+                "log_loss": 0.4352
+              },
+              "lever_4_supercortex": {
+                "n_pairs": 2,
+                "acc": 1,
+                "log_loss": 0.3922
+              },
+              "report_craft": {
+                "n_pairs": 4,
+                "acc": 0.75,
+                "log_loss": 0.5239
+              },
+              "spellbook_r3_pair": {
+                "n_pairs": 8,
+                "acc": 0.75,
+                "log_loss": 0.4701
+              },
+              "wave1_track_a": {
+                "n_pairs": 58,
+                "acc": 0.9655,
+                "log_loss": 0.4904
+              },
+              "wave2_lean_arena": {
+                "n_pairs": 12,
+                "acc": 1,
+                "log_loss": 0.6931
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "receipt": {
+    "heading": "The GPU run",
+    "facts": [
+      {
+        "label": "GPU",
+        "value": "Tesla T4, 14.56 GB memory (5.67 GB used at peak)"
+      },
+      {
+        "label": "Number format",
+        "value": "bfloat16",
+        "mono": true
+      },
+      {
+        "label": "Total time",
+        "value": "794.6 seconds, 352.0 of them taking screenshots"
+      },
+      {
+        "label": "Screenshots",
+        "value": "59 desktop, 59 mobile and 6 from the added round. 0 failed."
+      },
+      {
+        "label": "SigLIP 2",
+        "value": "google/siglip2-so400m-patch14-384",
+        "mono": true,
+        "break_all": true
+      },
+      {
+        "label": "OpenCLIP",
+        "value": "ViT-SO400M-14-SigLIP-384:webli",
+        "mono": true,
+        "break_all": true
+      }
+    ]
+  },
+  "artifact_links": [
+    "/experiments/taste-critic-stage1.json",
+    "https://github.com/misty-step/research/blob/2a95964/sources/taste-critic-stage1/stage1_metrics.json"
+  ]
+}

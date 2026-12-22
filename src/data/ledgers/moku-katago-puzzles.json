@@ -1,0 +1,301 @@
+{
+  "slug": "moku-katago-puzzles",
+  "title": "221 Go puzzles checked by KataGo",
+  "date": "2026-12-22",
+  "hypothesis": "KataGo, a strong open-source Go program, can build a puzzle bank where one move is clearly best.",
+  "verdict": "Baseline only",
+  "takeaway": "KataGo approved 221 puzzles with one clearly best move. By search effort, 208 got the easiest grade.",
+  "sample_size": 221,
+  "sample_unit": "puzzles",
+  "controls": [
+    "One KataGo version and one network checked every puzzle.",
+    "Every puzzle passed the same three win-chance limits."
+  ],
+  "method": [
+    "Most positions come from KataGo playing itself. Positions were pre-screened for a big swing between the best two moves before the check counted here.",
+    "KataGo searched each position 400 times on 9×9 and 13×13 boards, and 300 times on 19×19.",
+    "To stay, a puzzle needed a best move with at least a 50% win chance, 25 points clear of the second-best move and 35 points better than passing.",
+    "Each listed trap had to cost at least 20 points of win chance.",
+    "Grades come from how much search KataGo needed to settle on the answer: 4 looks is 10k, 16 is 5k, 64 is 1k and more is 3d+.",
+    "Themes come from simple board rules. For example, “life and death” means the answer sits within three lines of the edge and no earlier rule matched.",
+    "The data file calls the two reject reasons best_losing and ambiguous_gap_lt_25."
+  ],
+  "metrics": {
+    "puzzles": {
+      "label": "Puzzles by grade, easiest first",
+      "short": "Puzzles",
+      "unit": "",
+      "digits": 0,
+      "style": "units",
+      "total": 221
+    }
+  },
+  "series": [
+    {
+      "label": "10k",
+      "puzzles": 208
+    },
+    {
+      "label": "5k",
+      "puzzles": 9
+    },
+    {
+      "label": "1k",
+      "puzzles": 2
+    },
+    {
+      "label": "3d+",
+      "puzzles": 2
+    }
+  ],
+  "trials": [],
+  "summary": {
+    "count": 221,
+    "done": true,
+    "elapsed_sec": 1603.7,
+    "katago_binary": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+    "model": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+    "smoke_200v_9x9_sec": 7.398,
+    "by_board_size": {
+      "9": 170,
+      "13": 45,
+      "19": 6
+    },
+    "by_rank_tier": {
+      "10k": 208,
+      "5k": 9,
+      "3d+": 2,
+      "1k": 2
+    },
+    "by_tactical_tag": {
+      "tesuji": 33,
+      "life-and-death": 95,
+      "semeai": 76,
+      "ladder-net": 3,
+      "atari-capture": 13,
+      "endgame": 1
+    },
+    "by_source": {
+      "template:corner_net_geta": 2,
+      "template:connect_under_monkey": 2,
+      "selfplay_9x9": 169,
+      "selfplay_13x13": 44,
+      "selfplay_19x19": 4
+    },
+    "avg_winrate_gap": 0.5406,
+    "avg_winrate_lead_vs_pass": 0.8473,
+    "avg_traps_per_puzzle": 2.89,
+    "reject_stats": {
+      "best_losing": 48,
+      "ambiguous_gap_lt_25": 69
+    }
+  },
+  "puzzle_bank": {
+    "checked": 338,
+    "example": {
+      "from": "https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c/data/puzzles/moku_verified_puzzles.json",
+      "bank_sha256": "82f7603cbab2ffc39cfc9fb00583ed32c5ac07bd95a497f201c1f7a785a9abdc",
+      "gate": {
+        "winrate_best_min": 0.5,
+        "winrate_gap_vs_second_min": 0.25,
+        "winrate_lead_vs_pass_min": 0.35,
+        "trap_drop_min": 0.2,
+        "hv_visits": {
+          "9x9": 400,
+          "13x13": 400,
+          "19x19": 300
+        }
+      },
+      "puzzles_where_quick_guess_preferred_a_trap": 20,
+      "puzzle": {
+        "id": "moku-9x9-5dd36e0040",
+        "board_size": 9,
+        "to_play": "B",
+        "komi": 6.5,
+        "initial_stones": [
+          [
+            "B",
+            "D8"
+          ],
+          [
+            "B",
+            "E8"
+          ],
+          [
+            "W",
+            "F8"
+          ],
+          [
+            "B",
+            "B7"
+          ],
+          [
+            "W",
+            "E7"
+          ],
+          [
+            "B",
+            "G7"
+          ],
+          [
+            "W",
+            "B6"
+          ],
+          [
+            "B",
+            "C6"
+          ],
+          [
+            "B",
+            "D6"
+          ],
+          [
+            "W",
+            "E6"
+          ],
+          [
+            "W",
+            "G6"
+          ],
+          [
+            "B",
+            "H6"
+          ],
+          [
+            "W",
+            "B5"
+          ],
+          [
+            "W",
+            "C5"
+          ],
+          [
+            "W",
+            "E5"
+          ],
+          [
+            "B",
+            "G5"
+          ],
+          [
+            "W",
+            "D4"
+          ],
+          [
+            "B",
+            "E4"
+          ],
+          [
+            "B",
+            "F4"
+          ],
+          [
+            "W",
+            "D3"
+          ],
+          [
+            "W",
+            "E3"
+          ],
+          [
+            "B",
+            "D2"
+          ]
+        ],
+        "solution_move": "F3",
+        "solution_pv": [
+          "F3",
+          "B8",
+          "C8",
+          "A7",
+          "F7",
+          "E2"
+        ],
+        "solution_policy": 0.2835,
+        "winrate_best": 0.8547,
+        "winrate_second": 0.2791,
+        "winrate_gap": 0.5756,
+        "winrate_pass": 0.0016,
+        "winrate_lead_vs_pass": 0.8531,
+        "score_lead_best": 3.52,
+        "score_lead_second": -1.43,
+        "solve_visits": 16,
+        "rank_tier": "5k",
+        "tactical_tag": "life-and-death",
+        "traps": [
+          {
+            "move": "D5",
+            "policy": 0.5151,
+            "winrate": 0.26,
+            "winrate_drop": 0.5947,
+            "fooled_low_visit_at": 4,
+            "refutation_pv": [
+              "B8",
+              "C8",
+              "A7",
+              "C7",
+              "G8"
+            ]
+          },
+          {
+            "move": "F7",
+            "policy": 0.155,
+            "winrate": 0.1296,
+            "winrate_drop": 0.7252,
+            "fooled_low_visit_at": null,
+            "refutation_pv": [
+              "F3",
+              "G3",
+              "G2",
+              "D5",
+              "H3"
+            ]
+          },
+          {
+            "move": "B8",
+            "policy": 0.0197,
+            "winrate": 0.0572,
+            "winrate_drop": 0.7976,
+            "fooled_low_visit_at": null,
+            "refutation_pv": [
+              "D5",
+              "F3",
+              "E2",
+              "F2",
+              "F1"
+            ]
+          }
+        ],
+        "source": "selfplay_9x9",
+        "verified_by": "katago-hv-400"
+      }
+    }
+  },
+  "receipt": {
+    "heading": "The GPU run",
+    "facts": [
+      {
+        "label": "Total time",
+        "value": "1,603.7 seconds"
+      },
+      {
+        "label": "KataGo build",
+        "value": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+        "mono": true,
+        "break_all": true
+      },
+      {
+        "label": "Network",
+        "value": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+        "mono": true,
+        "break_all": true
+      }
+    ]
+  },
+  "artifact_links": [
+    "/experiments/moku-katago-puzzles.json",
+    "https://github.com/misty-step/research/blob/2a95964/sources/moku-katago-puzzles/moku_stats.json",
+    "https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c/data/puzzles/moku_verified_puzzles.json",
+    "https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c/scripts/generate_moku_puzzles_katago.py"
+  ]
+}

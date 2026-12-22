@@ -4,6 +4,34 @@
  * it). Numbers come from the ledger, never from here.
  */
 export const FINDINGS = {
+  'taste-critic-stage1': {
+    varied: ['what the critic looks at (page structure, screenshots or both)', 'how the two are combined'],
+    better: Object.fromEntries(['a', 'b'].flatMap((b) => [[`${b}_pairs`, 'higher'], [`${b}_micro`, 'higher'], [`${b}_macro`, 'higher'], [`${b}_log_loss`, 'lower'], [`${b}_lever2_pairs`, 'higher'], [`${b}_lever2`, 'higher']])),
+    winner: {
+      arms: [],
+      statement: 'No clear winner. In Benchmark A the best blends picked two more winners than the earlier critic, 79 against 77 of 93. The trained adapter did worst.',
+    },
+    limitations: [
+      'The gaps are small. The results file has no pair-by-pair answers for each version, so we could not test whether they are luck.',
+      'Benchmarks A and B use different test sets. Their scores must not be subtracted from each other.',
+      'The 12 pairs Benchmark B adds tell us nothing: every version gave each one a 50/50 chance, and those ties counted as right.',
+      'LEVER-2 has two pairs, so 50% to 100% is one more correct pick.',
+      'Each version was tuned on the same pairs it is scored on, which flatters the scores.',
+      'The results file names each version but does not describe its inputs. Our plain names follow those labels.',
+    ],
+  },
+  'moku-katago-puzzles': {
+    varied: [],
+    better: {},
+    winner: { arms: [], statement: 'No comparison: this describes one puzzle bank.' },
+    limitations: [
+      'No person has rated these puzzles. Grades measure how long a computer searched, not how hard a player finds them.',
+      'The bank is lopsided: 208 of 221 puzzles share the easiest grade, and 6 use a full 19×19 board.',
+      'Many listed traps are not tempting. KataGo\u2019s first guess preferred a trap to the right move in only 20 puzzles.',
+      'The rejects cover positions that had already passed a quick screen, so this is not a pass rate for ordinary positions.',
+      'KataGo both found and approved the puzzles. No second program checked them.',
+    ],
+  },
   'overmind-intent-ergonomics': {
     varied: ['help given to the agent (none, a pointer in error replies, a two-file guide)', 'model (Opus 5.6, Sonnet 5.6, GPT-6.3 Astra)'],
     better: { handled: 'higher', wrong_start: 'lower', dead_ends: 'lower', seconds: 'lower' },
