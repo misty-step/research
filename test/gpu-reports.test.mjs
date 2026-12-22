@@ -43,6 +43,7 @@ test('what the critic report says about the scores is true of the source file', 
     assert.ok(all.every((v) => v === adapter || (v.n_correct > adapter.n_correct && v.pair_acc_macro_arena > adapter.pair_acc_macro_arena && v.pair_log_loss < adapter.pair_log_loss)), `${id}: adapter is last`)
     const perfect = Object.entries(b.bradley_terry_loao).filter(([, v]) => v.per_arena.lever_2_manaburn.acc === 1).map(([k]) => k)
     assert.deepEqual(perfect.sort(), ['stage1a_openclip', 'stage1a_siglip2', 'stage1a_vision_ens'])
+    assert.deepEqual(Object.keys(b.bradley_terry_loao).filter((k) => !b.bradley_terry_loao[k].grid).sort(), ['stage1b_late_fusion_50_50', 'stage1c_gpu_adapter'], 'six of eight list a tuning search')
     // "Tuned on the same pairs": the chosen strength is the best round average in the search.
     for (const v of all) if (v.grid) assert.equal(v.pair_acc_macro_arena, Math.max(...v.grid.map((g) => g.pair_acc_macro_arena)))
     for (const v of all) {

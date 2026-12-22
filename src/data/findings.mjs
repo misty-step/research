@@ -16,7 +16,7 @@ export const FINDINGS = {
       'Benchmarks A and B use different test sets. Their scores must not be subtracted from each other.',
       'The 12 pairs Benchmark B adds tell us nothing: every version gave each one a 50/50 chance, and those ties counted as right.',
       'LEVER-2 has two pairs, so 50% to 100% is one more correct pick.',
-      'Each version was tuned on the same pairs it is scored on, which flatters the scores.',
+      'Six of the eight versions were tuned on the same pairs they are scored on, which flatters them. The results file lists no tuning for the 50/50 blend or the trained adapter.',
       'The results file names each version but does not describe its inputs. Our plain names follow those labels.',
     ],
   },

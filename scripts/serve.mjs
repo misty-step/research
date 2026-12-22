@@ -38,7 +38,9 @@ function getRelease() {
 export function startServer({ port = PORT, host = HOST } = {}) {
   const release = getRelease()
   const server = createServer((req, res) => {
-    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`)
+    // Behind an HTTPS preview link the browser's origin is https, and the beacon check compares origins.
+    const scheme = req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'
+    const url = new URL(req.url || '/', `${scheme}://${req.headers.host || '127.0.0.1'}`)
     const pathname = decodeURIComponent(url.pathname)
 
     const baseHeaders = {
