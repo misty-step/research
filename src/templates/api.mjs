@@ -16,6 +16,8 @@ const FIELDS = [
 export function renderApiPage() {
   const call = 'curl -s https://research.mistystep.io/api/experiments'
   const one = `curl -s https://research.mistystep.io/api/experiments/${experiments[0].slug}`
+  // Let long URLs wrap at a slash on phones; copying still yields the plain command.
+  const breakable = (s) => esc(s).replace(/\/(?!\/)/g, '/<wbr>')
   const list = (items) => `<ul class="api-list">${items.join('')}</ul>`
   return renderPage({
     title: 'Experiment API',
@@ -27,7 +29,7 @@ export function renderApiPage() {
       <p>Every result as typed JSON. Read-only, no key.</p>
       <section class="rj-repro" aria-label="Requests">
         <div class="rj-repro-head"><h2>Request</h2><button type="button" class="rj-repro-copy" data-copy-target="#api-calls" aria-live="polite">Copy commands</button></div>
-        <pre id="api-calls" tabindex="0" aria-label="Example requests">${esc(call)}\n${esc(one)}</pre>
+        <pre id="api-calls" tabindex="0" aria-label="Example requests">${breakable(call)}\n${breakable(one)}</pre>
       </section>
       <div class="actions"><a href="/api/experiments">Open the JSON</a><a href="/experiments-api.schema.json">JSON Schema</a><a href="/openapi.json">OpenAPI</a></div>
       <h2>Fields</h2>
