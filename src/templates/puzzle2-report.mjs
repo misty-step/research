@@ -32,6 +32,7 @@ export function renderPuzzle2Report(e) {
       <p class="cn-answer">${esc(e.takeaway)}</p>
       <section class="evidence" aria-label="Puzzles by grade">${graphic(e, 'puzzles')}</section>
       ${facts(e)}
+      <p class="pz-note">A bigger bank is out: <a href="/experiments/moku-katago-puzzles-v5">1,044 Go puzzles</a>.</p>
       <p class="pz-note">In Go, “k” grades count down as players improve, so 25k is a beginner and 1k is strong. “d” grades are for experts. KataGo is a strong open-source Go program.</p>
 
       <section aria-labelledby="new"><h2 id="new">${s.v2_new_count} new puzzles joined ${s.v1_imported_count} from the first bank</h2>

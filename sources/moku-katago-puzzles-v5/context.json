@@ -1,0 +1,6 @@
+{
+  "note": "Facts about this report that are not in moku_stats_v5.json. Sources: intent/moku-katago-puzzles-v5-update.md, moku data/puzzles/beginner.json, and moku.mistystep.io/api/health.",
+  "beginner_puzzles": 17,
+  "colab_compute_units": 6.29,
+  "live_app": { "version": "0.16.0", "checked": "2026-12-22", "checked_puzzles": 221, "failed_run": "b1e63f53" }
+}

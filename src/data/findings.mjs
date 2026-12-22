@@ -21,6 +21,19 @@ export const FINDINGS = {
       'The results file names each version but does not describe its inputs. Our plain names follow those labels.',
     ],
   },
+  'moku-katago-puzzles-v5': {
+    varied: [],
+    better: {},
+    winner: { arms: [], statement: 'No comparison: this describes one puzzle bank.' },
+    limitations: [
+      'No person has rated these puzzles. Grades are KataGo-based labels, not proof of how hard a player finds them.',
+      'Hard puzzles are still rare: 17 of 1,044 are graded 3d+.',
+      'The third and fourth batches have no report of their own. The results file only counts what was carried in from them.',
+      'KataGo both found and checked the answers. No second program or strong player confirmed them.',
+      'The Colab spend of 6.29 compute units is a studio figure. The results file does not record it.',
+      'A bank being ready does not mean players have it. The live Moku app had not upgraded when this was published.',
+    ],
+  },
   'moku-katago-puzzles-v2': {
     varied: [],
     better: {},
@@ -32,7 +45,7 @@ export const FINDINGS = {
       'The smallest win-chance lead is slightly negative (−0.0167). The file does not say which puzzle it belongs to.',
       'The file does not say which puzzles each average covers.',
       'The file names no second program that checked KataGo’s answers.',
-      'A third batch, aiming for 750 to 1,000 or more puzzles, is running separately and is not counted here.',
+      'A third batch, aiming for 750 to 1,000 or more puzzles, was running separately when this was published and is not counted here.',
     ],
   },
   'taste-critic-stage1': {

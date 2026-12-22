@@ -41,6 +41,10 @@
 .pz .tc-scores .is-answer i { background: #1d5aa0; } /* manaburn-allow-hex */
 .cn .pz-note { margin-top: var(--mb-gap-siblings); font-size: 14px; color: var(--mb-muted); }
 
+.pz-sum { margin-top: var(--mb-gap-groups); }
+.pz-sum b { font-family: var(--mb-mono); font-weight: 400; }
+.pz-sum span { display: block; }
+.pz-gaps { display: grid; gap: var(--mb-gap-siblings); align-content: start; }
 .pz-funnel { display: flex; gap: 2px; height: 32px; }
 .pz .is-kept { --fill: var(--blue); }
 .pz .is-close { --fill: var(--mb-accent); }

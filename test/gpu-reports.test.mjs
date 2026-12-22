@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { goPuzzles, goPuzzles2, tasteCritic, tasteCritic2 } from '../sources/export-ledgers.mjs'
+import { goPuzzles, goPuzzles2, goPuzzles5, tasteCritic, tasteCritic2 } from '../sources/export-ledgers.mjs'
 import { detailPayloads, listPayload } from '../src/data/api.mjs'
 import { experiments } from '../src/data/experiments.mjs'
 import { renderExperiment } from '../src/templates/experiments.mjs'
@@ -128,5 +128,23 @@ test('the second Go report matches its stats file and says what it cannot explai
   for (const n of ['0.4899', '6.97', '2.92', '2.94', '−0.0167', '1,218.8 seconds', '7.839', stats2.katago_binary, stats2.model]) assert.ok(page.includes(n), n)
   for (const n of [...Object.values(stats2.by_tactical_tag), ...Object.values(stats2.reject_stats), 444, 31]) assert.ok(page.includes(` ${n} `), String(n))
   assert.match(page, /208 of the same 221 puzzles at 10k\. This file puts 45 there and 153 in two easier grades/)
-  assert.match(page, /running separately and is not counted here/)
+  assert.match(page, /was running separately when this was published and is not counted here/)
+})
+
+test('the fifth-batch report matches its stats file and keeps 1,044 and 1,061 apart', () => {
+  const s = json('sources/moku-katago-puzzles-v5/moku_stats_v5.json')
+  const e = find('moku-katago-puzzles-v5')
+  assert.deepEqual(e, JSON.parse(JSON.stringify(goPuzzles5())))
+  assert.deepEqual(listPayload().experiments.find((r) => r.slug === e.slug).summary, s)
+  for (const g of ['by_board_size', 'by_rank_tier', 'by_tactical_tag', 'by_gate_type'])
+    assert.equal(Object.values(s[g]).reduce((a, b) => a + b, 0), s.total_count, g)
+  assert.equal(s.v4_imported_count + s.v5_new_count, s.total_count)
+  for (const [size, grades] of Object.entries(s.rank_x_board_size))
+    assert.equal(Object.values(grades).reduce((a, b) => a + b, 0), s.by_board_size[size])
+  assert.deepEqual(e.series.map((r) => r.puzzles), [221, 475, 1044])
+  assert.equal(e.puzzle_bank.total_with_beginner, 1061)
+  const page = text(e.slug)
+  assert.match(page, /1,044 passed KataGo’s strict checks \+ 17 easier beginner puzzles, checked separately = 1,061/)
+  for (const n of ['Not in the live app yet', '6.29', '1,087.1 seconds', '136.0', '0.3461', '8.9', '2.94', '−0.017']) assert.ok(page.includes(n), n)
+  for (const n of [...Object.values(s.by_tactical_tag), ...Object.values(s.by_rank_tier), ...Object.values(s.by_board_size), 53, 55]) assert.ok(page.includes(` ${n} `), String(n))
 })

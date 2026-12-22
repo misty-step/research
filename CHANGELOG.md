@@ -2,6 +2,12 @@
 
 Misty Step Research is pre-1.0. Pages, fields and links can still change, so versions stay at `v0` until the owner graduates it. The releases below that were tagged `v1.0.0` to `v2.9.0` were never a promise of stability. Their tags stay so old links keep working; `v0.10.0` follows `v2.9.0`.
 
+## v0.13.0 · 2026-12-22
+
+The Go puzzle bank grew to 1,044 puzzles that passed KataGo's strict checks, up from 475, with 244 on full-size boards and 17 at expert grade. With 17 easier beginner puzzles that makes 1,061. The live Moku app had not moved to the new bank when this was published.
+
+Technical: `sources/export-ledgers.mjs` also builds `moku-katago-puzzles-v5`, with `src/templates/puzzle5-report.mjs`, a `recount.py` for the bank's checks and a test against the stats file. Earlier puzzle reports link to it. Refreshed `@misty-step/manaburn` to latest master.
+
 ## v0.12.0 · 2026-12-22
 
 Two follow-up results. The design critic now reads screenshots with three image models as well as page structure. Its best version picked 96 of 105 past winners, against 91 for the earlier critic, but nearly all of the gain comes from one large contest, so we call it inconclusive. Two of its keep-or-reject scores are marked invalid because of a known bug. The Go puzzle bank grew from 221 to 475 puzzles, graded from 25k to 3d+. None broke the file's own checks. The older puzzles carry different grades than in our first report, and the page says so.

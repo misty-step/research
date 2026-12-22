@@ -1,5 +1,5 @@
 /**
- * Builds the four Taste Critic and Go puzzle ledgers from the committed result files beside this script.
+ * Builds the Taste Critic and Go puzzle ledgers from the committed result files beside this script.
  * Run `node sources/export-ledgers.mjs` after changing either source; a test fails if a ledger drifts.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -9,6 +9,8 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)))
 const RESEARCH = 'https://github.com/misty-step/research/blob/2a95964'
 const RESEARCH_2 = 'https://github.com/misty-step/research/blob/fa60400'
 const MOKU = 'https://github.com/misty-step/moku/blob/240af0e05e98784098d9f36a5798ebd8dd0d265c'
+const RESEARCH_5 = 'https://github.com/misty-step/research/blob/c0d64ec'
+const MOKU_V5 = 'https://github.com/misty-step/moku/blob/bae443fbee'
 const pct = (fraction) => Number((fraction * 100).toFixed(2))
 
 const VARIANTS = {
@@ -332,6 +334,84 @@ export function goPuzzles2() {
   }
 }
 
+export function goPuzzles5() {
+  const stats = read('moku-katago-puzzles-v5/moku_stats_v5.json')
+  const context = read('moku-katago-puzzles-v5/context.json')
+  const v1 = read('moku-katago-puzzles/moku_stats.json')
+  const v2 = read('moku-katago-puzzles-v2/moku_stats_v2.json')
+  const n = (x) => x.toLocaleString('en-US')
+  const total = stats.total_count
+  const all = total + context.beginner_puzzles
+  return {
+    slug: 'moku-katago-puzzles-v5',
+    title: `${n(total)} checked Go puzzles, from 25k to 3d+`,
+    date: '2026-12-22',
+    hypothesis: 'KataGo can grow our puzzle bank past 1,000, with more large boards and hard grades, without breaking its checks.',
+    verdict: 'Baseline only',
+    takeaway: `KataGo checked ${n(total)} puzzles, ${n(all)} with beginner ones. Moku’s live app hasn’t upgraded yet.`,
+    sample_size: total,
+    sample_unit: 'puzzles',
+    controls: [
+      'One KataGo version and one network are named for the run.',
+      `The file counts puzzles that break its own checks: ${stats.gate_violations}.`,
+    ],
+    method: [
+      `The bank holds ${stats.v4_imported_count} puzzles carried in from the fourth batch and ${stats.v5_new_count} new ones from the fifth.`,
+      'A puzzle passes if the right move is 25 points of win chance ahead of the next, or 6 points of score ahead on 13×13 and 8 on 19×19. It must also beat passing by a wide margin.',
+      'A trap is a tempting wrong move that KataGo checked and refuted. Puzzles from the third batch on need two or more, each costing at least 20 points of win chance or a large score loss.',
+      'Grades follow how few searches KataGo needed and how strongly its first guess pointed at the answer. They are not ratings from players.',
+      `The ${context.beginner_puzzles} beginner puzzles were made for Moku ${context.live_app.version} and checked separately. They are not held to these rules.`,
+      `The first attempt to move the live app to this bank (Overmind run ${context.live_app.failed_run}) failed before it created a code branch.`,
+    ],
+    metrics: { puzzles: { label: 'KataGo-checked puzzles in each published report', short: 'Puzzles', unit: '', digits: 0, style: 'bar' } },
+    series: [
+      { label: 'First report', puzzles: v1.count },
+      { label: 'Second report', puzzles: v2.total_count },
+      { label: 'Fifth batch', puzzles: total, highlight: true },
+    ],
+    trials: [],
+    summary: stats,
+    puzzle_bank: {
+      beginner_puzzles: context.beginner_puzzles,
+      total_with_beginner: all,
+      live_app: context.live_app,
+      colab_compute_units: context.colab_compute_units,
+      history: [v1, v2, stats].map((s, i) => ({
+        report: ['moku-katago-puzzles', 'moku-katago-puzzles-v2', 'moku-katago-puzzles-v5'][i],
+        puzzles: s.count ?? s.total_count,
+        by_board_size: s.by_board_size,
+        by_rank_tier: s.by_rank_tier,
+      })),
+    },
+    receipt: {
+      heading: 'The GPU run and its cost',
+      facts: [
+        { label: 'GPU', value: stats.gpu_info },
+        { label: 'Fifth batch time', value: `${n(stats.elapsed_sec)} seconds` },
+        { label: 'Speed', value: `${stats.distinct_visits_per_sec.toFixed(1)} distinct search visits per second` },
+        { label: 'Engine error restarts', value: String(stats.engine_error_restarts) },
+        { label: 'Colab compute units, batches 1–5', value: `${context.colab_compute_units} (reported by the studio; the results file has no spend figure)` },
+        { label: 'KataGo build', value: stats.katago_binary, mono: true, break_all: true },
+        { label: 'Network', value: stats.model, mono: true, break_all: true },
+      ],
+    },
+    reproduction: {
+      heading: 'Recount the checks',
+      note: 'Downloads the published bank and applies the generator’s rules to every puzzle. Run from a copy of this repository.',
+      commands: [
+        'gh api "repos/misty-step/moku/contents/data/puzzles/moku_verified_puzzles.json?ref=bae443fbee" -H "Accept: application/vnd.github.raw" > bank.json',
+        'python3 sources/moku-katago-puzzles-v5/recount.py bank.json',
+      ],
+    },
+    artifact_links: [
+      '/experiments/moku-katago-puzzles-v5.json',
+      `${RESEARCH_5}/sources/moku-katago-puzzles-v5/moku_stats_v5.json`,
+      `${MOKU_V5}/data/puzzles/moku_verified_puzzles.json`,
+      `${MOKU_V5}/scripts/generate_moku_puzzles_katago.py`,
+    ],
+  }
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1])
-  for (const ledger of [tasteCritic(), goPuzzles(), tasteCritic2(), goPuzzles2()])
+  for (const ledger of [tasteCritic(), goPuzzles(), tasteCritic2(), goPuzzles2(), goPuzzles5()])
     writeFileSync(new URL(`../src/data/ledgers/${ledger.slug}.json`, import.meta.url), JSON.stringify(ledger, null, 2) + '\n')

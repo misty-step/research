@@ -1,6 +1,6 @@
 {
   "name": "misty-step-research",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Visual experiments and model recommendations from Misty Step",
   "type": "module",
   "license": "MIT",
