@@ -19,7 +19,7 @@ const money = (v, d = 2) => '$' + v.toFixed(d)
 const int = (v) => v.toLocaleString('en-US')
 const mark = (arm) => `ar-mark ar-${arm.family}${arm.hinted ? ' is-hinted' : ''}`
 
-const table = (caption, head, rows) =>
+export const table = (caption, head, rows) =>
   `<div class="ar-scroll" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="ar-table">
     <caption>${esc(caption)}</caption>
     <thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
@@ -28,7 +28,7 @@ const table = (caption, head, rows) =>
       .join('')}</tbody>
   </table></div>`
 
-function fold(id, title, hint, body, open) {
+export function fold(id, title, hint, body, open) {
   return `<details class="ar-fold" id="${id}"${open ? ' open' : ''}>
     <summary><span>${esc(title)}<small>${esc(hint)}</small></span></summary>
     <div class="ar-fold-body">${body}</div>
@@ -409,7 +409,7 @@ const provenance = (r) =>
     ],
   )
 
-const list = (notes) => `<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
+export const list = (notes) => `<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
 
 export function renderAudioReport(e, { full = false } = {}) {
   const a = e.source.arms

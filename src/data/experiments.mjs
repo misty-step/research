@@ -53,6 +53,9 @@ export function checkExperiment(data) {
   }
 }
 
+/** Reports with their own layout also publish an everything-open /full page. */
+export const hasFullPage = (e) => Boolean(e.cost_audit || e.effort_sweep)
+
 const dir = new URL('./ledgers/', import.meta.url)
 export const experiments = readdirSync(dir)
   .filter((file) => file.endsWith('.json'))

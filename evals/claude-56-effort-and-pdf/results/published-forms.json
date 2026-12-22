@@ -1,0 +1,26 @@
+[
+ {
+  "pair": "iso-cg0001-2001-2007",
+  "side": "expiring",
+  "url": "https://www.independentagent.com/wp-content/uploads/2024/04/CG00011001.pdf",
+  "sha256": "9d3788ea145fd617fffc387d00d212cf9377be0704bcd8eae95d0eb8d668fdb4"
+ },
+ {
+  "pair": "iso-cg0001-2001-2007",
+  "side": "renewal",
+  "url": "https://www.independentagent.com/wp-content/uploads/2024/04/CG00011207.pdf",
+  "sha256": "11d113dd947ddc8e1e458b68336afa449f27bcfb2089667d092cbc1fd005abd2"
+ },
+ {
+  "pair": "iso-cp0010-1995-2000",
+  "side": "expiring",
+  "url": "https://www.independentagent.com/wp-content/uploads/2024/04/CP00100695.pdf",
+  "sha256": "76d9ce0026d71bff49ff750dc1b2624b5e5a28693fc9ec452d0de3a90bfdb562"
+ },
+ {
+  "pair": "iso-cp0010-1995-2000",
+  "side": "renewal",
+  "url": "https://www.independentagent.com/wp-content/uploads/2024/04/CP00101000.pdf",
+  "sha256": "7dc5c489fd5946b9cd31195e0e29b6ddb750b9735b52878c5404a28983eaee60"
+ }
+]

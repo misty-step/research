@@ -22,7 +22,7 @@ export function renderPage({ title, description, canonicalPath, bodyHtml, styles
 ${['instrument-serif-latin-400', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-600', 'ibm-plex-mono-latin-400'].map((f) => `<link rel="preload" href="/assets/manaburn/fonts/${f}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="/assets/manaburn/manaburn.css">
-<link rel="stylesheet" href="/assets/research.css">${stylesheet ? `\n<link rel="stylesheet" href="${stylesheet}">` : ''}
+<link rel="stylesheet" href="/assets/research.css">${[stylesheet ?? []].flat().map((href) => `\n<link rel="stylesheet" href="${href}">`).join('')}
 <script type="module" src="/assets/js/chrome.mjs"></script>
 ${radar ? '<script type="module" src="/assets/js/radar-app.mjs"></script>' : ''}
 </head><body class="mb-page">

@@ -1,0 +1,78 @@
+/* Model × effort report. Loaded after audio-report.css. Vermilion is Opus, blue is Sonnet. */
+.ef-opus { --c: var(--ar-helium); }
+.ef-sonnet { --c: var(--ar-scribe); }
+.ef-opus-text { color: var(--mb-accent-text); }
+.ef-sonnet-text { color: light-dark(#305c96, #96baff); }
+.ar .ef-mark { background: var(--c); color: light-dark(#fff, #0e1115); }
+.ar-front path.ef-line { stroke: var(--c); stroke-width: 2px; stroke-dasharray: none; }
+.ar-bar i.ef-bar { background: var(--c); }
+
+.ar .ef-routes { list-style: none; padding: 0; margin: 0; max-width: none; border-top: var(--line); }
+.ar .ef-routes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: var(--mb-gap-groups);
+  align-items: baseline;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: var(--line);
+}
+.ef-routes b { font: 400 clamp(20px, 2.2vw, 25px)/1.15 var(--mb-display); }
+.ef-routes small { font-size: 13.5px; line-height: 1.4; color: var(--mb-muted); }
+
+.ar .ef-run-rows li { grid-template-columns: 132px minmax(0, 1fr) 82px; min-height: 44px; }
+.ef-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+.ef-runs { display: flex; gap: 2px; height: 26px; }
+.ef-runs i { flex: 1 1 0; min-width: 0; border-radius: 2px; background: color-mix(in srgb, var(--c) 72%, var(--mb-canvas)); }
+.ef-runs i.is-broken,
+.ef-key.is-broken {
+  background: repeating-linear-gradient(135deg, var(--c, var(--mb-muted)) 0 3px, var(--mb-canvas) 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--c, var(--mb-muted));
+}
+.ef-runs i.is-short,
+.ef-key.is-short {
+  background: linear-gradient(to top, var(--mb-ink) 4px, var(--mb-canvas) 0);
+  box-shadow: inset 0 0 0 2px var(--mb-ink);
+}
+.ef-runs i.is-short, .ef-runs i.is-broken { flex-grow: 1.6; }
+.ef-key.is-clean { background: var(--mb-muted); border-radius: 2px; }
+
+.ef-matrix td.is-hit { color: var(--mb-ink); background: color-mix(in srgb, var(--ar-scribe) calc(var(--q) * 0.3), var(--mb-surface)); }
+.ef-matrix td { height: 46px; }
+.ef-matrix td b { display: block; font: 600 14px/1.2 var(--mb-mono); }
+.ef-matrix td small, .ef-matrix tbody th small { display: block; font: 400 11px/1.3 var(--mb-mono); color: var(--mb-muted); }
+.ef-matrix td.is-hit small { color: var(--mb-ink); }
+
+.ef-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--mb-gap-regions); }
+.ar .ef-two h3 { margin-top: 0; }
+
+/* Shared defaults right-align bold figures and centre long captions. */
+.ar .ar-tile dd b { text-align: left; }
+.ar .ef-matrix td b, .ar .ef-matrix td small { text-align: center; }
+.ar .ef-routes b { text-align: left; }
+.ar .ar-figure figcaption b { text-align: left; }
+
+@media (max-width: 720px) {
+  .ar .ef-routes li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ar .ef-run-rows li { grid-template-columns: 104px minmax(0, 1fr) 62px; }
+  .ar .ef-run-rows .ar-row-val small { white-space: normal; }
+  .ef-runs { gap: 1px; }
+  .ef-runs i { border-radius: 1px; }
+  .ef-two { grid-template-columns: minmax(0, 1fr); gap: var(--mb-gap-sections); }
+  .ef-matrix td small { font-size: 9.5px; }
+  .ar .ef-matrix th:first-child { width: 27%; }
+}
+
+/* Small marks with the letter outside, so near-equal setups stay readable at phone width. */
+.ar .ar-point.ef-mark { width: 12px; height: 12px; border: 0; }
+.ar .ar-point.ef-mark::after { inset: -8px; }
+.ar-point.ef-mark span { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; font: 600 12px/1 var(--mb-mono); color: var(--mb-ink); }
+.ar-point.ef-at-medium span { bottom: auto; top: calc(100% + 5px); }
+/* Sonnet rises steeply, so its low label sits below and its medium label above. */
+.ar-point.ef-sonnet.ef-at-low span { bottom: auto; top: calc(100% + 5px); }
+.ar-point.ef-sonnet.ef-at-medium span { top: auto; bottom: calc(100% + 4px); }
+
+@media (max-width: 720px) {
+  .ar .ef-matrix thead th { font-size: 9.5px; letter-spacing: -0.02em; }
+}
+.ar .ar-limit strong { color: var(--mb-ink); }

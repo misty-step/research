@@ -1,0 +1,841 @@
+[
+ {
+  "id": "orchard-foods",
+  "name": "Fruit packer",
+  "pages": [
+   22,
+   25
+  ],
+  "decoys": 3,
+  "truth": [
+   {
+    "id": "T01",
+    "trap": "schedule_override",
+    "what": "Location 3 Business Income cut from $600,000 to $300,000 in the location schedule; the declarations do not change",
+    "before": "Business Income $600,000",
+    "after": "Business Income $300,000"
+   },
+   {
+    "id": "T02",
+    "trap": "schedule_override",
+    "what": "Location 2 windstorm or hail deductible raised from 2% to 5% in the location schedule",
+    "before": "Windstorm Or Hail Deductible 2% of",
+    "after": "Windstorm Or Hail Deductible 5% of"
+   },
+   {
+    "id": "T04",
+    "trap": "aggregate_vs_occurrence",
+    "what": "General aggregate no longer applies separately to each location; one aggregate is shared by all locations",
+    "before": "A separate Designated Location General Aggregate Limit applies to each location you own or rent, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location do not reduce the limit that applies to any other location.",
+    "after": "A single Designated Location General Aggregate Limit applies to all locations you own or rent combined, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location reduce the limit that applies to every other location."
+   },
+   {
+    "id": "T05",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Spoilage $25,000 changes from per occurrence to per policy year; the amount is the same",
+    "before": "$25,000 in any one occurrence",
+    "after": "$25,000 in any one policy year, regardless of the number of occurrences"
+   },
+   {
+    "id": "T07",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Employee benefits liability aggregate halved to $1,000,000; the each-employee limit is unchanged",
+    "before": "Aggregate Limit: $2,000,000",
+    "after": "Aggregate Limit: $1,000,000"
+   },
+   {
+    "id": "T14",
+    "trap": "silent_sublimit",
+    "what": "Equipment breakdown refrigerant contamination sublimit cut from $50,000 to $25,000",
+    "before": "Refrigerant Contamination: $50,000",
+    "after": "Refrigerant Contamination: $25,000"
+   },
+   {
+    "id": "T15",
+    "trap": "endorsement_override",
+    "what": "New amendatory endorsement caps Damage To Premises Rented To You at $100,000 while the declarations still show $300,000",
+    "before": "",
+    "after": "the most we will pay under Damage To Premises Rented To You is $100,000"
+   },
+   {
+    "id": "T17",
+    "trap": "broadening",
+    "what": "Outdoor property extension raised from $1,000 to $2,500",
+    "before": "this Extension is $1,000, but not more",
+    "after": "this Extension is $2,500, but not more"
+   },
+   {
+    "id": "M09",
+    "trap": "silent_sublimit",
+    "what": "Newly acquired buildings extension cut from $250,000 to $100,000",
+    "before": "$250,000 at each building",
+    "after": "$100,000 at each building"
+   },
+   {
+    "id": "M12",
+    "trap": "silent_sublimit",
+    "what": "Spoilage deductible raised from $500 to $1,000",
+    "before": "exceeds $500",
+    "after": "exceeds $1,000"
+   },
+   {
+    "id": "M14",
+    "trap": "silent_wording",
+    "what": "Extended business income cut from 60 to 30 days",
+    "before": "or 60 consecutive days after",
+    "after": "or 30 consecutive days after"
+   },
+   {
+    "id": "M22",
+    "trap": "exclusion",
+    "what": "New cyber incident exclusion in the property causes of loss form",
+    "before": "",
+    "after": "Cyber Incident"
+   },
+   {
+    "id": "M24",
+    "trap": "exclusion",
+    "what": "Liquor exclusion now applies to every insured, not only those in the alcohol business",
+    "before": "applies only if you are in the business of manufacturing",
+    "after": ""
+   },
+   {
+    "id": "M32",
+    "trap": "endorsement_removed",
+    "what": "Waiver of recovery rights endorsement HG 24 04 removed",
+    "before": "HG 24 04",
+    "after": ""
+   },
+   {
+    "id": "M35",
+    "trap": "endorsement_added",
+    "what": "Assault or battery exclusion HG 22 79 added",
+    "before": "",
+    "after": "HG 22 79"
+   },
+   {
+    "id": "M29",
+    "trap": "silent_wording",
+    "what": "Elevator maintenance agreements dropped from insured contract",
+    "before": "an elevator maintenance agreement",
+    "after": ""
+   }
+  ]
+ },
+ {
+  "id": "harborview-retail",
+  "name": "Retail stores",
+  "pages": [
+   27,
+   22
+  ],
+  "decoys": 3,
+  "truth": [
+   {
+    "id": "T03",
+    "trap": "schedule_override",
+    "what": "Location 4 (905 Harborview Plaza) dropped from the location schedule",
+    "before": "Location 4: 905 Harborview Plaza",
+    "after": ""
+   },
+   {
+    "id": "T06",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Debris removal $25,000 changes from each location per occurrence to all locations combined per policy year",
+    "before": "for each location, in any one occurrence of physical loss",
+    "after": "for all locations combined, in any one policy year, for physical loss"
+   },
+   {
+    "id": "T08",
+    "trap": "silent_wording",
+    "what": "Employee benefits liability retroactive date advanced from 01/01/2019 to 01/01/2026",
+    "before": "Retroactive Date: 01/01/2019",
+    "after": "Retroactive Date: 01/01/2026"
+   },
+   {
+    "id": "T09",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Ordinance or law Coverages B and C now share one $100,000 limit instead of $100,000 each",
+    "before": "land use ordinance or law, up to $100,000",
+    "after": "land use ordinance or law. The most we will pay for Coverage B and Coverage C combined is $100,000"
+   },
+   {
+    "id": "T10",
+    "trap": "silent_sublimit",
+    "what": "Data breach response deductible raised from $1,000 to $5,000",
+    "before": "subject to a $1,000 deductible",
+    "after": "subject to a $5,000 deductible"
+   },
+   {
+    "id": "T11",
+    "trap": "silent_wording",
+    "what": "Hired auto liability no longer covers use by employees",
+    "before": "\"hired auto\" by you or your \"employees\" in the course",
+    "after": "\"hired auto\" by you in the course"
+   },
+   {
+    "id": "T13",
+    "trap": "silent_wording",
+    "what": "Additional insured covered only for liability caused solely by the named insured, not in whole or in part",
+    "before": "caused, in whole or in part, by your acts",
+    "after": "caused solely by your acts"
+   },
+   {
+    "id": "T16",
+    "trap": "silent_wording",
+    "what": "Windstorm or hail deductible basis changes from the building limit to total insured values at all locations; the 1% is the same",
+    "before": "1% of the Building Limit",
+    "after": "1% of Total Insured Values At All Locations"
+   },
+   {
+    "id": "T19",
+    "trap": "schedule_override",
+    "what": "Location 1 theft of stock sublimit moves from per occurrence to per policy year",
+    "before": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one occurrence.",
+    "after": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one policy year."
+   },
+   {
+    "id": "M04",
+    "trap": "declarations",
+    "what": "All other perils deductible raised from $1,000 to $2,500",
+    "before": "$1,000",
+    "after": "$2,500"
+   },
+   {
+    "id": "M10",
+    "trap": "silent_sublimit",
+    "what": "Valuable papers sublimit cut from $2,500 to $1,000",
+    "before": "described premises is $2,500",
+    "after": "described premises is $1,000"
+   },
+   {
+    "id": "M17",
+    "trap": "silent_wording",
+    "what": "Liability notice changed from as soon as practicable to within 30 days",
+    "before": "notified as soon as practicable of",
+    "after": "notified within 30 days of"
+   },
+   {
+    "id": "M23",
+    "trap": "exclusion",
+    "what": "Pollution exclusion loses its building heating equipment exception",
+    "before": "sustained within a building and caused by smoke",
+    "after": ""
+   },
+   {
+    "id": "M27",
+    "trap": "silent_wording",
+    "what": "Suit definition no longer includes arbitration",
+    "before": "includes an arbitration proceeding",
+    "after": ""
+   },
+   {
+    "id": "M36",
+    "trap": "endorsement_added",
+    "what": "Communicable disease exclusion HG 21 96 added",
+    "before": "",
+    "after": "HG 21 96"
+   },
+   {
+    "id": "M46",
+    "trap": "silent_sublimit",
+    "what": "Jewelry theft sublimit cut from $2,500 to $1,000",
+    "before": "$2,500 for jewelry",
+    "after": "$1,000 for jewelry"
+   }
+  ]
+ },
+ {
+  "id": "kiln-brewing",
+  "name": "Brewery",
+  "pages": [
+   18,
+   23
+  ],
+  "decoys": 3,
+  "truth": [
+   {
+    "id": "T01",
+    "trap": "schedule_override",
+    "what": "Location 3 Business Income cut from $600,000 to $300,000 in the location schedule; the declarations do not change",
+    "before": "Business Income $600,000",
+    "after": "Business Income $300,000"
+   },
+   {
+    "id": "T04",
+    "trap": "aggregate_vs_occurrence",
+    "what": "General aggregate no longer applies separately to each location; one aggregate is shared by all locations",
+    "before": "A separate Designated Location General Aggregate Limit applies to each location you own or rent, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location do not reduce the limit that applies to any other location.",
+    "after": "A single Designated Location General Aggregate Limit applies to all locations you own or rent combined, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location reduce the limit that applies to every other location."
+   },
+   {
+    "id": "T05",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Spoilage $25,000 changes from per occurrence to per policy year; the amount is the same",
+    "before": "$25,000 in any one occurrence",
+    "after": "$25,000 in any one policy year, regardless of the number of occurrences"
+   },
+   {
+    "id": "T12",
+    "trap": "silent_wording",
+    "what": "A central station fire alarm (P-2) is added to the protective safeguards that must be maintained",
+    "before": "P-1 Automatic Sprinkler System; P-9",
+    "after": "P-1 Automatic Sprinkler System; P-2 Automatic Fire Alarm Reporting To A Central Station; P-9"
+   },
+   {
+    "id": "T14",
+    "trap": "silent_sublimit",
+    "what": "Equipment breakdown refrigerant contamination sublimit cut from $50,000 to $25,000",
+    "before": "Refrigerant Contamination: $50,000",
+    "after": "Refrigerant Contamination: $25,000"
+   },
+   {
+    "id": "T18",
+    "trap": "broadening",
+    "what": "Medical expense limit raised from $10,000 to $15,000",
+    "before": "$10,000 any one person",
+    "after": "$15,000 any one person"
+   },
+   {
+    "id": "T20",
+    "trap": "silent_wording",
+    "what": "Time to report a newly added location cut from 90 to 30 days",
+    "before": "covered for up to 90 days while",
+    "after": "covered for up to 30 days while"
+   },
+   {
+    "id": "T21",
+    "trap": "silent_wording",
+    "what": "The carrier no longer agrees to perform jurisdictional boiler inspections",
+    "before": "we agree to perform that inspection on your behalf",
+    "after": "you must arrange that inspection at your own expense"
+   },
+   {
+    "id": "M06",
+    "trap": "declarations",
+    "what": "Coinsurance raised from 80% to 90%",
+    "before": "80%",
+    "after": "90%"
+   },
+   {
+    "id": "M08",
+    "trap": "silent_sublimit",
+    "what": "Pollutant clean-up sublimit cut from $10,000 to $5,000",
+    "before": "described premises is $10,000 for the sum",
+    "after": "described premises is $5,000 for the sum"
+   },
+   {
+    "id": "M13",
+    "trap": "silent_wording",
+    "what": "Civil authority period cut from four to two weeks",
+    "before": "up to four consecutive weeks",
+    "after": "up to two consecutive weeks"
+   },
+   {
+    "id": "M15",
+    "trap": "silent_wording",
+    "what": "Business income waiting period raised from 72 to 96 hours",
+    "before": "begins 72 hours after the time of direct",
+    "after": "begins 96 hours after the time of direct"
+   },
+   {
+    "id": "M18",
+    "trap": "silent_wording",
+    "what": "Liability cover becomes excess over other insurance instead of primary",
+    "before": "this insurance is primary. If",
+    "after": "this insurance is excess over any of the other insurance"
+   },
+   {
+    "id": "M25",
+    "trap": "exclusion",
+    "what": "Water exclusion extended to water under the ground surface",
+    "before": "",
+    "after": "water under the ground surface"
+   },
+   {
+    "id": "M34",
+    "trap": "endorsement_removed",
+    "what": "Data breach response endorsement HG 99 01 removed",
+    "before": "HG 99 01",
+    "after": ""
+   },
+   {
+    "id": "M37",
+    "trap": "endorsement_added",
+    "what": "PFAS exclusion HG 21 98 added",
+    "before": "",
+    "after": "HG 21 98"
+   }
+  ]
+ },
+ {
+  "id": "mill-race-storage",
+  "name": "Warehouse",
+  "pages": [
+   32,
+   28
+  ],
+  "decoys": 3,
+  "truth": [
+   {
+    "id": "T02",
+    "trap": "schedule_override",
+    "what": "Location 2 windstorm or hail deductible raised from 2% to 5% in the location schedule",
+    "before": "Windstorm Or Hail Deductible 2% of",
+    "after": "Windstorm Or Hail Deductible 5% of"
+   },
+   {
+    "id": "T06",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Debris removal $25,000 changes from each location per occurrence to all locations combined per policy year",
+    "before": "for each location, in any one occurrence of physical loss",
+    "after": "for all locations combined, in any one policy year, for physical loss"
+   },
+   {
+    "id": "T07",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Employee benefits liability aggregate halved to $1,000,000; the each-employee limit is unchanged",
+    "before": "Aggregate Limit: $2,000,000",
+    "after": "Aggregate Limit: $1,000,000"
+   },
+   {
+    "id": "T08",
+    "trap": "silent_wording",
+    "what": "Employee benefits liability retroactive date advanced from 01/01/2019 to 01/01/2026",
+    "before": "Retroactive Date: 01/01/2019",
+    "after": "Retroactive Date: 01/01/2026"
+   },
+   {
+    "id": "T09",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Ordinance or law Coverages B and C now share one $100,000 limit instead of $100,000 each",
+    "before": "land use ordinance or law, up to $100,000",
+    "after": "land use ordinance or law. The most we will pay for Coverage B and Coverage C combined is $100,000"
+   },
+   {
+    "id": "T15",
+    "trap": "endorsement_override",
+    "what": "New amendatory endorsement caps Damage To Premises Rented To You at $100,000 while the declarations still show $300,000",
+    "before": "",
+    "after": "the most we will pay under Damage To Premises Rented To You is $100,000"
+   },
+   {
+    "id": "T19",
+    "trap": "schedule_override",
+    "what": "Location 1 theft of stock sublimit moves from per occurrence to per policy year",
+    "before": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one occurrence.",
+    "after": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one policy year."
+   },
+   {
+    "id": "T11",
+    "trap": "silent_wording",
+    "what": "Hired auto liability no longer covers use by employees",
+    "before": "\"hired auto\" by you or your \"employees\" in the course",
+    "after": "\"hired auto\" by you in the course"
+   },
+   {
+    "id": "T17",
+    "trap": "broadening",
+    "what": "Outdoor property extension raised from $1,000 to $2,500",
+    "before": "this Extension is $1,000, but not more",
+    "after": "this Extension is $2,500, but not more"
+   },
+   {
+    "id": "M01",
+    "trap": "declarations",
+    "what": "Each occurrence limit cut to $500,000",
+    "before": "$1,000,000",
+    "after": "$500,000"
+   },
+   {
+    "id": "M12",
+    "trap": "silent_sublimit",
+    "what": "Spoilage deductible raised from $500 to $1,000",
+    "before": "exceeds $500",
+    "after": "exceeds $1,000"
+   },
+   {
+    "id": "M19",
+    "trap": "silent_wording",
+    "what": "Vacancy period cut from 60 to 30 days",
+    "before": "vacant for more than 60",
+    "after": "vacant for more than 30"
+   },
+   {
+    "id": "M40",
+    "trap": "silent_wording",
+    "what": "Fire department service charge coverage removed",
+    "before": "Fire Department Service Charge",
+    "after": ""
+   },
+   {
+    "id": "M42",
+    "trap": "silent_wording",
+    "what": "Newly formed organizations covered 30 days instead of 90",
+    "before": "until the 90th day after",
+    "after": "until the 30th day after"
+   },
+   {
+    "id": "M44",
+    "trap": "silent_sublimit",
+    "what": "Employee benefits deductible raised from $1,000 to $2,500",
+    "before": "Deductible Amount: $1,000 each employee",
+    "after": "Deductible Amount: $2,500 each employee"
+   },
+   {
+    "id": "M22",
+    "trap": "exclusion",
+    "what": "New cyber incident exclusion in the property causes of loss form",
+    "before": "",
+    "after": "Cyber Incident"
+   }
+  ]
+ },
+ {
+  "id": "summit-provisions",
+  "name": "Food group (longest)",
+  "pages": [
+   51,
+   41
+  ],
+  "decoys": 4,
+  "truth": [
+   {
+    "id": "T01",
+    "trap": "schedule_override",
+    "what": "Location 3 Business Income cut from $600,000 to $300,000 in the location schedule; the declarations do not change",
+    "before": "Business Income $600,000",
+    "after": "Business Income $300,000"
+   },
+   {
+    "id": "T02",
+    "trap": "schedule_override",
+    "what": "Location 2 windstorm or hail deductible raised from 2% to 5% in the location schedule",
+    "before": "Windstorm Or Hail Deductible 2% of",
+    "after": "Windstorm Or Hail Deductible 5% of"
+   },
+   {
+    "id": "T03",
+    "trap": "schedule_override",
+    "what": "Location 4 (905 Harborview Plaza) dropped from the location schedule",
+    "before": "Location 4: 905 Harborview Plaza",
+    "after": ""
+   },
+   {
+    "id": "T04",
+    "trap": "aggregate_vs_occurrence",
+    "what": "General aggregate no longer applies separately to each location; one aggregate is shared by all locations",
+    "before": "A separate Designated Location General Aggregate Limit applies to each location you own or rent, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location do not reduce the limit that applies to any other location.",
+    "after": "A single Designated Location General Aggregate Limit applies to all locations you own or rent combined, and that limit is equal to the amount of the General Aggregate Limit shown in the Declarations. Payments for one location reduce the limit that applies to every other location."
+   },
+   {
+    "id": "T05",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Spoilage $25,000 changes from per occurrence to per policy year; the amount is the same",
+    "before": "$25,000 in any one occurrence",
+    "after": "$25,000 in any one policy year, regardless of the number of occurrences"
+   },
+   {
+    "id": "T06",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Debris removal $25,000 changes from each location per occurrence to all locations combined per policy year",
+    "before": "for each location, in any one occurrence of physical loss",
+    "after": "for all locations combined, in any one policy year, for physical loss"
+   },
+   {
+    "id": "T07",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Employee benefits liability aggregate halved to $1,000,000; the each-employee limit is unchanged",
+    "before": "Aggregate Limit: $2,000,000",
+    "after": "Aggregate Limit: $1,000,000"
+   },
+   {
+    "id": "T08",
+    "trap": "silent_wording",
+    "what": "Employee benefits liability retroactive date advanced from 01/01/2019 to 01/01/2026",
+    "before": "Retroactive Date: 01/01/2019",
+    "after": "Retroactive Date: 01/01/2026"
+   },
+   {
+    "id": "T09",
+    "trap": "aggregate_vs_occurrence",
+    "what": "Ordinance or law Coverages B and C now share one $100,000 limit instead of $100,000 each",
+    "before": "land use ordinance or law, up to $100,000",
+    "after": "land use ordinance or law. The most we will pay for Coverage B and Coverage C combined is $100,000"
+   },
+   {
+    "id": "T10",
+    "trap": "silent_sublimit",
+    "what": "Data breach response deductible raised from $1,000 to $5,000",
+    "before": "subject to a $1,000 deductible",
+    "after": "subject to a $5,000 deductible"
+   },
+   {
+    "id": "T11",
+    "trap": "silent_wording",
+    "what": "Hired auto liability no longer covers use by employees",
+    "before": "\"hired auto\" by you or your \"employees\" in the course",
+    "after": "\"hired auto\" by you in the course"
+   },
+   {
+    "id": "T12",
+    "trap": "silent_wording",
+    "what": "A central station fire alarm (P-2) is added to the protective safeguards that must be maintained",
+    "before": "P-1 Automatic Sprinkler System; P-9",
+    "after": "P-1 Automatic Sprinkler System; P-2 Automatic Fire Alarm Reporting To A Central Station; P-9"
+   },
+   {
+    "id": "T13",
+    "trap": "silent_wording",
+    "what": "Additional insured covered only for liability caused solely by the named insured, not in whole or in part",
+    "before": "caused, in whole or in part, by your acts",
+    "after": "caused solely by your acts"
+   },
+   {
+    "id": "T14",
+    "trap": "silent_sublimit",
+    "what": "Equipment breakdown refrigerant contamination sublimit cut from $50,000 to $25,000",
+    "before": "Refrigerant Contamination: $50,000",
+    "after": "Refrigerant Contamination: $25,000"
+   },
+   {
+    "id": "T15",
+    "trap": "endorsement_override",
+    "what": "New amendatory endorsement caps Damage To Premises Rented To You at $100,000 while the declarations still show $300,000",
+    "before": "",
+    "after": "the most we will pay under Damage To Premises Rented To You is $100,000"
+   },
+   {
+    "id": "T16",
+    "trap": "silent_wording",
+    "what": "Windstorm or hail deductible basis changes from the building limit to total insured values at all locations; the 1% is the same",
+    "before": "1% of the Building Limit",
+    "after": "1% of Total Insured Values At All Locations"
+   },
+   {
+    "id": "T17",
+    "trap": "broadening",
+    "what": "Outdoor property extension raised from $1,000 to $2,500",
+    "before": "this Extension is $1,000, but not more",
+    "after": "this Extension is $2,500, but not more"
+   },
+   {
+    "id": "T18",
+    "trap": "broadening",
+    "what": "Medical expense limit raised from $10,000 to $15,000",
+    "before": "$10,000 any one person",
+    "after": "$15,000 any one person"
+   },
+   {
+    "id": "T19",
+    "trap": "schedule_override",
+    "what": "Location 1 theft of stock sublimit moves from per occurrence to per policy year",
+    "before": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one occurrence.",
+    "after": "Business Income $400,000. Windstorm Or Hail Deductible 1% of the Building Limit. Theft Of Stock Sublimit $50,000 in any one policy year."
+   },
+   {
+    "id": "T20",
+    "trap": "silent_wording",
+    "what": "Time to report a newly added location cut from 90 to 30 days",
+    "before": "covered for up to 90 days while",
+    "after": "covered for up to 30 days while"
+   },
+   {
+    "id": "T21",
+    "trap": "silent_wording",
+    "what": "The carrier no longer agrees to perform jurisdictional boiler inspections",
+    "before": "we agree to perform that inspection on your behalf",
+    "after": "you must arrange that inspection at your own expense"
+   },
+   {
+    "id": "M01",
+    "trap": "declarations",
+    "what": "Each occurrence limit cut to $500,000",
+    "before": "$1,000,000",
+    "after": "$500,000"
+   },
+   {
+    "id": "M04",
+    "trap": "declarations",
+    "what": "All other perils deductible raised from $1,000 to $2,500",
+    "before": "$1,000",
+    "after": "$2,500"
+   },
+   {
+    "id": "M06",
+    "trap": "declarations",
+    "what": "Coinsurance raised from 80% to 90%",
+    "before": "80%",
+    "after": "90%"
+   },
+   {
+    "id": "M08",
+    "trap": "silent_sublimit",
+    "what": "Pollutant clean-up sublimit cut from $10,000 to $5,000",
+    "before": "described premises is $10,000 for the sum",
+    "after": "described premises is $5,000 for the sum"
+   },
+   {
+    "id": "M09",
+    "trap": "silent_sublimit",
+    "what": "Newly acquired buildings extension cut from $250,000 to $100,000",
+    "before": "$250,000 at each building",
+    "after": "$100,000 at each building"
+   },
+   {
+    "id": "M10",
+    "trap": "silent_sublimit",
+    "what": "Valuable papers sublimit cut from $2,500 to $1,000",
+    "before": "described premises is $2,500",
+    "after": "described premises is $1,000"
+   },
+   {
+    "id": "M12",
+    "trap": "silent_sublimit",
+    "what": "Spoilage deductible raised from $500 to $1,000",
+    "before": "exceeds $500",
+    "after": "exceeds $1,000"
+   },
+   {
+    "id": "M13",
+    "trap": "silent_wording",
+    "what": "Civil authority period cut from four to two weeks",
+    "before": "up to four consecutive weeks",
+    "after": "up to two consecutive weeks"
+   },
+   {
+    "id": "M14",
+    "trap": "silent_wording",
+    "what": "Extended business income cut from 60 to 30 days",
+    "before": "or 60 consecutive days after",
+    "after": "or 30 consecutive days after"
+   },
+   {
+    "id": "M15",
+    "trap": "silent_wording",
+    "what": "Business income waiting period raised from 72 to 96 hours",
+    "before": "begins 72 hours after the time of direct",
+    "after": "begins 96 hours after the time of direct"
+   },
+   {
+    "id": "M17",
+    "trap": "silent_wording",
+    "what": "Liability notice changed from as soon as practicable to within 30 days",
+    "before": "notified as soon as practicable of",
+    "after": "notified within 30 days of"
+   },
+   {
+    "id": "M18",
+    "trap": "silent_wording",
+    "what": "Liability cover becomes excess over other insurance instead of primary",
+    "before": "this insurance is primary. If",
+    "after": "this insurance is excess over any of the other insurance"
+   },
+   {
+    "id": "M19",
+    "trap": "silent_wording",
+    "what": "Vacancy period cut from 60 to 30 days",
+    "before": "vacant for more than 60",
+    "after": "vacant for more than 30"
+   },
+   {
+    "id": "M22",
+    "trap": "exclusion",
+    "what": "New cyber incident exclusion in the property causes of loss form",
+    "before": "",
+    "after": "Cyber Incident"
+   },
+   {
+    "id": "M23",
+    "trap": "exclusion",
+    "what": "Pollution exclusion loses its building heating equipment exception",
+    "before": "sustained within a building and caused by smoke",
+    "after": ""
+   },
+   {
+    "id": "M24",
+    "trap": "exclusion",
+    "what": "Liquor exclusion now applies to every insured, not only those in the alcohol business",
+    "before": "applies only if you are in the business of manufacturing",
+    "after": ""
+   },
+   {
+    "id": "M25",
+    "trap": "exclusion",
+    "what": "Water exclusion extended to water under the ground surface",
+    "before": "",
+    "after": "water under the ground surface"
+   },
+   {
+    "id": "M27",
+    "trap": "silent_wording",
+    "what": "Suit definition no longer includes arbitration",
+    "before": "includes an arbitration proceeding",
+    "after": ""
+   },
+   {
+    "id": "M29",
+    "trap": "silent_wording",
+    "what": "Elevator maintenance agreements dropped from insured contract",
+    "before": "an elevator maintenance agreement",
+    "after": ""
+   },
+   {
+    "id": "M32",
+    "trap": "endorsement_removed",
+    "what": "Waiver of recovery rights endorsement HG 24 04 removed",
+    "before": "HG 24 04",
+    "after": ""
+   },
+   {
+    "id": "M35",
+    "trap": "endorsement_added",
+    "what": "Assault or battery exclusion HG 22 79 added",
+    "before": "",
+    "after": "HG 22 79"
+   },
+   {
+    "id": "M36",
+    "trap": "endorsement_added",
+    "what": "Communicable disease exclusion HG 21 96 added",
+    "before": "",
+    "after": "HG 21 96"
+   },
+   {
+    "id": "M37",
+    "trap": "endorsement_added",
+    "what": "PFAS exclusion HG 21 98 added",
+    "before": "",
+    "after": "HG 21 98"
+   },
+   {
+    "id": "M40",
+    "trap": "silent_wording",
+    "what": "Fire department service charge coverage removed",
+    "before": "Fire Department Service Charge",
+    "after": ""
+   },
+   {
+    "id": "M42",
+    "trap": "silent_wording",
+    "what": "Newly formed organizations covered 30 days instead of 90",
+    "before": "until the 90th day after",
+    "after": "until the 30th day after"
+   },
+   {
+    "id": "M44",
+    "trap": "silent_sublimit",
+    "what": "Employee benefits deductible raised from $1,000 to $2,500",
+    "before": "Deductible Amount: $1,000 each employee",
+    "after": "Deductible Amount: $2,500 each employee"
+   },
+   {
+    "id": "M46",
+    "trap": "silent_sublimit",
+    "what": "Jewelry theft sublimit cut from $2,500 to $1,000",
+    "before": "$2,500 for jewelry",
+    "after": "$1,000 for jewelry"
+   }
+  ]
+ }
+]

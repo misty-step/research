@@ -1,5 +1,11 @@
 # Releases
 
+## v2.8.0 · 2026-12-22
+
+A new report answers a question we face daily: Claude Opus 5.6 or Sonnet 5.6, and at which effort setting? We gave both models six real code changes and seven insurance policy pairs at low, medium and high effort. All 72 coding attempts passed the hidden tests, so reviewers from two other companies scored the code without knowing who wrote it. Opus on low effort did as well as Opus on higher settings, for less. Sonnet costs less again, but some of its policy reports came back malformed or stopped after the first change; enforcing the output format fixed that in all 60 follow-up runs. On two pairs of real published insurance forms, every setup found all 31 coverage changes. The report also covers what tests miss: one answer passed every test and still crashes on an ordinary edit. Every response was checked to be the model we asked for.
+
+Technical: added `evals/claude-56-effort-and-pdf/` (runners, graders, scorer, analysis, public prompts, `results/{results.json,provenance.jsonl,planted-changes.json,findings.md}`), `src/data/ledgers/claude-56-effort-and-pdf-eval.json`, `src/templates/effort-report.mjs`, `src/styles/effort-report.css`, a `/full` page, `hasFullPage()`, `test/effort-eval.test.mjs` and browser checks. `renderPage` accepts several stylesheets. `@misty-step/manaburn` is already at latest master (`cd3a15a0`). The ten policy PDFs, every policy report, the coding diffs from public repositories and the judge's rulings are published under `/artifacts/claude-56-effort-and-pdf-eval/`. Code and change requests from two private repositories are not.
+
 ## v2.7.0 · 2026-12-21
 
 The audio transcription report now leads with pictures: four headline numbers, a cost-against-errors chart, a grid showing which of the 20 studio names each setup got right, speed bars, and a plain answer to "is Helium's $2.05 per audio hour real?". It is: hidden reasoning was 85% of that bill, and every call matches token count times Google's list price. No price or score changed. Two statements did: minimal reasoning is 6.8× cheaper than the default on the same prompt (not 6.0×, which also changed the prompt), and a p-value shown as 0 is now "below 0.000001". A new full-page view opens every table and appendix at once. Written by claude-sonnet-5-6.
