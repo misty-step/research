@@ -103,7 +103,7 @@ function matrix(s) {
       <tbody>${s.tasks.map((t) => `<tr><th scope="row">${esc(t.short)}<small>${esc(t.lang)}</small></th>${s.arms.map((a) => cell(t, a)).join('')}</tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">Average</th>${s.arms.map((a) => `<td>${a.code.review_mean.toFixed(1)}</td>`).join('')}</tr></tfoot>
     </table>
-    <p class="ar-note">Darker means a higher score. Reviewers saw shuffled, unlabeled code. The change people actually merged scored ${s.review_controls['merged-fix'].mean.toFixed(1)} on the same scale; a copy with a planted bug scored ${s.review_controls['known-bad'].mean.toFixed(1)}.</p>
+    <p class="ar-note">Darker means a higher score. Reviewers saw shuffled, unlabeled code. The change people actually merged scored ${s.review_controls['merged-fix'].mean.toFixed(1)} on the same scale; a copy with a planted bug scored ${s.review_controls['known-bad'].mean.toFixed(1)}. ${esc(s.matrix_note)}</p>
   </figure>`
 }
 
@@ -143,10 +143,10 @@ function codingTables(s) {
   const t = (x) => s.tasks.find((k) => k.id === x).short
   return `${table(
     'Coding totals',
-    ['Setup', 'Runs', 'Passed first try', 'Passed after one repair', 'Review mean', 'GPT reviewer', 'Gemini reviewer', 'Scored 4 or more', 'Model time', 'Wall clock', 'Tool calls', 'Model turns', 'Tokens in', 'Tokens out', 'of which thinking', 'Lines changed', 'List price'],
+    ['Setup', 'Runs', 'Passed first try', 'Passed after one repair', 'Review mean', 'GPT reviewer', 'Gemini reviewer', 'Scored 4 or more', 'Model time', 'Wall clock', 'Tool calls', 'Model turns', 'Tokens in', 'Tokens out', 'of which thinking', 'Lines changed', 'List price', 'Without cached rate'],
     s.arms.map((a) => {
       const c = a.code
-      return [name(a), int(c.runs), `${c.pass_first}/${c.runs}`, `${c.pass_repaired}/${c.runs}`, c.review_mean.toFixed(2), c.review_astra.toFixed(2), c.review_neon.toFixed(2), `${c.merge_ready}/${c.review_n}`, `${c.model_sec_p50} s`, `${c.wall_sec_p50} s`, String(c.tool_calls_p50), String(c.model_turns_p50), int(c.input_tokens_p50), int(c.output_tokens_p50), int(c.thinking_tokens_p50), String(c.lines_changed_p50), money(c.list_usd_mean, 3)]
+      return [name(a), int(c.runs), `${c.pass_first}/${c.runs}`, `${c.pass_repaired}/${c.runs}`, c.review_mean.toFixed(2), c.review_astra.toFixed(2), c.review_neon.toFixed(2), `${c.merge_ready}/${c.review_n}`, `${c.model_sec_p50} s`, `${c.wall_sec_p50} s`, String(c.tool_calls_p50), String(c.model_turns_p50), int(c.input_tokens_p50), int(c.output_tokens_p50), int(c.thinking_tokens_p50), String(c.lines_changed_p50), money(c.list_usd_mean, 3), money(c.list_usd_uncached_mean, 3)]
     }),
   )}
   ${table(
@@ -154,7 +154,12 @@ function codingTables(s) {
     ['Setups', 'Pairs', 'Average gap', 'First better / second better / tie', 'Chance of a split this uneven by luck'],
     s.review_pairs.map((p) => [`${label(p.a)} vs ${label(p.b)}`, String(p.n), (p.mean_diff > 0 ? '+' : '') + p.mean_diff.toFixed(2), `${p.a_better} / ${p.b_better} / ${p.ties}`, p.p.toFixed(2)]),
   )}
-  <p class="ar-note">Times, calls, tokens and lines are medians. List price is the mean of the first attempt.</p>
+  <p class="ar-note">Times, calls, tokens and lines are medians. List price is the mean, with re-read text at the cached rate and again without it.</p>
+  ${table(
+    'Where each coding task starts',
+    ['Change', 'Project', 'Starting commit', 'Merged change'],
+    s.tasks.map((k) => [k.short, k.repo, k.start_commit || 'private', k.merged_commit || 'private']),
+  )}
   ${table(
     'Every coding run',
     ['Change', 'Setup', 'Repeat', 'First try', 'After repair', 'GPT', 'Gemini', 'Model time', 'Wall', 'Tool calls', 'Tokens out', 'List price'],
@@ -172,10 +177,10 @@ const docName = (s, id) => (s.pairs.find((p) => p.id === id) || s.iso_pooled.fin
 function policyTables(s) {
   return `${table(
     'Planted-change policy pairs',
-    ['Setup', 'Runs', 'Changes found', 'Complete reports', 'Stopped early (95% interval)', 'File valid as returned', 'Harmless rewording reported', 'Exact quotes', 'Quote on the stated page', 'Typical time', 'Slow time', 'Tokens out', 'of which thinking', 'List price'],
+    ['Setup', 'Runs', 'Changes found', 'Complete reports', 'Stopped early (95% interval)', 'File valid as returned', 'Harmless rewording reported', 'Items listed', 'Matched no planted change', 'of which wrong on a detail', 'Exact quotes', 'Quote on the stated page', 'Typical time', 'Slow time', 'Tokens out', 'of which thinking', 'List price'],
     s.arms.map((a) => {
       const p = a.pdf
-      return [name(a), int(p.runs), `${p.found}/${p.planted} (${p.recall_pct}%)`, `${p.complete_reports}/${p.runs}`, `${p.collapsed}/${p.runs} (${p.collapsed_ci_pct[0]}–${p.collapsed_ci_pct[1]}%)`, `${p.valid_json}/${p.runs}`, String(p.decoys_reported), `${p.quotes_verbatim}/${p.quotes}`, `${p.quotes_right_page}/${p.quotes}`, `${p.wall_sec_p50} s`, `${p.wall_sec_p95} s`, int(p.output_tokens_p50), int(p.thinking_tokens_p50), money(p.list_usd_cold_mean, 3)]
+      return [name(a), int(p.runs), `${p.found}/${p.planted} (${p.recall_pct}%)`, `${p.complete_reports}/${p.runs}`, `${p.collapsed}/${p.runs} (${p.collapsed_ci_pct[0]}–${p.collapsed_ci_pct[1]}%)`, `${p.valid_json}/${p.runs}`, String(p.decoys_reported), int(p.items), String(p.extras), String(p.extras_wrong), `${p.quotes_verbatim}/${p.quotes}`, `${p.quotes_right_page}/${p.quotes}`, `${p.wall_sec_p50} s`, `${p.wall_sec_p95} s`, int(p.output_tokens_p50), int(p.thinking_tokens_p50), money(p.list_usd_cold_mean, 3)]
     }),
   )}
   ${table(
@@ -215,6 +220,17 @@ function policyTables(s) {
   )}`
 }
 
+const FILE_GROUPS = [
+  ['Results and model reports', (f) => !f.includes('/')],
+  ['The policies', (f) => f.startsWith('policies/')],
+  ['Prompts and scripts', (f) => f.startsWith('harness/')],
+]
+function sourceFiles(e, json) {
+  const root = `/artifacts/${e.slug}/`
+  const all = e.artifact_links.filter((l) => l !== json).map((l) => l.slice(root.length))
+  return FILE_GROUPS.map(([title, match]) => `<h3>${title}</h3><div class="artifact-links">${all.filter(match).map((f) => `<a class="artifact-link" href="${root}${esc(f)}">${esc(f.split('/').pop())}</a>`).join('')}</div>`).join('')
+}
+
 export function renderEffortReport(e, { full = false } = {}) {
   const s = e.effort_sweep
   const url = '/experiments/' + e.slug
@@ -246,7 +262,7 @@ export function renderEffortReport(e, { full = false } = {}) {
       ${facts(e)}
       <dl class="ar-terms">
         <div><dt>Effort</dt><dd>A setting for how much the model thinks and checks. We ran low, medium and high.</dd></div>
-        <div><dt>List price</dt><dd>What the same tokens would cost at Anthropic’s public prices. We paid nothing extra: every run used a flat subscription. It stands in for how fast you use up a plan.</dd></div>
+        <div><dt>List price</dt><dd>What the same tokens would cost at Anthropic’s public prices, with its discount for re-read text. We paid nothing extra: every run used a flat subscription. It stands in for how fast you use up a plan.</dd></div>
       </dl>
       <figure class="ar-figure" id="routing">
         <figcaption><b>What to use</b><span>Our picks from this data.</span></figcaption>
@@ -282,7 +298,7 @@ export function renderEffortReport(e, { full = false } = {}) {
       </section>
       <section class="ar-record" aria-labelledby="record-h">
         <h2 id="record-h">The full record</h2>
-        ${fold('findings', 'Written findings', 'Answers to the three questions', findings, full)}
+        ${fold('findings', 'Written findings', 'Answers, one question at a time', findings, full)}
         ${fold('coding', 'Every coding run', 'Tests, reviews, time, tokens', codingTables(s), full)}
         ${fold('policy', 'Every policy run', 'All planted changes, quotes, real forms', policyTables(s), full)}
         ${fold('prompts', 'Exact instructions', 'What the models were told', s.prompts.map((p) => `<h3>${esc(p.name)}</h3><pre class="ar-eq" tabindex="0" aria-label="${esc(p.name)}">${esc(p.text)}</pre>`).join(''), full)}
@@ -294,7 +310,7 @@ export function renderEffortReport(e, { full = false } = {}) {
           'Every trial as JSON, plus source files',
           `<div class="actions"><a download href="${json}">Download JSON</a><button data-copy aria-live="polite">Copy JSON</button><a href="${json}">View JSON</a></div>
           <pre id="raw-ledger-json" tabindex="0" aria-label="Experiment JSON">${JSON.stringify(e, null, 2).replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</pre>
-          <div class="artifact-links">${e.artifact_links.filter((l) => l !== json).map((l) => `<a class="artifact-link" href="${esc(l)}">${esc(l.split('/').pop())}</a>`).join('')}</div>`,
+          ${sourceFiles(e, json)}`,
           false,
         )}
       </section>

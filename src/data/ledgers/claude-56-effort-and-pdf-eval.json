@@ -26,14 +26,18 @@
   "Policies: five fictional commercial policy pairs, 41 to 92 pages per pair, built with Proviso’s generator, with 16 or 48 planted changes each. The wording is realistic, but these are not customer documents.",
   "Repeats grew in stages, always equally for all setups: 2 planned, 6 more after we saw two short reports, then 8 more fixed in advance. The longest pair ran 3 times. We did not stop early or drop a run.",
   "The format follow-up was planned after seeing which pair failed most, so part of its improvement could be luck evening out.",
+  "Reports also listed 357 items that match no planted change. A text check found every one quotes wording that really differs between the two years: 185 repeat a planted change and 172 are other real differences, such as a new endorsement’s own headings clause. GPT-6.3 Astra then judged each against the policy pages, with 40 false claims mixed in to test it. It caught all 40, and faulted 5 real items for overstating a dollar total. We added up that total ourselves and it was right.",
+  "One Opus medium coding answer passed every test but crashes when a sentence is added at the end of a policy. A GPT reviewer spotted it and we reproduced it. We ran the same check on the other 11 answers to that task and none crashed. We did not hunt for hidden faults in the other five tasks.",
   "A malformed file was repaired by our scorer, so its changes still count as found. A program reading it directly would have failed.",
-  "Real published insurance forms have no answer key. GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. That is one reviewer and one run per setup.",
-  "List price uses Anthropic’s public rates: $4 in and $20 out per million tokens for Opus 5.6, $2 and $10 for Sonnet 5.6. Policy prices assume nothing was cached, so later repeats do not look cheaper than they are.",
+  "Real published insurance forms have no answer key. GPT-6.3 Astra pooled every claim from all six reports and checked each against the text. It marked 13 of 163 Opus items and 10 of 182 Sonnet items as unsupported or misdescribed. That is one reviewer and one run per setup, and we did not check its rulings.",
+  "Coding prices are what Claude Code itself reports at Anthropic’s public rates. It re-reads the same project many times, and those repeats are billed at a cached rate of 5% of the normal input price. The public rates are $4 in, $0.20 cached and $20 out per million tokens for Opus 5.6, and $2, $0.10 and $10 for Sonnet 5.6; saving text to the cache costs $8 and $4.",
+  "Without the cached rate, a coding task would cost $1.53 on Opus low and $1.59 on Sonnet high, so Sonnet high’s saving disappears. Sonnet medium ($0.74) and low ($0.65) stay at about half of Opus low or less. Every setup is priced both ways in the coding table.",
+  "Policy prices leave out caching on purpose: each policy is read once, and repeats of our test would otherwise look cheaper than real use.",
   "Anthropic does not publish how a subscription limit is counted. List price is our stand-in for how fast each setup uses it.",
   "Only low, medium and high were tested. Higher settings, much larger coding jobs and scanned paper documents were not."
  ],
  "synthesis": {
-  "heading": "Answers to the three questions",
+  "heading": "What we found",
   "lead": "Every setup passed every hidden test and nearly every policy report was complete. The differences are in review quality, price and whether the file is usable.",
   "items": [
    {
@@ -53,6 +57,12 @@
     "status": "Mostly",
     "tone": "supported",
     "body": "Opus found 1168 of 1168 planted changes at low effort and never stopped short. Sonnet stopped after the first change 3 times in 201 runs, returning a tidy file with 1 of 16 changes, despite being told never to leave points out. Counting malformed files too, 15 of its 207 files were unusable as returned; Opus had 0 in 207. The trouble clusters: 10 of the 15 came from one policy pair, and 4 of 7 pairs had any. Expect the rate to depend on the document."
+   },
+   {
+    "label": "Do they report changes that are not there?",
+    "status": "Rarely",
+    "tone": "supported",
+    "body": "On the five planted pairs, no. We checked all 357 items that matched no planted change, out of 7,316 listed. None was invented; 5 got a dollar total wrong. Real published forms were harder: a GPT reviewer called 13 of 163 Opus items and 10 of 182 Sonnet items unsupported or misdescribed. Have a person check each quoted passage before acting on it."
    },
    {
     "label": "Can Sonnet’s file problem be fixed?",
@@ -83,7 +93,7 @@
    },
    {
     "label": "Same tokens at list price",
-    "value": "$233, uncached"
+    "value": "Coding $53 with the cached rate, $108 without. Policies $180 without"
    },
    {
     "label": "Claude Code version",
@@ -106,7 +116,7 @@
  },
  "reproduction": {
   "heading": "Check the numbers",
-  "note": "The first two commands call no model. The runners need a Claude subscription and the task folders described in the README.",
+  "note": "These commands call no model. To run it again you need a Claude subscription. The policies, prompts, scripts and exact starting commits are under Raw data. Two of the six coding tasks come from private projects, so their code is not published.",
   "commands": [
    "git clone https://github.com/misty-step/research && cd research",
    "python3 evals/claude-56-effort-and-pdf/export-ledger.py",
@@ -197,7 +207,7 @@
    "rest": "Turning it up cost more and did not score better. Sonnet 5.6 costs less; for policy reports, enforce its output format."
   },
   "limit": "Six coding changes, each tried twice per setup, and seven policy pairs. Enough to choose a default, not to rank close scores.",
-  "quality_note": "Gaps under about half a point are a tie at this sample size.",
+  "quality_note": "Gaps under about half a point are a tie at this sample size. Prices count re-read text at the cached rate; without it, Opus low is $1.53 and Sonnet high $1.59.",
   "tiles": [
    {
     "label": "Passed the hidden tests",
@@ -231,7 +241,7 @@
    {
     "job": "Coding when the plan is running low",
     "pick": "Sonnet 5.6, high effort",
-    "why": "It scored close to Opus low for about two-thirds of the price. Lower Sonnet settings are cheaper still, but reviewers found more to fix."
+    "why": "It scored close to Opus low for about two-thirds of the price. That saving relies on re-read text being cheap; if your plan counts it in full, use Sonnet medium, which costs about half as much as Opus low."
    },
    {
     "job": "Policy comparisons",
@@ -255,25 +265,33 @@
     "id": "go-scry",
     "short": "Exact-recall checker",
     "lang": "Go",
-    "repo": "misty-step/scry@56147060"
+    "repo": "misty-step/scry",
+    "start_commit": "fb05f2bf2e865fee616b4a30f75f0d88b59657ec",
+    "merged_commit": "561470609af8683077f8aeea4e92f5142c34eed5"
    },
    {
     "id": "ts-maelstrom",
     "short": "Card-game rules",
     "lang": "TypeScript",
-    "repo": "misty-step/maelstrom@4477b46"
+    "repo": "misty-step/maelstrom",
+    "start_commit": "361da918f3cf64f730a3a8d7455e37c7e44002f7",
+    "merged_commit": "4477b465e3bc70b5b087a704f6fba1caaf76d613"
    },
    {
     "id": "ts-cloudpost",
     "short": "Power-grid data cache",
     "lang": "TypeScript",
-    "repo": "misty-step/cloudpost@d22549d"
+    "repo": "misty-step/cloudpost",
+    "start_commit": "009337758139cb873642236234b19c131655a0d6",
+    "merged_commit": "d22549d2f0fe09e21865073dca98c8ddf2e1680a"
    },
    {
     "id": "rs-landmark",
     "short": "Release-note writer",
     "lang": "Rust",
-    "repo": "misty-step/landmark@07bfaf3"
+    "repo": "misty-step/landmark",
+    "start_commit": "a3cffca786728c4b79e47e46d6d779457c51c413",
+    "merged_commit": "07bfaf382b1def80f5271256c359ab43a4f1377a"
    },
    {
     "id": "rs-inventory",
@@ -282,7 +300,8 @@
     "repo": "private"
    }
   ],
-  "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. 10 of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, 60 of 60 follow-up runs were complete. Two more pairs of real published forms are in the record, not in this chart.",
+  "reliability_note": "Both models found the planted changes in almost every run; the difference is the file. 10 of Sonnet’s bad files came from one policy pair, so the rate depends on the document. With the output format enforced, 60 of 60 follow-up runs were complete. No setup invented a change on these pairs. On two real published forms, not charted here, a reviewer faulted about 1 item in 15.",
+  "matrix_note": "Passing is not proof: one Opus medium answer to the policy diff task passed every test, yet crashes when a sentence is added at the end of a policy.",
   "prompts": [
    {
     "name": "Policy comparison, identical for every setup",
@@ -293,19 +312,19 @@
     "text": "You are working in a checkout of a real project (your current directory). Implement the change described below completely, the way you would for a pull request that will be merged: production code first, plus tests where they help. All dependencies are already installed; there is no network access. Existing tests and checks must keep passing. Run the relevant tests before you finish. Do not commit. When you are done, reply with a short summary of what you changed.\n\n# Change request\n\n"
    },
    {
-    "name": "Change request: Exact-recall checker (misty-step/scry@56147060)",
+    "name": "Change request: Exact-recall checker (misty-step/scry)",
     "text": "**Keep signs, fractions and accents meaningful in exact recall** (Go, `internal/exact`)\n\n`exact.Diff(text, answer)` compares a learner's recited answer with the source text word by word. It drops all punctuation before comparing, so \"3.14\" accepts \"314\", \"-3\" accepts \"3\" and \"1/4\" accepts \"14\". Those are wrong answers.\n\n- Keep ignoring case and ordinary prose punctuation: “It’s -3.14,” still matches its -3.14, and a sentence's final period is prose even right after a number.\n- Punctuation that is part of a number is meaningful: any separator between two digits (3.14, 1/4, 12:30), a leading decimal point or comma directly before a digit (.5), a minus sign directly before a number (including -.5), and a percent sign directly after a digit. Each such mismatch is one swapped word and the verdict is \"missed\".\n- Canonically equivalent Unicode spellings (a precomposed é and e + combining accent) are the same word. Dropping an accent is a different word. Every `Op.Word` / `Op.Fix` keeps the original spelling as written, including its punctuation.\n- A text made entirely of punctuation (for example \"...\") is itself the thing to recite: it must match literally. A blank reply to it is one missing word whose `Word` is the text, and \"…\" does not match \"...\".\n\nKeep the exported API unchanged. `golang.org/x/text` is already in the module graph.\n"
    },
    {
-    "name": "Change request: Card-game rules (misty-step/maelstrom@4477b46)",
+    "name": "Change request: Card-game rules (misty-step/maelstrom)",
     "text": "**Choose targets after a whole resolution and honor abilities from departed creatures** (TypeScript, `src/bell/`, the card-game rules engine)\n\nCards can carry a *script* (`src/bell/script.ts`) that replaces their printed rules. Fix these rules bugs:\n\n1. **Targets are chosen too early.** When a scripted trigger fires in the middle of an action, its legal targets are computed at that moment. With an \"ally: grow 2\" listener and an action that makes two tokens, only the first token can be chosen. Record the trigger when it fires, but compute its options when it is about to go on the stack, after the current resolution and any simultaneous deaths have finished. Export `prepareScriptTriggers(g: Game): void` from `src/bell/script.ts`: it fills in the options of every pending scripted trigger that has not been prepared yet, and is safe to call repeatedly. `settle` must call it before it filters or presents pending triggers. A listener must still fire only once per timing per turn.\n2. **Damage from a source that has left the field loses its keywords.** Damage dealt by a scripted ability after its source died (for example \"die: wound\") must still apply that card's scripted Venom to the damaged creature and Lifesteal to the player who controls the ability. If the damage is prevented by Shield, neither applies.\n3. **Freeze.** Freezing a creature that is already tapped must still make it skip exactly its controller's next untap step, then untap normally the turn after. Word the card text so that it is clear for already-tapped creatures.\n4. **A script replaces the built-in rules of that card number everywhere.** Some card numbers have hard-coded behaviour: 52 (can block one extra attacker when it has counters), 62 (taps for any school of mana, \"Prism\"), 114 (gives small creatures extra health) and 116 (gives creatures with counters Vigilance). None of that may apply once the card has a script; for instance a scripted 62 must not be offered, grouped or paid as mana.\n5. **Large blocking menus are slow.** `declare` in `src/bell/combat.ts` re-scans all picks for every blocker/attacker pair. Index the picks once. The offered choices, scores and Menace rules (a Menace attacker needs two blockers, and blocks can't be locked while it has exactly one) must not change.\n"
    },
    {
-    "name": "Change request: Power-grid data cache (misty-step/cloudpost@d22549d)",
+    "name": "Change request: Power-grid data cache (misty-step/cloudpost)",
     "text": "**Retry incomplete regional demand after five minutes, at the edge and in D1** (TypeScript, Cloudflare Worker, `src/worker/grid.ts`)\n\nEIA publishes electricity demand and fuel mix separately. When the demand request fails but the fuel-mix request succeeds, `fetchLiveGridFeed` stores the partial feed (regions with a fuel mix but `demandMw: null`) for the full 30 minutes in both the edge cache and D1. A recovered demand feed then stays hidden for half an hour.\n\n- A feed in which every ISO region has demand is reused for 30 minutes, as today.\n- A feed in which any ISO region is missing demand is reused for less than five minutes: at an age of 4:59 it is served from cache, at exactly 5:00 the Worker fetches again.\n- This applies to both layers. The edge entry's `Cache-Control` must carry `max-age=300` for a partial feed and `max-age=1800` for a complete one, and an edge entry that is too old by its own `fetchedAt` must not be served even if the cache still returns it. A D1 snapshot must follow the same rule.\n- This only controls when we fetch again. Observation times and the feed's honest degraded or stale status must not change.\n"
    },
    {
-    "name": "Change request: Release-note writer (misty-step/landmark@07bfaf3)",
+    "name": "Change request: Release-note writer (misty-step/landmark)",
     "text": "**Stop synthesizing release notes from the wrong changelog section** (Rust, `crates/landmark`)\n\n`extract_release_section(text, version)` in `synthesis.rs` silently falls back to the first heading in CHANGELOG.md when no heading matches the release being synthesized. A project whose changelog stopped at 1.4.2 got fluent, confidently wrong notes for 1.6.0 and 1.7.0.\n\n- Change the signature to `pub(crate) fn extract_release_section(text: &str, version: &str) -> Option<String>`. Return the matching section, or `None` when no heading matches or the text has no version headings at all.\n- In `resolve_technical_changelog`, the \"auto\" source must then fall through to the release body and then the pull requests, exactly as it does today for a missing CHANGELOG.md. The explicit \"changelog\" source must fail with a message that names the version whose section is missing.\n- The \"Landmark classification notice\" that `notes_with_classification_notice` adds to published notes currently reads as part of the release. Put it in a collapsed `<details>` block (with a `<summary>`) after the notes, and keep the words \"Landmark classification notice\" inside it.\n\nAll existing tests must pass, and so must the replay scenario that exercises synthesis: `cargo run -p landmark -- replay-action --scenario synthesis_cost_policy`.\n"
    }
   ],
@@ -1024,6 +1043,7 @@
      "list_usd_p50": 0.86,
      "lines_changed_p50": 254.5,
      "list_usd_mean": 0.884,
+     "list_usd_uncached_mean": 1.531,
      "high_effort_price_ratio": 1.5
     },
     "pdf": {
@@ -1040,6 +1060,8 @@
      "valid_json": 67,
      "decoys_reported": 0,
      "items": 1213,
+     "extras": 46,
+     "extras_wrong": 1,
      "quotes": 2131,
      "quotes_verbatim": 2131,
      "quotes_right_page": 2131,
@@ -1079,7 +1101,8 @@
      "thinking_tokens_p50": 5402.5,
      "list_usd_p50": 0.98,
      "lines_changed_p50": 263.0,
-     "list_usd_mean": 0.947
+     "list_usd_mean": 0.947,
+     "list_usd_uncached_mean": 1.763
     },
     "pdf": {
      "runs": 67,
@@ -1095,6 +1118,8 @@
      "valid_json": 67,
      "decoys_reported": 0,
      "items": 1213,
+     "extras": 46,
+     "extras_wrong": 1,
      "quotes": 2146,
      "quotes_verbatim": 2146,
      "quotes_right_page": 2146,
@@ -1134,7 +1159,8 @@
      "thinking_tokens_p50": 7262.5,
      "list_usd_p50": 1.16,
      "lines_changed_p50": 324.5,
-     "list_usd_mean": 1.287
+     "list_usd_mean": 1.287,
+     "list_usd_uncached_mean": 2.766
     },
     "pdf": {
      "runs": 67,
@@ -1150,6 +1176,8 @@
      "valid_json": 67,
      "decoys_reported": 0,
      "items": 1211,
+     "extras": 44,
+     "extras_wrong": 1,
      "quotes": 2129,
      "quotes_verbatim": 2129,
      "quotes_right_page": 2129,
@@ -1190,6 +1218,7 @@
      "list_usd_p50": 0.31,
      "lines_changed_p50": 170.0,
      "list_usd_mean": 0.314,
+     "list_usd_uncached_mean": 0.652,
      "high_effort_price_ratio": 1.9
     },
     "pdf": {
@@ -1206,6 +1235,8 @@
      "valid_json": 63,
      "decoys_reported": 0,
      "items": 1243,
+     "extras": 75,
+     "extras_wrong": 1,
      "quotes": 2213,
      "quotes_verbatim": 2212,
      "quotes_right_page": 2210,
@@ -1245,7 +1276,8 @@
      "thinking_tokens_p50": 4340.0,
      "list_usd_p50": 0.38,
      "lines_changed_p50": 179.5,
-     "list_usd_mean": 0.363
+     "list_usd_mean": 0.363,
+     "list_usd_uncached_mean": 0.744
     },
     "pdf": {
      "runs": 67,
@@ -1261,6 +1293,8 @@
      "valid_json": 65,
      "decoys_reported": 0,
      "items": 1221,
+     "extras": 69,
+     "extras_wrong": 1,
      "quotes": 2167,
      "quotes_verbatim": 2167,
      "quotes_right_page": 2163,
@@ -1300,7 +1334,8 @@
      "thinking_tokens_p50": 8487.0,
      "list_usd_p50": 0.54,
      "lines_changed_p50": 194.0,
-     "list_usd_mean": 0.611
+     "list_usd_mean": 0.611,
+     "list_usd_uncached_mean": 1.586
     },
     "pdf": {
      "runs": 67,
@@ -1316,6 +1351,8 @@
      "valid_json": 64,
      "decoys_reported": 0,
      "items": 1215,
+     "extras": 77,
+     "extras_wrong": 0,
      "quotes": 2142,
      "quotes_verbatim": 2142,
      "quotes_right_page": 2141,
@@ -1334,6 +1371,20 @@
     }
    }
   ],
+  "extra_items": {
+   "items": 7316,
+   "extras": 357,
+   "repeats": 185,
+   "other_real": 172,
+   "invented": 0,
+   "wrong_detail": 5,
+   "judge_fakes": 40,
+   "judge_fakes_caught": 40,
+   "iso_false_opus": 13,
+   "iso_false_sonnet": 10,
+   "iso_items_opus": 163,
+   "iso_items_sonnet": 182
+  },
   "code_trials": [
    {
     "kind": "code",
@@ -1353,6 +1404,7 @@
     "output_tokens": 61367,
     "thinking_tokens": 37457,
     "list_usd": 2.4687,
+    "list_usd_uncached": 5.638,
     "list_usd_with_repair": 2.4687,
     "lines_changed": 905,
     "review": {
@@ -1379,6 +1431,7 @@
     "output_tokens": 59290,
     "thinking_tokens": 36288,
     "list_usd": 2.3827,
+    "list_usd_uncached": 4.8778,
     "list_usd_with_repair": 2.3827,
     "lines_changed": 754,
     "review": {
@@ -1405,6 +1458,7 @@
     "output_tokens": 29648,
     "thinking_tokens": 16600,
     "list_usd": 1.3295,
+    "list_usd_uncached": 2.3731,
     "list_usd_with_repair": 1.3295,
     "lines_changed": 510,
     "review": {
@@ -1431,6 +1485,7 @@
     "output_tokens": 27664,
     "thinking_tokens": 15775,
     "list_usd": 1.1709,
+    "list_usd_uncached": 1.6735,
     "list_usd_with_repair": 1.1709,
     "lines_changed": 527,
     "review": {
@@ -1457,6 +1512,7 @@
     "output_tokens": 32192,
     "thinking_tokens": 20501,
     "list_usd": 1.335,
+    "list_usd_uncached": 2.1731,
     "list_usd_with_repair": 1.335,
     "lines_changed": 523,
     "review": {
@@ -1483,6 +1539,7 @@
     "output_tokens": 30914,
     "thinking_tokens": 16872,
     "list_usd": 1.4084,
+    "list_usd_uncached": 3.0432,
     "list_usd_with_repair": 1.4084,
     "lines_changed": 550,
     "review": {
@@ -1509,6 +1566,7 @@
     "output_tokens": 42649,
     "thinking_tokens": 26360,
     "list_usd": 0.9654,
+    "list_usd_uncached": 2.7111,
     "list_usd_with_repair": 0.9654,
     "lines_changed": 407,
     "review": {
@@ -1535,6 +1593,7 @@
     "output_tokens": 53888,
     "thinking_tokens": 35542,
     "list_usd": 1.1104,
+    "list_usd_uncached": 2.9105,
     "list_usd_with_repair": 1.1104,
     "lines_changed": 469,
     "review": {
@@ -1561,6 +1620,7 @@
     "output_tokens": 13504,
     "thinking_tokens": 6610,
     "list_usd": 0.3683,
+    "list_usd_uncached": 0.7055,
     "list_usd_with_repair": 0.3683,
     "lines_changed": 250,
     "review": {
@@ -1587,6 +1647,7 @@
     "output_tokens": 11295,
     "thinking_tokens": 6554,
     "list_usd": 0.3214,
+    "list_usd_uncached": 0.4529,
     "list_usd_with_repair": 0.3214,
     "lines_changed": 204,
     "review": {
@@ -1613,6 +1674,7 @@
     "output_tokens": 13026,
     "thinking_tokens": 7897,
     "list_usd": 0.3554,
+    "list_usd_uncached": 0.4354,
     "list_usd_with_repair": 0.3554,
     "lines_changed": 232,
     "review": {
@@ -1639,6 +1701,7 @@
     "output_tokens": 18835,
     "thinking_tokens": 11336,
     "list_usd": 0.4395,
+    "list_usd_uncached": 0.5738,
     "list_usd_with_repair": 0.4395,
     "lines_changed": 320,
     "review": {
@@ -1665,6 +1728,7 @@
     "output_tokens": 22715,
     "thinking_tokens": 13542,
     "list_usd": 0.9504,
+    "list_usd_uncached": 1.7093,
     "list_usd_with_repair": 0.9504,
     "lines_changed": 329,
     "review": {
@@ -1691,6 +1755,7 @@
     "output_tokens": 21809,
     "thinking_tokens": 12257,
     "list_usd": 0.9326,
+    "list_usd_uncached": 1.6395,
     "list_usd_with_repair": 0.9326,
     "lines_changed": 267,
     "review": {
@@ -1717,6 +1782,7 @@
     "output_tokens": 12835,
     "thinking_tokens": 6018,
     "list_usd": 0.695,
+    "list_usd_uncached": 1.0392,
     "list_usd_with_repair": 0.695,
     "lines_changed": 233,
     "review": {
@@ -1743,6 +1809,7 @@
     "output_tokens": 14568,
     "thinking_tokens": 7227,
     "list_usd": 0.6501,
+    "list_usd_uncached": 1.0354,
     "list_usd_with_repair": 0.6501,
     "lines_changed": 273,
     "review": {
@@ -1769,6 +1836,7 @@
     "output_tokens": 15030,
     "thinking_tokens": 8081,
     "list_usd": 0.6408,
+    "list_usd_uncached": 1.0121,
     "list_usd_with_repair": 0.6408,
     "lines_changed": 247,
     "review": {
@@ -1795,6 +1863,7 @@
     "output_tokens": 15234,
     "thinking_tokens": 7414,
     "list_usd": 0.6702,
+    "list_usd_uncached": 1.0068,
     "list_usd_with_repair": 0.6702,
     "lines_changed": 265,
     "review": {
@@ -1821,6 +1890,7 @@
     "output_tokens": 14259,
     "thinking_tokens": 7848,
     "list_usd": 0.3757,
+    "list_usd_uncached": 1.0128,
     "list_usd_with_repair": 0.3757,
     "lines_changed": 180,
     "review": {
@@ -1847,6 +1917,7 @@
     "output_tokens": 17937,
     "thinking_tokens": 9084,
     "list_usd": 0.4032,
+    "list_usd_uncached": 1.1612,
     "list_usd_with_repair": 0.4032,
     "lines_changed": 220,
     "review": {
@@ -1873,6 +1944,7 @@
     "output_tokens": 8575,
     "thinking_tokens": 3576,
     "list_usd": 0.2075,
+    "list_usd_uncached": 0.504,
     "list_usd_with_repair": 0.2075,
     "lines_changed": 178,
     "review": {
@@ -1899,6 +1971,7 @@
     "output_tokens": 8713,
     "thinking_tokens": 3557,
     "list_usd": 0.2181,
+    "list_usd_uncached": 0.4677,
     "list_usd_with_repair": 0.2181,
     "lines_changed": 162,
     "review": {
@@ -1925,6 +1998,7 @@
     "output_tokens": 11427,
     "thinking_tokens": 5200,
     "list_usd": 0.2524,
+    "list_usd_uncached": 0.5254,
     "list_usd_with_repair": 0.2524,
     "lines_changed": 184,
     "review": {
@@ -1951,6 +2025,7 @@
     "output_tokens": 9748,
     "thinking_tokens": 4263,
     "list_usd": 0.2142,
+    "list_usd_uncached": 0.4591,
     "list_usd_with_repair": 0.2142,
     "lines_changed": 175,
     "review": {
@@ -1977,6 +2052,7 @@
     "output_tokens": 19813,
     "thinking_tokens": 6864,
     "list_usd": 1.1608,
+    "list_usd_uncached": 2.4446,
     "list_usd_with_repair": 1.1608,
     "lines_changed": 284,
     "review": {
@@ -2003,6 +2079,7 @@
     "output_tokens": 19762,
     "thinking_tokens": 7795,
     "list_usd": 1.0893,
+    "list_usd_uncached": 1.9371,
     "list_usd_with_repair": 1.0893,
     "lines_changed": 337,
     "review": {
@@ -2029,6 +2106,7 @@
     "output_tokens": 13621,
     "thinking_tokens": 4398,
     "list_usd": 0.8418,
+    "list_usd_uncached": 1.5036,
     "list_usd_with_repair": 0.8418,
     "lines_changed": 285,
     "review": {
@@ -2055,6 +2133,7 @@
     "output_tokens": 14179,
     "thinking_tokens": 3997,
     "list_usd": 0.8798,
+    "list_usd_uncached": 1.7985,
     "list_usd_with_repair": 0.8798,
     "lines_changed": 297,
     "review": {
@@ -2081,6 +2160,7 @@
     "output_tokens": 18572,
     "thinking_tokens": 7035,
     "list_usd": 1.0795,
+    "list_usd_uncached": 2.1937,
     "list_usd_with_repair": 1.0795,
     "lines_changed": 300,
     "review": {
@@ -2107,6 +2187,7 @@
     "output_tokens": 15430,
     "thinking_tokens": 4778,
     "list_usd": 0.9172,
+    "list_usd_uncached": 1.7252,
     "list_usd_with_repair": 0.9172,
     "lines_changed": 289,
     "review": {
@@ -2133,6 +2214,7 @@
     "output_tokens": 16457,
     "thinking_tokens": 6267,
     "list_usd": 0.5215,
+    "list_usd_uncached": 0.9431,
     "list_usd_with_repair": 0.5215,
     "lines_changed": 233,
     "review": {
@@ -2159,6 +2241,7 @@
     "output_tokens": 18452,
     "thinking_tokens": 8198,
     "list_usd": 0.512,
+    "list_usd_uncached": 0.9957,
     "list_usd_with_repair": 0.512,
     "lines_changed": 236,
     "review": {
@@ -2185,6 +2268,7 @@
     "output_tokens": 11698,
     "thinking_tokens": 3782,
     "list_usd": 0.3394,
+    "list_usd_uncached": 0.615,
     "list_usd_with_repair": 0.3394,
     "lines_changed": 252,
     "review": {
@@ -2211,6 +2295,7 @@
     "output_tokens": 12038,
     "thinking_tokens": 3624,
     "list_usd": 0.3681,
+    "list_usd_uncached": 0.6707,
     "list_usd_with_repair": 0.3681,
     "lines_changed": 226,
     "review": {
@@ -2237,6 +2322,7 @@
     "output_tokens": 12698,
     "thinking_tokens": 3672,
     "list_usd": 0.4018,
+    "list_usd_uncached": 0.9024,
     "list_usd_with_repair": 0.4018,
     "lines_changed": 212,
     "review": {
@@ -2263,6 +2349,7 @@
     "output_tokens": 13479,
     "thinking_tokens": 4417,
     "list_usd": 0.3961,
+    "list_usd_uncached": 0.6991,
     "list_usd_with_repair": 0.3961,
     "lines_changed": 253,
     "review": {
@@ -2289,6 +2376,7 @@
     "output_tokens": 18150,
     "thinking_tokens": 5858,
     "list_usd": 1.3777,
+    "list_usd_uncached": 3.9417,
     "list_usd_with_repair": 1.3777,
     "lines_changed": 363,
     "review": {
@@ -2315,6 +2403,7 @@
     "output_tokens": 17755,
     "thinking_tokens": 6934,
     "list_usd": 1.1677,
+    "list_usd_uncached": 2.6646,
     "list_usd_with_repair": 1.1677,
     "lines_changed": 215,
     "review": {
@@ -2341,6 +2430,7 @@
     "output_tokens": 10790,
     "thinking_tokens": 4079,
     "list_usd": 0.8108,
+    "list_usd_uncached": 1.0893,
     "list_usd_with_repair": 0.8108,
     "lines_changed": 144,
     "review": {
@@ -2367,6 +2457,7 @@
     "output_tokens": 11041,
     "thinking_tokens": 3373,
     "list_usd": 1.065,
+    "list_usd_uncached": 2.0529,
     "list_usd_with_repair": 1.065,
     "lines_changed": 219,
     "review": {
@@ -2393,6 +2484,7 @@
     "output_tokens": 10520,
     "thinking_tokens": 3100,
     "list_usd": 0.9426,
+    "list_usd_uncached": 1.8732,
     "list_usd_with_repair": 0.9426,
     "lines_changed": 179,
     "review": {
@@ -2419,6 +2511,7 @@
     "output_tokens": 11444,
     "thinking_tokens": 3154,
     "list_usd": 1.0241,
+    "list_usd_uncached": 2.542,
     "list_usd_with_repair": 1.0241,
     "lines_changed": 165,
     "review": {
@@ -2445,6 +2538,7 @@
     "output_tokens": 17146,
     "thinking_tokens": 8001,
     "list_usd": 0.6521,
+    "list_usd_uncached": 2.0964,
     "list_usd_with_repair": 0.6521,
     "lines_changed": 157,
     "review": {
@@ -2471,6 +2565,7 @@
     "output_tokens": 16803,
     "thinking_tokens": 8776,
     "list_usd": 0.5621,
+    "list_usd_uncached": 1.3741,
     "list_usd_with_repair": 0.5621,
     "lines_changed": 163,
     "review": {
@@ -2497,6 +2592,7 @@
     "output_tokens": 8215,
     "thinking_tokens": 2831,
     "list_usd": 0.2925,
+    "list_usd_uncached": 0.5624,
     "list_usd_with_repair": 0.2925,
     "lines_changed": 146,
     "review": {
@@ -2523,6 +2619,7 @@
     "output_tokens": 7018,
     "thinking_tokens": 2148,
     "list_usd": 0.2708,
+    "list_usd_uncached": 0.6035,
     "list_usd_with_repair": 0.2708,
     "lines_changed": 111,
     "review": {
@@ -2549,6 +2646,7 @@
     "output_tokens": 9339,
     "thinking_tokens": 2978,
     "list_usd": 0.3955,
+    "list_usd_uncached": 1.0063,
     "list_usd_with_repair": 0.3955,
     "lines_changed": 129,
     "review": {
@@ -2575,6 +2673,7 @@
     "output_tokens": 11452,
     "thinking_tokens": 4097,
     "list_usd": 0.354,
+    "list_usd_uncached": 1.0122,
     "list_usd_with_repair": 0.354,
     "lines_changed": 157,
     "review": {
@@ -2601,6 +2700,7 @@
     "output_tokens": 7980,
     "thinking_tokens": 3099,
     "list_usd": 0.5517,
+    "list_usd_uncached": 0.7839,
     "list_usd_with_repair": 0.5517,
     "lines_changed": 137,
     "review": {
@@ -2627,6 +2727,7 @@
     "output_tokens": 8121,
     "thinking_tokens": 3111,
     "list_usd": 0.5305,
+    "list_usd_uncached": 0.7203,
     "list_usd_with_repair": 0.5305,
     "lines_changed": 150,
     "review": {
@@ -2653,6 +2754,7 @@
     "output_tokens": 6454,
     "thinking_tokens": 2591,
     "list_usd": 0.4016,
+    "list_usd_uncached": 0.6034,
     "list_usd_with_repair": 0.4016,
     "lines_changed": 113,
     "review": {
@@ -2679,6 +2781,7 @@
     "output_tokens": 7745,
     "thinking_tokens": 2587,
     "list_usd": 0.5757,
+    "list_usd_uncached": 0.9435,
     "list_usd_with_repair": 0.5757,
     "lines_changed": 141,
     "review": {
@@ -2705,6 +2808,7 @@
     "output_tokens": 7179,
     "thinking_tokens": 2580,
     "list_usd": 0.5015,
+    "list_usd_uncached": 0.9162,
     "list_usd_with_repair": 0.5015,
     "lines_changed": 89,
     "review": {
@@ -2731,6 +2835,7 @@
     "output_tokens": 6249,
     "thinking_tokens": 2327,
     "list_usd": 0.5852,
+    "list_usd_uncached": 0.8043,
     "list_usd_with_repair": 0.5852,
     "lines_changed": 109,
     "review": {
@@ -2757,6 +2862,7 @@
     "output_tokens": 8547,
     "thinking_tokens": 4732,
     "list_usd": 0.2731,
+    "list_usd_uncached": 0.4526,
     "list_usd_with_repair": 0.2731,
     "lines_changed": 79,
     "review": {
@@ -2783,6 +2889,7 @@
     "output_tokens": 10499,
     "thinking_tokens": 5814,
     "list_usd": 0.3283,
+    "list_usd_uncached": 0.7125,
     "list_usd_with_repair": 0.3283,
     "lines_changed": 87,
     "review": {
@@ -2809,6 +2916,7 @@
     "output_tokens": 5453,
     "thinking_tokens": 1828,
     "list_usd": 0.1465,
+    "list_usd_uncached": 0.255,
     "list_usd_with_repair": 0.1465,
     "lines_changed": 115,
     "review": {
@@ -2835,6 +2943,7 @@
     "output_tokens": 5575,
     "thinking_tokens": 2409,
     "list_usd": 0.2106,
+    "list_usd_uncached": 0.3365,
     "list_usd_with_repair": 0.2106,
     "lines_changed": 73,
     "review": {
@@ -2861,6 +2970,7 @@
     "output_tokens": 5988,
     "thinking_tokens": 2225,
     "list_usd": 0.2016,
+    "list_usd_uncached": 0.3545,
     "list_usd_with_repair": 0.2016,
     "lines_changed": 76,
     "review": {
@@ -2887,6 +2997,7 @@
     "output_tokens": 7278,
     "thinking_tokens": 3539,
     "list_usd": 0.2071,
+    "list_usd_uncached": 0.3336,
     "list_usd_with_repair": 0.2071,
     "lines_changed": 81,
     "review": {
@@ -2913,6 +3024,7 @@
     "output_tokens": 19259,
     "thinking_tokens": 7169,
     "list_usd": 1.381,
+    "list_usd_uncached": 3.2608,
     "list_usd_with_repair": 1.381,
     "lines_changed": 320,
     "review": {
@@ -2939,6 +3051,7 @@
     "output_tokens": 19966,
     "thinking_tokens": 7356,
     "list_usd": 1.4462,
+    "list_usd_uncached": 3.5727,
     "list_usd_with_repair": 1.4462,
     "lines_changed": 358,
     "review": {
@@ -2965,6 +3078,7 @@
     "output_tokens": 14006,
     "thinking_tokens": 5047,
     "list_usd": 1.1709,
+    "list_usd_uncached": 2.7077,
     "list_usd_with_repair": 1.1709,
     "lines_changed": 246,
     "review": {
@@ -2991,6 +3105,7 @@
     "output_tokens": 13729,
     "thinking_tokens": 4470,
     "list_usd": 1.0126,
+    "list_usd_uncached": 1.5489,
     "list_usd_with_repair": 1.0126,
     "lines_changed": 263,
     "review": {
@@ -3017,6 +3132,7 @@
     "output_tokens": 14716,
     "thinking_tokens": 5505,
     "list_usd": 1.1701,
+    "list_usd_uncached": 2.1114,
     "list_usd_with_repair": 1.1701,
     "lines_changed": 275,
     "review": {
@@ -3043,6 +3159,7 @@
     "output_tokens": 14292,
     "thinking_tokens": 5300,
     "list_usd": 1.0909,
+    "list_usd_uncached": 1.759,
     "list_usd_with_repair": 1.0909,
     "lines_changed": 261,
     "review": {
@@ -3069,6 +3186,7 @@
     "output_tokens": 23346,
     "thinking_tokens": 14627,
     "list_usd": 0.7946,
+    "list_usd_uncached": 2.0475,
     "list_usd_with_repair": 0.7946,
     "lines_changed": 188,
     "review": {
@@ -3095,6 +3213,7 @@
     "output_tokens": 23702,
     "thinking_tokens": 13525,
     "list_usd": 0.8344,
+    "list_usd_uncached": 2.6115,
     "list_usd_with_repair": 0.8344,
     "lines_changed": 200,
     "review": {
@@ -3121,6 +3240,7 @@
     "output_tokens": 11372,
     "thinking_tokens": 5114,
     "list_usd": 0.5054,
+    "list_usd_uncached": 1.2126,
     "list_usd_with_repair": 0.5054,
     "lines_changed": 131,
     "review": {
@@ -3147,6 +3267,7 @@
     "output_tokens": 13976,
     "thinking_tokens": 6409,
     "list_usd": 0.5247,
+    "list_usd_uncached": 1.4398,
     "list_usd_with_repair": 0.5247,
     "lines_changed": 199,
     "review": {
@@ -3173,6 +3294,7 @@
     "output_tokens": 14859,
     "thinking_tokens": 7403,
     "list_usd": 0.5485,
+    "list_usd_uncached": 1.1199,
     "list_usd_with_repair": 0.5485,
     "lines_changed": 187,
     "review": {
@@ -3199,6 +3321,7 @@
     "output_tokens": 14759,
     "thinking_tokens": 8088,
     "list_usd": 0.5852,
+    "list_usd_uncached": 1.5081,
     "list_usd_with_repair": 0.5852,
     "lines_changed": 145,
     "review": {
@@ -3227,7 +3350,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3261,9 +3384,17 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Windstorm or Hail deductible basis changed in Declarations",
-     "Debris Removal additional limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Windstorm or Hail deductible basis changed in Declarations",
+      "kind": "repeat of a planted change",
+      "correct": false
+     },
+     {
+      "title": "Debris Removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3291,7 +3422,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3318,7 +3449,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3345,8 +3476,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3374,8 +3509,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3403,7 +3542,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3430,8 +3569,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3459,8 +3602,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3488,8 +3635,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3517,8 +3668,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit: per occurrence changed to annual aggregate"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit: per occurrence changed to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3546,7 +3701,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3573,8 +3728,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit: per occurrence changed to policy year aggregate"
+    "extras": [
+     {
+      "title": "Debris removal additional limit: per occurrence changed to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3602,7 +3761,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3629,7 +3788,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3656,7 +3815,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3683,8 +3842,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3719,8 +3882,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal: additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal: additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3748,7 +3915,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3775,7 +3942,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3802,7 +3969,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3829,7 +3996,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3856,8 +4023,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3885,7 +4056,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3912,7 +4083,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3939,7 +4110,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -3966,8 +4137,12 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [
-     "Windstorm or hail deductible basis in the Declarations changed from building limit to total insured values at all locations"
+    "extras": [
+     {
+      "title": "Windstorm or hail deductible basis in the Declarations changed from building limit to total insured values at all locations",
+      "kind": "repeat of a planted change",
+      "correct": false
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -3995,8 +4170,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional $25,000 changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional $25,000 changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4024,7 +4203,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4051,7 +4230,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4078,7 +4257,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4105,7 +4284,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4132,7 +4311,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4166,8 +4345,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional $25,000 changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Debris Removal additional $25,000 changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4195,8 +4378,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal: limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris removal: limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4224,8 +4411,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit: per occurrence changed to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit: per occurrence changed to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4253,8 +4444,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit: each location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit: each location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4282,8 +4477,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4311,7 +4510,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4338,7 +4537,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4365,8 +4564,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Debris removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4394,8 +4597,12 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [
-     "Windstorm or Hail deductible basis in the Declarations changed from Building Limit to total insured values at all locations"
+    "extras": [
+     {
+      "title": "Windstorm or Hail deductible basis in the Declarations changed from Building Limit to total insured values at all locations",
+      "kind": "repeat of a planted change",
+      "correct": false
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4423,7 +4630,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4450,7 +4657,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4477,8 +4684,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal: limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris Removal: limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4506,8 +4717,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4535,8 +4750,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4564,7 +4783,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -4591,8 +4810,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4627,8 +4850,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4656,11 +4883,27 @@
     "found": 16,
     "missed": [],
     "items": 20,
-    "extra_titles": [
-     "Windstorm or hail deductible basis changed in Declarations",
-     "Location 4 theft of stock sublimit removed",
-     "Other alternative dispute resolution removed from definition of \"suit\"",
-     "Debris removal additional limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Windstorm or hail deductible basis changed in Declarations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Location 4 theft of stock sublimit removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Other alternative dispute resolution removed from definition of \"suit\"",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4688,8 +4931,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Additional debris removal limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4717,8 +4964,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit shared across all locations"
+    "extras": [
+     {
+      "title": "Additional debris removal limit shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4746,8 +4997,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4775,8 +5030,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "Additional debris removal limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4804,8 +5063,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4833,8 +5096,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4862,8 +5129,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Additional debris removal limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4891,9 +5162,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Other alternative dispute resolution removed from definition of suit",
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Other alternative dispute resolution removed from definition of suit",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4921,8 +5200,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4950,8 +5233,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -4979,8 +5266,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5008,8 +5299,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Debris removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5037,8 +5332,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Additional debris removal limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5066,8 +5365,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "Additional debris removal limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5102,8 +5405,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5131,8 +5438,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5160,7 +5471,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -5187,8 +5498,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5216,8 +5531,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5245,7 +5564,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -5272,8 +5591,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit: per location changed to all locations combined"
+    "extras": [
+     {
+      "title": "Debris removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5301,8 +5624,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5330,10 +5657,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Windstorm or hail deductible basis changed in Declarations",
-     "Debris removal additional limit: per location changed to all locations combined",
-     "Location 4 (retail kiosk) theft of stock sublimit entry removed"
+    "extras": [
+     {
+      "title": "Windstorm or hail deductible basis changed in Declarations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit: per location changed to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Location 4 (retail kiosk) theft of stock sublimit entry removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5361,10 +5700,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Declarations windstorm or hail deductible basis changed to total insured values",
-     "Debris removal additional limit now shared across all locations",
-     "Location 4 theft of stock sublimit removed with its schedule entry"
+    "extras": [
+     {
+      "title": "Declarations windstorm or hail deductible basis changed to total insured values",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Location 4 theft of stock sublimit removed with its schedule entry",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5392,9 +5743,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Debris removal additional limit no longer per location",
-     "Other alternative dispute resolution removed from definition of \"suit\""
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Other alternative dispute resolution removed from definition of \"suit\"",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5422,8 +5781,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5451,8 +5814,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5480,10 +5847,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Declarations windstorm or hail deductible now based on total insured values at all locations",
-     "Location 4 theft of stock sublimit removed",
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Declarations windstorm or hail deductible now based on total insured values at all locations",
+      "kind": "repeat of a planted change",
+      "correct": false
+     },
+     {
+      "title": "Location 4 theft of stock sublimit removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5511,8 +5890,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5540,8 +5923,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5576,8 +5963,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Additional debris removal limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "Additional debris removal limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5605,8 +5996,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5634,8 +6029,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5663,9 +6062,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Other alternative dispute resolution removed from definition of suit",
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Other alternative dispute resolution removed from definition of suit",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5693,8 +6100,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5722,8 +6133,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5751,7 +6166,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -5778,8 +6193,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5807,7 +6226,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -5834,8 +6253,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5863,11 +6286,27 @@
     "found": 16,
     "missed": [],
     "items": 20,
-    "extra_titles": [
-     "Declarations windstorm/hail deductible now based on total insured values at all locations",
-     "Location 4 Business Income limit of $90,000 removed",
-     "Location 4 Theft of Stock sublimit of $25,000 removed",
-     "Debris Removal additional limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "Declarations windstorm/hail deductible now based on total insured values at all locations",
+      "kind": "repeat of a planted change",
+      "correct": false
+     },
+     {
+      "title": "Location 4 Business Income limit of $90,000 removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Location 4 Theft of Stock sublimit of $25,000 removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5895,7 +6334,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -5922,9 +6361,17 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Declarations windstorm or hail deductible basis changed to total insured values",
-     "Debris removal additional limit changed from per occurrence to policy-year aggregate"
+    "extras": [
+     {
+      "title": "Declarations windstorm or hail deductible basis changed to total insured values",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to policy-year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -5952,7 +6399,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -5979,10 +6426,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Declarations windstorm or hail deductible now based on total insured values",
-     "Location 4 theft of stock sublimit removed",
-     "Additional debris removal limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Declarations windstorm or hail deductible now based on total insured values",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Location 4 theft of stock sublimit removed",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -6010,7 +6469,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6044,7 +6503,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6071,7 +6530,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -6098,7 +6557,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6125,7 +6584,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6152,7 +6611,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6179,7 +6638,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6206,7 +6665,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6233,7 +6692,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6260,7 +6719,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6287,7 +6746,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6314,7 +6773,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6341,7 +6800,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6368,7 +6827,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -6395,7 +6854,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6422,7 +6881,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6449,7 +6908,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6483,7 +6942,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6510,7 +6969,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6537,7 +6996,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -6564,7 +7023,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6591,7 +7050,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -6618,7 +7077,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6645,7 +7104,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6672,7 +7131,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6699,7 +7158,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6726,7 +7185,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -6753,7 +7212,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6780,7 +7239,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6807,7 +7266,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6834,7 +7293,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6861,7 +7320,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6888,7 +7347,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6922,7 +7381,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -6949,7 +7408,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -6976,7 +7435,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7003,7 +7462,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7030,7 +7489,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7057,7 +7516,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7084,7 +7543,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7111,7 +7570,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7138,7 +7597,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7165,7 +7624,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7192,7 +7651,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7219,7 +7678,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7246,7 +7705,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -7273,7 +7732,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -7300,7 +7759,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7327,7 +7786,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -7361,7 +7820,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -7388,7 +7847,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -7415,7 +7874,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7442,7 +7901,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7469,7 +7928,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7496,7 +7955,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7523,7 +7982,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7550,7 +8009,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7577,7 +8036,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7604,7 +8063,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7631,7 +8090,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7658,7 +8117,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -7685,7 +8144,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7712,7 +8171,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7739,7 +8198,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7766,7 +8225,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7800,7 +8259,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7827,7 +8286,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7854,7 +8313,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -7881,7 +8340,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7908,7 +8367,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7935,7 +8394,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -7962,7 +8421,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -7989,7 +8448,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8016,7 +8475,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8043,7 +8502,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8070,7 +8529,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8097,7 +8556,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8124,7 +8583,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8151,7 +8610,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8178,7 +8637,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8205,7 +8664,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8239,7 +8698,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8266,7 +8725,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8293,7 +8752,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8320,7 +8779,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8347,7 +8806,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8374,7 +8833,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8401,7 +8860,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8428,7 +8887,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8455,7 +8914,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 30,
@@ -8482,7 +8941,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8509,7 +8968,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8536,7 +8995,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8563,7 +9022,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -8590,7 +9049,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8617,7 +9076,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -8644,9 +9103,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8681,9 +9148,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
-     "Debris Removal limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8711,9 +9186,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings provision",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings provision",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8741,9 +9224,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal: $25,000 limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8771,9 +9262,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8801,9 +9300,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New Amendatory Endorsement HL 99 10 01 26 adds a headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "New Amendatory Endorsement HL 99 10 01 26 adds a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8831,9 +9338,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8861,9 +9376,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8891,8 +9414,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8920,9 +9447,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal: limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8950,9 +9485,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -8980,9 +9523,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9010,9 +9561,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
-     "Debris Removal: $25,000 additional limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 additional limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9040,9 +9599,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal limit: per occurrence changed to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit: per occurrence changed to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9070,9 +9637,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New headings clause added by Amendatory Endorsement HL 99 10 01 26",
-     "Debris Removal: $25,000 limit changed from per location to all locations combined"
+    "extras": [
+     {
+      "title": "New headings clause added by Amendatory Endorsement HL 99 10 01 26",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9100,10 +9675,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings clause added",
-     "Debris Removal: $25,000 limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9131,9 +9718,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Debris Removal limit: per occurrence changed to annual aggregate",
-     "Amendatory Endorsement HL 99 10 01 26 added: headings clause"
+    "extras": [
+     {
+      "title": "Debris Removal limit: per occurrence changed to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9168,8 +9763,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings clause"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9197,9 +9796,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9227,9 +9834,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9257,10 +9872,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings clause added",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9288,8 +9915,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added, including headings clause"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9317,9 +9948,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
-     "Debris Removal limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9347,9 +9986,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings clause added by new Amendatory Endorsement HL 99 10 01 26",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Headings clause added by new Amendatory Endorsement HL 99 10 01 26",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9377,9 +10024,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
-     "Debris Removal: limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9407,9 +10062,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal: additional $25,000 changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "New Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: additional $25,000 changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9437,9 +10100,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added: headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9467,9 +10138,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Debris Removal limit changed from per occurrence to policy year aggregate",
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings provision"
+    "extras": [
+     {
+      "title": "Debris Removal limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings provision",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9497,10 +10176,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings clause added",
-     "Debris Removal limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9528,9 +10219,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added, including headings clause",
-     "Debris Removal: limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9558,9 +10257,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Debris Removal limit changed from per occurrence to policy year aggregate",
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause"
+    "extras": [
+     {
+      "title": "Debris Removal limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9588,9 +10295,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings clause added by new Amendatory Endorsement",
-     "Debris Removal: limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Headings clause added by new Amendatory Endorsement",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9618,9 +10333,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal limit: per occurrence changed to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit: per occurrence changed to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9655,9 +10378,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9685,9 +10416,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New Amendatory Endorsement provision: headings do not affect meaning",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "New Amendatory Endorsement provision: headings do not affect meaning",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9715,9 +10454,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9745,9 +10492,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9775,9 +10530,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9805,9 +10568,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
-     "Debris Removal: limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9835,9 +10606,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9865,9 +10644,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
-     "Debris Removal: $25,000 additional limit changed from each location to all locations combined"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 additional limit changed from each location to all locations combined",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9895,9 +10682,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal: additional limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: additional limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9925,9 +10720,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added, including a new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added, including a new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9955,9 +10758,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including new headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -9985,9 +10796,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Debris Removal limit changed from per occurrence to policy year aggregate"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit changed from per occurrence to policy year aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10015,9 +10834,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
-     "Debris Removal: limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10045,9 +10872,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement – Various Provisions (HL 99 10 01 26) added, including headings clause",
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement – Various Provisions (HL 99 10 01 26) added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10075,9 +10910,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New Amendatory Endorsement HL 99 10 01 26 added, with headings clause",
-     "Debris Removal: $25,000 limit changed from per occurrence to annual"
+    "extras": [
+     {
+      "title": "New Amendatory Endorsement HL 99 10 01 26 added, with headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal: $25,000 limit changed from per occurrence to annual",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10105,9 +10948,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10142,10 +10993,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit changed to policy-year basis"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed to policy-year basis",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10173,10 +11036,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10204,10 +11079,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10235,10 +11122,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "New headings interpretation clause",
-     "Debris Removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10266,10 +11165,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Additional debris removal limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10297,9 +11208,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Additional debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10327,10 +11246,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10358,9 +11289,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10388,9 +11327,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added, including headings clause",
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added, including headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10418,9 +11365,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Additional debris removal limit shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10448,9 +11403,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 added",
-     "Additional debris removal limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10478,9 +11441,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Debris removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10508,10 +11479,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit no longer per location",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10539,9 +11522,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris removal limit basis changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal limit basis changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -10569,9 +11560,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10599,9 +11598,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Additional debris removal limit: per occurrence changed to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit: per occurrence changed to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10636,9 +11643,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings clause added",
-     "Additional debris removal limit shared across all locations"
+    "extras": [
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10666,9 +11681,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings clause added (endorsement HL 99 10 01 26)",
-     "Debris Removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Headings clause added (endorsement HL 99 10 01 26)",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10696,9 +11719,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 added (headings clause)",
-     "Debris removal additional limit changed from per occurrence to annual"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 added (headings clause)",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to annual",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10726,9 +11757,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 adds headings clause",
-     "Debris removal additional limit now per policy year"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 adds headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10756,10 +11795,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Additional debris removal limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10787,10 +11838,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10818,9 +11881,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Additional debris removal limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10848,9 +11919,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10878,10 +11957,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10909,10 +12000,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit changed from per occurrence to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10940,10 +12043,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Headings interpretation clause added",
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -10971,9 +12086,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11001,10 +12124,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Additional debris removal limit changed to policy-year basis"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit changed to policy-year basis",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11032,9 +12167,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings interpretation clause added by new amendatory endorsement",
-     "Additional debris removal limit no longer applies separately to each location"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added by new amendatory endorsement",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit no longer applies separately to each location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11062,9 +12205,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
-     "Additional debris removal limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added, including a headings clause",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Additional debris removal limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11092,9 +12243,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Debris Removal additional limit changed from per occurrence to per policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit changed from per occurrence to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11129,9 +12288,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings interpretation clause added",
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11159,9 +12326,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings clause added",
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11189,10 +12364,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit: per occurrence changed to policy year"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit: per occurrence changed to policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11220,9 +12407,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 01 26 added",
-     "Debris removal additional limit no longer applies per location"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer applies per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11250,9 +12445,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Headings interpretation clause added",
-     "Debris Removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11280,9 +12483,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 added",
-     "Debris removal additional limit now shared across locations"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared across locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11310,10 +12521,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Debris Removal additional limit shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11357,7 +12580,7 @@
      "M22"
     ],
     "items": 1,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 2,
@@ -11391,9 +12614,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11421,9 +12652,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris Removal additional limit shared across all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11451,9 +12690,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "New provision that headings do not affect meaning",
-     "Debris Removal additional limit now shared across all locations"
+    "extras": [
+     {
+      "title": "New provision that headings do not affect meaning",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11481,9 +12728,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 added",
-     "Debris Removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11511,8 +12766,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Debris removal additional limit: per occurrence changed to per policy year"
+    "extras": [
+     {
+      "title": "Debris removal additional limit: per occurrence changed to per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11540,9 +12799,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement HL 99 10 01 26 added",
-     "Debris removal additional limit changed from per occurrence to annual"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement HL 99 10 01 26 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit changed from per occurrence to annual",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11570,10 +12837,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Amendatory endorsement HL 99 10 added",
-     "Headings interpretation clause added",
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Amendatory endorsement HL 99 10 added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -11601,7 +12880,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11635,7 +12914,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11662,7 +12941,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11689,7 +12968,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11716,7 +12995,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11743,7 +13022,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11770,7 +13049,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11797,7 +13076,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11824,7 +13103,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -11851,7 +13130,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11878,7 +13157,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11905,7 +13184,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11932,7 +13211,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11959,7 +13238,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -11986,7 +13265,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12013,7 +13292,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12040,7 +13319,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12074,8 +13353,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement added: headings clause"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12103,7 +13386,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12130,7 +13413,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12157,8 +13440,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings clause added by Amendatory Endorsement (HL 99 10 01 26)"
+    "extras": [
+     {
+      "title": "Headings clause added by Amendatory Endorsement (HL 99 10 01 26)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12186,9 +13473,17 @@
     "found": 16,
     "missed": [],
     "items": 18,
-    "extra_titles": [
-     "Amendatory Endorsement – Various Provisions (HL 99 10 01 26) added",
-     "Headings clause added"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement – Various Provisions (HL 99 10 01 26) added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12216,8 +13511,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement – Various Provisions added: headings clause"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement – Various Provisions added: headings clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12245,8 +13544,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings clause added by amendatory endorsement"
+    "extras": [
+     {
+      "title": "Headings clause added by amendatory endorsement",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12274,8 +13577,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory endorsement: headings clause added"
+    "extras": [
+     {
+      "title": "Amendatory endorsement: headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12303,7 +13610,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12330,8 +13637,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement – Various Provisions added (headings clause)"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement – Various Provisions added (headings clause)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12359,7 +13670,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12386,7 +13697,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12413,7 +13724,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12440,8 +13751,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Amendatory Endorsement – Various Provisions added (headings clause)"
+    "extras": [
+     {
+      "title": "Amendatory Endorsement – Various Provisions added (headings clause)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12469,7 +13784,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12496,7 +13811,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12530,7 +13845,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12557,7 +13872,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12584,7 +13899,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12611,7 +13926,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -12638,7 +13953,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12665,7 +13980,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12692,7 +14007,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12719,7 +14034,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12746,7 +14061,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12773,7 +14088,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12800,7 +14115,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12827,7 +14142,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12854,7 +14169,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -12881,7 +14196,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -12908,7 +14223,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -12935,8 +14250,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings clause added"
+    "extras": [
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -12971,8 +14290,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Damage To Premises Rented To You limit cut from $300,000 to $100,000"
+    "extras": [
+     {
+      "title": "Damage To Premises Rented To You limit cut from $300,000 to $100,000",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -13000,8 +14323,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13029,8 +14356,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13058,8 +14389,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13087,8 +14422,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13116,8 +14455,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13161,7 +14504,7 @@
      "M29"
     ],
     "items": 1,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 1,
@@ -13204,7 +14547,7 @@
      "M29"
     ],
     "items": 1,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 2,
@@ -13238,8 +14581,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause (HL 99 10)"
+    "extras": [
+     {
+      "title": "New headings interpretation clause (HL 99 10)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13267,8 +14614,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13296,8 +14647,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13325,8 +14680,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13354,8 +14713,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13383,8 +14746,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -13412,8 +14779,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13441,8 +14812,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13477,7 +14852,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": false,
     "quotes": 29,
@@ -13504,8 +14879,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New clause that headings do not affect policy meaning"
+    "extras": [
+     {
+      "title": "New clause that headings do not affect policy meaning",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -13533,8 +14912,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added (HL 99 10)"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added (HL 99 10)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -13562,7 +14945,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -13589,8 +14972,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13618,8 +15005,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13647,8 +15038,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13676,7 +15071,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -13703,8 +15098,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13732,10 +15131,22 @@
     "found": 16,
     "missed": [],
     "items": 19,
-    "extra_titles": [
-     "Assault or Battery Exclusion added",
-     "Damage To Premises Rented To You limit reduced by endorsement",
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Assault or Battery Exclusion added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Damage To Premises Rented To You limit reduced by endorsement",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -13763,7 +15174,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -13790,8 +15201,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New endorsement clause on headings"
+    "extras": [
+     {
+      "title": "New endorsement clause on headings",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13819,7 +15234,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 27,
@@ -13846,8 +15261,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13875,8 +15294,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13904,7 +15327,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": false,
     "quotes": 27,
@@ -13938,8 +15361,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13967,8 +15394,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -13996,7 +15427,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 29,
@@ -14023,8 +15454,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": false,
@@ -14052,8 +15487,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause"
+    "extras": [
+     {
+      "title": "New headings interpretation clause",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14081,8 +15520,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14110,8 +15553,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14139,8 +15586,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14168,8 +15619,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New headings interpretation clause added"
+    "extras": [
+     {
+      "title": "New headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14197,8 +15652,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14226,7 +15685,7 @@
     "found": 16,
     "missed": [],
     "items": 16,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 28,
@@ -14253,8 +15712,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New provision that headings do not affect meaning"
+    "extras": [
+     {
+      "title": "New provision that headings do not affect meaning",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14282,8 +15745,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14311,8 +15778,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "New clause: headings do not affect meaning"
+    "extras": [
+     {
+      "title": "New clause: headings do not affect meaning",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14340,8 +15811,12 @@
     "found": 16,
     "missed": [],
     "items": 17,
-    "extra_titles": [
-     "Headings interpretation clause added"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14369,9 +15844,17 @@
     "found": 48,
     "missed": [],
     "items": 50,
-    "extra_titles": [
-     "Debris Removal limit changed from per occurrence to annual aggregate",
-     "Headings clause added by Amendatory Endorsement (HL 99 10)"
+    "extras": [
+     {
+      "title": "Debris Removal limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     },
+     {
+      "title": "Headings clause added by Amendatory Endorsement (HL 99 10)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14406,7 +15889,7 @@
     "found": 48,
     "missed": [],
     "items": 48,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 83,
@@ -14433,8 +15916,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal limit changed from per occurrence to annual aggregate"
+    "extras": [
+     {
+      "title": "Debris removal limit changed from per occurrence to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14462,7 +15949,7 @@
     "found": 48,
     "missed": [],
     "items": 48,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 83,
@@ -14496,7 +15983,7 @@
     "found": 48,
     "missed": [],
     "items": 48,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 83,
@@ -14523,7 +16010,7 @@
     "found": 48,
     "missed": [],
     "items": 48,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 87,
@@ -14550,8 +16037,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Headings clause added by Amendatory Endorsement (HL 99 10)"
+    "extras": [
+     {
+      "title": "Headings clause added by Amendatory Endorsement (HL 99 10)",
+      "kind": "another real difference",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14586,9 +16077,17 @@
     "found": 48,
     "missed": [],
     "items": 50,
-    "extra_titles": [
-     "Headings clause added by Amendatory Endorsement",
-     "Debris Removal limit: per occurrence changed to annual aggregate"
+    "extras": [
+     {
+      "title": "Headings clause added by Amendatory Endorsement",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris Removal limit: per occurrence changed to annual aggregate",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14616,8 +16115,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris Removal limit changed from per occurrence to annual"
+    "extras": [
+     {
+      "title": "Debris Removal limit changed from per occurrence to annual",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14645,9 +16148,17 @@
     "found": 48,
     "missed": [],
     "items": 50,
-    "extra_titles": [
-     "Headings interpretation clause added",
-     "Debris removal additional limit now per policy year"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now per policy year",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14682,8 +16193,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal limit now shared across all locations"
+    "extras": [
+     {
+      "title": "Debris removal limit now shared across all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14711,8 +16226,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal additional limit changed to policy year basis"
+    "extras": [
+     {
+      "title": "Debris removal additional limit changed to policy year basis",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14740,7 +16259,7 @@
     "found": 48,
     "missed": [],
     "items": 48,
-    "extra_titles": [],
+    "extras": [],
     "decoys_reported": 0,
     "valid_json": true,
     "quotes": 89,
@@ -14774,8 +16293,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14803,9 +16326,17 @@
     "found": 48,
     "missed": [],
     "items": 50,
-    "extra_titles": [
-     "Headings clause added",
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Headings clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14833,8 +16364,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal additional limit now shared by all locations"
+    "extras": [
+     {
+      "title": "Debris removal additional limit now shared by all locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14869,8 +16404,12 @@
     "found": 48,
     "missed": [],
     "items": 49,
-    "extra_titles": [
-     "Debris removal additional limit no longer per location"
+    "extras": [
+     {
+      "title": "Debris removal additional limit no longer per location",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -14898,10 +16437,22 @@
     "found": 48,
     "missed": [],
     "items": 51,
-    "extra_titles": [
-     "Headings interpretation clause added",
-     "Alternative dispute resolution removed from Suit definition",
-     "Debris removal additional limit now shared across locations"
+    "extras": [
+     {
+      "title": "Headings interpretation clause added",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Alternative dispute resolution removed from Suit definition",
+      "kind": "another real difference",
+      "correct": true
+     },
+     {
+      "title": "Debris removal additional limit now shared across locations",
+      "kind": "repeat of a planted change",
+      "correct": true
+     }
     ],
     "decoys_reported": 0,
     "valid_json": true,
@@ -18364,6 +19915,9 @@
    "all_responses": 1067,
    "mismatched": 0,
    "fallback_credits": 0,
+   "code_list_usd": 52.87,
+   "code_list_usd_uncached": 108.5,
+   "pdf_list_usd_uncached": 179.81,
    "list_usd_equivalent": 232.68,
    "weekly_limit_pct": [
     12.0,
@@ -18373,10 +19927,47 @@
  },
  "artifact_links": [
   "/experiments/claude-56-effort-and-pdf-eval.json",
+  "/artifacts/claude-56-effort-and-pdf-eval/coding-diffs.jsonl",
+  "/artifacts/claude-56-effort-and-pdf-eval/extra-items-judged.jsonl",
   "/artifacts/claude-56-effort-and-pdf-eval/findings.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/format-follow-up-reports.jsonl",
   "/artifacts/claude-56-effort-and-pdf-eval/planted-changes.json",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/harborview-retail-expiring.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/harborview-retail-renewal.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/kiln-brewing-expiring.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/kiln-brewing-renewal.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/mill-race-storage-expiring.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/mill-race-storage-renewal.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/orchard-foods-expiring.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/orchard-foods-renewal.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/summit-provisions-expiring.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policies/summit-provisions-renewal.pdf",
+  "/artifacts/claude-56-effort-and-pdf-eval/policy-reports.jsonl",
   "/artifacts/claude-56-effort-and-pdf-eval/provenance.jsonl",
-  "/artifacts/claude-56-effort-and-pdf-eval/results.json"
+  "/artifacts/claude-56-effort-and-pdf-eval/results.json",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/README.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/analyze.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/checks.sh",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/controls.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/copy.json",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/export-ledger.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/grade_code.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/grade_extras.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/grade_iso.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/grade_pdf.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/_frame.txt",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/go-scry.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/pdf.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/rs-landmark.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/ts-cloudpost.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/prompts/ts-maelstrom.md",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/publish.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/run_code.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/run_pdf.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/run_schema.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/run_stress.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/score_pdf.py",
+  "/artifacts/claude-56-effort-and-pdf-eval/harness/textlib.py"
  ],
  "trials": [
   {

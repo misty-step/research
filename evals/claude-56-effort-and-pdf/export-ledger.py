@@ -11,6 +11,7 @@ for p in P:
         for x in R['pdf_trials']:
             if x['pair']==p['id']:
                 k=c['opus' if 'opus' in x['model'] else 'sonnet']; k[1]+=1; k[0]+=t['id'] not in x['missed']
+def files(root): return sorted(os.path.relpath(os.path.join(d,f),root) for d,_,fs in os.walk(root) if '__pycache__' not in d for f in fs)
 def fill(v):
     """{arm.path} placeholders in copy.json are read from the results, so prose cannot drift from data."""
     if isinstance(v,str):
@@ -34,8 +35,8 @@ e=dict(slug=SLUG,**C,sample_size=n,sample_unit='graded model runs',
  metrics=dict(complete_reports=dict(label='Policy comparisons with every change reported',short='Complete reports',unit='',digits=0,style='dots',total=runs),review_score=dict(label='Blind review score on real code changes, out of 5',short='Code review',unit='',digits=2,style='bar'),list_price=dict(label='List price per coding task, US dollars',short='Price',unit='',digits=2,style='bar')),
  series=[dict(label=label(a),model=a['arm'],highlight=a['arm']==s['focus'],complete_reports=a['pdf']['complete_reports'],review_score=a['code']['review_mean'],list_price=a['code']['list_usd_mean']) for a in R['arms']],
  trials=R['code_trials']+R['pdf_trials']+R['iso_trials'],
- effort_sweep=dict(**s,prompts=prompts,pairs=[{k:v for k,v in p.items() if k!='truth'}|dict(planted=len(p['truth'])) for p in P],planted=list(planted.values()),**{k:R[k] for k in('arms','code_trials','pdf_trials','iso_pooled','reviews','review_controls','review_pairs','by_model','by_document','format_check','served','totals')}),
- artifact_links=[f'/experiments/{SLUG}.json']+[f'/artifacts/{SLUG}/{f}' for f in sorted(os.listdir(f'{H}/results'))])
+ effort_sweep=dict(**s,prompts=prompts,pairs=[{k:v for k,v in p.items() if k!='truth'}|dict(planted=len(p['truth'])) for p in P],planted=list(planted.values()),**{k:R[k] for k in('arms','extra_items','code_trials','pdf_trials','iso_pooled','reviews','review_controls','review_pairs','by_model','by_document','format_check','served','totals')}),
+ artifact_links=[f'/experiments/{SLUG}.json']+[f'/artifacts/{SLUG}/{f}' for f in files(f'{H}/results')]+[f'/artifacts/{SLUG}/harness/{f}' for f in files(H) if not f.startswith('results/')])
 del e['trials']; e['trials']=R['iso_trials']   # coding and policy trials live once, under effort_sweep
 out=f'{H}/../../src/data/ledgers/{SLUG}.json'; json.dump(e,open(out,'w'),indent=1,ensure_ascii=False); print(os.path.getsize(out),'bytes',n,'runs')
 # findings.md is the same record in plain Markdown

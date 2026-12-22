@@ -81,7 +81,10 @@ export function build() {
   }
   cpSync(sttClipsDir, join(sttProofOut, 'clips'), { recursive: true })
 
-  cpSync(join(ROOT, 'evals', 'claude-56-effort-and-pdf', 'results'), join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval'), { recursive: true })
+  const effortEval = join(ROOT, 'evals', 'claude-56-effort-and-pdf')
+  const effortOut = join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval')
+  cpSync(join(effortEval, 'results'), effortOut, { recursive: true })
+  cpSync(effortEval, join(effortOut, 'harness'), { recursive: true, filter: (f) => f !== join(effortEval, 'results') && !f.includes('__pycache__') })
 
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
   const headers = `/*
