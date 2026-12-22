@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { renderAdaptiveFaviconSvg } from '../src/brand.mjs'
 import { experiments, hasFullPage } from '../src/data/experiments.mjs'
 import { getRadarPayload } from '../src/data/radar.mjs'
+import { detailPayloads, listPayload } from '../src/data/api.mjs'
+import { renderApiPage } from '../src/templates/api.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
 import { renderHomePage } from '../src/templates/experiments.mjs'
 import { renderExperiment } from '../src/templates/experiments.mjs'
@@ -50,6 +52,7 @@ export function build() {
     if (hasFullPage(e)) writeOut(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
   }
   writeOut('radar.html', renderRadarPage())
+  writeOut('api.html', renderApiPage())
   writeOut('privacy.html', renderPrivacyPage())
   writeOut('terms.html', renderTermsPage())
   writeOut('404.html', render404Page())
@@ -59,6 +62,12 @@ export function build() {
   writeOut('openapi.json', JSON.stringify(generateOpenApiJson(), null, 2) + '\n')
   cpSync(join(ROOT, 'src/data/experiment.schema.json'), join(DIST, 'experiment.schema.json'))
   writeOut('api/radar.json', JSON.stringify(getRadarPayload(), null, 2) + '\n')
+
+  writeOut('api/experiments.json', JSON.stringify(listPayload()) + '\n')
+  for (const [slug, payload] of Object.entries(detailPayloads())) {
+    writeOut(`api/experiments/${slug}.json`, JSON.stringify(payload) + '\n')
+  }
+  cpSync(join(ROOT, 'src/data/experiments-api.schema.json'), join(DIST, 'experiments-api.schema.json'))
 
   for (const e of experiments) {
     writeOut(`experiments/${e.slug}.json`, JSON.stringify(e, null, 2) + '\n')
@@ -80,6 +89,10 @@ export function build() {
     cpSync(join(sttProofDir, file), join(sttProofOut, file))
   }
   cpSync(sttClipsDir, join(sttProofOut, 'clips'), { recursive: true })
+
+  for (const slug of ['wave1-go-prompt-sweep', 'real-icp-buyer-simulacra']) {
+    cpSync(join(ROOT, 'evals', slug, 'results.json'), join(DIST, 'artifacts', slug, 'results.json'), { recursive: true })
+  }
 
   const effortEval = join(ROOT, 'evals', 'claude-56-effort-and-pdf')
   const effortOut = join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval')

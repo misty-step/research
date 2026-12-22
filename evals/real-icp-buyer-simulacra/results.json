@@ -1,0 +1,122 @@
+{
+  "note": "Simulated buyer personas. The site observations are real; the reactions and price ceilings are the persona's judgment, not customer data.",
+  "source": {
+    "title": "v2 Real-ICP Buyer Simulacra — PitchRail x Proviso",
+    "artifact_id": "9a344c60-5f14-4e76-965a-b08de94ae79b",
+    "published": "2026-12-22",
+    "sha256": "77466b33a2c17723017ec147548404cab065a8e44c8c9b0fc09f0a72aee680cd",
+    "access": "studio"
+  },
+  "buyers": [
+    {
+      "product": "PitchRail",
+      "persona": "DTC Health Founder",
+      "id": "pr-dtc-health-founder",
+      "outcome": "hesitated",
+      "one_off": "$79 (Rescue 5 ads + LP + re-check)",
+      "credits": "$9/ad ($49 / 10-pk)",
+      "monthly": "$49/mo (after proof)",
+      "preferred": "one-off",
+      "credit_price_usd": 9.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Performance Agency Buyer",
+      "id": "pr-perf-agency-buyer",
+      "outcome": "hesitated",
+      "one_off": "$49 (1 funnel: LP + ~5 ads)",
+      "credits": "$4/ad ($100 / 25-pk)",
+      "monthly": "$149/mo (needs 250 + free re-check)",
+      "preferred": "monthly",
+      "credit_price_usd": 4.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Fintech Growth Lead",
+      "id": "pr-fintech-growth-lead",
+      "outcome": "hesitated",
+      "one_off": "$39 (ad + LP + terms)",
+      "credits": "$5/ad ($50 / 10-pk)",
+      "monthly": "$49/mo (+ live monitoring)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Freelance DR Copywriter",
+      "id": "pr-dr-copywriter",
+      "outcome": "hesitated",
+      "one_off": "$19 (advertorial + 3 ads + re-check)",
+      "credits": "$4/ad ($39 / 10-pk)",
+      "monthly": "$19/mo (rollover only)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 4.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "In-House Compliance Lead",
+      "id": "pr-compliance-lead",
+      "outcome": "hesitated",
+      "one_off": "$19 (ad + LP + re-check)",
+      "credits": "$5/ad ($75 / 15-pk)",
+      "monthly": "$99/mo ($149 needs VP ok)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Commercial Broker",
+      "id": "pv-comm-broker",
+      "outcome": "bounced",
+      "one_off": "$25 (up to 500 pages)",
+      "credits": "$10/pair ($45 / 5-pk)",
+      "monthly": "$49/mo (after 3–4 files)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 10.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Agency CSR / Account Mgr",
+      "id": "pv-account-mgr",
+      "outcome": "hesitated",
+      "one_off": "$10 (ugly Friday renewal)",
+      "credits": "$5/pair ($50 / 10-pk)",
+      "monthly": "$39/mo (principal signs off)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Agency Principal",
+      "id": "pv-agency-principal",
+      "outcome": "hesitated",
+      "one_off": "$5 (rush file)",
+      "credits": "$3/pair ($30 / 10-pk pooled)",
+      "monthly": "$39/mo (agency-wide logins)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 3.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Corporate Risk Mgr / CFO",
+      "id": "pv-corp-risk-mgr",
+      "outcome": "hesitated",
+      "one_off": "$49 (P-card pre-screen)",
+      "credits": "$25/pair ($250 / 10-pk annual)",
+      "monthly": "$49/mo (cancel after mo 1)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 25.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Wholesale / E&S Underwriter",
+      "id": "pv-wholesale-uw",
+      "outcome": "hesitated",
+      "one_off": "$15 (excess/manuscript binder)",
+      "credits": "$10/pair ($50–$100 / 10-pk)",
+      "monthly": "$49/mo (below $50 cap)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 10.0
+    }
+  ]
+}

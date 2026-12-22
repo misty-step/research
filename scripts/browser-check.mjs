@@ -435,6 +435,12 @@ async function check(width, colorScheme) {
     assert.ok(await loc('h1').isVisible())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
+  await page.goto('/api')
+  await loc('[data-copy-target="#api-calls"]').click()
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\/api\/experiments\n/)
+  await capture('api', { fullPage: true })
+  const apiWidths = await page.evaluate(() => [...document.querySelectorAll('.api-list li')].map((li) => li.getBoundingClientRect().width / li.parentElement.getBoundingClientRect().width))
+  assert.ok(apiWidths.every((r) => r > 0.99), 'API rows span the column')
   await page.goto('/favicon.svg')
   const favFills = await page.evaluate(() =>
     [...document.querySelectorAll('polygon')].map((p) => getComputedStyle(p).fill),

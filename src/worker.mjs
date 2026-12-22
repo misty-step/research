@@ -38,6 +38,38 @@ function withHeaders(response, extraHeaders) {
   })
 }
 
+const API_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+  'X-Content-Type-Options': 'nosniff',
+}
+
+/** Read-only: serves the built records; anything but GET/HEAD/OPTIONS is refused. */
+async function experimentsApi(request, env, pathname) {
+  const method = request.method
+  if (method === 'OPTIONS')
+    return new Response(null, {
+      status: 204,
+      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, HEAD', Allow: 'GET, HEAD, OPTIONS' },
+    })
+  if (method !== 'GET' && method !== 'HEAD')
+    return Response.json(
+      { ok: false, error: 'method_not_allowed', allow: ['GET', 'HEAD'] },
+      { status: 405, headers: { ...API_HEADERS, Allow: 'GET, HEAD, OPTIONS' } },
+    )
+
+  const rest = pathname.slice('/api/experiments'.length).replace(/^\/|\/$/g, '')
+  if (rest === '' || /^[a-z0-9-]+$/.test(rest)) {
+    const assetUrl = new URL(`/api/experiments${rest ? '/' + rest : ''}.json`, request.url)
+    const found = await env.ASSETS.fetch(new Request(assetUrl, { method, headers: request.headers }))
+    if (found.status !== 404) return withHeaders(found, API_HEADERS)
+  }
+  return Response.json(
+    { ok: false, error: 'not_found', path: pathname, index: '/api/experiments' },
+    { status: 404, headers: { ...API_HEADERS, 'Cache-Control': 'no-store' } },
+  )
+}
+
 async function route(request, env, ctx) {
   const url = new URL(request.url)
   const { pathname } = url
@@ -61,6 +93,8 @@ async function route(request, env, ctx) {
       },
     })
   }
+
+  if (pathname === '/api/experiments' || pathname.startsWith('/api/experiments/')) return experimentsApi(request, env, pathname)
 
   const assetResponse = await env.ASSETS.fetch(request)
 

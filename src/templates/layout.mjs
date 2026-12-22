@@ -33,6 +33,6 @@ ${bare ? '' : `<header><nav class="wrap" aria-label="Main">
 <button id="rj-theme-toggle" aria-label="Theme: System"><svg aria-hidden="true" data-theme-icon width="21" height="21" viewBox="0 0 20 20" fill="none"></svg></button>
 </nav></header>`}
 <main class="wrap mb-page-main">${bodyHtml}</main>
-${bare ? '' : `<footer class="wrap"><a href="https://mistystep.io">Misty Step</a><a href="/llms.txt">llms.txt</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>`}
+${bare ? '' : `<footer class="wrap"><a href="https://mistystep.io">Misty Step</a><a href="/api">API</a><a href="/llms.txt">llms.txt</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>`}
 </body></html>`
 }

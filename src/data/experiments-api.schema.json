@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Misty Step Research experiments API",
+  "description": "GET /api/experiments returns `list`. GET /api/experiments/<slug> returns `detail` (published) or `pending` (not published).",
+  "oneOf": [
+    { "$ref": "#/definitions/list" },
+    { "$ref": "#/definitions/detail" },
+    { "$ref": "#/definitions/pending" }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "ids": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "sample": {
+      "type": "object",
+      "required": ["n", "unit"],
+      "additionalProperties": false,
+      "properties": { "n": { "type": "integer", "minimum": 1 }, "unit": { "$ref": "#/definitions/text" } }
+    },
+    "record": {
+      "type": "object",
+      "required": ["slug", "title", "status", "date", "hypothesis", "verdict", "takeaway", "variables", "sample_size", "arms", "winner", "metric_leaders", "limitations", "method", "provenance", "links"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "title": { "$ref": "#/definitions/text" },
+        "status": { "const": "published" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "hypothesis": { "$ref": "#/definitions/text" },
+        "verdict": { "$ref": "#/definitions/text" },
+        "takeaway": { "$ref": "#/definitions/text" },
+        "variables": {
+          "type": "object",
+          "required": ["varied", "held_constant", "measured"],
+          "properties": {
+            "varied": { "$ref": "#/definitions/ids" },
+            "held_constant": { "$ref": "#/definitions/ids" },
+            "measured": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["key", "label", "unit", "better"],
+                "properties": {
+                  "key": { "$ref": "#/definitions/text" },
+                  "label": { "$ref": "#/definitions/text" },
+                  "unit": { "type": "string" },
+                  "better": { "enum": ["higher", "lower", null] }
+                }
+              }
+            }
+          }
+        },
+        "sample_size": { "$ref": "#/definitions/sample" },
+        "arms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "model", "samples", "metrics"],
+            "properties": {
+              "id": { "$ref": "#/definitions/text" },
+              "label": { "$ref": "#/definitions/text" },
+              "model": { "type": ["string", "null"] },
+              "samples": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sample" } },
+              "metrics": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "number" } }
+            }
+          }
+        },
+        "winner": {
+          "type": "object",
+          "required": ["arm_ids", "statement"],
+          "properties": { "arm_ids": { "$ref": "#/definitions/ids" }, "statement": { "$ref": "#/definitions/text" } }
+        },
+        "metric_leaders": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ids" } },
+        "limitations": { "allOf": [{ "$ref": "#/definitions/ids" }, { "minItems": 1 }] },
+        "method": { "$ref": "#/definitions/ids" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "url", "access"],
+            "properties": {
+              "label": { "$ref": "#/definitions/text" },
+              "url": { "type": "string", "pattern": "^https://" },
+              "access": { "enum": ["public", "repository", "studio"] },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "required": ["report", "ledger", "api"],
+          "additionalProperties": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "required": ["slug", "title", "status", "reason"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "slug": { "$ref": "#/definitions/text" },
+        "title": { "$ref": "#/definitions/text" },
+        "status": { "const": "not_published" },
+        "reason": { "$ref": "#/definitions/text" }
+      },
+      "additionalProperties": false
+    },
+    "list": {
+      "type": "object",
+      "required": ["schema_version", "schema", "count", "experiments", "not_published"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "schema": { "type": "string" },
+        "count": { "type": "integer" },
+        "experiments": { "type": "array", "items": { "$ref": "#/definitions/record" } },
+        "not_published": { "type": "array", "items": { "$ref": "#/definitions/pending" } }
+      }
+    },
+    "detail": {
+      "allOf": [
+        { "$ref": "#/definitions/record" },
+        {
+          "type": "object",
+          "required": ["schema_version", "details"],
+          "properties": { "schema_version": { "const": 1 }, "details": { "type": "object" } }
+        }
+      ]
+    }
+  }
+}

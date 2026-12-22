@@ -2645,3 +2645,16 @@ pre {
     transition: none;
   }
 }
+
+/* API index */
+.workbench dl.api-fields, .api-list { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 16px; gap: var(--mb-gap-label, 4px); margin: 0; padding: 0; list-style: none; }
+.api-fields > div, .api-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--mb-gap-label, 4px) var(--mb-gap-groups, 16px); border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); padding: var(--mb-gap-siblings, 8px) 0; }
+.api-fields > div { justify-content: flex-start; }
+.api-fields dt { min-width: 14rem; margin: 0; }
+.api-fields dd { margin: 0; }
+.api-list a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; min-width: 0; }
+.api-page h2 { margin: var(--mb-gap-sections, 24px) 0 var(--mb-gap-siblings, 8px); }
+.api-page .rj-repro h2 { margin: 0; }
+.api-page .api-list li { max-width: none; width: 100%; }
+.api-page .rj-repro pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-page .api-list li > span { margin-left: auto; }

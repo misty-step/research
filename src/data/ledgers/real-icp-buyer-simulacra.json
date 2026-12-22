@@ -1,0 +1,194 @@
+{
+  "slug": "real-icp-buyer-simulacra",
+  "title": "Simulated buyers: PitchRail and Proviso",
+  "date": "2026-12-22",
+  "hypothesis": "Matched buyer personas can understand each landing page and will reach a paid purchase.",
+  "verdict": "Baseline only",
+  "takeaway": "All 10 simulated buyers understood the offer. None bought. These are not real customers.",
+  "sample_size": 10,
+  "sample_unit": "simulated buyers",
+  "controls": [
+    "Five personas per product walked the live site on desktop (1440×900) and phone (390×844), trying the demos, privacy and terms pages and Stripe Checkout.",
+    "Simulated buyer personas: the site observations are real; the reactions and price ceilings are the persona’s judgment, not customer data."
+  ],
+  "method": [
+    "Five-second clarity, outcome (hesitated or bounced) and preferred pricing model are read from each persona’s journal.",
+    "PitchRail: five hesitated. Proviso: four hesitated and one bounced, because a 190-page renewal exceeded the paid page limit.",
+    "Main blockers reported: weak demo rewrites, paid re-checks and data-handling trust (PitchRail); the paid page limit, data routing and missed-change risk (Proviso).",
+    "No real customers, payments or control group. The report does not name the model that played the buyers. Both products have changed since."
+  ],
+  "metrics": {
+    "bought": {
+      "label": "Simulated buyers who paid, out of 5",
+      "short": "Bought",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 5
+    },
+    "understood": {
+      "label": "Understood the offer within five seconds",
+      "short": "Understood",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 5
+    },
+    "prefers_credits": {
+      "label": "Preferred non-expiring credit packs",
+      "short": "Credits",
+      "unit": "",
+      "digits": 0,
+      "style": "dots",
+      "total": 5
+    },
+    "median_credit_price": {
+      "label": "Median stated ceiling per check, credit pack",
+      "short": "Price",
+      "unit": "$",
+      "digits": 0,
+      "style": "bar"
+    }
+  },
+  "series": [
+    {
+      "label": "PitchRail",
+      "highlight": false,
+      "bought": 0,
+      "understood": 5,
+      "prefers_credits": 3,
+      "median_credit_price": 5.0
+    },
+    {
+      "label": "Proviso",
+      "highlight": false,
+      "bought": 0,
+      "understood": 5,
+      "prefers_credits": 5,
+      "median_credit_price": 10.0
+    }
+  ],
+  "trials": [
+    {
+      "product": "PitchRail",
+      "persona": "DTC Health Founder",
+      "id": "pr-dtc-health-founder",
+      "outcome": "hesitated",
+      "one_off": "$79 (Rescue 5 ads + LP + re-check)",
+      "credits": "$9/ad ($49 / 10-pk)",
+      "monthly": "$49/mo (after proof)",
+      "preferred": "one-off",
+      "credit_price_usd": 9.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Performance Agency Buyer",
+      "id": "pr-perf-agency-buyer",
+      "outcome": "hesitated",
+      "one_off": "$49 (1 funnel: LP + ~5 ads)",
+      "credits": "$4/ad ($100 / 25-pk)",
+      "monthly": "$149/mo (needs 250 + free re-check)",
+      "preferred": "monthly",
+      "credit_price_usd": 4.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Fintech Growth Lead",
+      "id": "pr-fintech-growth-lead",
+      "outcome": "hesitated",
+      "one_off": "$39 (ad + LP + terms)",
+      "credits": "$5/ad ($50 / 10-pk)",
+      "monthly": "$49/mo (+ live monitoring)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "Freelance DR Copywriter",
+      "id": "pr-dr-copywriter",
+      "outcome": "hesitated",
+      "one_off": "$19 (advertorial + 3 ads + re-check)",
+      "credits": "$4/ad ($39 / 10-pk)",
+      "monthly": "$19/mo (rollover only)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 4.0
+    },
+    {
+      "product": "PitchRail",
+      "persona": "In-House Compliance Lead",
+      "id": "pr-compliance-lead",
+      "outcome": "hesitated",
+      "one_off": "$19 (ad + LP + re-check)",
+      "credits": "$5/ad ($75 / 15-pk)",
+      "monthly": "$99/mo ($149 needs VP ok)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Commercial Broker",
+      "id": "pv-comm-broker",
+      "outcome": "bounced",
+      "one_off": "$25 (up to 500 pages)",
+      "credits": "$10/pair ($45 / 5-pk)",
+      "monthly": "$49/mo (after 3–4 files)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 10.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Agency CSR / Account Mgr",
+      "id": "pv-account-mgr",
+      "outcome": "hesitated",
+      "one_off": "$10 (ugly Friday renewal)",
+      "credits": "$5/pair ($50 / 10-pk)",
+      "monthly": "$39/mo (principal signs off)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 5.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Agency Principal",
+      "id": "pv-agency-principal",
+      "outcome": "hesitated",
+      "one_off": "$5 (rush file)",
+      "credits": "$3/pair ($30 / 10-pk pooled)",
+      "monthly": "$39/mo (agency-wide logins)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 3.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Corporate Risk Mgr / CFO",
+      "id": "pv-corp-risk-mgr",
+      "outcome": "hesitated",
+      "one_off": "$49 (P-card pre-screen)",
+      "credits": "$25/pair ($250 / 10-pk annual)",
+      "monthly": "$49/mo (cancel after mo 1)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 25.0
+    },
+    {
+      "product": "Proviso",
+      "persona": "Wholesale / E&S Underwriter",
+      "id": "pv-wholesale-uw",
+      "outcome": "hesitated",
+      "one_off": "$15 (excess/manuscript binder)",
+      "credits": "$10/pair ($50–$100 / 10-pk)",
+      "monthly": "$49/mo (below $50 cap)",
+      "preferred": "pay-per-use",
+      "credit_price_usd": 10.0
+    }
+  ],
+  "artifact_links": [
+    "/experiments/real-icp-buyer-simulacra.json",
+    "/artifacts/real-icp-buyer-simulacra/results.json"
+  ],
+  "source": {
+    "title": "v2 Real-ICP Buyer Simulacra — PitchRail x Proviso",
+    "artifact_id": "9a344c60-5f14-4e76-965a-b08de94ae79b",
+    "published": "2026-12-22",
+    "sha256": "77466b33a2c17723017ec147548404cab065a8e44c8c9b0fc09f0a72aee680cd",
+    "access": "studio"
+  }
+}
