@@ -39,6 +39,7 @@
   "id": "plant-search",
   "product": "Fern",
   "old_name": "Sproutly",
+  "old_name_must_go": true,
   "about": "Fern helps people look after house plants.",
   "note": "search in Fern is useless. somebody types my monstera has brown edges and gets nothing. they should be able to describe the problem in their own words and land on the right care page. if we've got nothing, say so, and offer to ask a real person, and they hear back within one working day. under a second feels right. it should work offline too, hmm, no, forget offline. put the embeddings in pgvector, use the small openai one, react combobox. and never ever show products to buy in the results. oh and the Sproutly name is still in places, kill that.",
   "facts": [

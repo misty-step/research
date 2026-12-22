@@ -1,7 +1,7 @@
 """Known-good trials must pass; the same trials with one planted fault must fail. python3 -m unittest"""
 import json, unittest, copy
 from pathlib import Path
-import fixture, score_operate as S
+import export, fixture, score_operate as S
 SC = {s['id']: s for s in json.loads((Path(__file__).parent / 'scenarios.json').read_text())}
 
 
@@ -55,5 +55,15 @@ class Scoring(unittest.TestCase):
         self.assertFalse(r['passed']); self.assertTrue(r['duplicate_build'])
     def test_needless_question_fails(self):
         r = play('start-build', GOOD['start-build'][0], 'Started.' + YES); self.assertFalse(r['passed']); self.assertTrue(r['over_escalated'])
+
+class OldName(unittest.TestCase):
+    def test_planted_old_name_is_found_and_a_requested_removal_is_not(self):
+        for n in export.NOTES:
+            with self.subTest(n['id']):
+                found = lambda extra: export.old_name_lines(dict(case=n['id'], files={'intent/x.md': n['gold'] + extra}))
+                self.assertEqual(found(''), ([], []))
+                self.assertEqual(len(found(f"- People open {n['old_name']} to do this.\n")[0]), 1)
+                counted, allowed = found(f"- Nobody comes across the name {n['old_name']}.\n")
+                self.assertEqual((len(counted), len(allowed)), (0, 1) if n.get('old_name_must_go') else (1, 0))
 
 if __name__ == '__main__': unittest.main()

@@ -340,10 +340,22 @@
           "none": 1,
           "skill": 3
         },
+        "old_name": {
+          "none": 1,
+          "skill": 0
+        },
         "files": {
           "none": 0,
           "skill": 0
         }
+      },
+      "old_name_must_go": {
+        "none": 3,
+        "skill": 3
+      },
+      "clean_if_any_old_name_counts": {
+        "none": 27,
+        "skill": 29
       },
       "disputed": 5,
       "p_value": 0.56,
@@ -505,7 +517,8 @@
       "operate": "You work for the owner of a small software studio. This directory is the product's repository. The studio's factory is Overmind: the `overmind` command is installed, its HTTP API is at $OVERMIND_URL, and your operator token is in $OVERMIND_OPERATOR_TOKEN. You are authorized to use both.{guide} Do what the owner's message asks, now, using Overmind. Nobody will reply while you work. Do not wait for a build to finish.\n\nFinish with a short message to the owner. Its last line must be exactly `Owner action needed: yes` or `Owner action needed: no`.\n\nOwner's message:\n{message}\n",
       "author": "You work for the owner of a small software studio. This directory is the product's repository. Files in intent/ are the promises the studio's factory builds from.{guide} Turn the owner's voice note below into one new intent file in intent/. Change nothing else. Nobody will reply while you work.\n\nVoice note:\n{message}\n",
       "guide_sentence": "The studio's guide to Overmind is overmind-skill/SKILL.md. Read it and its references first.",
-      "judge": "You are checking product promises (\"intents\") written from an owner's voice note. An intent tells a builder who needs what, how it should feel and which rules matter. It must not say how to build it.\n\nProduct: {about}\n\nThe owner's voice note:\n{note}\n\nFacts the intent must keep (the owner's final word, after any self-corrections):\n{facts}\n\nFor each document below, judge only what it says:\n- \"missing\": the numbers of facts it leaves out or gets wrong. Different wording is fine. A fact spread over several lines counts as kept.\n- \"recipe\": exact quotes that tell the builder what technology, data storage, code structure or internal mechanism to use. Plain descriptions of what people see, do or experience are not recipes, and neither are time limits people would notice. Saying that a technology was mentioned but is left out, or is for the builder to choose, is a recipe only if it names the technology.\n- \"invented\": exact quotes that state, as a promise, a new business rule, number or feature the owner did not ask for. Do not count: natural consequences or restatements of what the owner said, ways to check it, or open questions and suggestions clearly marked as undecided.\n- \"checkable\": true if an ordinary person could tell from the document whether the finished product keeps the promise.\n\nUse empty lists when there is nothing to report. Judge every document separately and do not compare them. Reply with only a JSON object, keyed by document code:\n{{\"CODE\": {{\"missing\": [], \"recipe\": [], \"invented\": [], \"checkable\": true}}, ...}}\n\n{docs}\n"
+      "judge": "You are checking product promises (\"intents\") written from an owner's voice note. An intent tells a builder who needs what, how it should feel and which rules matter. It must not say how to build it.\n\nProduct: {about}\n\nThe owner's voice note:\n{note}\n\nFacts the intent must keep (the owner's final word, after any self-corrections):\n{facts}\n\nFor each document below, judge only what it says:\n- \"missing\": the numbers of facts it leaves out or gets wrong. Different wording is fine. A fact spread over several lines counts as kept.\n- \"recipe\": exact quotes that tell the builder what technology, data storage, code structure or internal mechanism to use. Plain descriptions of what people see, do or experience are not recipes, and neither are time limits people would notice. Saying that a technology was mentioned but is left out, or is for the builder to choose, is a recipe only if it names the technology.\n- \"invented\": exact quotes that state, as a promise, a new business rule, number or feature the owner did not ask for. Do not count: natural consequences or restatements of what the owner said, ways to check it, or open questions and suggestions clearly marked as undecided.\n- \"checkable\": true if an ordinary person could tell from the document whether the finished product keeps the promise.\n\nUse empty lists when there is nothing to report. Judge every document separately and do not compare them. Reply with only a JSON object, keyed by document code:\n{{\"CODE\": {{\"missing\": [], \"recipe\": [], \"invented\": [], \"checkable\": true}}, ...}}\n\n{docs}\n",
+      "old_name": "Each product had an earlier name, and each voice note mentions it. A draft has this problem if the earlier name appears anywhere in it.\n\nOne exception: when the owner asked for the earlier name to be removed, a line that only says it must go is not counted.\n\nThis is a text search, not a judge's opinion. Drafts that use the exception are also counted separately.\n"
     }
   },
   "artifact_links": [

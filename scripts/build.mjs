@@ -8,6 +8,7 @@ import { detailPayloads, listPayload } from '../src/data/api.mjs'
 import { renderApiPage } from '../src/templates/api.mjs'
 import { COUNCIL_SLUG, documents } from '../src/data/council.mjs'
 import { renderCouncilPage, renderDocumentPage } from '../src/templates/council.mjs'
+import { renderReleasesPage } from '../src/templates/releases.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
 import { renderHomePage } from '../src/templates/experiments.mjs'
 import { renderExperiment } from '../src/templates/experiments.mjs'
@@ -60,6 +61,8 @@ export function build() {
   }
   writeOut('radar.html', renderRadarPage())
   writeOut('api.html', renderApiPage())
+  writeOut('releases.html', renderReleasesPage())
+  cpSync(join(ROOT, 'CHANGELOG.md'), join(DIST, 'CHANGELOG.md'))
   writeOut('privacy.html', renderPrivacyPage())
   writeOut('terms.html', renderTermsPage())
   writeOut('404.html', render404Page())

@@ -5,8 +5,8 @@ Can an agent that has never seen Overmind handle an owner's everyday requests, a
 - `scenarios.json`: ten requests, the starting state and what counts as right. `voice-notes.json`: six notes, their facts and a known-good intent.
 - `prompts/`: the exact prompts. `skill/` is the guide under test, copied from Spellbook (`SKILL.md` SHA-256 `98d2614b…`).
 - `fixture.py`: the API stand-in. Routes and errors follow the public `misty-step/overmind` source. `llms.txt` is the live guide as served on 2026-12-22. Automation descriptions are adapted from the live ones.
-- `run.py`: runs trials. `score_operate.py`: scores them from recorded calls. `judge.py`: two blind judges with planted controls.
-- `results.json`: every scored session, with calls, final messages, written intents and verdicts.
+- `run.py`: runs trials. `score_operate.py`: scores them from recorded calls. `judge.py`: two blind judges with planted controls. `prompts/old-name.txt`: how leftover product names are counted, by text search in `export.py`.
+- `results.json`: every session with its own score, calls, final messages, written intents and verdicts.
 
 ## Check the numbers
 

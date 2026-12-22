@@ -84,3 +84,5 @@
   .cn-board li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); }
   .cn-board li + li { border-left: 0; border-top: var(--line); }
 }
+.cn-releases .eg-note { margin-bottom: 8px; }
+.cn-releases details { margin-top: 16px; }

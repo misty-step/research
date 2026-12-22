@@ -9,6 +9,8 @@ const origin = 'https://research.mistystep.io'
 export const routes = {
   '/': 'Experiment index',
   '/radar': 'Radar · active studio models and tools',
+  '/releases': 'Release notes',
+  '/CHANGELOG.md': 'Release notes as Markdown',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
   '/api': 'Experiment API index and schema card',
@@ -61,6 +63,7 @@ export function generateLlmsTxt() {
   return [
     '# Misty Step Research',
     '',
+    `Version ${pkg.version}. Before 1.0, pages, fields and links can change. Release notes: ${origin}/releases`,
     `Query every experiment in one call: ${origin}/api/experiments (one: ${origin}/api/experiments/<slug>). Schema: ${origin}/experiments-api.schema.json`,
     '',
     ...experiments.map(

@@ -75,6 +75,16 @@ test('published trial figures recompute from the recorded sessions', () => {
   assert.deepEqual([e.found_guide.none, e.found_guide.signpost, e.wrong_field], [5, 58, 7])
   assert.deepEqual(e.writing.problems.recipe, { none: 6, skill: 2 })
   assert.equal(e.writing.controls.correct_by_both, 24)
+  assert.deepEqual(e.writing.problems.old_name, { none: 1, skill: 0 })
+  assert.deepEqual(e.writing.clean_if_any_old_name_counts, { none: 27, skill: 29 })
+})
+
+test('counting each session’s own score gives the published totals', () => {
+  const { operating, writing } = JSON.parse(file('evals/overmind-ergonomics/results.json'))
+  assert.equal(operating.length + writing.length, ledger.sample_size)
+  assert.ok(operating.every((t) => typeof t.score.handled === 'boolean') && writing.every((t) => typeof t.score.clean === 'boolean'))
+  for (const [i, s] of ledger.ergonomics.setups.entries()) assert.equal(operating.filter((t) => t.guide === s.id && t.score.handled).length, ledger.series[i].handled)
+  for (const g of ['none', 'skill']) assert.equal(writing.filter((t) => t.guide === g && t.score.clean).length, ledger.ergonomics.writing.clean[g])
 })
 
 test('quoted failures appear in the recorded sessions, and no sign-in leaked', () => {
@@ -90,4 +100,10 @@ test('quoted failures appear in the recorded sessions, and no sign-in leaked', (
 test('the repository stays on v0 until it is graduated', () => {
   assert.match(pkg.version, /^0\./)
   assert.match(file('CHANGELOG.md'), new RegExp(`## v${pkg.version.replaceAll('.', '\\.')} `))
+  build()
+  const page = file('dist/releases.html')
+  assert.ok(page.includes(`The current version is v${pkg.version}.`))
+  for (const [, version] of file('CHANGELOG.md').matchAll(/^## (v\S+)/gm)) assert.ok(page.includes(`id="${version}"`), version)
+  assert.ok(file('dist/index.html').includes(`<a href="/releases">v${pkg.version}</a>`))
+  assert.ok(file('dist/llms.txt').includes(`Version ${pkg.version}.`))
 })

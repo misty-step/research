@@ -1,0 +1,5 @@
+Each product had an earlier name, and each voice note mentions it. A draft has this problem if the earlier name appears anywhere in it.
+
+One exception: when the owner asked for the earlier name to be removed, a line that only says it must go is not counted.
+
+This is a text search, not a judge's opinion. Drafts that use the exception are also counted separately.

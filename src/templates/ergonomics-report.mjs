@@ -18,7 +18,7 @@ export function renderErgonomicsReport(e) {
   const files = `/artifacts/${e.slug}`
   const w = g.writing
   const measures = Object.entries(e.metrics)
-  const kinds = [['recipe', 'Told builders which technology to use'], ['missing', 'Lost something the owner said'], ['invented', 'Added a rule the owner never gave']]
+  const kinds = [['recipe', 'Told builders which technology to use'], ['missing', 'Lost something the owner said'], ['invented', 'Added a rule the owner never gave'], ['old_name', 'Used an old product name']]
   const pair = [{ id: 'none', label: 'No guide' }, { id: 'skill', label: 'Full guide' }]
   return renderPage({
     title: e.title,
@@ -57,6 +57,7 @@ export function renderErgonomicsReport(e) {
         ${grid('Clean drafts by model, out of twelve', w.by_model.map((m) => ({ label: m.model, results: m.results })), pair, 12)}
         <table class="eg-grid eg-problems"><caption>Drafts with each problem, out of ${w.of}</caption><thead><tr><td></td>${pair.map((p) => `<th scope="col">${p.label}</th>`).join('')}</tr></thead>
         <tbody>${kinds.map(([k, l]) => `<tr><th scope="row">${l}</th>${pair.map((p) => `<td><b>${w.problems[k][p.id]}</b></td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p class="eg-note">Another ${w.old_name_must_go.none + w.old_name_must_go.skill} drafts named an old product only to say the name must go, as its owner asked. We did not count those.</p>
         <figure class="eg-example"><figcaption>The owner said: “${esc(g.examples.note)}”</figcaption>
           <div>${[['Copied the technology', g.examples.bad], ['Kept the promise', g.examples.good]].map(([l, x]) => `<div><h3>${l}</h3><pre tabindex="0">${esc(x.text)}</pre><small>${esc(x.from)}</small></div>`).join('')}</div>
         </figure>
@@ -71,6 +72,7 @@ export function renderErgonomicsReport(e) {
           'The web API was a stand-in. Nothing was built, so this measures choosing and starting work, not finishing it.',
           'The studio’s private records were not connected, which made the command line less useful than it is for an operator.',
           g.pilot,
+          `We added the old-name check after the drafts were written, when a reviewer noticed it was missing. If every mention counted, clean drafts would be ${w.clean_if_any_old_name_counts.none} and ${w.clean_if_any_old_name_counts.skill} of ${w.of}.`,
         ])}
       </section>
       <details><summary>All ten requests, word for word</summary>${g.tasks.map((t) => `<div class="eg-task"><h3>${esc(t.tests)}</h3><p>“${esc(t.message)}”</p><p><b>Right answer:</b> ${esc(t.expected)}</p></div>`).join('')}</details>
@@ -80,6 +82,7 @@ export function renderErgonomicsReport(e) {
         <h3>Writing a promise</h3><pre tabindex="0">${esc(g.prompts.author)}</pre>
         <h3>Added where {guide} appears, full guide only</h3><pre tabindex="0">${esc(g.prompts.guide_sentence)}</pre>
         <h3>What the judges were told</h3><pre tabindex="0">${esc(g.prompts.judge)}</pre>
+        <h3>Finding old product names</h3><pre tabindex="0">${esc(g.prompts.old_name)}</pre>
       </details>
       <details><summary>Controls and method</summary><h3>Controls</h3>${list(e.controls)}<h3>Method</h3>${list(e.method)}</details>
       <details><summary>Data and code</summary>
