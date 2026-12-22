@@ -1,5 +1,11 @@
 # Releases
 
+## v2.9.0 · 2026-12-22
+
+Agents can now ask for every Misty Step experiment in one request, at `research.mistystep.io/api/experiments`, and get the question, what varied, each setup's exact numbers, who won and what the result does not show. A short page at `/api` explains the fields. Two studies join the site. A Go prompt-size sweep found no clear winner: the long 9.2 KB wrapper ranked last by under two points, on one build per cell. Ten simulated buyers of PitchRail and Proviso all understood the offer and none bought; they are model-played personas, not customers. The visual half of that prompt sweep and the LEVER blind taste test are listed as not yet published, with no numbers, because their results were not available.
+
+Technical: added `src/data/{api.mjs,findings.mjs,experiments-api.schema.json}`, `src/templates/api.mjs`, ledgers `wave1-go-prompt-sweep` and `real-icp-buyer-simulacra` with result files under `evals/`, read-only Worker routing (GET/HEAD, 405 otherwise, JSON 404), `scripts/parity-check.mjs`, `test/api.test.mjs`; `npm test` now runs files one at a time because each build rewrites `dist/`. OpenAPI version follows `package.json`.
+
 ## v2.8.0 · 2026-12-22
 
 A new report answers a question we face daily: Claude Opus 5.6 or Sonnet 5.6, and at which effort setting? We gave both models six real code changes and seven insurance policy pairs at low, medium and high effort. All 72 coding attempts passed the hidden tests, so reviewers from two other companies scored the code without knowing who wrote it. Opus on low effort did as well as Opus on higher settings, for less. Sonnet costs less again, but some of its policy reports came back malformed or stopped after the first change; enforcing the output format fixed that in all 60 follow-up runs. On two pairs of real published insurance forms, every setup found all 31 coverage changes. The report also covers what tests miss: one answer passed every test and still crashes on an ordinary edit. Every response was checked to be the model we asked for.

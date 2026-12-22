@@ -2,9 +2,13 @@
 
 Read [the experiments](https://research.mistystep.io) or use [/llms.txt](https://research.mistystep.io/llms.txt) to discover the same results as JSON. The index and experiment workbench are static. Radar records studio recommendations and their evidence; the Worker adds release health.
 
+## Query results
+
+`GET /api/experiments` returns every published experiment as typed JSON; `GET /api/experiments/<slug>` adds deeper tables. The schema is `/experiments-api.schema.json` and [/api](https://research.mistystep.io/api) is the human index. Records are built from the same ledgers as the HTML reports. Check a live site with `node scripts/parity-check.mjs https://research.mistystep.io`.
+
 ## Add a result
 
-Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/experiment.schema.json). The build discovers it automatically. No route registration, client adapter or separately maintained summary is needed.
+Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/experiment.schema.json). The build discovers it automatically. No route registration or client adapter is needed. Add one entry to `src/data/findings.mjs` saying what varied, who won and what the result does not show; a test fails without it.
 
 - State the unit of analysis in `sample_unit`. Keep the takeaway to 18 words. Label observational data as such. Include limitations in the method.
 - Each entry in `metrics` names a numeric property of every series row. The first is the index comparison. Use `bar` for amounts, `dots` for a count out of a fixed total, `units` for parts of one total, `strip` for actual ordered task outcomes, `ci` for point estimates with confidence intervals, `range` for median/tail pairs against a threshold bar, or `taxonomy` for categorized failure counts. Strips require trials with model, task and boolean passed. Include a short switch label if the metric name is long.

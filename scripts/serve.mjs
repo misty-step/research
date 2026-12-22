@@ -70,6 +70,24 @@ export function startServer({ port = PORT, host = HOST } = {}) {
       return
     }
 
+    if (pathname === '/api/experiments' || pathname.startsWith('/api/experiments/')) {
+      // Same Worker routing as production, over the built files.
+      const ASSETS = {
+        fetch: async (r) => {
+          const file = join(DIST, normalize(new URL(r.url).pathname))
+          return existsSync(file) && statSync(file).isFile()
+            ? new Response(r.method === 'HEAD' ? null : readFileSync(file))
+            : new Response('Not found', { status: 404 })
+        },
+      }
+      const request = new Request(url, { method: req.method, headers: req.headers })
+      worker.fetch(request, { ASSETS, ENVIRONMENT: 'preview' }, null).then(async (response) => {
+        res.writeHead(response.status, { ...baseHeaders, ...Object.fromEntries(response.headers) })
+        res.end(Buffer.from(await response.arrayBuffer()))
+      })
+      return
+    }
+
     if (pathname === '/api/health') {
       const payload = JSON.stringify(
         buildHealthPayload({

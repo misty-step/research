@@ -1,0 +1,116 @@
+/**
+ * The judgement a ledger's numbers cannot state by themselves: what was varied,
+ * who won, and what the result does not show. One entry per ledger (tests enforce
+ * it). Numbers come from the ledger, never from here.
+ */
+export const FINDINGS = {
+  'audio-transcription-model-eval': {
+    varied: ['transcription model', 'glossary of 20 studio terms (given or not)', 'Helium reasoning level'],
+    better: { jargon_exact: 'higher', wer_overall: 'lower', latency_p95: 'lower', cost_per_hour: 'lower' },
+    winner: {
+      arms: ['Scribe + word list'],
+      statement: 'Scribe v2 with the word list: ties Helium with the word list at 100% term accuracy, and is faster and cheaper.',
+    },
+    limitations: [
+      'All 24 clips are synthetic speech from one text-to-speech model; no human recordings.',
+      'Helium with the word list had lower word error than Scribe with it (0% against 0.38% normalized).',
+      'google/gemini-transcribe-1 was unavailable and has no score.',
+    ],
+  },
+  'claude-56-effort-and-pdf-eval': {
+    varied: ['model (Opus 5.6 or Sonnet 5.6)', 'effort (low, medium, high)'],
+    better: { complete_reports: 'higher', review_score: 'higher', list_price: 'lower' },
+    winner: {
+      arms: ['Opus low'],
+      statement: 'Opus 5.6 on low effort: higher effort cost more and did not score better. Sonnet 5.6 is cheaper but less reliable on policy files.',
+    },
+    limitations: [
+      'Not tested on customers\u2019 renewal files: policy pairs are generated or public published forms.',
+      'Review scores are two reviewers\u2019 opinions on 12 runs per setup; treat gaps under about half a point as a tie.',
+      'Two of the six coding tasks are private and their code is withheld.',
+    ],
+  },
+  'review-topology-bakeoff': {
+    varied: ['review condition (fresh blind or simulated self-review)'],
+    better: { blockers: 'higher', flagged: 'higher', false_blocks: 'lower', cost: 'lower' },
+    winner: { arms: [], statement: 'No winner: 6 against 5 blocked bugs in 60 reviews each cannot separate the two.' },
+    limitations: [
+      '20 buggy pull requests against the 57 needed to detect a 15-point difference.',
+      'Self-review was simulated, not done by the original author.',
+    ],
+  },
+  'decision-model-bakeoff': {
+    varied: ['decision model'],
+    better: { cost: 'lower', median: 'lower', brier: 'lower', output: 'lower' },
+    winner: {
+      arms: ['Liquid'],
+      statement: 'Liquid beats Gemini Decision 2 on text cost and prediction error. It is not best overall: Jev 1.16 has lower cost and error but generates output tokens.',
+    },
+    limitations: [
+      'Liquid was slower than Gemini 2 on text (225 ms against 124 ms median).',
+      'Each Jev version failed one request, so task coverage differs.',
+    ],
+  },
+  'openrouter-value-bench': {
+    varied: ['model'],
+    better: { passes: 'higher', cost: 'lower', median: 'lower', tail: 'lower' },
+    winner: {
+      arms: ['DeepSeek'],
+      statement: 'DeepSeek for value: 11 of 12 tasks at about 1/24 of Helium\u2019s billed cost. Helium passed all 12.',
+    },
+    limitations: ['Four tasks per category.', 'At list prices the cost gap is 7.2\u00d7, not 24\u00d7.'],
+  },
+  'maelstrom-system1-bot-eval': {
+    varied: ['turn decision maker (Gemini Decision 2, Liquid, or the deterministic bot)'],
+    better: { win_rate: 'higher', latency_p95: 'lower', blunders: 'lower', cost_per_game: 'lower' },
+    winner: { arms: [], statement: 'No winner (HOLD): neither model met the latency bar, and both blundered more than the deterministic bot.' },
+    limitations: [
+      '36 games per arm; Gemini 2\u2019s win-rate interval crosses 50%.',
+      'One fixed opponent; not wired into the live game.',
+    ],
+  },
+  'async-drift-monitor': {
+    varied: [],
+    better: {},
+    winner: { arms: [], statement: 'No comparison yet: observational baseline only.' },
+    limitations: [
+      'No build was assigned to monitoring or a control group.',
+      'A failed long build does not mean it drifted.',
+    ],
+  },
+  'wave1-go-prompt-sweep': {
+    varied: ['prompt wrapper (716 B, 1.3 KB, 1.4 KB, 9.2 KB)', 'model (Sonnet 5.6, Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon)'],
+    better: { composite: 'higher', coverage: 'higher', tests: 'higher' },
+    winner: { arms: [], statement: 'No clear winner: corner means span 89.4 to 91.2 out of 100.' },
+    limitations: [
+      'One build per model and prompt.',
+      'Automated pattern-based score with known misses; no human or blind model review.',
+    ],
+  },
+  'real-icp-buyer-simulacra': {
+    varied: ['product (PitchRail or Proviso)', 'buyer persona'],
+    better: { bought: 'higher', understood: 'higher' },
+    winner: { arms: [], statement: 'No winner: two products observed, no variant compared.' },
+    limitations: [
+      'Buyers are simulated. Reactions and price ceilings are a model\u2019s judgment, not customer data.',
+      'No payment was made and there is no control group.',
+      'The report does not name the model that played the buyers.',
+    ],
+  },
+}
+
+/** Studies known to exist by name whose results are not published. No numbers, on purpose. */
+export const NOT_PUBLISHED = [
+  {
+    slug: 'wave1-visual-wide-aperture',
+    title: 'Wave-1 Track A: visual wide-aperture prompt',
+    status: 'not_published',
+    reason: 'No results source was available when this API was published. Nothing is known here about scores or a winner.',
+  },
+  {
+    slug: 'lever-blind-taste-test',
+    title: 'LEVER-1..4 clean-room blind taste test',
+    status: 'not_published',
+    reason: 'No results or owner rulings were available when this API was published. Treat any comparison as undecided.',
+  },
+]

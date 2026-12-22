@@ -1,6 +1,6 @@
 {
   "name": "misty-step-research",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Visual experiments and model recommendations from Misty Step",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
     "check:browser": "node scripts/browser-check.mjs",
     "deploy": "npm run build && npx wrangler deploy --var RELEASE:$(git rev-parse HEAD)"
   },

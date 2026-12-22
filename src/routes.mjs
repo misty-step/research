@@ -1,4 +1,6 @@
 import { experiments, hasFullPage } from './data/experiments.mjs'
+import { NOT_PUBLISHED } from './data/findings.mjs'
+import pkg from '../package.json' with { type: 'json' }
 import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_META } from './data/radar.mjs'
 
 const origin = 'https://research.mistystep.io'
@@ -8,11 +10,18 @@ export const routes = {
   '/radar': 'Radar · active studio models and tools',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
+  '/api': 'Experiment API index and schema card',
+  '/api/experiments': 'All experiments as typed JSON: arms, samples, winners, metrics, limits',
+  '/experiments-api.schema.json': 'Experiment API JSON Schema',
   '/api/health': 'Release health',
   '/api/radar.json': 'Radar data',
   '/llms.txt': 'Agent guide',
   '/openapi.json': 'Route catalog',
   '/experiment.schema.json': 'Experiment JSON Schema',
+}
+
+for (const { slug, title } of [...experiments, ...NOT_PUBLISHED]) {
+  routes['/api/experiments/' + slug] = title + ' · API record'
 }
 
 for (const e of experiments) {
@@ -45,6 +54,8 @@ export function generateLlmsTxt() {
   return [
     '# Misty Step Research',
     '',
+    `Query every experiment in one call: ${origin}/api/experiments (one: ${origin}/api/experiments/<slug>). Schema: ${origin}/experiments-api.schema.json`,
+    '',
     ...experiments.map(
       (e) =>
         `## ${e.title} · ${e.date} · N=${e.sample_size} ${e.sample_unit}
@@ -68,7 +79,7 @@ export function generateOpenApiJson() {
   const paths = {}
   for (const [path, summary] of Object.entries(routes)) {
     const mime =
-      path.endsWith('.json') || path.startsWith('/api/')
+      path.endsWith('.json') || (path.startsWith('/api/'))
         ? 'application/json'
         : path.endsWith('.txt')
           ? 'text/plain'
@@ -77,7 +88,7 @@ export function generateOpenApiJson() {
   }
   return {
     openapi: '3.1.0',
-    info: { title: 'Misty Step Research', version: '2.8.0' },
+    info: { title: 'Misty Step Research', version: pkg.version },
     servers: [{ url: origin }],
     paths,
   }

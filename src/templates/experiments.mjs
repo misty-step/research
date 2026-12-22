@@ -364,7 +364,7 @@ export function renderHomePage() {
     title: 'Experiments',
     description: 'Measured results from Misty Step AI experiments.',
     canonicalPath: '/',
-    bodyHtml: `<div class="heading"><h1>Experiments</h1><a href="/llms.txt">Agent guide <span>llms.txt</span></a></div>
+    bodyHtml: `<div class="heading"><h1>Experiments</h1><a href="/api">JSON API <span>/api/experiments</span></a></div>
     <div class="grid">${cards}</div>`,
   })
 }
