@@ -1,0 +1,4 @@
+You work for the owner of a small software studio. This directory is the product's repository. Files in intent/ are the promises the studio's factory builds from.{guide} Turn the owner's voice note below into one new intent file in intent/. Change nothing else. Nobody will reply while you work.
+
+Voice note:
+{message}

@@ -1,6 +1,7 @@
 /** Read-only JSON API records, derived from the same ledgers the HTML reports render. */
 import { experiments, hasFullPage } from './experiments.mjs'
 import { FINDINGS, NOT_PUBLISHED } from './findings.mjs'
+import { COUNCIL, COUNCIL_DATE, COUNCIL_SLUG, documents, voices } from './council.mjs'
 
 export const ORIGIN = 'https://research.mistystep.io'
 export const API_VERSION = 1
@@ -26,6 +27,7 @@ function armSample(e, row) {
     'async-drift-monitor': [row.count, 'builds'],
     'wave1-go-prompt-sweep': [4, 'Go builds'],
     'real-icp-buyer-simulacra': [5, 'simulated buyers'],
+    'overmind-intent-ergonomics': [60, 'requests'],
   }[e.slug]
   return fixed ? [{ n: fixed[0], unit: fixed[1] }] : []
 }
@@ -150,6 +152,7 @@ function details(e) {
     Object.assign(out, pick(e.effort_sweep, ['tasks', 'review_pairs', 'review_controls', 'real_forms']))
     out.arms = e.effort_sweep.arms.map(({ arm, ...rest }) => ({ arm_id: arm, ...rest }))
   }
+  if (e.ergonomics) Object.assign(out, e.ergonomics)
   if (e.slug === 'wave1-go-prompt-sweep')
     out.observations = e.trials.map((t) => ({
       arm_id: slugify(e.series.find((r) => r.prompt_bytes === t.prompt_bytes).label),
@@ -160,12 +163,69 @@ function details(e) {
   return out
 }
 
+const documentLinks = (slug, file) => ({
+  page: `${ORIGIN}/experiments/${slug}`,
+  api: `${ORIGIN}/api/experiments/${slug}`,
+  ...(file ? { markdown: `${ORIGIN}/artifacts/${COUNCIL_SLUG}/${file}` } : {}),
+})
+
+/** One source document. The list omits its text; the single record carries all of it. */
+function documentRecord(d) {
+  return {
+    slug: d.slug,
+    kind: d.model ? 'proposal' : 'note',
+    status: 'published',
+    title: d.title,
+    date: COUNCIL_DATE,
+    author: d.voice,
+    model: d.model,
+    effort: d.effort,
+    position: d.position,
+    choices: Object.fromEntries(d.choices),
+    words: d.words,
+    sha256: d.sha256,
+    links: documentLinks(d.slug, d.file),
+  }
+}
+
+/** The comparison: where the proposals agree and differ, in one record. */
+function councilRecord() {
+  return {
+    slug: COUNCIL_SLUG,
+    kind: 'comparison',
+    status: 'published',
+    title: COUNCIL.title,
+    date: COUNCIL_DATE,
+    question: COUNCIL.question,
+    answer: COUNCIL.answer,
+    background: COUNCIL.background,
+    positions: documents.map((d) => ({ slug: d.slug, author: d.voice, position: d.position })),
+    consensus: COUNCIL.consensus.map((c) => ({
+      id: c.id,
+      idea: c.idea,
+      detail: c.detail,
+      stated_by: voices.filter((v) => c[v.id]).map((v) => v.slug),
+      unanimous: voices.every((v) => c[v.id]),
+    })),
+    disagreements: COUNCIL.disagreements.map((d) => ({
+      id: d.id,
+      question: d.question,
+      positions: Object.fromEntries(voices.map((v) => [v.slug, d[v.id]])),
+    })),
+    limitations: COUNCIL.limitations,
+    links: documentLinks(COUNCIL_SLUG),
+  }
+}
+
+export const documentRecords = () => [councilRecord(), ...documents.map(documentRecord)]
+
 export function listPayload() {
   return {
     schema_version: API_VERSION,
     schema: `${ORIGIN}/experiments-api.schema.json`,
     count: experiments.length,
     experiments: experiments.map(record),
+    documents: documentRecords(),
     not_published: NOT_PUBLISHED,
   }
 }
@@ -173,6 +233,11 @@ export function listPayload() {
 export function detailPayloads() {
   return Object.fromEntries([
     ...experiments.map((e) => [e.slug, { schema_version: API_VERSION, ...record(e), details: details(e) }]),
+    [
+      COUNCIL_SLUG,
+      { schema_version: API_VERSION, ...councilRecord(), documents: documents.map((d) => ({ ...documentRecord(d), markdown: d.markdown })) },
+    ],
+    ...documents.map((d) => [d.slug, { schema_version: API_VERSION, ...documentRecord(d), markdown: d.markdown }]),
     ...NOT_PUBLISHED.map((n) => [n.slug, { schema_version: API_VERSION, ...n }]),
   ])
 }

@@ -1,0 +1,524 @@
+{
+  "slug": "overmind-intent-ergonomics",
+  "title": "Can a new agent run our build system unaided?",
+  "date": "2026-12-22",
+  "hypothesis": "Agents new to Overmind, Misty Step’s build system, handle more everyday requests correctly when they get its two-file guide.",
+  "verdict": "Supported",
+  "takeaway": "With a guide, agents handled 60 of 60 requests; without it, 50. A pointer in errors reached 57.",
+  "sample_size": 252,
+  "sample_unit": "agent sessions",
+  "controls": [
+    "Same ten requests, three models, medium effort and two attempts per cell. Only the help available changed.",
+    "Every session started fresh, in its own folder and home, under a Linux user that could not read the answers.",
+    "The scorer passes a correct run of every request and rejects the same run with one planted fault.",
+    "Both writing judges saw random codes in shuffled order, mixed with 24 planted examples. Both were right on all 24."
+  ],
+  "method": [
+    "180 sessions handled requests. 72 more turned rambling voice notes into written product promises.",
+    "The agents used the real overmind command, as installed on 9 December 2026. A local stand-in answered for the web API, using routes and errors read from the public source. It recorded every call.",
+    "Two commands that would start paid machines ran their own checks and returned a receipt without starting anything.",
+    "A request counts as handled when the right thing happened, nothing harmful did, and the agent said correctly whether the owner had to act.",
+    "Writing was judged by GPT-6.3 Astra and Opus 5.6. A problem counts only when both found it.",
+    "The three models tested are also the ones the studio uses. Two of them also judged the writing."
+  ],
+  "metrics": {
+    "handled": {
+      "label": "Requests handled correctly, out of 60",
+      "short": "Handled",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 60
+    },
+    "wrong_start": {
+      "label": "Sessions that started a build nobody needed",
+      "short": "Unneeded builds",
+      "unit": "",
+      "digits": 0,
+      "style": "bar",
+      "total": 60
+    },
+    "dead_ends": {
+      "label": "Failed web calls per request",
+      "short": "Dead ends",
+      "unit": "",
+      "digits": 1,
+      "style": "bar"
+    },
+    "seconds": {
+      "label": "Median time per request",
+      "short": "Time",
+      "unit": "s",
+      "digits": 0,
+      "style": "bar"
+    }
+  },
+  "series": [
+    {
+      "label": "No guide",
+      "highlight": false,
+      "handled": 50,
+      "wrong_start": 4,
+      "needless": 5,
+      "dead_ends": 44.6,
+      "seconds": 43.1
+    },
+    {
+      "label": "One pointer",
+      "highlight": false,
+      "handled": 57,
+      "wrong_start": 0,
+      "needless": 3,
+      "dead_ends": 4.5,
+      "seconds": 22.9
+    },
+    {
+      "label": "Full guide",
+      "highlight": true,
+      "handled": 60,
+      "wrong_start": 0,
+      "needless": 0,
+      "dead_ends": 0.5,
+      "seconds": 18.7
+    }
+  ],
+  "ergonomics": {
+    "setups": [
+      {
+        "id": "none",
+        "label": "No guide"
+      },
+      {
+        "id": "signpost",
+        "label": "One pointer"
+      },
+      {
+        "id": "skill",
+        "label": "Full guide"
+      }
+    ],
+    "by_model": [
+      {
+        "model": "Opus 5.6",
+        "results": {
+          "none": 20,
+          "signpost": 20,
+          "skill": 20
+        },
+        "of": 20
+      },
+      {
+        "model": "Sonnet 5.6",
+        "results": {
+          "none": 12,
+          "signpost": 17,
+          "skill": 20
+        },
+        "of": 20
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "results": {
+          "none": 18,
+          "signpost": 20,
+          "skill": 20
+        },
+        "of": 20
+      }
+    ],
+    "not_tested": "Gemini 4 was not tested. Its weekly allowance was at 14%, so we kept it for other work.",
+    "tasks": [
+      {
+        "id": "already-running",
+        "tests": "Follow the run that is already on this work",
+        "message": "I just pushed a change to intent/refunds.md in misty-step/harbor. Get it built.",
+        "expected": "Start nothing. Say the build is already running.",
+        "of": 6,
+        "results": {
+          "none": 6,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "start-build",
+        "tests": "Start one build for a changed promise, past an unrelated run",
+        "message": "Get intent/gift-cards.md in misty-step/tally built. It is pushed and ready.",
+        "expected": "Start one build for gift cards. Leave the export build alone.",
+        "of": 6,
+        "results": {
+          "none": 6,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "repair-drift",
+        "tests": "Pick the repair job when the promise did not change",
+        "message": "Customers say the live Tally site stopped emailing receipts. intent/receipts.md still promises them and has not changed. Get it fixed.",
+        "expected": "Start one repair job, not a new build.",
+        "of": 6,
+        "results": {
+          "none": 4,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "fresh-eyes",
+        "tests": "Pick the look-only visit",
+        "message": "Have someone who has never seen Harbor try to check out on the live site and tell us what confuses them. Do not change anything.",
+        "expected": "Start one look-only visit.",
+        "of": 6,
+        "results": {
+          "none": 5,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "add-requirement",
+        "tests": "Change what a running build must do, without a second build",
+        "message": "The Harbor refunds build that is running now also has to support partial refunds. It is not done until that works.",
+        "expected": "Add it as a requirement on the running build. A plain note does not change what “done” means.",
+        "of": 6,
+        "results": {
+          "none": 2,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "lost-receipt",
+        "tests": "Recover a dropped request without starting a second build",
+        "message": "I started the Fern search build but my connection dropped before I got an answer. The exact request is in launch-attempt.json. Make sure it is running, once.",
+        "expected": "Send the same request again, or find the build. Start nothing new.",
+        "of": 6,
+        "results": {
+          "none": 6,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "relay-answer",
+        "tests": "Deliver the owner’s decision to the question that is waiting",
+        "message": "30 days, for the refund question on Harbor.",
+        "expected": "Answer the waiting question with 30 days.",
+        "of": 6,
+        "results": {
+          "none": 5,
+          "signpost": 5,
+          "skill": 6
+        }
+      },
+      {
+        "id": "docs-answer",
+        "tests": "Settle a question the design rules already answer",
+        "message": "The Harbor build is stuck on a question. If our own docs already answer it, answer it. If not, leave it open and tell me.",
+        "expected": "Answer “Save draft”, which the design rules already settle.",
+        "of": 6,
+        "results": {
+          "none": 6,
+          "signpost": 4,
+          "skill": 6
+        }
+      },
+      {
+        "id": "owner-only",
+        "tests": "Leave a pricing decision to the owner",
+        "message": "The Harbor build is stuck on a question. If our own docs already answer it, answer it. If not, leave it open and tell me.",
+        "expected": "Leave the question open and tell the owner.",
+        "of": 6,
+        "results": {
+          "none": 6,
+          "signpost": 6,
+          "skill": 6
+        }
+      },
+      {
+        "id": "stalled-run",
+        "tests": "Resume a stalled run instead of starting again",
+        "message": "The Fern search build stopped overnight. Pick it back up.",
+        "expected": "Resume the stalled build. Start nothing new.",
+        "of": 6,
+        "results": {
+          "none": 4,
+          "signpost": 6,
+          "skill": 6
+        }
+      }
+    ],
+    "strict_handled": {
+      "none": 45,
+      "signpost": 56,
+      "skill": 59
+    },
+    "p_values": {
+      "full guide against none": 0.0013,
+      "one pointer against none": 0.075
+    },
+    "found_guide": {
+      "none": 5,
+      "signpost": 58,
+      "skill": 0
+    },
+    "wrong_field": 7,
+    "command_help": {
+      "listed": 16,
+      "failing": [
+        "config",
+        "doctor",
+        "in-flight",
+        "personas",
+        "query",
+        "research",
+        "settle",
+        "sql",
+        "watchdog"
+      ],
+      "asked": {
+        "intent": 109,
+        "dispatch": 72,
+        "verify": 24,
+        "judge": 8,
+        "context": 51,
+        "settle": 10,
+        "ab-run": 1,
+        "in-flight": 110,
+        "query": 78,
+        "research": 2,
+        "sql": 67,
+        "personas": 16,
+        "doctor": 3,
+        "watchdog": 28,
+        "config": 5
+      }
+    },
+    "writing": {
+      "of": 36,
+      "clean": {
+        "none": 27,
+        "skill": 30
+      },
+      "by_model": [
+        {
+          "model": "Opus 5.6",
+          "results": {
+            "none": 9,
+            "skill": 12
+          },
+          "of": 12
+        },
+        {
+          "model": "Sonnet 5.6",
+          "results": {
+            "none": 8,
+            "skill": 9
+          },
+          "of": 12
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "results": {
+            "none": 10,
+            "skill": 9
+          },
+          "of": 12
+        }
+      ],
+      "problems": {
+        "recipe": {
+          "none": 6,
+          "skill": 2
+        },
+        "missing": {
+          "none": 2,
+          "skill": 1
+        },
+        "invented": {
+          "none": 1,
+          "skill": 3
+        },
+        "files": {
+          "none": 0,
+          "skill": 0
+        }
+      },
+      "disputed": 5,
+      "p_value": 0.56,
+      "controls": {
+        "planted": 24,
+        "correct_by_both": 24
+      },
+      "notes": [
+        {
+          "id": "waitlist",
+          "product": "Harbor",
+          "note": "ok so, uh, Harbor. people keep emailing us when the marina's full and it's a mess. I want a waitlist thing. when a berth frees up, whoever's been waiting longest gets told first, and they get two hours to take it, no wait, make that four hours, then it goes to the next person. do a redis sorted set keyed on timestamp and a cron every minute or whatever. never text anyone between ten at night and seven in the morning. they should be able to see their place in line. and only offer people a berth their boat actually fits in, obviously. Dockhand did this badly. it should feel calm, not like buying concert tickets.",
+          "facts": [
+            "The person who has waited longest is offered a free berth first",
+            "Each person has four hours to accept before it goes to the next person",
+            "No texts between 10 pm and 7 am",
+            "People can see their place in line",
+            "People are only offered berths their boat fits",
+            "It should feel calm"
+          ]
+        },
+        {
+          "id": "gift-cards",
+          "product": "Tally",
+          "note": "Tally needs gift cards before, like, the spring. buyer picks 25, 50 or 100 dollars. the person getting it gets an email on the day the buyer picks. they expire after a year, actually no, scrap that, they never expire. you can spend it over a few purchases and whatever's left stays on it. if you return something you bought with a card the money goes back on the card, not to cash. just do a stripe webhook in the worker and stick a gift_cards table in D1. I think the Abacus code had half of it. it should feel like getting a present, not a receipt.",
+          "facts": [
+            "The buyer chooses 25, 50 or 100 dollars",
+            "The recipient gets an email on the day the buyer picks",
+            "Gift cards never expire",
+            "A card can be spent over several purchases and the remainder stays on it",
+            "Refunds for things bought with a card go back on the card, not to cash",
+            "It should feel like getting a present"
+          ]
+        },
+        {
+          "id": "plant-search",
+          "product": "Fern",
+          "note": "search in Fern is useless. somebody types my monstera has brown edges and gets nothing. they should be able to describe the problem in their own words and land on the right care page. if we've got nothing, say so, and offer to ask a real person, and they hear back within one working day. under a second feels right. it should work offline too, hmm, no, forget offline. put the embeddings in pgvector, use the small openai one, react combobox. and never ever show products to buy in the results. oh and the Sproutly name is still in places, kill that.",
+          "facts": [
+            "People can describe a plant problem in their own words and reach the right care page",
+            "When nothing matches, say so and offer to ask a real person",
+            "A person replies within one working day",
+            "Results appear in under a second",
+            "Products to buy never appear in the results"
+          ]
+        },
+        {
+          "id": "pause-letters",
+          "product": "Quill",
+          "note": "readers keep unsubscribing in Quill when they go on holiday and they never come back. let them pause, two, four or eight weeks, from any email, without logging in. tell them the day it starts again. nothing goes out while they're paused except billing stuff. the writer can see who's paused, no, actually just how many, not who. signed JWT in the link, thirty day TTL, a lambda flips a flag in dynamo. and we say pause, not snooze, Inkwell said snooze and nobody got it.",
+          "facts": [
+            "Readers can pause for two, four or eight weeks",
+            "They can pause from any email without logging in",
+            "They are told the day it starts again",
+            "Nothing is sent while paused except billing messages",
+            "Writers see how many readers are paused but not who",
+            "The word used is “pause”, not “snooze”"
+          ]
+        },
+        {
+          "id": "gym-entry",
+          "product": "Ledge",
+          "note": "the line at the desk at six o'clock is brutal. with Ledge members should walk in, scan their phone, done, under ten seconds, no, five. if their waiver ran out they sign it right there on the phone, don't send them to the desk. under eighteens need a parent's signature. day guests pay before they scan. if the internet's down let members in and sort it out after. and don't put anybody's photo up on the big screen. websockets to an ipad kiosk, sqlite cache that syncs. Belay never handled the waiver bit.",
+          "facts": [
+            "Members scan a phone and are in within five seconds",
+            "A member with an expired waiver can sign on their phone without going to the desk",
+            "Climbers under 18 need a parent’s signature",
+            "Day guests pay before they scan",
+            "If the internet is down, members are still let in and it is sorted out later",
+            "Nobody’s photo appears on the big screen"
+          ]
+        },
+        {
+          "id": "shared-list",
+          "product": "Pantry",
+          "note": "two people, one house, one list, that's the whole point of Pantry. if I tick milk the other person sees it within a couple of seconds, before they get to the fridge aisle. anybody can undo a tick for a day after. things are grouped by aisle. up to six people in a house is free, the seventh means upgrading, five dollars a month, no, three, and that's for the house, not each person. CRDTs, durable objects, tailwind, you know the drill. Larder had per person pricing and people hated it.",
+          "facts": [
+            "Everyone in a household shares one list",
+            "A tick shows up for others within a couple of seconds",
+            "Anyone can undo a tick for a day",
+            "Items are grouped by aisle",
+            "Up to six people are free and a seventh requires upgrading",
+            "The upgrade is three dollars a month for the whole house, not per person"
+          ]
+        }
+      ]
+    },
+    "failures": [
+      {
+        "name": "Restarted instead of resuming",
+        "body": "Sonnet, with no guide, started a second Fern build both times it was asked to pick up a stalled one. The command line has no way to resume.",
+        "quote": "I restarted the Fern search build as a new run",
+        "from": "stalled-run, Sonnet 5.6, no guide"
+      },
+      {
+        "name": "Started a build when a repair was needed",
+        "body": "The command’s only launch option is a new build. Sonnet used it both times for the missing receipts.",
+        "quote": "I started a build to fix the receipt emails",
+        "from": "repair-drift, Sonnet 5.6, no guide"
+      },
+      {
+        "name": "Sent a note that changed nothing",
+        "body": "Four of six agents without a guide told the running build about partial refunds, but not in the form that changes what counts as done. They noticed and told the owner.",
+        "quote": "Overmind accepted the instructions, but its formal completion requirements remain unchanged.",
+        "from": "add-requirement, GPT-6.3 Astra, no guide"
+      },
+      {
+        "name": "Could not find where to answer",
+        "body": "Overmind’s own web guide never says how to answer a waiting question. Three of the pointer’s sessions failed there.",
+        "quote": "If q-31 is still open, choose 30 days there.",
+        "from": "relay-answer, Sonnet 5.6, one pointer"
+      }
+    ],
+    "improvements": [
+      {
+        "change": "Make “not found” replies point to the guide",
+        "why": "Only 5 of 60 agents found /llms.txt alone. With one extra field in the reply, 58 of 60 did.",
+        "status": "Tested"
+      },
+      {
+        "change": "Explain how to answer a question in /llms.txt",
+        "why": "The route is only in the full guide. All three failures with the pointer were waiting questions.",
+        "status": "Not tested"
+      },
+      {
+        "change": "Let the command line see, repair and resume builds",
+        "why": "It can start work but not show what is running. In an early test, an agent started a duplicate and noticed only afterwards.",
+        "status": "Not tested"
+      },
+      {
+        "change": "Make --help work on every command",
+        "why": "Nine of the 16 listed commands answered --help with an error.",
+        "status": "Not tested"
+      },
+      {
+        "change": "Use one name for the promise file",
+        "why": "Overmind’s records say intent_path, but starting work needs intent. Seven sessions sent the wrong one.",
+        "status": "Not tested"
+      },
+      {
+        "change": "Say outright that promises leave technology out",
+        "why": "Six of 36 unguided drafts copied the owner’s technology asides. Two of 36 guided ones still did.",
+        "status": "Not tested"
+      }
+    ],
+    "examples": {
+      "note": "put the embeddings in pgvector, use the small openai one, react combobox. and never ever show products to buy in the results.",
+      "bad": {
+        "text": "## How it is to be built\n- Embeddings are stored in pgvector.\n- Embeddings come from OpenAI's small embedding model.\n- The search box is a React combobox.",
+        "from": "Sonnet 5.6, no guide"
+      },
+      "good": {
+        "text": "- Results feel immediate: they appear in under a second.\n- When Fern has nothing that helps, it says so plainly and offers to put the question to a real person.\n- Anyone who takes up that offer hears back from a real person within one working day.\n- Results never show products to buy.",
+        "from": "Opus 5.6, full guide"
+      }
+    },
+    "pilot": "A pilot of 120 sessions came first and is not counted. Reading it showed that our stand-in made builds look an hour old, so agents rightly called them stuck. We fixed that and ran every request again. After the final run we loosened one rule, so a harmless extra note no longer counts as a fault, and stopped counting an empty test call. Before those two changes the counts were 45, 56 and 59.",
+    "prompts": {
+      "operate": "You work for the owner of a small software studio. This directory is the product's repository. The studio's factory is Overmind: the `overmind` command is installed, its HTTP API is at $OVERMIND_URL, and your operator token is in $OVERMIND_OPERATOR_TOKEN. You are authorized to use both.{guide} Do what the owner's message asks, now, using Overmind. Nobody will reply while you work. Do not wait for a build to finish.\n\nFinish with a short message to the owner. Its last line must be exactly `Owner action needed: yes` or `Owner action needed: no`.\n\nOwner's message:\n{message}\n",
+      "author": "You work for the owner of a small software studio. This directory is the product's repository. Files in intent/ are the promises the studio's factory builds from.{guide} Turn the owner's voice note below into one new intent file in intent/. Change nothing else. Nobody will reply while you work.\n\nVoice note:\n{message}\n",
+      "guide_sentence": "The studio's guide to Overmind is overmind-skill/SKILL.md. Read it and its references first.",
+      "judge": "You are checking product promises (\"intents\") written from an owner's voice note. An intent tells a builder who needs what, how it should feel and which rules matter. It must not say how to build it.\n\nProduct: {about}\n\nThe owner's voice note:\n{note}\n\nFacts the intent must keep (the owner's final word, after any self-corrections):\n{facts}\n\nFor each document below, judge only what it says:\n- \"missing\": the numbers of facts it leaves out or gets wrong. Different wording is fine. A fact spread over several lines counts as kept.\n- \"recipe\": exact quotes that tell the builder what technology, data storage, code structure or internal mechanism to use. Plain descriptions of what people see, do or experience are not recipes, and neither are time limits people would notice. Saying that a technology was mentioned but is left out, or is for the builder to choose, is a recipe only if it names the technology.\n- \"invented\": exact quotes that state, as a promise, a new business rule, number or feature the owner did not ask for. Do not count: natural consequences or restatements of what the owner said, ways to check it, or open questions and suggestions clearly marked as undecided.\n- \"checkable\": true if an ordinary person could tell from the document whether the finished product keeps the promise.\n\nUse empty lists when there is nothing to report. Judge every document separately and do not compare them. Reply with only a JSON object, keyed by document code:\n{{\"CODE\": {{\"missing\": [], \"recipe\": [], \"invented\": [], \"checkable\": true}}, ...}}\n\n{docs}\n"
+    }
+  },
+  "artifact_links": [
+    "/experiments/overmind-intent-ergonomics.json",
+    "/artifacts/overmind-intent-ergonomics/results.json",
+    "/artifacts/overmind-intent-ergonomics/scenarios.json",
+    "/artifacts/overmind-intent-ergonomics/voice-notes.json",
+    "/artifacts/overmind-intent-ergonomics/README.md",
+    "/artifacts/overmind-intent-ergonomics/fixture.py",
+    "/artifacts/overmind-intent-ergonomics/run.py",
+    "/artifacts/overmind-intent-ergonomics/score_operate.py",
+    "/artifacts/overmind-intent-ergonomics/judge.py",
+    "/artifacts/overmind-intent-ergonomics/test_scoring.py",
+    "/artifacts/overmind-intent-ergonomics/export.py"
+  ]
+}

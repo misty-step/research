@@ -1,6 +1,8 @@
 import { experiments, outcomes } from '../data/experiments.mjs'
 import { renderAudioReport } from './audio-report.mjs'
+import { renderCouncilCard } from './council.mjs'
 import { renderEffortReport } from './effort-report.mjs'
+import { renderErgonomicsReport } from './ergonomics-report.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
 const url = (e) => '/experiments/' + e.slug
@@ -220,7 +222,7 @@ function renderTaxonomyPlot(e, key, metric, compact) {
   return `<div class="plot taxonomy-plot${compact ? ' is-compact' : ''}" data-tax-root>${chips}${head}${rows}${totals}</div>${readout}`
 }
 
-function graphic(e, key, index = 0, { compact = false } = {}) {
+export function graphic(e, key, index = 0, { compact = false } = {}) {
   const metric = e.metrics[key]
   const { label, style, total, digits, unit, caption_note } = metric
   const captionExtra =
@@ -351,27 +353,27 @@ export function renderReceiptAndRepro(e) {
 }
 
 export function renderHomePage() {
-  const cards = experiments
-    .map(
+  const cards = experiments.map(
       (e) => `<a class="card" href="${url(e)}" aria-labelledby="${e.slug}">
     <h2 id="${e.slug}">${esc(e.title)}</h2>
     <p>${esc(e.takeaway)}</p>
     ${graphic(e, Object.keys(e.metrics)[0], 0, { compact: true })}
     ${facts(e)}</a>`,
-    )
-    .join('')
+  )
   return renderPage({
     title: 'Experiments',
     description: 'Measured results from Misty Step AI experiments.',
     canonicalPath: '/',
+    stylesheet: '/assets/council.css',
     bodyHtml: `<div class="heading"><h1>Experiments</h1><a href="/api">JSON API <span>/api/experiments</span></a></div>
-    <div class="grid">${cards}</div>`,
+    <div class="grid">${cards[0]}${renderCouncilCard()}${cards.slice(1).join('')}</div>`,
   })
 }
 
 export function renderExperiment(e, options) {
   if (e.cost_audit) return renderAudioReport(e, options)
   if (e.effort_sweep) return renderEffortReport(e, options)
+  if (e.ergonomics) return renderErgonomicsReport(e)
   const measures = Object.entries(e.metrics)
   const list = (notes) => `<ul>${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>`
   const json = url(e) + '.json'

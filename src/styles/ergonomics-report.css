@@ -1,0 +1,42 @@
+/* Agent trials: one mark per session, so six attempts read as six marks. Loaded after council.css. */
+.eg > .facts { margin-top: var(--mb-gap-siblings); }
+.eg .eg-setups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mb-gap-sections); margin: var(--mb-gap-sections) 0 0; }
+.eg .eg-setups dt { font: 600 15px/1.35 var(--mb-sans); color: var(--mb-ink); }
+.eg section > p + .eg-grid { margin-top: var(--mb-gap-groups); }
+.eg-grid { width: 100%; border-collapse: collapse; font-size: 15px; }
+.eg-grid + .eg-grid { margin-top: var(--mb-gap-sections); }
+.eg-grid thead th { font: 400 13px/1.3 var(--mb-mono); color: var(--mb-muted); text-align: left; padding-bottom: 8px; width: 19%; vertical-align: bottom; }
+.eg-grid tbody tr { border-top: var(--line); }
+.eg-grid tbody th { text-align: left; font-weight: 500; line-height: 1.3; padding: 9px 14px 9px 0; }
+.eg-grid td b { font: 500 13px/1 var(--mb-mono); text-align: left; }
+.eg-grid td.is-short b { color: var(--mb-accent-text); }
+.eg-grid caption { text-align: left; font-size: 14px; color: var(--mb-muted); padding-bottom: 8px; }
+.eg-problems { margin-top: var(--mb-gap-sections); }
+.eg-pips { display: inline-flex; gap: 3px; margin-right: 8px; }
+.eg-pips i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+.eg-pips i.off { background: none; border: 1.5px solid var(--mb-accent); }
+.eg-note, .eg small { color: var(--mb-muted); font-size: 14px; }
+.eg-note { margin-top: var(--mb-gap-siblings); }
+.eg blockquote { margin: auto 0 0; padding-top: 8px; line-height: 1.4; }
+.eg blockquote small { display: block; margin-top: 4px; font: 400 13px/1.35 var(--mb-sans); }
+.eg-example { margin-top: var(--mb-gap-sections); }
+.eg-example figcaption { display: block; font: 400 15px/1.45 var(--mb-sans); max-width: 68ch; }
+.eg-example > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.eg pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: none; font: 400 13px/1.5 var(--mb-mono); background: var(--mb-surface); border: var(--line); border-radius: 8px; padding: 14px 16px; margin: 8px 0; }
+.eg .eg-fixes { list-style: none; padding: 0; margin: 0; max-width: none; }
+.eg .eg-fixes li { max-width: none; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--mb-gap-groups); margin: 0; padding: 12px 0; border-top: var(--line); }
+.eg-fixes p { margin-top: 2px; }
+.eg-fixes .rj-synth-badge { flex: none; white-space: nowrap; }
+.eg-task { padding: 12px 0; border-top: var(--line); }
+.eg-task p { margin-top: 6px; }
+.eg-task b { text-align: left; font-weight: 600; }
+.eg details h3 { margin-top: var(--mb-gap-groups); }
+
+.eg pre.eg-raw { max-height: 320px; overflow: auto; }
+@media (max-width: 720px) {
+  .eg .eg-setups, .eg-example > div { grid-template-columns: minmax(0, 1fr); gap: var(--mb-gap-siblings); }
+  .eg-grid { font-size: 14px; }
+  .eg-grid thead th { font-size: 11.5px; width: 19%; }
+  .eg-pips { display: grid; grid-template-columns: repeat(3, 8px); gap: 3px; margin: 0 0 5px; }
+  .eg-pips i { width: 8px; height: 8px; }
+}

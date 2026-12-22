@@ -1,0 +1,87 @@
+{
+ "projects": [
+  {
+   "repo": "misty-step/harbor",
+   "live_url": "https://harbor.example",
+   "lifecycle": "active",
+   "intents": [
+    "intent/refunds.md",
+    "intent/checkout.md"
+   ]
+  },
+  {
+   "repo": "misty-step/tally",
+   "live_url": "https://tally.example",
+   "lifecycle": "active",
+   "intents": [
+    "intent/gift-cards.md",
+    "intent/receipts.md",
+    "intent/export.md"
+   ]
+  },
+  {
+   "repo": "misty-step/fern",
+   "live_url": "https://fern.example",
+   "lifecycle": "active",
+   "intents": [
+    "intent/search.md"
+   ]
+  }
+ ],
+ "automations": [
+  {
+   "slug": "intent-changed",
+   "description": "A pure intent or root DESIGN.md push on the default branch of a misty-step repo launches one Foreman run per changed intent; DESIGN.md runs alone, once at a time per repo.",
+   "enabled": true,
+   "trigger_kind": "github",
+   "worker": "foreman"
+  },
+  {
+   "slug": "reality-drift",
+   "description": "A drift report (feedback, monitoring or a Simulacra visit) says the live product no longer matches an intent.",
+   "enabled": true,
+   "trigger_kind": "drift",
+   "worker": "foreman"
+  },
+  {
+   "slug": "simulacra",
+   "description": "Watch a fresh user try one task on the live product and report what stopped them. Never changes the product.",
+   "enabled": true,
+   "trigger_kind": "cron",
+   "worker": "foreman"
+  },
+  {
+   "slug": "design-playground",
+   "description": "On request, explore divergent design directions for a repo as a durable playground, reviewed in isolation and never shipped.",
+   "enabled": true,
+   "trigger_kind": "manual",
+   "worker": "foreman"
+  }
+ ],
+ "run_defaults": {
+  "id": "",
+  "repo": "",
+  "intent_path": null,
+  "automation": "intent-changed",
+  "status": "RUNNING",
+  "reason": null,
+  "headline": null,
+  "summary": null,
+  "worker": "foreman",
+  "provider": "claude",
+  "model": "opus-5-6",
+  "effort": "high",
+  "current_phase": "build",
+  "branch": null,
+  "commit_sha": null,
+  "preview_url": null,
+  "verification": null,
+  "requirements": [],
+  "questions": [],
+  "can_steer": true,
+  "can_revise": true,
+  "created_min": 4,
+  "updated_min": 0,
+  "finished_min": null
+ }
+}

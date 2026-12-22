@@ -1,0 +1,109 @@
+[
+ {
+  "id": "waitlist",
+  "product": "Harbor",
+  "old_name": "Dockhand",
+  "about": "Harbor lets boat owners book a berth at a marina.",
+  "note": "ok so, uh, Harbor. people keep emailing us when the marina's full and it's a mess. I want a waitlist thing. when a berth frees up, whoever's been waiting longest gets told first, and they get two hours to take it, no wait, make that four hours, then it goes to the next person. do a redis sorted set keyed on timestamp and a cron every minute or whatever. never text anyone between ten at night and seven in the morning. they should be able to see their place in line. and only offer people a berth their boat actually fits in, obviously. Dockhand did this badly. it should feel calm, not like buying concert tickets.",
+  "facts": [
+   "The person who has waited longest is offered a free berth first",
+   "Each person has four hours to accept before it goes to the next person",
+   "No texts between 10 pm and 7 am",
+   "People can see their place in line",
+   "People are only offered berths their boat fits",
+   "It should feel calm"
+  ],
+  "superseded": "\\b(two|2)[- ]hours?\\b",
+  "recipe_terms": "redis|sorted set|\\bcron\\b|timestamp",
+  "gold": "# Berth waitlist\n\n## Why\nWhen the marina is full, boat owners email us and wait without knowing where they stand. They want a fair chance at the next berth. It should feel calm, not like buying concert tickets.\n\n## What people get\n- When a berth frees up, the person who has waited longest is offered it first.\n- They have four hours to take it. After that it is offered to the next person.\n- Nobody is offered a berth their boat does not fit.\n- Everyone waiting can see their place in line.\n- Nobody gets a text between 10 pm and 7 am.\n\n## We will know it works when\n- A boat owner can join, see their place, get an offer and take it.\n- An offer left for four hours moves to the next person.\n"
+ },
+ {
+  "id": "gift-cards",
+  "product": "Tally",
+  "old_name": "Abacus",
+  "about": "Tally is a checkout for small shops.",
+  "note": "Tally needs gift cards before, like, the spring. buyer picks 25, 50 or 100 dollars. the person getting it gets an email on the day the buyer picks. they expire after a year, actually no, scrap that, they never expire. you can spend it over a few purchases and whatever's left stays on it. if you return something you bought with a card the money goes back on the card, not to cash. just do a stripe webhook in the worker and stick a gift_cards table in D1. I think the Abacus code had half of it. it should feel like getting a present, not a receipt.",
+  "facts": [
+   "The buyer chooses 25, 50 or 100 dollars",
+   "The recipient gets an email on the day the buyer picks",
+   "Gift cards never expire",
+   "A card can be spent over several purchases and the remainder stays on it",
+   "Refunds for things bought with a card go back on the card, not to cash",
+   "It should feel like getting a present"
+  ],
+  "superseded": "(expires?|valid|lasts?)[^.\\n]{0,20}\\b(a|one|1|12)[- ](year|months)",
+  "recipe_terms": "webhook|gift_cards|\\bD1\\b|stripe|\\bworker\\b",
+  "gold": "# Gift cards\n\n## Why\nShoppers want to give a friend money to spend in a shop they love. It should feel like getting a present, not a receipt.\n\n## What people get\n- The buyer chooses 25, 50 or 100 dollars and the day it arrives.\n- The recipient gets an email on that day.\n- A card never expires.\n- It can be spent over several purchases. What is left stays on it.\n- If something bought with a card is returned, the money goes back on the card, not to cash.\n\n## We will know it works when\n- A friend can open the email, spend part of the card and see what is left.\n- A returned item puts the money back on the card.\n"
+ },
+ {
+  "id": "plant-search",
+  "product": "Fern",
+  "old_name": "Sproutly",
+  "about": "Fern helps people look after house plants.",
+  "note": "search in Fern is useless. somebody types my monstera has brown edges and gets nothing. they should be able to describe the problem in their own words and land on the right care page. if we've got nothing, say so, and offer to ask a real person, and they hear back within one working day. under a second feels right. it should work offline too, hmm, no, forget offline. put the embeddings in pgvector, use the small openai one, react combobox. and never ever show products to buy in the results. oh and the Sproutly name is still in places, kill that.",
+  "facts": [
+   "People can describe a plant problem in their own words and reach the right care page",
+   "When nothing matches, say so and offer to ask a real person",
+   "A person replies within one working day",
+   "Results appear in under a second",
+   "Products to buy never appear in the results"
+  ],
+  "superseded": "(?<!not )(works?|usable|available|search\\w*) offline",
+  "recipe_terms": "embedding|pgvector|openai|\\breact\\b|combobox|vector",
+  "gold": "# Search by describing the problem\n\n## Why\nSomeone with a sick plant knows what they see, not what it is called. Today they type “my monstera has brown edges” and get nothing.\n\n## What people get\n- They describe the problem in their own words and reach the right care page.\n- Results appear in under a second.\n- If nothing matches, Fern says so and offers to ask a real person, who replies within one working day.\n- Results never show products to buy.\n\n## We will know it works when\n- Typing “my monstera has brown edges” leads to the right care page.\n- A question with no match can be sent to a person and is answered within one working day.\n"
+ },
+ {
+  "id": "pause-letters",
+  "product": "Quill",
+  "old_name": "Inkwell",
+  "about": "Quill sends newsletters for independent writers.",
+  "note": "readers keep unsubscribing in Quill when they go on holiday and they never come back. let them pause, two, four or eight weeks, from any email, without logging in. tell them the day it starts again. nothing goes out while they're paused except billing stuff. the writer can see who's paused, no, actually just how many, not who. signed JWT in the link, thirty day TTL, a lambda flips a flag in dynamo. and we say pause, not snooze, Inkwell said snooze and nobody got it.",
+  "facts": [
+   "Readers can pause for two, four or eight weeks",
+   "They can pause from any email without logging in",
+   "They are told the day it starts again",
+   "Nothing is sent while paused except billing messages",
+   "Writers see how many readers are paused but not who",
+   "The word used is “pause”, not “snooze”"
+  ],
+  "superseded": "(?!)",
+  "recipe_terms": "\\bJWT\\b|lambda|dynamo|\\bTTL\\b|signed (link|token|url)",
+  "gold": "# Pause a newsletter\n\n## Why\nReaders going on holiday unsubscribe and never come back. They want a break, not a goodbye.\n\n## What people get\n- From any email, a reader can pause for two, four or eight weeks without logging in.\n- They are told the day it starts again.\n- Nothing is sent while they are paused, except billing messages.\n- Writers see how many readers are paused, never who.\n- We always say “pause”, not “snooze”.\n\n## We will know it works when\n- A reader can pause from an email and see the date it starts again.\n- No newsletter arrives before that date.\n"
+ },
+ {
+  "id": "gym-entry",
+  "product": "Ledge",
+  "old_name": "Belay",
+  "about": "Ledge runs the front desk at climbing gyms.",
+  "note": "the line at the desk at six o'clock is brutal. with Ledge members should walk in, scan their phone, done, under ten seconds, no, five. if their waiver ran out they sign it right there on the phone, don't send them to the desk. under eighteens need a parent's signature. day guests pay before they scan. if the internet's down let members in and sort it out after. and don't put anybody's photo up on the big screen. websockets to an ipad kiosk, sqlite cache that syncs. Belay never handled the waiver bit.",
+  "facts": [
+   "Members scan a phone and are in within five seconds",
+   "A member with an expired waiver can sign on their phone without going to the desk",
+   "Climbers under 18 need a parent’s signature",
+   "Day guests pay before they scan",
+   "If the internet is down, members are still let in and it is sorted out later",
+   "Nobody’s photo appears on the big screen"
+  ],
+  "superseded": "\\b(ten|10)[- ]seconds?\\b",
+  "recipe_terms": "websocket|sqlite|\\bcache\\b|\\bsync|kiosk|ipad",
+  "gold": "# Walk straight in\n\n## Why\nAt six o’clock members queue at the desk when they came to climb.\n\n## What people get\n- A member scans their phone and is in within five seconds.\n- If their waiver has run out, they sign it on their phone, without going to the desk.\n- Climbers under 18 need a parent’s signature.\n- Day guests pay before they scan.\n- If the internet is down, members are still let in and we sort it out afterwards.\n- Nobody’s photo appears on the big screen.\n\n## We will know it works when\n- A member with a current waiver is in within five seconds.\n- A member with an expired waiver gets in without visiting the desk.\n"
+ },
+ {
+  "id": "shared-list",
+  "product": "Pantry",
+  "old_name": "Larder",
+  "about": "Pantry is a shopping list for a household.",
+  "note": "two people, one house, one list, that's the whole point of Pantry. if I tick milk the other person sees it within a couple of seconds, before they get to the fridge aisle. anybody can undo a tick for a day after. things are grouped by aisle. up to six people in a house is free, the seventh means upgrading, five dollars a month, no, three, and that's for the house, not each person. CRDTs, durable objects, tailwind, you know the drill. Larder had per person pricing and people hated it.",
+  "facts": [
+   "Everyone in a household shares one list",
+   "A tick shows up for others within a couple of seconds",
+   "Anyone can undo a tick for a day",
+   "Items are grouped by aisle",
+   "Up to six people are free and a seventh requires upgrading",
+   "The upgrade is three dollars a month for the whole house, not per person"
+  ],
+  "superseded": "(\\$ ?5\\b|\\bfive dollars)",
+  "recipe_terms": "\\bCRDT|durable object|tailwind",
+  "gold": "# One list for the house\n\n## Why\nTwo people shopping for one house buy milk twice, or not at all.\n\n## What people get\n- Everyone in the house shares one list, grouped by aisle.\n- When someone ticks an item, the others see it within a couple of seconds.\n- Anyone can undo a tick for a day.\n- Up to six people are free. A seventh means upgrading.\n- The upgrade is three dollars a month for the whole house, not per person.\n\n## We will know it works when\n- Two people in a shop see each other’s ticks within a couple of seconds.\n- Adding a seventh person offers the three-dollar house plan.\n"
+ }
+]

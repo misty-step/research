@@ -1,131 +1,496 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Misty Step Research experiments API",
-  "description": "GET /api/experiments returns `list`. GET /api/experiments/<slug> returns `detail` (published) or `pending` (not published).",
+  "description": "GET /api/experiments returns `list`. GET /api/experiments/<slug> returns `detail` (published), `document` (a proposal, note or comparison) or `pending` (not published).",
   "oneOf": [
-    { "$ref": "#/definitions/list" },
-    { "$ref": "#/definitions/detail" },
-    { "$ref": "#/definitions/pending" }
+    {
+      "$ref": "#/definitions/list"
+    },
+    {
+      "$ref": "#/definitions/detail"
+    },
+    {
+      "$ref": "#/definitions/document"
+    },
+    {
+      "$ref": "#/definitions/pending"
+    }
   ],
   "definitions": {
-    "text": { "type": "string", "minLength": 1 },
-    "ids": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/text"
+      }
+    },
     "sample": {
       "type": "object",
-      "required": ["n", "unit"],
+      "required": [
+        "n",
+        "unit"
+      ],
       "additionalProperties": false,
-      "properties": { "n": { "type": "integer", "minimum": 1 }, "unit": { "$ref": "#/definitions/text" } }
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "$ref": "#/definitions/text"
+        }
+      }
     },
     "record": {
       "type": "object",
-      "required": ["slug", "title", "status", "date", "hypothesis", "verdict", "takeaway", "variables", "sample_size", "arms", "winner", "metric_leaders", "limitations", "method", "provenance", "links"],
+      "required": [
+        "slug",
+        "title",
+        "status",
+        "date",
+        "hypothesis",
+        "verdict",
+        "takeaway",
+        "variables",
+        "sample_size",
+        "arms",
+        "winner",
+        "metric_leaders",
+        "limitations",
+        "method",
+        "provenance",
+        "links"
+      ],
       "properties": {
-        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-        "title": { "$ref": "#/definitions/text" },
-        "status": { "const": "published" },
-        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-        "hypothesis": { "$ref": "#/definitions/text" },
-        "verdict": { "$ref": "#/definitions/text" },
-        "takeaway": { "$ref": "#/definitions/text" },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "const": "published"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "hypothesis": {
+          "$ref": "#/definitions/text"
+        },
+        "verdict": {
+          "$ref": "#/definitions/text"
+        },
+        "takeaway": {
+          "$ref": "#/definitions/text"
+        },
         "variables": {
           "type": "object",
-          "required": ["varied", "held_constant", "measured"],
+          "required": [
+            "varied",
+            "held_constant",
+            "measured"
+          ],
           "properties": {
-            "varied": { "$ref": "#/definitions/ids" },
-            "held_constant": { "$ref": "#/definitions/ids" },
+            "varied": {
+              "$ref": "#/definitions/ids"
+            },
+            "held_constant": {
+              "$ref": "#/definitions/ids"
+            },
             "measured": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
-                "required": ["key", "label", "unit", "better"],
+                "required": [
+                  "key",
+                  "label",
+                  "unit",
+                  "better"
+                ],
                 "properties": {
-                  "key": { "$ref": "#/definitions/text" },
-                  "label": { "$ref": "#/definitions/text" },
-                  "unit": { "type": "string" },
-                  "better": { "enum": ["higher", "lower", null] }
+                  "key": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/text"
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "better": {
+                    "enum": [
+                      "higher",
+                      "lower",
+                      null
+                    ]
+                  }
                 }
               }
             }
           }
         },
-        "sample_size": { "$ref": "#/definitions/sample" },
+        "sample_size": {
+          "$ref": "#/definitions/sample"
+        },
         "arms": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["id", "label", "model", "samples", "metrics"],
+            "required": [
+              "id",
+              "label",
+              "model",
+              "samples",
+              "metrics"
+            ],
             "properties": {
-              "id": { "$ref": "#/definitions/text" },
-              "label": { "$ref": "#/definitions/text" },
-              "model": { "type": ["string", "null"] },
-              "samples": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/sample" } },
-              "metrics": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "number" } }
+              "id": {
+                "$ref": "#/definitions/text"
+              },
+              "label": {
+                "$ref": "#/definitions/text"
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "samples": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/definitions/sample"
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
             }
           }
         },
         "winner": {
           "type": "object",
-          "required": ["arm_ids", "statement"],
-          "properties": { "arm_ids": { "$ref": "#/definitions/ids" }, "statement": { "$ref": "#/definitions/text" } }
+          "required": [
+            "arm_ids",
+            "statement"
+          ],
+          "properties": {
+            "arm_ids": {
+              "$ref": "#/definitions/ids"
+            },
+            "statement": {
+              "$ref": "#/definitions/text"
+            }
+          }
         },
-        "metric_leaders": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ids" } },
-        "limitations": { "allOf": [{ "$ref": "#/definitions/ids" }, { "minItems": 1 }] },
-        "method": { "$ref": "#/definitions/ids" },
+        "metric_leaders": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/ids"
+          }
+        },
+        "limitations": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ids"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "method": {
+          "$ref": "#/definitions/ids"
+        },
         "provenance": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["label", "url", "access"],
+            "required": [
+              "label",
+              "url",
+              "access"
+            ],
             "properties": {
-              "label": { "$ref": "#/definitions/text" },
-              "url": { "type": "string", "pattern": "^https://" },
-              "access": { "enum": ["public", "repository", "studio"] },
-              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              "label": {
+                "$ref": "#/definitions/text"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "access": {
+                "enum": [
+                  "public",
+                  "repository",
+                  "studio"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
             }
           }
         },
         "links": {
           "type": "object",
-          "required": ["report", "ledger", "api"],
-          "additionalProperties": { "type": "string", "pattern": "^https://" }
+          "required": [
+            "report",
+            "ledger",
+            "api"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^https://"
+          }
         }
       }
     },
     "pending": {
       "type": "object",
-      "required": ["slug", "title", "status", "reason"],
+      "required": [
+        "slug",
+        "title",
+        "status",
+        "reason"
+      ],
       "properties": {
-        "schema_version": { "const": 1 },
-        "slug": { "$ref": "#/definitions/text" },
-        "title": { "$ref": "#/definitions/text" },
-        "status": { "const": "not_published" },
-        "reason": { "$ref": "#/definitions/text" }
+        "schema_version": {
+          "const": 1
+        },
+        "slug": {
+          "$ref": "#/definitions/text"
+        },
+        "title": {
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "const": "not_published"
+        },
+        "reason": {
+          "$ref": "#/definitions/text"
+        }
       },
       "additionalProperties": false
     },
     "list": {
       "type": "object",
-      "required": ["schema_version", "schema", "count", "experiments", "not_published"],
+      "required": [
+        "schema_version",
+        "schema",
+        "count",
+        "experiments",
+        "documents",
+        "not_published"
+      ],
       "properties": {
-        "schema_version": { "const": 1 },
-        "schema": { "type": "string" },
-        "count": { "type": "integer" },
-        "experiments": { "type": "array", "items": { "$ref": "#/definitions/record" } },
-        "not_published": { "type": "array", "items": { "$ref": "#/definitions/pending" } }
+        "schema_version": {
+          "const": 1
+        },
+        "schema": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "experiments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/record"
+          }
+        },
+        "not_published": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pending"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/document"
+          }
+        }
       }
     },
     "detail": {
       "allOf": [
-        { "$ref": "#/definitions/record" },
+        {
+          "$ref": "#/definitions/record"
+        },
         {
           "type": "object",
-          "required": ["schema_version", "details"],
-          "properties": { "schema_version": { "const": 1 }, "details": { "type": "object" } }
+          "required": [
+            "schema_version",
+            "details"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "details": {
+              "type": "object"
+            }
+          }
         }
       ]
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "slug",
+        "kind",
+        "status",
+        "title",
+        "date",
+        "links"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "slug": {
+          "$ref": "#/definitions/text"
+        },
+        "kind": {
+          "enum": [
+            "comparison",
+            "proposal",
+            "note"
+          ]
+        },
+        "status": {
+          "const": "published"
+        },
+        "title": {
+          "$ref": "#/definitions/text"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "author": {
+          "$ref": "#/definitions/text"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "$ref": "#/definitions/text"
+        },
+        "choices": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/text"
+          }
+        },
+        "words": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "markdown": {
+          "$ref": "#/definitions/text"
+        },
+        "links": {
+          "type": "object",
+          "required": [
+            "page",
+            "api"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "consensus": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "idea",
+              "stated_by",
+              "unanimous"
+            ]
+          }
+        },
+        "disagreements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "question",
+              "positions"
+            ]
+          }
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 1
+        },
+        "limitations": {
+          "$ref": "#/definitions/ids"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/document"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "comparison"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "question",
+          "answer",
+          "positions",
+          "consensus",
+          "disagreements",
+          "limitations"
+        ]
+      },
+      "else": {
+        "required": [
+          "author",
+          "position",
+          "words",
+          "sha256"
+        ]
+      }
     }
   }
 }

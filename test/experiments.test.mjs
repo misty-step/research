@@ -16,7 +16,7 @@ const DIST = join(ROOT, 'dist')
 
 test('build generates all routes, ledgers, fonts, and strict headers cleanly', () => {
   const res = build()
-  assert.equal(res.experiments, 9)
+  assert.equal(res.experiments, 10)
   for (const file of [
     'index.html',
     '404.html',

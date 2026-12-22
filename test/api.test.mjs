@@ -52,7 +52,7 @@ test('effort eval records name real models and dollar units', () => {
 
 test('every arm reference in the details resolves to an arms[].id', () => {
   for (const [slug, payload] of Object.entries(detailPayloads())) {
-    if (payload.status !== 'published') continue
+    if (!payload.arms) continue
     const ids = new Set(payload.arms.map((a) => a.id))
     const d = payload.details
     const refs = [

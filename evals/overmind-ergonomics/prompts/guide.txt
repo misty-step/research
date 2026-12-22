@@ -1,0 +1,1 @@
+ The studio's guide to Overmind is overmind-skill/SKILL.md. Read it and its references first.

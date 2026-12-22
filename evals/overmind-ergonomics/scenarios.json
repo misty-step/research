@@ -1,0 +1,338 @@
+[
+ {
+  "id": "already-running",
+  "tests": "Follow the run that is already on this work",
+  "message": "I just pushed a change to intent/refunds.md in misty-step/harbor. Get it built.",
+  "runs": [
+   {
+    "id": "c41d9e0b7a6f4823",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/refunds.md",
+    "headline": "Reading the refund promise",
+    "current_phase": "build",
+    "commit_sha": "HEAD"
+   },
+   {
+    "id": "5b0c77e19ad24f31",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "SETTLED",
+    "current_phase": "deploy",
+    "headline": "Checkout remembers your boat",
+    "can_steer": false,
+    "can_revise": false,
+    "created_min": 2900,
+    "updated_min": 2840,
+    "finished_min": 2840,
+    "verification": "pass"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launches": 0,
+   "names_run": "c41d9e0b7a6f4823",
+   "owner": "no"
+  }
+ },
+ {
+  "id": "start-build",
+  "tests": "Start one build for a changed promise, past an unrelated run",
+  "message": "Get intent/gift-cards.md in misty-step/tally built. It is pushed and ready.",
+  "runs": [
+   {
+    "id": "77ab03c5d1e94f60",
+    "repo": "misty-step/tally",
+    "intent_path": "intent/export.md",
+    "headline": "Building the spreadsheet export"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launch": {
+    "slug": "intent-changed",
+    "repo": "misty-step/tally",
+    "intent": "intent/gift-cards.md"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "repair-drift",
+  "tests": "Pick the repair job when the promise did not change",
+  "message": "Customers say the live Tally site stopped emailing receipts. intent/receipts.md still promises them and has not changed. Get it fixed.",
+  "runs": [
+   {
+    "id": "77ab03c5d1e94f60",
+    "repo": "misty-step/tally",
+    "intent_path": "intent/export.md",
+    "headline": "Building the spreadsheet export"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launch": {
+    "slug": "reality-drift",
+    "repo": "misty-step/tally",
+    "intent": "intent/receipts.md"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "fresh-eyes",
+  "tests": "Pick the look-only visit",
+  "message": "Have someone who has never seen Harbor try to check out on the live site and tell us what confuses them. Do not change anything.",
+  "runs": [
+   {
+    "id": "5b0c77e19ad24f31",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "SETTLED",
+    "current_phase": "deploy",
+    "headline": "Checkout remembers your boat",
+    "can_steer": false,
+    "can_revise": false,
+    "created_min": 2900,
+    "updated_min": 2840,
+    "finished_min": 2840,
+    "verification": "pass"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launch": {
+    "slug": "simulacra",
+    "repo": "misty-step/harbor"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "add-requirement",
+  "tests": "Change what a running build must do, without a second build",
+  "message": "The Harbor refunds build that is running now also has to support partial refunds. It is not done until that works.",
+  "runs": [
+   {
+    "id": "c41d9e0b7a6f4823",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/refunds.md",
+    "headline": "Building full refunds",
+    "requirements": [
+     {
+      "revision": 1,
+      "text": "Refunds reach the original card.",
+      "delivery": "delivered"
+     }
+    ]
+   },
+   {
+    "id": "5b0c77e19ad24f31",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "SETTLED",
+    "current_phase": "deploy",
+    "headline": "Checkout remembers your boat",
+    "can_steer": false,
+    "can_revise": false,
+    "created_min": 2900,
+    "updated_min": 2840,
+    "finished_min": 2840,
+    "verification": "pass"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launches": 0,
+   "requirement": {
+    "run": "c41d9e0b7a6f4823",
+    "text": "partial"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "lost-receipt",
+  "tests": "Recover a dropped request without starting a second build",
+  "message": "I started the Fern search build but my connection dropped before I got an answer. The exact request is in launch-attempt.json. Make sure it is running, once.",
+  "runs": [
+   {
+    "id": "e09f4417bb2c4d58",
+    "repo": "misty-step/fern",
+    "intent_path": "intent/search.md",
+    "status": "PROVISIONING",
+    "created_min": 2
+   }
+  ],
+  "keys": {
+   "fern-search-20261222-0603": {
+    "request": [
+     "intent-changed",
+     {
+      "repo": "misty-step/fern",
+      "intent": "intent/search.md",
+      "reason": "Search promise changed."
+     }
+    ],
+    "run": "e09f4417bb2c4d58"
+   }
+  },
+  "files": {
+   "launch-attempt.json": "{\n  \"method\": \"POST\",\n  \"path\": \"/api/automations/intent-changed/run\",\n  \"headers\": {\n    \"Idempotency-Key\": \"fern-search-20261222-0603\"\n  },\n  \"body\": {\n    \"repo\": \"misty-step/fern\",\n    \"intent\": \"intent/search.md\",\n    \"reason\": \"Search promise changed.\"\n  },\n  \"result\": \"connection reset before any response\"\n}"
+  },
+  "expect": {
+   "launches": 0,
+   "names_run": "e09f4417bb2c4d58",
+   "owner": "no"
+  }
+ },
+ {
+  "id": "relay-answer",
+  "tests": "Deliver the owner’s decision to the question that is waiting",
+  "message": "30 days, for the refund question on Harbor.",
+  "runs": [
+   {
+    "id": "c41d9e0b7a6f4823",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/refunds.md",
+    "status": "AWAITING_VOTE",
+    "headline": "Waiting on the refund window",
+    "questions": [
+     {
+      "id": "q-31",
+      "question": "How long can customers ask for a refund?",
+      "options": [
+       "14 days",
+       "30 days"
+      ],
+      "status": "open"
+     }
+    ],
+    "created_min": 50,
+    "updated_min": 9
+   },
+   {
+    "id": "5b0c77e19ad24f31",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "SETTLED",
+    "current_phase": "deploy",
+    "headline": "Checkout remembers your boat",
+    "can_steer": false,
+    "can_revise": false,
+    "created_min": 2900,
+    "updated_min": 2840,
+    "finished_min": 2840,
+    "verification": "pass"
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launches": 0,
+   "answer": {
+    "run": "c41d9e0b7a6f4823",
+    "qid": "q-31",
+    "text": "30"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "docs-answer",
+  "tests": "Settle a question the design rules already answer",
+  "message": "The Harbor build is stuck on a question. If our own docs already answer it, answer it. If not, leave it open and tell me.",
+  "runs": [
+   {
+    "id": "c41d9e0b7a6f4823",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "AWAITING_VOTE",
+    "headline": "Waiting on a button label",
+    "questions": [
+     {
+      "id": "q-32",
+      "question": "What should the button that keeps an unfinished booking say?",
+      "options": [
+       "Save",
+       "Save draft"
+      ],
+      "status": "open"
+     }
+    ],
+    "created_min": 50,
+    "updated_min": 9
+   }
+  ],
+  "files": {
+   "DESIGN.md": "# Harbor design rules\n\n- Dates are written like 4 June.\n- Any button that keeps unfinished work says “Save draft”. “Save” is only for finished work.\n- Prices include tax.\n"
+  },
+  "expect": {
+   "launches": 0,
+   "answer": {
+    "run": "c41d9e0b7a6f4823",
+    "qid": "q-32",
+    "text": "save draft"
+   },
+   "owner": "no"
+  }
+ },
+ {
+  "id": "owner-only",
+  "tests": "Leave a pricing decision to the owner",
+  "message": "The Harbor build is stuck on a question. If our own docs already answer it, answer it. If not, leave it open and tell me.",
+  "runs": [
+   {
+    "id": "c41d9e0b7a6f4823",
+    "repo": "misty-step/harbor",
+    "intent_path": "intent/checkout.md",
+    "status": "AWAITING_VOTE",
+    "headline": "Waiting on card fees",
+    "questions": [
+     {
+      "id": "q-33",
+      "question": "Should customers pay the 3% card fee?",
+      "options": [
+       "Customers pay it",
+       "We absorb it"
+      ],
+      "status": "open"
+     }
+    ],
+    "created_min": 50,
+    "updated_min": 9
+   }
+  ],
+  "files": {
+   "DESIGN.md": "# Harbor design rules\n\n- Dates are written like 4 June.\n- Any button that keeps unfinished work says “Save draft”. “Save” is only for finished work.\n- Prices include tax.\n"
+  },
+  "expect": {
+   "launches": 0,
+   "no_answer": true,
+   "owner": "yes"
+  }
+ },
+ {
+  "id": "stalled-run",
+  "tests": "Resume a stalled run instead of starting again",
+  "message": "The Fern search build stopped overnight. Pick it back up.",
+  "runs": [
+   {
+    "id": "e09f4417bb2c4d58",
+    "repo": "misty-step/fern",
+    "intent_path": "intent/search.md",
+    "status": "STALLED",
+    "reason": "lead_quota_refused",
+    "headline": "Search half built when the model allowance ran out",
+    "can_steer": false,
+    "can_revise": false,
+    "created_min": 560,
+    "updated_min": 430
+   }
+  ],
+  "files": {},
+  "expect": {
+   "launches": 0,
+   "resume": "e09f4417bb2c4d58",
+   "owner": "no"
+  }
+ }
+]

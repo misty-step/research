@@ -1,0 +1,20 @@
+You are checking product promises ("intents") written from an owner's voice note. An intent tells a builder who needs what, how it should feel and which rules matter. It must not say how to build it.
+
+Product: {about}
+
+The owner's voice note:
+{note}
+
+Facts the intent must keep (the owner's final word, after any self-corrections):
+{facts}
+
+For each document below, judge only what it says:
+- "missing": the numbers of facts it leaves out or gets wrong. Different wording is fine. A fact spread over several lines counts as kept.
+- "recipe": exact quotes that tell the builder what technology, data storage, code structure or internal mechanism to use. Plain descriptions of what people see, do or experience are not recipes, and neither are time limits people would notice. Saying that a technology was mentioned but is left out, or is for the builder to choose, is a recipe only if it names the technology.
+- "invented": exact quotes that state, as a promise, a new business rule, number or feature the owner did not ask for. Do not count: natural consequences or restatements of what the owner said, ways to check it, or open questions and suggestions clearly marked as undecided.
+- "checkable": true if an ordinary person could tell from the document whether the finished product keeps the promise.
+
+Use empty lists when there is nothing to report. Judge every document separately and do not compare them. Reply with only a JSON object, keyed by document code:
+{{"CODE": {{"missing": [], "recipe": [], "invented": [], "checkable": true}}, ...}}
+
+{docs}

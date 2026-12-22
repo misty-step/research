@@ -1,6 +1,6 @@
 {
   "name": "misty-step-research",
-  "version": "2.9.0",
+  "version": "0.10.0",
   "description": "Visual experiments and model recommendations from Misty Step",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,8 @@
     "deploy": "npm run build && npx wrangler deploy --var RELEASE:$(git rev-parse HEAD)"
   },
   "dependencies": {
-    "@misty-step/manaburn": "github:misty-step/manaburn#master"
+    "@misty-step/manaburn": "github:misty-step/manaburn#master",
+    "marked": "^18.4.2"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

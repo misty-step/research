@@ -45,3 +45,7 @@ Text is the last resort: headline numbers, chart, name matrix and bars come firs
 ## Effort sweep report
 
 Reuses the audio report's parts. Vermilion is Opus and blue is Sonnet; L, M and H mark the effort. Policy runs are drawn one mark per run so a rare bad file is never averaged away. Picks come before charts because readers arrive to choose a setting.
+
+## Proposals and agent trials
+
+The council page leads with an agreement table: a filled dot means the proposal says it, a dashed ring means it does not. Differences sit side by side, one question at a time. Full texts read at 68 characters, and wide code and tables scroll inside themselves. Agent trials show one dot per session, so six attempts read as six marks; hollow vermilion rings are the misses.

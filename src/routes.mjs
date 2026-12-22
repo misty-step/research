@@ -1,5 +1,6 @@
 import { experiments, hasFullPage } from './data/experiments.mjs'
 import { NOT_PUBLISHED } from './data/findings.mjs'
+import { COUNCIL, COUNCIL_SLUG, documents } from './data/council.mjs'
 import pkg from '../package.json' with { type: 'json' }
 import { RADAR_DOMAINS, RADAR_ITEMS, RADAR_META } from './data/radar.mjs'
 
@@ -35,6 +36,12 @@ for (const e of experiments) {
   }
 }
 
+for (const { slug, title } of [{ slug: COUNCIL_SLUG, title: COUNCIL.title }, ...documents]) {
+  routes['/experiments/' + slug] = title
+  routes['/api/experiments/' + slug] = title + ' · API record'
+}
+for (const d of documents) routes[`/artifacts/${COUNCIL_SLUG}/${d.file}`] = d.title + ' · original Markdown'
+
 export function generateLlmsTxt() {
   const radarSections = RADAR_DOMAINS.flatMap((domain) => {
     const items = RADAR_ITEMS.filter((item) => item.domainId === domain.id)
@@ -63,6 +70,10 @@ Hypothesis: ${e.hypothesis}
 ${e.verdict}: ${e.takeaway}
 JSON: ${origin}/experiments/${e.slug}.json\n`,
     ),
+    `## ${COUNCIL.title}
+${COUNCIL.answer}
+Agreement, differences and all five full texts in one call: ${origin}/api/experiments/${COUNCIL_SLUG}
+${documents.map((d) => `- ${d.voice}: ${d.position} ${origin}/api/experiments/${d.slug}`).join('\n')}\n`,
     `## Studio Tech RADAR · Updated ${RADAR_META.updatedAt}`,
     `JSON: ${origin}/api/radar.json`,
     '',
@@ -81,9 +92,11 @@ export function generateOpenApiJson() {
     const mime =
       path.endsWith('.json') || (path.startsWith('/api/'))
         ? 'application/json'
-        : path.endsWith('.txt')
-          ? 'text/plain'
-          : 'text/html'
+        : path.endsWith('.md')
+          ? 'text/markdown'
+          : path.endsWith('.txt')
+            ? 'text/plain'
+            : 'text/html'
     paths[path] = { get: { summary, responses: { 200: { description: summary, content: { [mime]: {} } } } } }
   }
   return {

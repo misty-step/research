@@ -1,4 +1,5 @@
 import { experiments } from '../data/experiments.mjs'
+import { documentRecords } from '../data/api.mjs'
 import { NOT_PUBLISHED } from '../data/findings.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
@@ -36,6 +37,9 @@ export function renderApiPage() {
       <dl class="api-fields">${FIELDS.map(([k, v]) => `<div><dt><code>${k}</code></dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <h2>Experiments</h2>
       ${list(experiments.map((e) => `<li><a href="/api/experiments/${e.slug}"><code>${e.slug}</code></a><span class="verdict">${esc(e.verdict)}</span></li>`))}
+      <h2>Proposals and notes</h2>
+      <p>Listed under <code>documents</code>. The first compares the rest and carries every full text.</p>
+      ${list(documentRecords().map((d) => `<li><a href="/api/experiments/${d.slug}"><code>${d.slug}</code></a><span>${d.kind[0].toUpperCase() + d.kind.slice(1)}</span></li>`))}
       <h2>Not yet published</h2>
       ${list(NOT_PUBLISHED.map((n) => `<li><a href="/api/experiments/${n.slug}"><code>${n.slug}</code></a><span>Pending results</span></li>`))}
       <p>GET and HEAD only. An unknown slug returns a JSON 404.</p>

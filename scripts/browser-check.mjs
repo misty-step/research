@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { startServer } from './serve.mjs'
+import { COUNCIL_SLUG, documents } from '../src/data/council.mjs'
 import { experiments, hasFullPage } from '../src/data/experiments.mjs'
 
 const out = process.env.PROOF_DIR || '/tmp/research-proofs'
@@ -112,7 +113,7 @@ async function check(width, colorScheme) {
   await page.goto('/')
   await capture('index')
   await assertHeaderMarkAndChrome('index-initial', colorScheme)
-  assert.equal(await loc('.card figure').count(), experiments.length)
+  assert.equal(await loc('.card figure').count(), experiments.length + 1)
   const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
   const start = await bg()
   const other = colorScheme === 'light' ? 'dark' : 'light'
@@ -151,7 +152,7 @@ async function check(width, colorScheme) {
 
     for (const button of await loc('.switch button').all()) {
       await button.press('Enter')
-      assert.equal(await loc('figure:visible').getAttribute('id'), await button.getAttribute('aria-controls'))
+      assert.equal(await loc('.evidence figure:visible').getAttribute('id'), await button.getAttribute('aria-controls'))
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     }
     if (e.slug === 'maelstrom-system1-bot-eval') {
@@ -227,8 +228,13 @@ async function check(width, colorScheme) {
       await loc('.rj-full-page-link').click()
       await page.waitForURL('**/' + e.slug)
     }
+    if (e.ergonomics) {
+      await capture('ergonomics-top')
+      await capture('ergonomics-full-length', { fullPage: true })
+      assert.equal(await loc('.eg-grid').first().locator('tbody tr').count(), 10)
+    }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
-    assert.equal(await loc('details[open]').count(), hasFullPage(e) ? 7 : 2)
+    assert.equal(await loc('details[open]').count(), hasFullPage(e) ? 7 : e.ergonomics ? 5 : 2)
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `${e.slug} (${width} ${colorScheme}) horizontal overflow with details open`,
@@ -243,6 +249,23 @@ async function check(width, colorScheme) {
     await loc('[download]').click()
     assert.deepEqual(JSON.parse(readFileSync(await (await download).path())), e)
     await loc('.return').click()
+  }
+
+  // Council: the comparison, then every full text, by ordinary links
+  await loc(`.card[href="/experiments/${COUNCIL_SLUG}"]`).click()
+  await page.waitForURL('**/' + COUNCIL_SLUG)
+  await capture('council-top')
+  await capture('council-full-length', { fullPage: true })
+  assert.equal(await loc('.cn-matrix tbody tr').count(), 7)
+  for (const d of documents) {
+    await loc(`.cn-doc[href="/experiments/${d.slug}"]`).click()
+    await page.waitForURL('**/' + d.slug)
+    await capture(d.slug)
+    if (d.id === 'astra') await capture(d.slug + '-full-length', { fullPage: true })
+    await loc('.cn-toc summary').click()
+    assert.ok(await loc('.cn-full').isVisible())
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${d.slug} (${width}) overflows`)
+    await page.goto('/experiments/' + COUNCIL_SLUG)
   }
 
   // Radar: title case, single-row toolbar, chart above the fold

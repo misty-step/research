@@ -1,5 +1,13 @@
 # Releases
 
+Misty Step Research is pre-1.0. Pages, fields and links can still change, so versions stay at `v0` until the owner graduates it. The releases below that were tagged `v1.0.0` to `v2.9.0` were never a promise of stability. Their tags stay so old links keep working; `v0.10.0` follows `v2.9.0`.
+
+## v0.10.0 · 2026-12-22
+
+Two new things to read. First, four AI models each proposed how to know that a release is really live. All four said nobody should be able to declare it; you can see where they agree, where they differ, and read every proposal in full. Second, we tested whether agents new to our build system can run it. With a short guide they handled 60 of 60 requests; without it, 50. Adding one pointer to error replies got them to 57, which could still be luck. The guide did not clearly help agents write better product promises. The report lists six fixes, one of them tested. Version numbers now start with 0, because the site is still changing.
+
+Technical: added `src/data/council.mjs`, `src/templates/{council,ergonomics-report}.mjs`, their stylesheets, `evals/overmind-ergonomics/` (fixture, runner, scorer, judges, 252 sessions) and the `overmind-intent-ergonomics` ledger. `GET /api/experiments` gains `documents`; `/api/experiments/ousterhout-council` returns consensus, disagreements and all five texts, and each document has its own record. Source Markdown is served byte for byte under `/artifacts/ousterhout-council/`. Added `marked` for rendering. Refreshed `@misty-step/manaburn` to `6198625b`.
+
 ## v2.9.0 · 2026-12-22
 
 Agents can now ask for every Misty Step experiment in one request, at `research.mistystep.io/api/experiments`, and get the question, what varied, each setup's exact numbers, who won and what the result does not show. A short page at `/api` explains the fields. Two studies join the site. A Go prompt-size sweep found no clear winner: the long 9.2 KB wrapper ranked last by under two points, on one build per cell. Ten simulated buyers of PitchRail and Proviso all understood the offer and none bought; they are model-played personas, not customers. The visual half of that prompt sweep and the LEVER blind taste test are listed as not yet published, with no numbers, because their results were not available.

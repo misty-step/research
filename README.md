@@ -4,7 +4,7 @@ Read [the experiments](https://research.mistystep.io) or use [/llms.txt](https:/
 
 ## Query results
 
-`GET /api/experiments` returns every published experiment as typed JSON; `GET /api/experiments/<slug>` adds deeper tables. The schema is `/experiments-api.schema.json` and [/api](https://research.mistystep.io/api) is the human index. Records are built from the same ledgers as the HTML reports. Check a live site with `node scripts/parity-check.mjs https://research.mistystep.io`.
+`GET /api/experiments` returns every published experiment as typed JSON; `GET /api/experiments/<slug>` adds deeper tables. The schema is `/experiments-api.schema.json` and [/api](https://research.mistystep.io/api) is the human index. Records are built from the same ledgers as the HTML reports. Proposals and notes are listed under `documents`; `/api/experiments/ousterhout-council` returns the comparison and all five full texts. Check a live site with `node scripts/parity-check.mjs https://research.mistystep.io`.
 
 ## Add a result
 
@@ -19,6 +19,12 @@ Emit one file at `src/data/ledgers/<slug>.json` matching [Experiment](src/data/e
 The audio transcription eval has its own report layout (`src/templates/audio-report.mjs`), used by any ledger with a `cost_audit`. After changing scoring or prices, run `node evals/audio-transcription/run.mjs recompute evals/audio-transcription/results` then `node evals/audio-transcription/export-ledger.mjs`. Neither calls an API.
 
 The Claude 5.6 effort eval also has its own layout (`src/templates/effort-report.mjs`), used by any ledger with an `effort_sweep`. Run `python3 evals/claude-56-effort-and-pdf/export-ledger.py` after editing its `copy.json` or results; see that folder's README.
+
+The architecture proposals live in `sources/ousterhout-council/` and are summarised in `src/data/council.mjs`. A test pins each file's hash. The Overmind agent trials are in [evals/overmind-ergonomics](evals/overmind-ergonomics/README.md).
+
+## Versions
+
+The site is pre-1.0 and stays on `v0.x.y` until the owner graduates it. Tags `v1.0.0` to `v2.9.0` predate this rule.
 
 ## Local development
 

@@ -4,6 +4,20 @@
  * it). Numbers come from the ledger, never from here.
  */
 export const FINDINGS = {
+  'overmind-intent-ergonomics': {
+    varied: ['help given to the agent (none, a pointer in error replies, a two-file guide)', 'model (Opus 5.6, Sonnet 5.6, GPT-6.3 Astra)'],
+    better: { handled: 'higher', wrong_start: 'lower', dead_ends: 'lower', seconds: 'lower' },
+    winner: {
+      arms: ['Full guide'],
+      statement: 'The full guide: 60 of 60 requests handled, against 50 with no guide. It did not clearly improve written intents (30 of 36 clean against 27).',
+    },
+    limitations: [
+      'Ten invented requests and six invented voice notes, two attempts per model.',
+      'The web API was a local stand-in and nothing was built.',
+      'The pointer\u2019s gain over no guide (57 against 50) could be chance.',
+      'Gemini 4 was not tested. The pointer was not tested on writing.',
+    ],
+  },
   'audio-transcription-model-eval': {
     varied: ['transcription model', 'glossary of 20 studio terms (given or not)', 'Helium reasoning level'],
     better: { jargon_exact: 'higher', wer_overall: 'lower', latency_p95: 'lower', cost_per_hour: 'lower' },

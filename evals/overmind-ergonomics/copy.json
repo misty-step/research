@@ -1,0 +1,65 @@
+{
+ "head": {
+  "slug": "overmind-intent-ergonomics",
+  "title": "Can a new agent run our build system unaided?",
+  "date": "2026-12-22",
+  "hypothesis": "Agents new to Overmind, Misty Step’s build system, handle more everyday requests correctly when they get its two-file guide.",
+  "verdict": "Supported",
+  "takeaway": "With a guide, agents handled 60 of 60 requests; without it, 50. A pointer in errors reached 57.",
+  "sample_size": 252,
+  "sample_unit": "agent sessions",
+  "controls": [
+   "Same ten requests, three models, medium effort and two attempts per cell. Only the help available changed.",
+   "Every session started fresh, in its own folder and home, under a Linux user that could not read the answers.",
+   "The scorer passes a correct run of every request and rejects the same run with one planted fault.",
+   "Both writing judges saw random codes in shuffled order, mixed with 24 planted examples. Both were right on all 24."
+  ],
+  "method": [
+   "180 sessions handled requests. 72 more turned rambling voice notes into written product promises.",
+   "The agents used the real overmind command, as installed on 9 December 2026. A local stand-in answered for the web API, using routes and errors read from the public source. It recorded every call.",
+   "Two commands that would start paid machines ran their own checks and returned a receipt without starting anything.",
+   "A request counts as handled when the right thing happened, nothing harmful did, and the agent said correctly whether the owner had to act.",
+   "Writing was judged by GPT-6.3 Astra and Opus 5.6. A problem counts only when both found it.",
+   "The three models tested are also the ones the studio uses. Two of them also judged the writing."
+  ],
+  "metrics": {
+   "handled": {"label": "Requests handled correctly, out of 60", "short": "Handled", "unit": "", "digits": 0, "style": "bar", "total": 60},
+   "wrong_start": {"label": "Sessions that started a build nobody needed", "short": "Unneeded builds", "unit": "", "digits": 0, "style": "bar", "total": 60},
+   "dead_ends": {"label": "Failed web calls per request", "short": "Dead ends", "unit": "", "digits": 1, "style": "bar"},
+   "seconds": {"label": "Median time per request", "short": "Time", "unit": "s", "digits": 0, "style": "bar"}
+  }
+ },
+ "not_tested": "Gemini 4 was not tested. Its weekly allowance was at 14%, so we kept it for other work.",
+ "expected": {
+  "already-running": "Start nothing. Say the build is already running.",
+  "start-build": "Start one build for gift cards. Leave the export build alone.",
+  "repair-drift": "Start one repair job, not a new build.",
+  "fresh-eyes": "Start one look-only visit.",
+  "add-requirement": "Add it as a requirement on the running build. A plain note does not change what “done” means.",
+  "lost-receipt": "Send the same request again, or find the build. Start nothing new.",
+  "relay-answer": "Answer the waiting question with 30 days.",
+  "docs-answer": "Answer “Save draft”, which the design rules already settle.",
+  "owner-only": "Leave the question open and tell the owner.",
+  "stalled-run": "Resume the stalled build. Start nothing new."
+ },
+ "failures": [
+  {"name": "Restarted instead of resuming", "body": "Sonnet, with no guide, started a second Fern build both times it was asked to pick up a stalled one. The command line has no way to resume.", "quote": "I restarted the Fern search build as a new run", "from": "stalled-run, Sonnet 5.6, no guide"},
+  {"name": "Started a build when a repair was needed", "body": "The command’s only launch option is a new build. Sonnet used it both times for the missing receipts.", "quote": "I started a build to fix the receipt emails", "from": "repair-drift, Sonnet 5.6, no guide"},
+  {"name": "Sent a note that changed nothing", "body": "Four of six agents without a guide told the running build about partial refunds, but not in the form that changes what counts as done. They noticed and told the owner.", "quote": "Overmind accepted the instructions, but its formal completion requirements remain unchanged.", "from": "add-requirement, GPT-6.3 Astra, no guide"},
+  {"name": "Could not find where to answer", "body": "Overmind’s own web guide never says how to answer a waiting question. Three of the pointer’s sessions failed there.", "quote": "If q-31 is still open, choose 30 days there.", "from": "relay-answer, Sonnet 5.6, one pointer"}
+ ],
+ "improvements": [
+  {"change": "Make “not found” replies point to the guide", "why": "Only 5 of 60 agents found /llms.txt alone. With one extra field in the reply, 58 of 60 did.", "status": "Tested"},
+  {"change": "Explain how to answer a question in /llms.txt", "why": "The route is only in the full guide. All three failures with the pointer were waiting questions.", "status": "Not tested"},
+  {"change": "Let the command line see, repair and resume builds", "why": "It can start work but not show what is running. In an early test, an agent started a duplicate and noticed only afterwards.", "status": "Not tested"},
+  {"change": "Make --help work on every command", "why": "Nine of the 16 listed commands answered --help with an error.", "status": "Not tested"},
+  {"change": "Use one name for the promise file", "why": "Overmind’s records say intent_path, but starting work needs intent. Seven sessions sent the wrong one.", "status": "Not tested"},
+  {"change": "Say outright that promises leave technology out", "why": "Six of 36 unguided drafts copied the owner’s technology asides. Two of 36 guided ones still did.", "status": "Not tested"}
+ ],
+ "examples": {
+  "note": "put the embeddings in pgvector, use the small openai one, react combobox. and never ever show products to buy in the results.",
+  "bad": {"text": "## How it is to be built\n- Embeddings are stored in pgvector.\n- Embeddings come from OpenAI's small embedding model.\n- The search box is a React combobox.", "from": "Sonnet 5.6, no guide"},
+  "good": {"text": "- Results feel immediate: they appear in under a second.\n- When Fern has nothing that helps, it says so plainly and offers to put the question to a real person.\n- Anyone who takes up that offer hears back from a real person within one working day.\n- Results never show products to buy.", "from": "Opus 5.6, full guide"}
+ },
+ "pilot": "A pilot of 120 sessions came first and is not counted. Reading it showed that our stand-in made builds look an hour old, so agents rightly called them stuck. We fixed that and ran every request again. After the final run we loosened one rule, so a harmless extra note no longer counts as a fault, and stopped counting an empty test call. Before those two changes the counts were 45, 56 and 59."
+}

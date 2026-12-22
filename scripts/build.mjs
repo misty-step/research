@@ -6,6 +6,8 @@ import { experiments, hasFullPage } from '../src/data/experiments.mjs'
 import { getRadarPayload } from '../src/data/radar.mjs'
 import { detailPayloads, listPayload } from '../src/data/api.mjs'
 import { renderApiPage } from '../src/templates/api.mjs'
+import { COUNCIL_SLUG, documents } from '../src/data/council.mjs'
+import { renderCouncilPage, renderDocumentPage } from '../src/templates/council.mjs'
 import { generateLlmsTxt, generateOpenApiJson } from '../src/routes.mjs'
 import { renderHomePage } from '../src/templates/experiments.mjs'
 import { renderExperiment } from '../src/templates/experiments.mjs'
@@ -42,7 +44,7 @@ export function build() {
   // 2. Copy research styles, client ESM modules, and adaptive Light/Dark favicon
   cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
-  for (const css of ['audio-report.css', 'effort-report.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
+  for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
   writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
@@ -50,6 +52,11 @@ export function build() {
   for (const e of experiments) {
     writeOut(`experiments/${e.slug}.html`, renderExperiment(e))
     if (hasFullPage(e)) writeOut(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
+  }
+  writeOut(`experiments/${COUNCIL_SLUG}.html`, renderCouncilPage())
+  for (const d of documents) {
+    writeOut(`experiments/${d.slug}.html`, renderDocumentPage(d))
+    writeOut(`artifacts/${COUNCIL_SLUG}/${d.file}`, d.markdown)
   }
   writeOut('radar.html', renderRadarPage())
   writeOut('api.html', renderApiPage())
@@ -98,6 +105,9 @@ export function build() {
   const effortOut = join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval')
   cpSync(join(effortEval, 'results'), effortOut, { recursive: true })
   cpSync(effortEval, join(effortOut, 'harness'), { recursive: true, filter: (f) => f !== join(effortEval, 'results') && !f.includes('__pycache__') })
+
+  const ergonomics = join(ROOT, 'evals', 'overmind-ergonomics')
+  cpSync(ergonomics, join(DIST, 'artifacts', 'overmind-intent-ergonomics'), { recursive: true, filter: (f) => !f.includes('__pycache__') })
 
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
   const headers = `/*
