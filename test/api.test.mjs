@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import Ajv from 'ajv'
 import { build } from '../scripts/build.mjs'
-import { record } from '../src/data/api.mjs'
+import { detailPayloads, record } from '../src/data/api.mjs'
 import { startServer } from '../scripts/serve.mjs'
 import { experiments } from '../src/data/experiments.mjs'
 import { FINDINGS, NOT_PUBLISHED } from '../src/data/findings.mjs'
@@ -46,7 +46,23 @@ test('list and every single record are schema-valid', () =>
 test('effort eval records name real models and dollar units', () => {
   const r = record(experiments.find((e) => e.slug === 'claude-56-effort-and-pdf-eval'))
   assert.deepEqual([...new Set(r.arms.map((a) => a.model))], ['claude-opus-5-6', 'claude-sonnet-5-6'])
+  assert.equal(r.arms.flatMap((a) => a.samples).reduce((sum, s) => sum + s.n, 0), r.sample_size.n)
   assert.equal(r.variables.measured.find((m) => m.key === 'list_price').unit, '$')
+})
+
+test('every arm reference in the details resolves to an arms[].id', () => {
+  for (const [slug, payload] of Object.entries(detailPayloads())) {
+    if (payload.status !== 'published') continue
+    const ids = new Set(payload.arms.map((a) => a.id))
+    const d = payload.details
+    const refs = [
+      ...[d.arms, d.jargon_matrix, d.word_error, d.observations].flatMap((rows) => (rows || []).map((r) => r.arm_id)),
+      ...Object.keys(d.cost_audit?.arms || {}),
+      ...(d.review_pairs || []).flatMap((p) => [p.a, p.b]),
+      ...(d.real_forms || []).flatMap((f) => Object.keys(f.arms)),
+    ]
+    for (const ref of refs) assert.ok(ids.has(ref), `${slug}: ${ref}`)
+  }
 })
 
 test('unpublished studies carry no numbers', () => {

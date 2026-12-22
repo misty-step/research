@@ -6,7 +6,7 @@ const FIELDS = [
   ['hypothesis, verdict', 'The question and how it came out'],
   ['variables', 'What varied, what was held fixed, what was measured'],
   ['arms', 'Each setup, its sample size and exact numbers'],
-  ['winner', 'The pick, or empty when there is none'],
+  ['winner', 'The pick and why; arm_ids is [] when nothing won'],
   ['metric_leaders', 'Best arm per number, ties included'],
   ['limitations', 'What the result does not show'],
   ['provenance', 'Source files; access says who can open them'],

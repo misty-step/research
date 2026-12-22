@@ -14,6 +14,7 @@ function armSample(e, row) {
     return [
       { n: arm.code.runs, unit: 'coding runs' },
       { n: arm.pdf.runs, unit: 'policy comparison runs' },
+      { n: arm.iso.runs, unit: 'published-form comparison runs' },
     ]
   }
   const fixed = {
@@ -112,25 +113,50 @@ export function record(e) {
 
 const pick = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]))
 
+/** The audio harness names setups its own way; every detail table is re-keyed to arms[].id. */
+const AUDIO_ARMS = {
+  'scribe-v2-keyterms': 'Scribe + word list',
+  'gemini-helium-minimal-glossary': 'Helium + word list',
+  'gemini-helium-default': 'Helium, default reasoning',
+  'gemini-helium-minimal': 'Helium, minimal reasoning',
+  'scribe-v2': 'Scribe v2',
+}
+
+function audioArmId(key) {
+  if (!AUDIO_ARMS[key]) throw Error(`Unknown audio arm ${key}`)
+  return slugify(AUDIO_ARMS[key])
+}
+
 /** Deeper structured findings, returned only by the single-experiment endpoint. */
 function details(e) {
   const out = {}
   if (e.synthesis) out.findings = e.synthesis
   if (e.cost_audit) {
-    const stt = Object.values(e.source.arms)
-    out.cost_audit = e.cost_audit
-    out.jargon_matrix = stt.map((a) => ({ arm: a.label, terms: a.perTerm }))
-    out.word_error = stt.map((a) => ({
-      arm: a.label,
+    const stt = Object.entries(e.source.arms)
+    out.cost_audit = {
+      ...e.cost_audit,
+      arms: Object.fromEntries(Object.entries(e.cost_audit.arms).map(([k, v]) => [audioArmId(k), v])),
+    }
+    out.jargon_matrix = stt.map(([k, a]) => ({ arm_id: audioArmId(k), terms: a.perTerm }))
+    out.word_error = stt.map(([k, a]) => ({
+      arm_id: audioArmId(k),
       normalized_pct: a.werNormalizedPct,
       strict_pct: a.werOverallPct,
       by_condition: a.byCondition,
       usd_per_hour: a.estimatedUsdPerHour,
     }))
   }
-  if (e.effort_sweep)
-    Object.assign(out, pick(e.effort_sweep, ['tasks', 'arms', 'review_pairs', 'review_controls', 'real_forms']))
-  if (['wave1-go-prompt-sweep', 'real-icp-buyer-simulacra'].includes(e.slug)) out.observations = e.trials
+  if (e.effort_sweep) {
+    Object.assign(out, pick(e.effort_sweep, ['tasks', 'review_pairs', 'review_controls', 'real_forms']))
+    out.arms = e.effort_sweep.arms.map(({ arm, ...rest }) => ({ arm_id: arm, ...rest }))
+  }
+  if (e.slug === 'wave1-go-prompt-sweep')
+    out.observations = e.trials.map((t) => ({
+      arm_id: slugify(e.series.find((r) => r.prompt_bytes === t.prompt_bytes).label),
+      ...t,
+    }))
+  if (e.slug === 'real-icp-buyer-simulacra')
+    out.observations = e.trials.map((t) => ({ arm_id: slugify(t.product), ...t }))
   return out
 }
 
