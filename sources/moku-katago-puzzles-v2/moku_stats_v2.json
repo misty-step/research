@@ -1,0 +1,70 @@
+{
+  "version": "moku-katago-v2",
+  "total_count": 475,
+  "v1_imported_count": 221,
+  "v2_new_count": 254,
+  "done": true,
+  "elapsed_sec": 1218.8,
+  "gpu_info": "Tesla T4, 15360 MiB",
+  "katago_binary": "katago-v1.19.0-cuda13.2-cudnn9.24.0-linux-x64+bs50",
+  "model": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+  "smoke_200v_9x9_sec": 7.839,
+  "by_board_size": {
+    "9": 350,
+    "13": 118,
+    "19": 7
+  },
+  "by_board_size_v2_new": {
+    "9": 180,
+    "13": 73,
+    "19": 1
+  },
+  "by_rank_tier": {
+    "25k": 115,
+    "15k": 136,
+    "10k": 138,
+    "5k": 57,
+    "1k": 24,
+    "3d+": 5
+  },
+  "by_rank_tier_v2_new": {
+    "10k": 93,
+    "25k": 25,
+    "5k": 40,
+    "15k": 73,
+    "1k": 18,
+    "3d+": 5
+  },
+  "by_tactical_tag": {
+    "tesuji": 58,
+    "life-and-death": 189,
+    "semeai": 173,
+    "ladder-net": 8,
+    "atari-capture": 31,
+    "endgame": 14,
+    "ko": 2
+  },
+  "by_gate_type": {
+    "winrate": 444,
+    "score_lead": 31
+  },
+  "by_source": {
+    "template:corner_net_geta": 2,
+    "template:connect_under_monkey": 2,
+    "selfplay_9x9": 349,
+    "selfplay_13x13": 117,
+    "selfplay_19x19": 5
+  },
+  "winrate_gap_min": -0.0167,
+  "winrate_gap_avg": 0.4899,
+  "score_lead_gap_avg": 6.97,
+  "avg_traps_per_puzzle": 2.92,
+  "avg_traps_v2_new": 2.94,
+  "gate_violations": 0,
+  "v2_new_lt2_traps": 0,
+  "reject_stats": {
+    "ambiguous_or_losing": 218,
+    "too_few_moves": 19,
+    "lt_2_verified_traps": 2
+  }
+}
