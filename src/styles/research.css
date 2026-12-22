@@ -2657,3 +2657,4 @@ pre {
 .api-page .rj-repro h2 { margin: 0; }
 .api-page .api-list li { max-width: none; width: 100%; }
 .api-page .rj-repro pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-page .api-list li > span { margin-left: auto; }
