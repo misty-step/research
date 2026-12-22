@@ -22,7 +22,7 @@ function scores(e, id) {
   const best = (key, pick) => pick(...e.series.map((r) => r[key]))
   const cell = (r, key, text, pick, small = '') =>
     `<td class="${r[key] === best(key, pick) ? 'is-best' : ''}"><b>${text}</b>${small ? `<small>${small}</small>` : ''}</td>`
-  return `<table class="tc-scores"><caption>Benchmark ${id.toUpperCase()}, all ${e.series.length} versions. Best in each column is in bold.</caption>
+  return `<table class="tc-scores"><caption>Benchmark ${id.toUpperCase()}, all ${e.series.length} versions. Best in each column is in bold. Log-loss punishes being confidently wrong, so lower is better.</caption>
     <thead><tr><td></td><th scope="col">All pairs <small>micro</small></th><th scope="col">Round avg. <small>macro</small></th><th scope="col">Log-loss <small>low wins</small></th><th scope="col">LEVER-2 <small>2 pairs</small></th></tr></thead>
     <tbody>${e.series
       .map(
@@ -82,7 +82,7 @@ export function renderTasteReport(e) {
       ${facts(e)}
 
       <section aria-labelledby="bench-a"><h2 id="bench-a">Benchmark A: ${a.pairs} pairs from ${a.rounds} rounds</h2>
-        <p>The best blends picked ${blend.a_pairs} winners. The earlier critic picked ${old.a_pairs}. A gap of ${blend.a_pairs - old.a_pairs} pairs is too small to call a win.</p>
+        <p>A round is one earlier contest between designs. LEVER-2, for example, is a round with just two pairs. The best blends picked ${blend.a_pairs} winners. The earlier critic picked ${old.a_pairs}. A gap of ${blend.a_pairs - old.a_pairs} pairs is too small to call a win.</p>
         ${chart(e, 'a')}
         ${scores(e, 'a')}
       </section>

@@ -2664,7 +2664,7 @@ pre {
 .group3 {
   --fill: var(--mb-ink);
 }
-.evidence .units-plot {
+.evidence .units-plot:has(.is-dense) {
   column-gap: 16px;
 }
 .matrix.is-dense {

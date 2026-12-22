@@ -34,21 +34,21 @@
       "style": "bar"
     },
     "a_macro": {
-      "label": "Benchmark A: average across rounds, each round counted equally (macro)",
+      "label": "Benchmark A: average across rounds (macro)",
       "short": "Round avg.",
       "unit": "%",
       "digits": 2,
       "style": "bar"
     },
     "a_log_loss": {
-      "label": "Benchmark A: log-loss. Lower is better; always guessing 50/50 scores 0.693",
+      "label": "Benchmark A: log-loss, lower is better",
       "short": "Log-loss",
       "unit": "",
       "digits": 4,
       "style": "bar"
     },
     "a_lever2_pairs": {
-      "label": "Benchmark A: LEVER-2, a round with only two pairs",
+      "label": "Benchmark A: LEVER-2, a two-pair round",
       "short": "LEVER-2",
       "unit": "",
       "digits": 0,
@@ -78,21 +78,21 @@
       "style": "bar"
     },
     "b_macro": {
-      "label": "Benchmark B: average across rounds, each round counted equally (macro)",
+      "label": "Benchmark B: average across rounds (macro)",
       "short": "Round avg.",
       "unit": "%",
       "digits": 2,
       "style": "bar"
     },
     "b_log_loss": {
-      "label": "Benchmark B: log-loss. Lower is better; always guessing 50/50 scores 0.693",
+      "label": "Benchmark B: log-loss, lower is better",
       "short": "Log-loss",
       "unit": "",
       "digits": 4,
       "style": "bar"
     },
     "b_lever2_pairs": {
-      "label": "Benchmark B: LEVER-2, a round with only two pairs",
+      "label": "Benchmark B: LEVER-2, a two-pair round",
       "short": "LEVER-2",
       "unit": "",
       "digits": 0,

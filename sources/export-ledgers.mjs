@@ -57,9 +57,9 @@ export function tasteCritic() {
     return {
       [`${id}_pairs`]: { label: `${B}: winners picked, out of ${pairs} pairs`, short: 'Pairs', unit: '', digits: 0, style: 'bar', total: pairs },
       [`${id}_micro`]: { label: `${B}: share of all pairs right (micro)`, short: 'Micro', unit: '%', digits: 2, style: 'bar' },
-      [`${id}_macro`]: { label: `${B}: average across rounds, each round counted equally (macro)`, short: 'Round avg.', unit: '%', digits: 2, style: 'bar' },
-      [`${id}_log_loss`]: { label: `${B}: log-loss. Lower is better; always guessing 50/50 scores 0.693`, short: 'Log-loss', unit: '', digits: 4, style: 'bar' },
-      [`${id}_lever2_pairs`]: { label: `${B}: LEVER-2, a round with only two pairs`, short: 'LEVER-2', unit: '', digits: 0, style: 'bar', total: 2 },
+      [`${id}_macro`]: { label: `${B}: average across rounds (macro)`, short: 'Round avg.', unit: '%', digits: 2, style: 'bar' },
+      [`${id}_log_loss`]: { label: `${B}: log-loss, lower is better`, short: 'Log-loss', unit: '', digits: 4, style: 'bar' },
+      [`${id}_lever2_pairs`]: { label: `${B}: LEVER-2, a two-pair round`, short: 'LEVER-2', unit: '', digits: 0, style: 'bar', total: 2 },
       [`${id}_lever2`]: { label: `${B}: LEVER-2 accuracy`, short: 'LEVER-2 %', unit: '%', digits: 1, style: 'bar' },
     }
   }
