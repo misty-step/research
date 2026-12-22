@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import Ajv from 'ajv'
 import { build } from '../scripts/build.mjs'
+import { record } from '../src/data/api.mjs'
 import { startServer } from '../scripts/serve.mjs'
 import { experiments } from '../src/data/experiments.mjs'
 import { FINDINGS, NOT_PUBLISHED } from '../src/data/findings.mjs'
@@ -41,6 +42,12 @@ test('list and every single record are schema-valid', () =>
     }
     assert.ok(!validate({ ...list.experiments[0], schema_version: 1, details: {}, arms: [] }), 'schema rejects empty arms')
   }))
+
+test('effort eval records name real models and dollar units', () => {
+  const r = record(experiments.find((e) => e.slug === 'claude-56-effort-and-pdf-eval'))
+  assert.deepEqual([...new Set(r.arms.map((a) => a.model))], ['claude-opus-5-6', 'claude-sonnet-5-6'])
+  assert.equal(r.variables.measured.find((m) => m.key === 'list_price').unit, '$')
+})
 
 test('unpublished studies carry no numbers', () => {
   for (const n of NOT_PUBLISHED) assert.deepEqual(Object.keys(n).sort(), ['reason', 'slug', 'status', 'title'])

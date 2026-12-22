@@ -20,6 +20,7 @@ export const FINDINGS = {
   'claude-56-effort-and-pdf-eval': {
     varied: ['model (Opus 5.6 or Sonnet 5.6)', 'effort (low, medium, high)'],
     better: { complete_reports: 'higher', review_score: 'higher', list_price: 'lower' },
+    units: { list_price: '$' },
     winner: {
       arms: ['Opus low'],
       statement: 'Opus 5.6 on low effort: higher effort cost more and did not score better. Sonnet 5.6 is cheaper but less reliable on policy files.',

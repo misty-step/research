@@ -33,7 +33,8 @@ function arms(e) {
   return e.series.map((row) => ({
     id: slugify(row.label),
     label: row.label,
-    model: row.model || null,
+    // The effort ledger keys rows by setup id; report the model that actually ran.
+    model: e.effort_sweep ? e.effort_sweep.arms.find((a) => a.arm === row.model).model : row.model || null,
     samples: armSample(e, row),
     metrics: Object.fromEntries(
       Object.entries(row).filter(([k, v]) => !['label', 'model', 'highlight'].includes(k) && typeof v === 'number'),
@@ -89,7 +90,7 @@ export function record(e) {
       measured: Object.entries(e.metrics).map(([key, m]) => ({
         key,
         label: m.label,
-        unit: m.unit,
+        unit: f.units?.[key] ?? m.unit,
         better: f.better[key] || null,
       })),
     },
