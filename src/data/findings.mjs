@@ -14,7 +14,7 @@ export const FINDINGS = {
     limitations: [
       'The gaps are small. The results file has no pair-by-pair answers for each version, so we could not test whether they are luck.',
       'Benchmarks A and B use different test sets. Their scores must not be subtracted from each other.',
-      'The 12 pairs Benchmark B adds tell us nothing: every version gave each one a 50/50 chance, and those ties counted as right.',
+      'The 12 pairs Benchmark B adds do not tell the versions apart. All eight scored 12 of 12 with a log-loss of 0.6931, which is what 50/50 guesses score. They look like ties counted as right, but the results file has no pair-by-pair answers to confirm it.',
       'LEVER-2 has two pairs, so 50% to 100% is one more correct pick.',
       'Six of the eight versions were tuned on the same pairs they are scored on, which flatters them. The results file lists no tuning for the 50/50 blend or the trained adapter.',
       'The results file names each version but does not describe its inputs. Our plain names follow those labels.',

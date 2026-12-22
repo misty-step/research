@@ -93,7 +93,7 @@ export function tasteCritic() {
     verdict: 'Inconclusive',
     takeaway: 'Image features helped on some rounds and hurt on others. No version clearly beat the earlier critic.',
     sample_size: benchmarks.b.pairs,
-    sample_unit: 'design pairs',
+    sample_unit: `design pairs, ${benchmarks.a.pairs} in Benchmark A`,
     controls: [
       'Every version was scored on the same pairs within each benchmark.',
       'Each round was predicted by a model that had not trained on that round.',

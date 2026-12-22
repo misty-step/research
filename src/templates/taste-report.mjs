@@ -82,7 +82,7 @@ export function renderTasteReport(e) {
       ${facts(e)}
 
       <section aria-labelledby="bench-a"><h2 id="bench-a">Benchmark A: ${a.pairs} pairs from ${a.rounds} rounds</h2>
-        <p>A round is one earlier contest between designs. LEVER-2, for example, is a round with just two pairs. The best blends picked ${blend.a_pairs} winners. The earlier critic picked ${old.a_pairs}. A gap of ${blend.a_pairs - old.a_pairs} pairs is too small to call a win.</p>
+        <p>A round is one earlier design contest, such as LEVER-2. The best blends picked ${blend.a_pairs} winners. The earlier critic picked ${old.a_pairs}. A gap of ${blend.a_pairs - old.a_pairs} pairs is too small to call a win.</p>
         ${chart(e, 'a')}
         ${scores(e, 'a')}
       </section>
@@ -104,8 +104,8 @@ export function renderTasteReport(e) {
 
       <section aria-labelledby="bench-b"><h2 id="bench-b">Benchmark B: a different test with ${b.pairs} pairs</h2>
         <p>Benchmark B adds one round of ${added.designs} designs and ${added.pairs} pairs, then refits every version. Compare versions within B only. A score here is not progress on Benchmark A.</p>
-        <div class="tc-warn"><h3>The ${added.pairs} added pairs tell us nothing</h3>
-          <p>Every version, even the failed adapter, gave each added pair a 50/50 chance. Those ties were counted as right, so everyone gained ${added.pairs} free points. On the other ${a.pairs} pairs, the 50/50 blend got ${blend.b_pairs_without_added} right and the earlier critic ${old.b_pairs_without_added}.</p></div>
+        <div class="tc-warn"><h3>The ${added.pairs} added pairs do not tell the versions apart</h3>
+          <p>Every version, even the failed adapter, scored ${added.pairs} out of ${added.pairs} on them with a log-loss of ${b.variants.stage1c_gpu_adapter.per_arena.wave2_lean_arena.log_loss}. That is the log-loss of a pure 50/50 guess. So these look like ties that were counted as right, though the results file has no pair-by-pair answers to confirm it. On the other ${a.pairs} pairs, the 50/50 blend got ${blend.b_pairs_without_added} right and the earlier critic ${old.b_pairs_without_added}.</p></div>
         ${chart(e, 'b')}
         ${scores(e, 'b')}
       </section>

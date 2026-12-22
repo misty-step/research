@@ -6,7 +6,7 @@
   "verdict": "Inconclusive",
   "takeaway": "Image features helped on some rounds and hurt on others. No version clearly beat the earlier critic.",
   "sample_size": 105,
-  "sample_unit": "design pairs",
+  "sample_unit": "design pairs, 93 in Benchmark A",
   "controls": [
     "Every version was scored on the same pairs within each benchmark.",
     "Each round was predicted by a model that had not trained on that round.",

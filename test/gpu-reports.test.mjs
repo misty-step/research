@@ -50,7 +50,7 @@ test('what the critic report says about the scores is true of the source file', 
       assert.ok(page.includes((v.pair_acc_micro * 100).toFixed(2) + '%') && page.includes((v.pair_acc_macro_arena * 100).toFixed(2) + '%') && page.includes(v.pair_log_loss.toFixed(4)))
     }
   }
-  // Every pick counted right (chance >= 50%) and log-loss equal to ln 2 means every chance was exactly 50%.
+  // All eight versions: every added pair right, at the log-loss of a 50/50 guess.
   for (const v of Object.values(benchmarks.b.bradley_terry_loao)) {
     assert.equal(v.per_arena.wave2_lean_arena.acc, 1)
     assert.equal(v.per_arena.wave2_lean_arena.log_loss, Number(Math.LN2.toFixed(4)))
