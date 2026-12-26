@@ -1,7 +1,7 @@
 ---
 name: "Misty Step Research"
 design_system: "@misty-step/manaburn"
-register: "editorial-ink"
+register: "research-instrument"
 arms: 1
 theme:
   default: "system"
@@ -20,12 +20,13 @@ One direction: visual index and evidence workbench. Wear the canonical Misty Ste
 
 ## Manaburn Inheritance & Product Register
 
-Built directly on `@misty-step/manaburn` (`editorial-ink` register):
-- **Surfaces:** Warm archival paper (`#ECE7DB` canvas / `#F3EFE5` surface, `#1B1A16` ink, `#5E5A4F` muted) in Light mode; deep observatory slate (`#0E1115` canvas / `#13171C` surface, `#ECE8DE` ink, `#9AA2AB` muted) in Dark mode.
-- **Typography:** Self-hosted `Instrument Serif` (display headlines, at most one italic vermilion phrase per hero), `IBM Plex Sans` (body prose and controls, measure `68ch`), `IBM Plex Mono` (`tabular-nums` for every figure, CI interval, p-value, price, latency, and table column). Zero external font requests.
-- **Scientific Chart Ink Scale (WCAG AA on paper & slate):**
-  - `--rj-signal` (`#D23F1E` light / `#E85B3A` dark): primary signal, focal group, active selection.
-  - `--rj-baseline` (` #305C96` light / `#96BAFF` dark): comparison baseline, secondary series, non-inferiority bands.
+Built directly on `@misty-step/manaburn` (`research-instrument` software-instrument register, zero newspaper broadsheet cream or serif mastheads):
+- **Surfaces:** Crisp neutral alabaster and optical white (`#F6F7F9` canvas / `#FFFFFF` surface, `#11161D` ink, `#525C6A` muted) in Light mode; deep observatory slate (`#0E1115` canvas / `#13171C` surface, `#EFF2F6` ink, `#9AA2AB` muted) in Dark mode.
+- **Typography:** Self-hosted `IBM Plex Sans` (weight `600` tight-tracked display headlines and `400/500` body prose/controls, measure `68ch`) paired with `IBM Plex Mono` (`tabular-nums` for every figure, CI interval, p-value, price, latency, and table column). Zero external font requests and zero serif broadsheet mastheads.
+- **Scientific Chart Ink Scale (WCAG AA on alabaster & slate):**
+  - `--mb-accent` (`#D23F1E` light / `#E85B3A` dark, `#B83214` small-text accent): primary signal, focal group, active selection.
+  - `--blue` (`#255799` light / `#96BAFF` dark): comparison baseline, secondary series, non-inferiority bands.
+- **Card Row Alignment:** Two-column Radar cards inside `.rj-swimlane-grid` use CSS Subgrid (`grid-template-rows: subgrid; grid-row: span 5`) on desktop so sibling cards share exact top-bar, heading, primary copy-CTA, signal-divider, and guidance-disclosure baselines (`0px` drift).
 
 ## Semantic Spacing & Craft Laws
 

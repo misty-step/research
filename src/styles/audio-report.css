@@ -1,8 +1,8 @@
 /* Audio transcription report. Blue is Scribe, vermilion is Helium; solid marks had the word list. */
 .ar {
-  --ar-scribe: light-dark(#305c96, #4a86e0);
+  --ar-scribe: light-dark(#255799, #4a86e0);
   --ar-helium: light-dark(#d23f1e, #e85b3a);
-  --ar-input: light-dark(#8d877a, #6d7680);
+  --ar-input: light-dark(#6e7887, #6d7680);
   max-width: 960px;
   margin-inline: auto;
 }
@@ -16,7 +16,7 @@
   margin: var(--mb-gap-sections) 0 var(--mb-gap-siblings);
 }
 .ar-answer {
-  font: 400 clamp(24px, 3vw, 34px)/1.15 var(--mb-display);
+  font: 600 clamp(22px, 2.5vw, 28px)/1.2 var(--mb-display); letter-spacing: -0.02em;
   margin: 0 0 var(--mb-gap-groups);
   text-wrap: balance;
 }
@@ -78,7 +78,7 @@
   margin-bottom: var(--mb-gap-groups);
 }
 .ar-figure figcaption b {
-  font: 400 clamp(24px, 2.6vw, 30px)/1.1 var(--mb-display);
+  font: 600 clamp(20px, 2.2vw, 24px)/1.2 var(--mb-display); letter-spacing: -0.02em;
 }
 .ar-figure figcaption span {
   font-size: 13px;

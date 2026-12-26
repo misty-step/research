@@ -315,6 +315,54 @@ async function check(width, colorScheme) {
   })
   await capture('radar-cards')
 
+  // 2b. Zero newspaper broadsheet collapse (non-cream canvas + non-serif h1) & 0px card-row CTA baseline drift
+  const instrumentAudit = await page.evaluate(() => {
+    const parseRgb = (s) => {
+      const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(s || '')
+      return m ? [+m[1], +m[2], +m[3]] : null
+    }
+    const bg = parseRgb(getComputedStyle(document.body).backgroundColor)
+    let isWarmCream = false
+    if (bg) {
+      const [r, g, b] = bg.map((v) => v / 255)
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2
+      const d = max - min
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1))
+      let h = 0
+      if (d !== 0) {
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60
+        else if (max === g) h = ((b - r) / d + 2) * 60
+        else h = ((r - g) / d + 4) * 60
+      }
+      isWarmCream = l >= 0.84 && l <= 0.97 && h >= 24 && h <= 58 && s >= 0.14
+    }
+    const h1 = document.querySelector('h1')
+    const primaryH1 = (h1 ? getComputedStyle(h1).fontFamily : '').split(',')[0].trim()
+    const isSerifH1 = /(?:\bserif\b|georgia|times|garamond|playfair|merriweather|instrument\s+serif)/i.test(primaryH1) && !/sans-serif/i.test(primaryH1)
+    const driftedRows = []
+    for (const grid of document.querySelectorAll('.rj-swimlane-grid')) {
+      if (grid.getBoundingClientRect().width <= 0) continue
+      const cards = [...grid.querySelectorAll(':scope > .rj-entry-card')].filter((c) => !c.hidden && c.getBoundingClientRect().width > 0)
+      const rows = []
+      for (const c of cards) {
+        const top = c.getBoundingClientRect().top
+        const row = rows.find((r) => Math.abs(r.top - top) <= 6)
+        if (row) row.cards.push(c)
+        else rows.push({ top, cards: [c] })
+      }
+      for (const row of rows) {
+        if (row.cards.length < 2) continue
+        const tops = row.cards.map((c) => c.querySelector('.rj-model-pill').getBoundingClientRect().top)
+        const spread = Math.max(...tops) - Math.min(...tops)
+        if (spread > 1) driftedRows.push({ ids: row.cards.map((c) => c.dataset.id), spread: +spread.toFixed(2) })
+      }
+    }
+    return { isWarmCream, isSerifH1, primaryH1, driftedRows }
+  })
+  assert.equal(instrumentAudit.isWarmCream, false, `Radar (${width} ${colorScheme}) must not render warm cream broadsheet canvas`)
+  assert.equal(instrumentAudit.isSerifH1, false, `Radar (${width} ${colorScheme}) must not render serif broadsheet h1 (${instrumentAudit.primaryH1})`)
+  assert.deepEqual(instrumentAudit.driftedRows, [], `Radar (${width} ${colorScheme}) card-row CTA baseline drift: ${JSON.stringify(instrumentAudit.driftedRows)}`)
+
   // 3. Zero mid-token wrapping on EVERY canonical model pill (single-line nowrap check)
   const pillAudit = await page.evaluate(() => {
     const pills = [...document.querySelectorAll('.rj-model-pill')]

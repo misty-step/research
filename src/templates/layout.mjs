@@ -13,14 +13,14 @@ export function escapeHtml(str) {
 export function renderPage({ title, description, canonicalPath, bodyHtml, stylesheet, bare = false }) {
   const radar = canonicalPath === '/radar'
   return `<!doctype html>
-<html lang="en"><head>
+<html lang="en" data-register="research-instrument"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} · Misty Step Research</title>
 <meta name="description" content="${escapeHtml(description)}">
 <link rel="canonical" href="https://research.mistystep.io${canonicalPath}">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/manaburn/theme-init.js"></script>
-${['instrument-serif-latin-400', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-600', 'ibm-plex-mono-latin-400'].map((f) => `<link rel="preload" href="/assets/manaburn/fonts/${f}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
+${['ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-500', 'ibm-plex-sans-latin-600', 'ibm-plex-mono-latin-400', 'ibm-plex-mono-latin-500'].map((f) => `<link rel="preload" href="/assets/manaburn/fonts/${f}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="/assets/manaburn/manaburn.css">
 <link rel="stylesheet" href="/assets/research.css">${[stylesheet ?? []].flat().map((href) => `\n<link rel="stylesheet" href="${href}">`).join('')}
