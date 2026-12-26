@@ -430,6 +430,73 @@ async function check(width, colorScheme) {
   // Click again to clear ring filter
   await loc('#radar-ring-group [data-ring-filter="all"]').click()
 
+  await loc('.rj-svg-domain-label[data-svg-domain="reasoning-coding"]').click()
+  assert.equal(await loc('#radar-domain-select').inputValue(), 'reasoning-coding')
+  await page.waitForTimeout(250)
+  const domainContrast = await page.evaluate(() => {
+    const parseColor = (str) => {
+      const m = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/.exec(str || '')
+      return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null
+    }
+    const blend = (fg, bg) => ({
+      r: fg.r * fg.a + bg.r * (1 - fg.a),
+      g: fg.g * fg.a + bg.g * (1 - fg.a),
+      b: fg.b * fg.a + bg.b * (1 - fg.a),
+      a: 1,
+    })
+    const lum = ({ r, g, b }) => {
+      const [rl, gl, bl] = [r, g, b].map((v) => {
+        const s = v / 255
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl
+    }
+    const contrast = (a, b) => {
+      const l1 = lum(a), l2 = lum(b)
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+    }
+    const resolveBg = (el) => {
+      const chain = []
+      let cur = el
+      while (cur && cur.nodeType === 1) {
+        const c = parseColor(getComputedStyle(cur).backgroundColor)
+        if (c && c.a > 0) {
+          chain.push(c)
+          if (c.a >= 0.995) break
+        }
+        cur = cur.parentElement
+      }
+      const rootDark = matchMedia('(prefers-color-scheme: dark)').matches
+      let acc = rootDark ? { r: 14, g: 17, b: 21, a: 1 } : { r: 255, g: 255, b: 255, a: 1 }
+      for (let i = chain.length - 1; i >= 0; i--) acc = blend(chain[i], acc)
+      return acc
+    }
+    return [...document.querySelectorAll('.rj-svg-domain-label')].map((el) => {
+      const cs = getComputedStyle(el)
+      const fg = parseColor(cs.fill)
+      let op = 1
+      for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
+        op *= parseFloat(getComputedStyle(cur).opacity || '1')
+      }
+      const bg = resolveBg(el)
+      const effFg = blend({ ...fg, a: fg.a * op }, bg)
+      return {
+        domain: el.getAttribute('data-svg-domain'),
+        dimmed: el.classList.contains('is-dimmed'),
+        active: el.classList.contains('is-active'),
+        opacity: +op.toFixed(2),
+        ratio: +contrast(effFg, bg).toFixed(2),
+      }
+    })
+  })
+  assert.equal(domainContrast.filter((d) => d.dimmed).length, 4, 'selecting one domain must mark the other four as dimmed')
+  for (const d of domainContrast) {
+    assert.ok(
+      d.ratio >= 4.5,
+      `Radar (${width} ${colorScheme}) domain label ${d.domain} (dimmed=${d.dimmed}, opacity=${d.opacity}) contrast ${d.ratio}:1 < 4.5:1`,
+    )
+  }
+
   await loc('.rj-svg-domain-label[data-svg-domain="speech-audio"]').click()
   assert.equal(await loc('#radar-domain-select').inputValue(), 'speech-audio')
   assert.ok(await loc('#entry-gemini-transcribe-1').isVisible())

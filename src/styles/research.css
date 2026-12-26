@@ -1025,21 +1025,23 @@ pre {
   font: 500 10px var(--mb-mono);
   fill: var(--mb-muted);
 }
-.rj-svg-ring-label:hover text {
+.rj-svg-ring-label:hover text,
+.rj-svg-ring-label.is-active text {
   fill: var(--mb-ink);
 }
 .rj-svg-domain-label {
   font: 500 12px/1.15 var(--mb-sans);
   fill: var(--mb-ink);
   cursor: pointer;
-  transition: fill var(--mb-tint-time) var(--mb-ease-out), opacity var(--mb-tint-time) var(--mb-ease-out);
-}
-.rj-svg-domain-label:hover,
-.rj-svg-domain-label.is-active {
-  fill: var(--focus);
+  transition: fill var(--mb-tint-time) var(--mb-ease-out);
 }
 .rj-svg-domain-label.is-dimmed {
-  opacity: 0.45;
+  fill: var(--mb-muted);
+}
+.rj-svg-domain-label:hover,
+.rj-svg-domain-label:focus-visible,
+.rj-svg-domain-label.is-active {
+  fill: var(--focus);
 }
 .rj-svg-blip {
   cursor: pointer;

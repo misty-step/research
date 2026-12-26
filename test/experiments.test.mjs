@@ -347,6 +347,8 @@ test('research-instrument register detoxes Light broadsheet and locks 5-slot Rad
   assert.match(css, /:root\[data-register='research-instrument'\]/, 'research.css must define research-instrument register')
   assert.doesNotMatch(css, /#ece7db|#f3efe5|Instrument Serif/i, 'research.css must not use cream broadsheet hexes or Instrument Serif')
   assert.match(css, /grid-template-rows:\s*subgrid/, 'Radar cards must align via CSS subgrid on desktop')
+  assert.match(css, /\.rj-svg-domain-label\.is-dimmed\s*\{\s*fill:\s*var\(--mb-muted\)/, 'Dimmed SVG domain labels must use --mb-muted ink rather than low opacity')
+  assert.doesNotMatch(css, /\.rj-svg-domain-label\.is-dimmed\s*\{[^}]*opacity:/, 'Dimmed SVG domain labels must not lower opacity below WCAG AA contrast')
 
   for (const f of ['index.html', 'radar.html', 'api.html']) {
     const html = readFileSync(join(DIST, f), 'utf8')
