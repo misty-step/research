@@ -12,7 +12,7 @@
 <main>
 <div class="date">26 December 2026 &nbsp; / &nbsp; Two agent pilots</div>
 <h1>Three harnesses tied.<br>Goose <em>couldn’t start.</em></h1>
-<p class="intro">One launch option stopped Goose on every task. Changing it brought back four passes. Asking agents to write a design memo cost 62 extra seconds across four attempts.</p>
+<p class="intro">Goose was missing from the Boat image. Once installed, it rejected Overmind’s launch options. Changing one option restored four passes. Asking agents to write a design memo cost 62 extra seconds across four attempts.</p>
 <figure id="overview">
 <figcaption><b>Verified work</b> <span>One attempt per square</span></figcaption>
 <div id="matrix"></div>
@@ -39,6 +39,7 @@
 </section>
 <section id="loops"><h2><small>04</small>Experiment</h2>
 <h3>A &nbsp; Four ways to run the same tasks</h3>
+<p>We ran all 16 attempts in isolated environments on one Boat machine. A local adapter translated subscription responses into tool calls. We did not test live DeepSeek on OpenRouter or provision separate machines.</p>
 <p>Each harness got one attempt at a preview bug, WAV file support, a scoring investigation and a review with a planted regression. Three delivered identical fixes on both code tasks. All six of their written diagnoses passed blind review.</p>
 <figure><figcaption><b id="aCaption">Seconds per verified outcome</b></figcaption>
 <div class="choices" id="aChoices"></div><div id="aChart"></div><p id="aNote" class="note"></p></figure>
@@ -77,11 +78,14 @@
 <p>Across 16 code controls we missed 0/8 faults and rejected 0/8 valid solutions, including variants of shipped fixes. The 95% upper error limit is 31.2% for each. Calibration revealed a duplicate nosniff header on the shipped preview. Before grading we accepted repeated identical values. A later blind audit of eight written controls missed 0/4 faults and rejected 0/4 valid answers. Both upper limits are 52.7%.</p>
 <p>For zero observed errors in n independent cases, the one-sided exact upper bound is 1 − 0.05^(1/n). Even 4/4 verified leaves room for a 52.7% failure rate under that model. Cases and mutations share code. Repeated tasks and one judge family weaken independence. These bounds illustrate scale, not population guarantees.</p></details>
 <details><summary>Raw ledgers and stopping rules</summary>
-<p>Each row includes an anonymous ID, source task, arm, timing, tokens, score and the submitted patch or diagnosis. The order field records starts within a study. Model messages, credentials and provider IDs are excluded.</p>
+<p>Each row includes an anonymous ID, source task, arm, timing, tokens, score and the submitted patch or diagnosis. The order field records starts within a study. The full download includes the locked task matrix. Private traces, credentials and provider IDs are excluded.</p>
 <div id="downloads"></div><pre id="plan"></pre></details>
 </section>
 <section><h2><small>05</small>Conclusion &amp; confidence</h2>
-<p><b>High confidence in the launch failure.</b> The installed version rejected the same pair four times before inference. Bake a pinned Goose binary into the Boat image, change <code>internal/runner/open_harness.go</code> to use separate system and task arguments, and test the actual binary with an allowed read and a denied write before enabling it. Check resume separately.</p>
+<h3>Two fixes before enabling Goose</h3>
+<p><b>Install Goose on fresh machines.</b> The Boat base image lacks <code>goose</code>. Overmind checks for the executable before starting a job, so the agent cannot install it for itself. Pin the binary in the image and verify it on a fresh box.</p>
+<p><b>Change the launch options.</b> In <code>internal/runner/open_harness.go</code>, pass the brief with <code>--system</code> and keep <code>--text</code> for the task. Goose 1.64.0 rejected <code>--instructions</code> together with <code>--text</code> on all four attempts. Those four failures were measured after installation.</p>
+<p>Confidence is high for the launch diagnosis. Before rollout, test a real binary with an allowed read, a denied write and a resumed session. The four follow-up passes only cover fresh sessions through the local adapter.</p>
 <p><b>Low confidence in a speed ranking.</b> Keep Overmind’s default. Pi saved 5.2% per pass and Prime saved 6.3%. Add per-job time and decision limits, an aggregate cost stop and isolated snapshot loading before comparing providers on separate Boats.</p>
 <p><b>Low confidence in a general prompt effect.</b> Leave Spellbook’s default brief alone. For cross-runtime work, give one concrete path and require a shared behavior check on both servers. Retest a short cue on unfamiliar tasks with complete fixtures and independent human ratings before requiring a memo.</p>
 </section>

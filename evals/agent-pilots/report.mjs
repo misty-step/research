@@ -23,7 +23,7 @@ function faces(offline) {
     .join('\n')
 }
 export function report(offline = true) {
-  const files = ['a', 'b', 'r', 'tasks', 'audit']
+  const files = ['a', 'b', 'r', 'tasks', 'matrix', 'audit']
   const records = Object.fromEntries(files.map((f) => [f, JSON.parse(read(f + '.json'))]))
   records.controls = read('calibration.jsonl')
     .trim()

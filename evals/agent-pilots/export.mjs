@@ -69,6 +69,7 @@ for (const a of [true, false]) {
       ? [
           'One HTTPS fix, one audio header change, one scoring investigation and one review. We checked patches against hidden tests and sent anonymous answers to a separate GPT-6.3 Astra session.',
           'A local adapter translated subscription responses to tool calls. Timings include a fresh Codex process for each decision. Native uses the released Go loop with a local transport. This does not measure live DeepSeek or separate machines.',
+          'The Boat base image lacks Goose. After installation, Goose 1.64.0 rejected --instructions with --text. Pin the binary and change internal/runner/open_harness.go to use --system with --text.',
           'Neither Pi nor Prime cleared the 20% time saving needed for a larger test. Four extra Goose runs with a corrected flag are separate in the combined report.',
         ]
       : [

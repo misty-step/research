@@ -8,6 +8,17 @@ import { report } from '../evals/agent-pilots/report.mjs'
 const read = (k) => JSON.parse(readFileSync(new URL('../evals/agent-pilots/' + k + '.json', import.meta.url)))
 const [a, b, r] = ['a', 'b', 'r'].map(read)
 
+test('the locked harness matrix matches the attempted tasks and briefs', () => {
+  const { common, goals } = read('tasks')
+  const matrix = read('matrix')
+  assert.equal(matrix.length, 16)
+  for (const { task, harness, prompt } of matrix) {
+    assert.equal(prompt, common + ' ' + goals[task])
+    assert.equal(a.filter((row) => row.task === task && row.arm === harness).length, 1)
+  }
+  assert.equal(new Set(matrix.map(({ task, harness }) => task + '/' + harness)).size, 16)
+})
+
 test('release, prompts and Goose follow-up have distinct complete blocks', () => {
   const rows = [...a, ...b, ...r]
   assert.equal(new Set(rows.map((t) => t.id)).size, 32)
