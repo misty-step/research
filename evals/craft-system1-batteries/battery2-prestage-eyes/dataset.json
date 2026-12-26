@@ -1,0 +1,946 @@
+{
+  "dataset": "overmind-wave1-14-prestage-eyes-v1",
+  "created_at": "2026-12-26T10:13:58.511Z",
+  "total": 48,
+  "pages": 24,
+  "counts": {
+    "train": {
+      "total": 16,
+      "stage_pass": 8,
+      "stage_bounce": 8,
+      "readable_true": 11,
+      "newspaper_slop_true": 8,
+      "matches_aesthetic_true": 8
+    },
+    "val": {
+      "total": 16,
+      "stage_pass": 6,
+      "stage_bounce": 10,
+      "readable_true": 12,
+      "newspaper_slop_true": 8,
+      "matches_aesthetic_true": 8
+    },
+    "test": {
+      "total": 16,
+      "stage_pass": 7,
+      "stage_bounce": 9,
+      "readable_true": 12,
+      "newspaper_slop_true": 8,
+      "matches_aesthetic_true": 8
+    }
+  },
+  "items": [
+    {
+      "id": "thing-06ha11ibtu0186fo_mobile",
+      "thing_id": "thing-06ha11ibtu0186fo",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Trust, one real job at a time",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha11ibtu0186fo_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif display headline; mobile diagram labels shrink to unreadable micro-text."
+    },
+    {
+      "id": "thing-06ha11ibtu0186fo_desktop",
+      "thing_id": "thing-06ha11ibtu0186fo",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Trust, one real job at a time",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha11ibtu0186fo_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif display headline; mobile diagram labels shrink to unreadable micro-text."
+    },
+    {
+      "id": "thing-06ha1sr9i26tg8ns_mobile",
+      "thing_id": "thing-06ha1sr9i26tg8ns",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Ten frictions at a computer",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha1sr9i26tg8ns_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream broadsheet background + cramped microscopic embedded screenshots on both viewports."
+    },
+    {
+      "id": "thing-06ha1sr9i26tg8ns_desktop",
+      "thing_id": "thing-06ha1sr9i26tg8ns",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Ten frictions at a computer",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha1sr9i26tg8ns_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream broadsheet background + cramped microscopic embedded screenshots on both viewports."
+    },
+    {
+      "id": "thing-06ha1u96378f9b2s_mobile",
+      "thing_id": "thing-06ha1u96378f9b2s",
+      "wave": "W01-Dec23",
+      "project": "studio",
+      "title": "Phaedrus's taste, in five minutes",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha1u96378f9b2s_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Editorial serif display poster; 390px mobile turns into an unbroken wall of prose."
+    },
+    {
+      "id": "thing-06ha1u96378f9b2s_desktop",
+      "thing_id": "thing-06ha1u96378f9b2s",
+      "wave": "W01-Dec23",
+      "project": "studio",
+      "title": "Phaedrus's taste, in five minutes",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha1u96378f9b2s_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Editorial serif display poster; 390px mobile turns into an unbroken wall of prose."
+    },
+    {
+      "id": "thing-06ha1vs8hdam7juq_mobile",
+      "thing_id": "thing-06ha1vs8hdam7juq",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "How agents work for us, in two minutes",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha1vs8hdam7juq_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif broadsheet headline + editorial ruled rows; tiny scatter labels on mobile."
+    },
+    {
+      "id": "thing-06ha1vs8hdam7juq_desktop",
+      "thing_id": "thing-06ha1vs8hdam7juq",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "How agents work for us, in two minutes",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha1vs8hdam7juq_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif broadsheet headline + editorial ruled rows; tiny scatter labels on mobile."
+    },
+    {
+      "id": "thing-06ha1s1fivm060s2_mobile",
+      "thing_id": "thing-06ha1s1fivm060s2",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Six ways to see a job, a project and a release",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha1s1fivm060s2_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Textbook cream broadsheet with serif masthead and dense miniature A/B/C columns."
+    },
+    {
+      "id": "thing-06ha1s1fivm060s2_desktop",
+      "thing_id": "thing-06ha1s1fivm060s2",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Six ways to see a job, a project and a release",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha1s1fivm060s2_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Textbook cream broadsheet with serif masthead and dense miniature A/B/C columns."
+    },
+    {
+      "id": "thing-06ha21u9qom484b0_mobile",
+      "thing_id": "thing-06ha21u9qom484b0",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Three ways the board could look",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06ha21u9qom484b0_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif display headline (\"One morning on the board, seen three ways\")."
+    },
+    {
+      "id": "thing-06ha21u9qom484b0_desktop",
+      "thing_id": "thing-06ha21u9qom484b0",
+      "wave": "W01-Dec23",
+      "project": "overmind",
+      "title": "Three ways the board could look",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06ha21u9qom484b0_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + serif display headline (\"One morning on the board, seen three ways\")."
+    },
+    {
+      "id": "thing-06havpfocrqe5u3h_mobile",
+      "thing_id": "thing-06havpfocrqe5u3h",
+      "wave": "W10-Dec26",
+      "project": "research",
+      "title": "Misty Step · Seven research briefs",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havpfocrqe5u3h_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + large serif editorial masthead (\"Studio research briefs\") + ruled newspaper index."
+    },
+    {
+      "id": "thing-06havpfocrqe5u3h_desktop",
+      "thing_id": "thing-06havpfocrqe5u3h",
+      "wave": "W10-Dec26",
+      "project": "research",
+      "title": "Misty Step · Seven research briefs",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havpfocrqe5u3h_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream paper + large serif editorial masthead (\"Studio research briefs\") + ruled newspaper index."
+    },
+    {
+      "id": "thing-06havqidel6vri8q_mobile",
+      "thing_id": "thing-06havqidel6vri8q",
+      "wave": "W10-Dec26",
+      "project": "spellbook",
+      "title": "Should Spellbook add Theory of Mind?",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havqidel6vri8q_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Clean cool white sans-serif Spellbook brief with clear 12-task pass/fail matrix above the fold."
+    },
+    {
+      "id": "thing-06havqidel6vri8q_desktop",
+      "thing_id": "thing-06havqidel6vri8q",
+      "wave": "W10-Dec26",
+      "project": "spellbook",
+      "title": "Should Spellbook add Theory of Mind?",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havqidel6vri8q_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Clean cool white sans-serif Spellbook brief with clear 12-task pass/fail matrix above the fold."
+    },
+    {
+      "id": "thing-06havrp20ari83ga_mobile",
+      "thing_id": "thing-06havrp20ari83ga",
+      "wave": "W10-Dec26",
+      "project": "marmalade",
+      "title": "Can a critic learn your eye?",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havrp20ari83ga_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "rationale": "Crisp modern white sans-serif; desktop comparison is sharp, but 390px squeezes two micro-cards side by side."
+    },
+    {
+      "id": "thing-06havrp20ari83ga_desktop",
+      "thing_id": "thing-06havrp20ari83ga",
+      "wave": "W10-Dec26",
+      "project": "marmalade",
+      "title": "Can a critic learn your eye?",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havrp20ari83ga_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp modern white sans-serif; desktop comparison is sharp, but 390px squeezes two micro-cards side by side."
+    },
+    {
+      "id": "thing-06havunsg0etnufp_mobile",
+      "thing_id": "thing-06havunsg0etnufp",
+      "wave": "W11-Dec26",
+      "project": "overmind",
+      "title": "Tavern upgrade and recovery instructions",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havunsg0etnufp_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Raw unstyled white HTML prose memo with zero visual hierarchy or evidence framing."
+    },
+    {
+      "id": "thing-06havunsg0etnufp_desktop",
+      "thing_id": "thing-06havunsg0etnufp",
+      "wave": "W11-Dec26",
+      "project": "overmind",
+      "title": "Tavern upgrade and recovery instructions",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havunsg0etnufp_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Raw unstyled white HTML prose memo with zero visual hierarchy or evidence framing."
+    },
+    {
+      "id": "thing-06hb02bl2n09tr52_mobile",
+      "thing_id": "thing-06hb02bl2n09tr52",
+      "wave": "W11-Dec26",
+      "project": "spellbook",
+      "title": "Spellbook · What earned its place across 704 runs?",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb02bl2n09tr52_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Editorial serif display headline (\"Three skills account for 70% of use.\") with ruled newspaper footer columns."
+    },
+    {
+      "id": "thing-06hb02bl2n09tr52_desktop",
+      "thing_id": "thing-06hb02bl2n09tr52",
+      "wave": "W11-Dec26",
+      "project": "spellbook",
+      "title": "Spellbook · What earned its place across 704 runs?",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb02bl2n09tr52_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Editorial serif display headline (\"Three skills account for 70% of use.\") with ruled newspaper footer columns."
+    },
+    {
+      "id": "thing-06hb04q98mulqcfm_mobile",
+      "thing_id": "thing-06hb04q98mulqcfm",
+      "wave": "W12-Dec26",
+      "project": "research",
+      "title": "Three harnesses tied. Goose could not start.",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb04q98mulqcfm_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream broadsheet canvas + condensed serif headline + editorial horizontal rules."
+    },
+    {
+      "id": "thing-06hb04q98mulqcfm_desktop",
+      "thing_id": "thing-06hb04q98mulqcfm",
+      "wave": "W12-Dec26",
+      "project": "research",
+      "title": "Three harnesses tied. Goose could not start.",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb04q98mulqcfm_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream broadsheet canvas + condensed serif headline + editorial horizontal rules."
+    },
+    {
+      "id": "thing-06hb0bld9dec4ctg_mobile",
+      "thing_id": "thing-06hb0bld9dec4ctg",
+      "wave": "W12-Dec26",
+      "project": "cantrip",
+      "title": "Cantrip · See the mode as you speak",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb0bld9dec4ctg_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Sleek dark Cantrip particle studio showing live color ribbons cleanly above the fold on phone & desktop."
+    },
+    {
+      "id": "thing-06hb0bld9dec4ctg_desktop",
+      "thing_id": "thing-06hb0bld9dec4ctg",
+      "wave": "W12-Dec26",
+      "project": "cantrip",
+      "title": "Cantrip · See the mode as you speak",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb0bld9dec4ctg_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Sleek dark Cantrip particle studio showing live color ribbons cleanly above the fold on phone & desktop."
+    },
+    {
+      "id": "thing-06hb0qi511mo3so4_mobile",
+      "thing_id": "thing-06hb0qi511mo3so4",
+      "wave": "W13-Dec26",
+      "project": "research",
+      "title": "3 Top-of-Funnel Multipliers",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb0qi511mo3so4_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp Manaburn Light Research Instrument brief with bold sans takeaway and numbered decisions."
+    },
+    {
+      "id": "thing-06hb0qi511mo3so4_desktop",
+      "thing_id": "thing-06hb0qi511mo3so4",
+      "wave": "W13-Dec26",
+      "project": "research",
+      "title": "3 Top-of-Funnel Multipliers",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb0qi511mo3so4_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp Manaburn Light Research Instrument brief with bold sans takeaway and numbered decisions."
+    },
+    {
+      "id": "thing-06hb0sq2mllp7k6r_mobile",
+      "thing_id": "thing-06hb0sq2mllp7k6r",
+      "wave": "W13-Dec26",
+      "project": "overmind",
+      "title": "Overmind · In-Flight & Agent-Trace Studio",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb0sq2mllp7k6r_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "rationale": "Linear Hairline Dark studio: crisp on 1440px, while 390px stacks 5 chrome/filter bars taking half the fold."
+    },
+    {
+      "id": "thing-06hb0sq2mllp7k6r_desktop",
+      "thing_id": "thing-06hb0sq2mllp7k6r",
+      "wave": "W13-Dec26",
+      "project": "overmind",
+      "title": "Overmind · In-Flight & Agent-Trace Studio",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb0sq2mllp7k6r_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Linear Hairline Dark studio: crisp on 1440px, while 390px stacks 5 chrome/filter bars taking half the fold."
+    },
+    {
+      "id": "thing-06hb1hrgo77h4kth_mobile",
+      "thing_id": "thing-06hb1hrgo77h4kth",
+      "wave": "W14-Dec26",
+      "project": "studio",
+      "title": "Chairman Digest · Dec 25 · 9 pm PT",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb1hrgo77h4kth_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp dark Manaburn Chairman Digest: immediate release chart and tomorrow decision fit cleanly on phone & desktop."
+    },
+    {
+      "id": "thing-06hb1hrgo77h4kth_desktop",
+      "thing_id": "thing-06hb1hrgo77h4kth",
+      "wave": "W14-Dec26",
+      "project": "studio",
+      "title": "Chairman Digest · Dec 25 · 9 pm PT",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb1hrgo77h4kth_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp dark Manaburn Chairman Digest: immediate release chart and tomorrow decision fit cleanly on phone & desktop."
+    },
+    {
+      "id": "thing-06hb2joo8o1bqi6l_mobile",
+      "thing_id": "thing-06hb2joo8o1bqi6l",
+      "wave": "W14-Dec26",
+      "project": "overmind",
+      "title": "The audit now fits on one phone screen",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb2joo8o1bqi6l_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Gold-standard dark mobile-first Overmind audit: headline, 86% bar, 3 actions fit cleanly before scroll."
+    },
+    {
+      "id": "thing-06hb2joo8o1bqi6l_desktop",
+      "thing_id": "thing-06hb2joo8o1bqi6l",
+      "wave": "W14-Dec26",
+      "project": "overmind",
+      "title": "The audit now fits on one phone screen",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb2joo8o1bqi6l_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Gold-standard dark mobile-first Overmind audit: headline, 86% bar, 3 actions fit cleanly before scroll."
+    },
+    {
+      "id": "thing-06hb2k17tuqape2a_mobile",
+      "thing_id": "thing-06hb2k17tuqape2a",
+      "wave": "W14-Dec26",
+      "project": "overmind",
+      "title": "Overmind Reimagined: 150k -> 21.5k lines",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb2k17tuqape2a_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp dark Technical Instrument report (\"150k -> 21.5k lines\") with immediate breakdown bar and 4 phases."
+    },
+    {
+      "id": "thing-06hb2k17tuqape2a_desktop",
+      "thing_id": "thing-06hb2k17tuqape2a",
+      "wave": "W14-Dec26",
+      "project": "overmind",
+      "title": "Overmind Reimagined: 150k -> 21.5k lines",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb2k17tuqape2a_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp dark Technical Instrument report (\"150k -> 21.5k lines\") with immediate breakdown bar and 4 phases."
+    },
+    {
+      "id": "thing-06hb0lc6hteai8mm_mobile",
+      "thing_id": "thing-06hb0lc6hteai8mm",
+      "wave": "W13-Dec26",
+      "project": "overmind",
+      "title": "Studio Agent Capabilities, Tools & Provisioning",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06hb0lc6hteai8mm_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "rationale": "Modern dark UI; desktop shows KPI row above fold, but 390px phone fills first screen with dense prose + quote block."
+    },
+    {
+      "id": "thing-06hb0lc6hteai8mm_desktop",
+      "thing_id": "thing-06hb0lc6hteai8mm",
+      "wave": "W13-Dec26",
+      "project": "overmind",
+      "title": "Studio Agent Capabilities, Tools & Provisioning",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06hb0lc6hteai8mm_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Modern dark UI; desktop shows KPI row above fold, but 390px phone fills first screen with dense prose + quote block."
+    },
+    {
+      "id": "thing-06havlupq6kjigs8_desktop",
+      "thing_id": "thing-06havlupq6kjigs8",
+      "wave": "W09-Dec26",
+      "project": "marmalade",
+      "title": "Intents · Automations · Context",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havlupq6kjigs8_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream parchment background + serif headings; 390px phone pushes the actual architecture diagram to the bottom edge."
+    },
+    {
+      "id": "thing-06havmnqvums8sjt_mobile",
+      "thing_id": "thing-06havmnqvums8sjt",
+      "wave": "W09-Dec26",
+      "project": "pitchrail",
+      "title": "Can we trust the next ad buy? · PitchRail",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havmnqvums8sjt_mobile.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp optical-white Stripe Precision ad audit (\"Hold the next ad buy\") with 4 KPIs and trace grid above the fold."
+    },
+    {
+      "id": "thing-06havl6qe19ol044_mobile",
+      "thing_id": "thing-06havl6qe19ol044",
+      "wave": "W09-Dec26",
+      "project": "research",
+      "title": "Which model should we train first?",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havl6qe19ol044_mobile.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Clean cool white sans-serif brief with 4 tabular metrics and comparison strip above the fold."
+    },
+    {
+      "id": "thing-06havmnqape3al10_mobile",
+      "thing_id": "thing-06havmnqape3al10",
+      "wave": "W09-Dec26",
+      "project": "studio",
+      "title": "Misty Step · Systems Atlas v2",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havmnqape3al10_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Warm cream paper + serif broadsheet display headline (\"What runs where?\") and editorial print borders."
+    },
+    {
+      "id": "thing-06havmnqfbogmvrq_desktop",
+      "thing_id": "thing-06havmnqfbogmvrq",
+      "wave": "W09-Dec26",
+      "project": "overmind",
+      "title": "One home for each fact · Unified Context",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havmnqfbogmvrq_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Bold sans-serif interactive handoff brief (\"One home for each fact\") with tabbed Kaylee/Boat/Checker view above fold."
+    },
+    {
+      "id": "thing-06havl6qe19ol044_desktop",
+      "thing_id": "thing-06havl6qe19ol044",
+      "wave": "W09-Dec26",
+      "project": "research",
+      "title": "Which model should we train first?",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havl6qe19ol044_desktop.png",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Clean cool white sans-serif brief with 4 tabular metrics and comparison strip above the fold."
+    },
+    {
+      "id": "thing-06havmnqape3al10_desktop",
+      "thing_id": "thing-06havmnqape3al10",
+      "wave": "W09-Dec26",
+      "project": "studio",
+      "title": "Misty Step · Systems Atlas v2",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havmnqape3al10_desktop.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Warm cream paper + serif broadsheet display headline (\"What runs where?\") and editorial print borders."
+    },
+    {
+      "id": "thing-06havlupq6kjigs8_mobile",
+      "thing_id": "thing-06havlupq6kjigs8",
+      "wave": "W09-Dec26",
+      "project": "marmalade",
+      "title": "Intents · Automations · Context",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havlupq6kjigs8_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "rationale": "Cream parchment background + serif headings; 390px phone pushes the actual architecture diagram to the bottom edge."
+    },
+    {
+      "id": "thing-06havmnqfbogmvrq_mobile",
+      "thing_id": "thing-06havmnqfbogmvrq",
+      "wave": "W09-Dec26",
+      "project": "overmind",
+      "title": "One home for each fact · Unified Context",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "png": "captures/thing-06havmnqfbogmvrq_mobile.png",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Bold sans-serif interactive handoff brief (\"One home for each fact\") with tabbed Kaylee/Boat/Checker view above fold."
+    },
+    {
+      "id": "thing-06havmnqvums8sjt_desktop",
+      "thing_id": "thing-06havmnqvums8sjt",
+      "wave": "W09-Dec26",
+      "project": "pitchrail",
+      "title": "Can we trust the next ad buy? · PitchRail",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "png": "captures/thing-06havmnqvums8sjt_desktop.png",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "rationale": "Crisp optical-white Stripe Precision ad audit (\"Hold the next ad buy\") with 4 KPIs and trace grid above the fold."
+    }
+  ]
+}

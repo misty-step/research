@@ -1,0 +1,1086 @@
+{
+  "iter": 2,
+  "model": "liquid/d1.3-ultra",
+  "records": {
+    "ovm-402f1d1d": {
+      "id": "ovm-402f1d1d",
+      "hash": "402f1d1d",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.2982972287454875
+      },
+      "p_smell": 0.2983,
+      "p_good": 0.7017,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 267,
+      "input_tokens": 1485,
+      "output_tokens": 0,
+      "cost_usd": 0.00006237
+    },
+    "ovm-537d838b": {
+      "id": "ovm-537d838b",
+      "hash": "537d838b",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.7160145525708779
+      },
+      "p_smell": 0.716,
+      "p_good": 0.284,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 266,
+      "input_tokens": 903,
+      "output_tokens": 0,
+      "cost_usd": 0.000037926
+    },
+    "ovm-a99183b2": {
+      "id": "ovm-a99183b2",
+      "hash": "a99183b2",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.7584888094214729
+      },
+      "p_smell": 0.7585,
+      "p_good": 0.2415,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 350,
+      "input_tokens": 1652,
+      "output_tokens": 0,
+      "cost_usd": 0.000069384
+    },
+    "ovm-45930a46": {
+      "id": "ovm-45930a46",
+      "hash": "45930a46",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.2150602083531819
+      },
+      "p_smell": 0.2151,
+      "p_good": 0.7849,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 372,
+      "input_tokens": 1780,
+      "output_tokens": 0,
+      "cost_usd": 0.00007476
+    },
+    "ovm-8aab27ab": {
+      "id": "ovm-8aab27ab",
+      "hash": "8aab27ab",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.803811028428629
+      },
+      "p_smell": 0.8038,
+      "p_good": 0.1962,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 224,
+      "input_tokens": 1769,
+      "output_tokens": 0,
+      "cost_usd": 0.000074298
+    },
+    "ovm-bd0454c9": {
+      "id": "ovm-bd0454c9",
+      "hash": "bd0454c9",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.4367620723645479
+      },
+      "p_smell": 0.4368,
+      "p_good": 0.5632,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 230,
+      "input_tokens": 1804,
+      "output_tokens": 0,
+      "cost_usd": 0.000075768
+    },
+    "ovm-56105121": {
+      "id": "ovm-56105121",
+      "hash": "56105121",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.46537633283081287
+      },
+      "p_smell": 0.4654,
+      "p_good": 0.5346,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 260,
+      "input_tokens": 1622,
+      "output_tokens": 0,
+      "cost_usd": 0.000068124
+    },
+    "ovm-b1b14e55": {
+      "id": "ovm-b1b14e55",
+      "hash": "b1b14e55",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.42542235197607536
+      },
+      "p_smell": 0.4254,
+      "p_good": 0.5746,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 227,
+      "input_tokens": 1581,
+      "output_tokens": 0,
+      "cost_usd": 0.000066402
+    },
+    "ovm-a92a25b8": {
+      "id": "ovm-a92a25b8",
+      "hash": "a92a25b8",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.44245746465890584
+      },
+      "p_smell": 0.4425,
+      "p_good": 0.5575,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 216,
+      "input_tokens": 822,
+      "output_tokens": 0,
+      "cost_usd": 0.000034524
+    },
+    "ovm-6258915c": {
+      "id": "ovm-6258915c",
+      "hash": "6258915c",
+      "split": "train",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.30315887896085536
+      },
+      "p_smell": 0.3032,
+      "p_good": 0.6968,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 230,
+      "input_tokens": 1553,
+      "output_tokens": 0,
+      "cost_usd": 0.000065226
+    },
+    "ovm-28458000": {
+      "id": "ovm-28458000",
+      "hash": "28458000",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.022822754493022464
+      },
+      "p_smell": 0.0228,
+      "p_good": 0.9772,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 211,
+      "input_tokens": 1689,
+      "output_tokens": 0,
+      "cost_usd": 0.000070938
+    },
+    "ovm-13614b9d": {
+      "id": "ovm-13614b9d",
+      "hash": "13614b9d",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.05683908436678028
+      },
+      "p_smell": 0.0568,
+      "p_good": 0.9432,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 247,
+      "input_tokens": 1484,
+      "output_tokens": 0,
+      "cost_usd": 0.000062328
+    },
+    "ovm-00630efd": {
+      "id": "ovm-00630efd",
+      "hash": "00630efd",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.153054922612271
+      },
+      "p_smell": 0.1531,
+      "p_good": 0.8469,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 215,
+      "input_tokens": 951,
+      "output_tokens": 0,
+      "cost_usd": 0.000039942
+    },
+    "ovm-0f016b1f": {
+      "id": "ovm-0f016b1f",
+      "hash": "0f016b1f",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.6459092097445989
+      },
+      "p_smell": 0.6459,
+      "p_good": 0.3541,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 205,
+      "input_tokens": 607,
+      "output_tokens": 0,
+      "cost_usd": 0.000025494
+    },
+    "ovm-5624d42d": {
+      "id": "ovm-5624d42d",
+      "hash": "5624d42d",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.07367378895779464
+      },
+      "p_smell": 0.0737,
+      "p_good": 0.9263,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 222,
+      "input_tokens": 722,
+      "output_tokens": 0,
+      "cost_usd": 0.000030324
+    },
+    "ovm-f855719e": {
+      "id": "ovm-f855719e",
+      "hash": "f855719e",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.1654310485417712
+      },
+      "p_smell": 0.1654,
+      "p_good": 0.8346,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 226,
+      "input_tokens": 1743,
+      "output_tokens": 0,
+      "cost_usd": 0.000073206
+    },
+    "ovm-8f060b5a": {
+      "id": "ovm-8f060b5a",
+      "hash": "8f060b5a",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.5173326368896569
+      },
+      "p_smell": 0.5173,
+      "p_good": 0.4827,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 215,
+      "input_tokens": 1483,
+      "output_tokens": 0,
+      "cost_usd": 0.000062286
+    },
+    "ovm-5824394c": {
+      "id": "ovm-5824394c",
+      "hash": "5824394c",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.04318957439668925
+      },
+      "p_smell": 0.0432,
+      "p_good": 0.9568,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 225,
+      "input_tokens": 929,
+      "output_tokens": 0,
+      "cost_usd": 0.000039018
+    },
+    "ovm-cc5cc080": {
+      "id": "ovm-cc5cc080",
+      "hash": "cc5cc080",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.013082173638832482
+      },
+      "p_smell": 0.0131,
+      "p_good": 0.9869,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 221,
+      "input_tokens": 1115,
+      "output_tokens": 0,
+      "cost_usd": 0.00004683
+    },
+    "ovm-2f8286b7": {
+      "id": "ovm-2f8286b7",
+      "hash": "2f8286b7",
+      "split": "train",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.13323248940704166
+      },
+      "p_smell": 0.1332,
+      "p_good": 0.8668,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 230,
+      "input_tokens": 1121,
+      "output_tokens": 0,
+      "cost_usd": 0.000047082
+    },
+    "ovm-5bf894a7": {
+      "id": "ovm-5bf894a7",
+      "hash": "5bf894a7",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.5346236671691871
+      },
+      "p_smell": 0.5346,
+      "p_good": 0.4654,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 214,
+      "input_tokens": 797,
+      "output_tokens": 0,
+      "cost_usd": 0.000033474
+    },
+    "ovm-f3ca48a6": {
+      "id": "ovm-f3ca48a6",
+      "hash": "f3ca48a6",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.7344377544083375
+      },
+      "p_smell": 0.7344,
+      "p_good": 0.2656,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 225,
+      "input_tokens": 1695,
+      "output_tokens": 0,
+      "cost_usd": 0.00007119
+    },
+    "ovm-844694b0": {
+      "id": "ovm-844694b0",
+      "hash": "844694b0",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.729904052747277
+      },
+      "p_smell": 0.7299,
+      "p_good": 0.2701,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 256,
+      "input_tokens": 1847,
+      "output_tokens": 0,
+      "cost_usd": 0.000077574
+    },
+    "ovm-bc7a7c95": {
+      "id": "ovm-bc7a7c95",
+      "hash": "bc7a7c95",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.5461075279700583
+      },
+      "p_smell": 0.5461,
+      "p_good": 0.4539,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 226,
+      "input_tokens": 1571,
+      "output_tokens": 0,
+      "cost_usd": 0.000065982
+    },
+    "ovm-72550a4d": {
+      "id": "ovm-72550a4d",
+      "hash": "72550a4d",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.7433577199561264
+      },
+      "p_smell": 0.7434,
+      "p_good": 0.2566,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 245,
+      "input_tokens": 1671,
+      "output_tokens": 0,
+      "cost_usd": 0.000070182
+    },
+    "ovm-6ffccbe8": {
+      "id": "ovm-6ffccbe8",
+      "hash": "6ffccbe8",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.4826673631103431
+      },
+      "p_smell": 0.4827,
+      "p_good": 0.5173,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 225,
+      "input_tokens": 1214,
+      "output_tokens": 0,
+      "cost_usd": 0.000050988
+    },
+    "ovm-97c03ac3": {
+      "id": "ovm-97c03ac3",
+      "hash": "97c03ac3",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.8843731522145349
+      },
+      "p_smell": 0.8844,
+      "p_good": 0.1156,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 203,
+      "input_tokens": 758,
+      "output_tokens": 0,
+      "cost_usd": 0.000031836
+    },
+    "ovm-26cf8f7d": {
+      "id": "ovm-26cf8f7d",
+      "hash": "26cf8f7d",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.2111831439063882
+      },
+      "p_smell": 0.2112,
+      "p_good": 0.7888,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 251,
+      "input_tokens": 1028,
+      "output_tokens": 0,
+      "cost_usd": 0.000043176
+    },
+    "ovm-df87af28": {
+      "id": "ovm-df87af28",
+      "hash": "df87af28",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.2566422127425633
+      },
+      "p_smell": 0.2566,
+      "p_good": 0.7434,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 239,
+      "input_tokens": 1766,
+      "output_tokens": 0,
+      "cost_usd": 0.000074172
+    },
+    "ovm-81c14f8a": {
+      "id": "ovm-81c14f8a",
+      "hash": "81c14f8a",
+      "split": "val",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.20735751028498645
+      },
+      "p_smell": 0.2074,
+      "p_good": 0.7926,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 229,
+      "input_tokens": 1789,
+      "output_tokens": 0,
+      "cost_usd": 0.000075138
+    },
+    "ovm-0bbaae01": {
+      "id": "ovm-0bbaae01",
+      "hash": "0bbaae01",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.05683910327847434
+      },
+      "p_smell": 0.0568,
+      "p_good": 0.9432,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 223,
+      "input_tokens": 1799,
+      "output_tokens": 0,
+      "cost_usd": 0.000075558
+    },
+    "ovm-8b51860d": {
+      "id": "ovm-8b51860d",
+      "hash": "8b51860d",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.3130149614715987
+      },
+      "p_smell": 0.313,
+      "p_good": 0.687,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 230,
+      "input_tokens": 1676,
+      "output_tokens": 0,
+      "cost_usd": 0.000070392
+    },
+    "ovm-9afcbf9c": {
+      "id": "ovm-9afcbf9c",
+      "hash": "9afcbf9c",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.0728887858967078
+      },
+      "p_smell": 0.0729,
+      "p_good": 0.9271,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 215,
+      "input_tokens": 1459,
+      "output_tokens": 0,
+      "cost_usd": 0.000061278
+    },
+    "ovm-e7fc8a2f": {
+      "id": "ovm-e7fc8a2f",
+      "hash": "e7fc8a2f",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.0920526639956053
+      },
+      "p_smell": 0.0921,
+      "p_good": 0.9079,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 228,
+      "input_tokens": 1810,
+      "output_tokens": 0,
+      "cost_usd": 0.00007602
+    },
+    "ovm-855b6ef5": {
+      "id": "ovm-855b6ef5",
+      "hash": "855b6ef5",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.2522564255364447
+      },
+      "p_smell": 0.2523,
+      "p_good": 0.7477,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 213,
+      "input_tokens": 990,
+      "output_tokens": 0,
+      "cost_usd": 0.00004158
+    },
+    "ovm-dc0d84cf": {
+      "id": "ovm-dc0d84cf",
+      "hash": "dc0d84cf",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.1471567326813909
+      },
+      "p_smell": 0.1472,
+      "p_good": 0.8528,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 225,
+      "input_tokens": 1588,
+      "output_tokens": 0,
+      "cost_usd": 0.000066696
+    },
+    "ovm-7cdb5959": {
+      "id": "ovm-7cdb5959",
+      "hash": "7cdb5959",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.04086319035925122
+      },
+      "p_smell": 0.0409,
+      "p_good": 0.9591,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 207,
+      "input_tokens": 816,
+      "output_tokens": 0,
+      "cost_usd": 0.000034272
+    },
+    "ovm-16b5663d": {
+      "id": "ovm-16b5663d",
+      "hash": "16b5663d",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.2111830851394741
+      },
+      "p_smell": 0.2112,
+      "p_good": 0.7888,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 222,
+      "input_tokens": 1498,
+      "output_tokens": 0,
+      "cost_usd": 0.000062916
+    },
+    "ovm-6b27fa22": {
+      "id": "ovm-6b27fa22",
+      "hash": "6b27fa22",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.14427880949022306
+      },
+      "p_smell": 0.1443,
+      "p_good": 0.8557,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 214,
+      "input_tokens": 775,
+      "output_tokens": 0,
+      "cost_usd": 0.00003255
+    },
+    "ovm-b13f9439": {
+      "id": "ovm-b13f9439",
+      "hash": "b13f9439",
+      "split": "val",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.09013853210134151
+      },
+      "p_smell": 0.0901,
+      "p_good": 0.9099,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 266,
+      "input_tokens": 1198,
+      "output_tokens": 0,
+      "cost_usd": 0.000050316
+    },
+    "ovm-b751e76d": {
+      "id": "ovm-b751e76d",
+      "hash": "b751e76d",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.17859673290188807
+      },
+      "p_smell": 0.1786,
+      "p_good": 0.8214,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 295,
+      "input_tokens": 1721,
+      "output_tokens": 0,
+      "cost_usd": 0.000072282
+    },
+    "ovm-58ad3c5c": {
+      "id": "ovm-58ad3c5c",
+      "hash": "58ad3c5c",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.11562677563791116
+      },
+      "p_smell": 0.1156,
+      "p_good": 0.8844,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 267,
+      "input_tokens": 1784,
+      "output_tokens": 0,
+      "cost_usd": 0.000074928
+    },
+    "ovm-37ed257c": {
+      "id": "ovm-37ed257c",
+      "hash": "37ed257c",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.31301511319058234
+      },
+      "p_smell": 0.313,
+      "p_good": 0.687,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 268,
+      "input_tokens": 1761,
+      "output_tokens": 0,
+      "cost_usd": 0.000073962
+    },
+    "ovm-9ff06408": {
+      "id": "ovm-9ff06408",
+      "hash": "9ff06408",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.04929933026061556
+      },
+      "p_smell": 0.0493,
+      "p_good": 0.9507,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 306,
+      "input_tokens": 794,
+      "output_tokens": 0,
+      "cost_usd": 0.000033348
+    },
+    "ovm-68ea52ee": {
+      "id": "ovm-68ea52ee",
+      "hash": "68ea52ee",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.2269996540549964
+      },
+      "p_smell": 0.227,
+      "p_good": 0.773,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 234,
+      "input_tokens": 1719,
+      "output_tokens": 0,
+      "cost_usd": 0.000072198
+    },
+    "ovm-76441197": {
+      "id": "ovm-76441197",
+      "hash": "76441197",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.2839853039643209
+      },
+      "p_smell": 0.284,
+      "p_good": 0.716,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 232,
+      "input_tokens": 1771,
+      "output_tokens": 0,
+      "cost_usd": 0.000074382
+    },
+    "ovm-7259c4fc": {
+      "id": "ovm-7259c4fc",
+      "hash": "7259c4fc",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.34358811916772347
+      },
+      "p_smell": 0.3436,
+      "p_good": 0.6564,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 241,
+      "input_tokens": 1796,
+      "output_tokens": 0,
+      "cost_usd": 0.000075432
+    },
+    "ovm-df432d43": {
+      "id": "ovm-df432d43",
+      "hash": "df432d43",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.3701095411668843
+      },
+      "p_smell": 0.3701,
+      "p_good": 0.6299,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 237,
+      "input_tokens": 1696,
+      "output_tokens": 0,
+      "cost_usd": 0.000071232
+    },
+    "ovm-9a4d9cda": {
+      "id": "ovm-9a4d9cda",
+      "hash": "9a4d9cda",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "symptom_bandaid",
+      "probs": {
+        "smell": 0.13592503017176463
+      },
+      "p_smell": 0.1359,
+      "p_good": 0.8641,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 214,
+      "input_tokens": 1093,
+      "output_tokens": 0,
+      "cost_usd": 0.000045906
+    },
+    "ovm-6c6e5aa5": {
+      "id": "ovm-6c6e5aa5",
+      "hash": "6c6e5aa5",
+      "split": "test",
+      "label": "smell",
+      "is_smell": true,
+      "subtype": "ceremony_bloat",
+      "probs": {
+        "smell": 0.2793079604609641
+      },
+      "p_smell": 0.2793,
+      "p_good": 0.7207,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 238,
+      "input_tokens": 1670,
+      "output_tokens": 0,
+      "cost_usd": 0.00007014
+    },
+    "ovm-c8c8d616": {
+      "id": "ovm-c8c8d616",
+      "hash": "c8c8d616",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.17191404537632354
+      },
+      "p_smell": 0.1719,
+      "p_good": 0.8281,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 234,
+      "input_tokens": 1932,
+      "output_tokens": 0,
+      "cost_usd": 0.000081144
+    },
+    "ovm-b493a011": {
+      "id": "ovm-b493a011",
+      "hash": "b493a011",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.1872339378094469
+      },
+      "p_smell": 0.1872,
+      "p_good": 0.8128,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 249,
+      "input_tokens": 1718,
+      "output_tokens": 0,
+      "cost_usd": 0.000072156
+    },
+    "ovm-5c056ef6": {
+      "id": "ovm-5c056ef6",
+      "hash": "5c056ef6",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.34358819873089597
+      },
+      "p_smell": 0.3436,
+      "p_good": 0.6564,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 234,
+      "input_tokens": 1796,
+      "output_tokens": 0,
+      "cost_usd": 0.000075432
+    },
+    "ovm-d91c0098": {
+      "id": "ovm-d91c0098",
+      "hash": "d91c0098",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.2982972287454875
+      },
+      "p_smell": 0.2983,
+      "p_good": 0.7017,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 228,
+      "input_tokens": 1562,
+      "output_tokens": 0,
+      "cost_usd": 0.000065604
+    },
+    "ovm-8c195e4d": {
+      "id": "ovm-8c195e4d",
+      "hash": "8c195e4d",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.0728887858967078
+      },
+      "p_smell": 0.0729,
+      "p_good": 0.9271,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 237,
+      "input_tokens": 1693,
+      "output_tokens": 0,
+      "cost_usd": 0.000071106
+    },
+    "ovm-f47c97da": {
+      "id": "ovm-f47c97da",
+      "hash": "f47c97da",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.0744666159653513
+      },
+      "p_smell": 0.0745,
+      "p_good": 0.9255,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 261,
+      "input_tokens": 1727,
+      "output_tokens": 0,
+      "cost_usd": 0.000072534
+    },
+    "ovm-9dd33f5a": {
+      "id": "ovm-9dd33f5a",
+      "hash": "9dd33f5a",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.2839853756967159
+      },
+      "p_smell": 0.284,
+      "p_good": 0.716,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 237,
+      "input_tokens": 1663,
+      "output_tokens": 0,
+      "cost_usd": 0.000069846
+    },
+    "ovm-60784d51": {
+      "id": "ovm-60784d51",
+      "hash": "60784d51",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.20358323573276943
+      },
+      "p_smell": 0.2036,
+      "p_good": 0.7964,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 225,
+      "input_tokens": 1615,
+      "output_tokens": 0,
+      "cost_usd": 0.00006783
+    },
+    "ovm-64d37902": {
+      "id": "ovm-64d37902",
+      "hash": "64d37902",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_fix",
+      "probs": {
+        "smell": 0.07288873821850111
+      },
+      "p_smell": 0.0729,
+      "p_good": 0.9271,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 218,
+      "input_tokens": 1734,
+      "output_tokens": 0,
+      "cost_usd": 0.000072828
+    },
+    "ovm-b9f03911": {
+      "id": "ovm-b9f03911",
+      "hash": "b9f03911",
+      "split": "test",
+      "label": "clean",
+      "is_smell": false,
+      "subtype": "clean_refactor",
+      "probs": {
+        "smell": 0.1654309998364186
+      },
+      "p_smell": 0.1654,
+      "p_good": 0.8346,
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "latency_ms": 223,
+      "input_tokens": 1712,
+      "output_tokens": 0,
+      "cost_usd": 0.000071904
+    }
+  }
+}

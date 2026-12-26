@@ -1,0 +1,7 @@
+[[automation]]
+id = "simplicity-pulse"
+name = "Simplicity Pulse"
+trigger = "0 8 * * 1"
+says = '''
+Every Monday, compute the project's trailing 7-day and 30-day simplicity metrics from git history: total lines of code (excluding generated/vendor assets), weekly net LoC delta (+added / -deleted / net), top churned subsystems, repeated-patch count (subsystems with 4+ fixes in 14 days), and the non-blocking System 1 Diff Smell rate from liquid/d1.3-ultra across merged commits. Publish the structured snapshot so /projects displays live net-LoC trajectory and churn health without manual tracking. Flag any subsystem whose 30-day net LoC grew rapidly alongside rising defect churn so Kaylee sees structural drift early. Keep the update to two sentences for Kaylee; stay silent on healthy flat or shrinking weeks, and put nothing in Phaedrus's conversation.
+'''

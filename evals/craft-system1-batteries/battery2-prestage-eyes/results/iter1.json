@@ -1,0 +1,1350 @@
+{
+  "iter": 1,
+  "model": "google/gemini-decision-2",
+  "records": {
+    "thing-06ha11ibtu0186fo_mobile": {
+      "id": "thing-06ha11ibtu0186fo_mobile",
+      "thing_id": "thing-06ha11ibtu0186fo",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.6655358190873724,
+        "newspaper_or_slop_tell": 0.8795696740561672,
+        "matches_project_aesthetic": 0.6940236797811046
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.6655358190873724,
+        "newspaper_or_slop_tell": 0.8795696740561672,
+        "matches_project_aesthetic": 0.6940236797811046
+      },
+      "p_stage_ready": 0.1204,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1241,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06ha1u96378f9b2s_desktop": {
+      "id": "thing-06ha1u96378f9b2s_desktop",
+      "thing_id": "thing-06ha1u96378f9b2s",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.85889319821194,
+        "newspaper_or_slop_tell": 0.2534847357569335,
+        "matches_project_aesthetic": 0.779239499089182
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.85889319821194,
+        "newspaper_or_slop_tell": 0.2534847357569335,
+        "matches_project_aesthetic": 0.779239499089182
+      },
+      "p_stage_ready": 0.7465,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1351,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha11ibtu0186fo_desktop": {
+      "id": "thing-06ha11ibtu0186fo_desktop",
+      "thing_id": "thing-06ha11ibtu0186fo",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.6947692509479615,
+        "newspaper_or_slop_tell": 0.6549309452064332,
+        "matches_project_aesthetic": 0.8415125085350869
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.6947692509479615,
+        "newspaper_or_slop_tell": 0.6549309452064332,
+        "matches_project_aesthetic": 0.8415125085350869
+      },
+      "p_stage_ready": 0.3451,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1474,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha1u96378f9b2s_mobile": {
+      "id": "thing-06ha1u96378f9b2s_mobile",
+      "thing_id": "thing-06ha1u96378f9b2s",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8819348242941881,
+        "newspaper_or_slop_tell": 0.3980494598233398,
+        "matches_project_aesthetic": 0.6661218968380251
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8819348242941881,
+        "newspaper_or_slop_tell": 0.3980494598233398,
+        "matches_project_aesthetic": 0.6661218968380251
+      },
+      "p_stage_ready": 0.602,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1577,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06ha1vs8hdam7juq_desktop": {
+      "id": "thing-06ha1vs8hdam7juq_desktop",
+      "thing_id": "thing-06ha1vs8hdam7juq",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9508884523756246,
+        "newspaper_or_slop_tell": 0.9265761781566485,
+        "matches_project_aesthetic": 0.7070227937538355
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9508884523756246,
+        "newspaper_or_slop_tell": 0.9265761781566485,
+        "matches_project_aesthetic": 0.7070227937538355
+      },
+      "p_stage_ready": 0.0734,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 951,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha1s1fivm060s2_mobile": {
+      "id": "thing-06ha1s1fivm060s2_mobile",
+      "thing_id": "thing-06ha1s1fivm060s2",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.3346578002414452,
+        "newspaper_or_slop_tell": 0.9267858617470277,
+        "matches_project_aesthetic": 0.5238761370373768
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.3346578002414452,
+        "newspaper_or_slop_tell": 0.9267858617470277,
+        "matches_project_aesthetic": 0.5238761370373768
+      },
+      "p_stage_ready": 0.0732,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 848,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06ha1s1fivm060s2_desktop": {
+      "id": "thing-06ha1s1fivm060s2_desktop",
+      "thing_id": "thing-06ha1s1fivm060s2",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.6066777983504724,
+        "newspaper_or_slop_tell": 0.8509995391329178,
+        "matches_project_aesthetic": 0.718258726254342
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.6066777983504724,
+        "newspaper_or_slop_tell": 0.8509995391329178,
+        "matches_project_aesthetic": 0.718258726254342
+      },
+      "p_stage_ready": 0.149,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1054,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha1vs8hdam7juq_mobile": {
+      "id": "thing-06ha1vs8hdam7juq_mobile",
+      "thing_id": "thing-06ha1vs8hdam7juq",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.950857800306177,
+        "newspaper_or_slop_tell": 0.9397624676228691,
+        "matches_project_aesthetic": 0.5827322299270484
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.950857800306177,
+        "newspaper_or_slop_tell": 0.9397624676228691,
+        "matches_project_aesthetic": 0.5827322299270484
+      },
+      "p_stage_ready": 0.0602,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1507,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06ha21u9qom484b0_mobile": {
+      "id": "thing-06ha21u9qom484b0_mobile",
+      "thing_id": "thing-06ha21u9qom484b0",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.7880143619507052,
+        "newspaper_or_slop_tell": 0.8266666953656219,
+        "matches_project_aesthetic": 0.7676847514544282
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.7880143619507052,
+        "newspaper_or_slop_tell": 0.8266666953656219,
+        "matches_project_aesthetic": 0.7676847514544282
+      },
+      "p_stage_ready": 0.1733,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 901,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havpfocrqe5u3h_mobile": {
+      "id": "thing-06havpfocrqe5u3h_mobile",
+      "thing_id": "thing-06havpfocrqe5u3h",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8335665879620173,
+        "newspaper_or_slop_tell": 0.9523480291144343,
+        "matches_project_aesthetic": 0.6853628107452555
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8335665879620173,
+        "newspaper_or_slop_tell": 0.9523480291144343,
+        "matches_project_aesthetic": 0.6853628107452555
+      },
+      "p_stage_ready": 0.0477,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 734,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06ha21u9qom484b0_desktop": {
+      "id": "thing-06ha21u9qom484b0_desktop",
+      "thing_id": "thing-06ha21u9qom484b0",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.6198767477025693,
+        "newspaper_or_slop_tell": 0.6379255864573513,
+        "matches_project_aesthetic": 0.7392206014061178
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.6198767477025693,
+        "newspaper_or_slop_tell": 0.6379255864573513,
+        "matches_project_aesthetic": 0.7392206014061178
+      },
+      "p_stage_ready": 0.3621,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1124,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havpfocrqe5u3h_desktop": {
+      "id": "thing-06havpfocrqe5u3h_desktop",
+      "thing_id": "thing-06havpfocrqe5u3h",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8364021900888465,
+        "newspaper_or_slop_tell": 0.9569481923996827,
+        "matches_project_aesthetic": 0.676955751728244
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8364021900888465,
+        "newspaper_or_slop_tell": 0.9569481923996827,
+        "matches_project_aesthetic": 0.676955751728244
+      },
+      "p_stage_ready": 0.0431,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 964,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havqidel6vri8q_mobile": {
+      "id": "thing-06havqidel6vri8q_mobile",
+      "thing_id": "thing-06havqidel6vri8q",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9395307844097301,
+        "newspaper_or_slop_tell": 0.08256895167723867,
+        "matches_project_aesthetic": 0.8113997666555368
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9395307844097301,
+        "newspaper_or_slop_tell": 0.08256895167723867,
+        "matches_project_aesthetic": 0.8113997666555368
+      },
+      "p_stage_ready": 0.8644,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 900,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havrp20ari83ga_mobile": {
+      "id": "thing-06havrp20ari83ga_mobile",
+      "thing_id": "thing-06havrp20ari83ga",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.40361184635138947,
+        "newspaper_or_slop_tell": 0.40151041639692364,
+        "matches_project_aesthetic": 0.826831716087811
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.40361184635138947,
+        "newspaper_or_slop_tell": 0.40151041639692364,
+        "matches_project_aesthetic": 0.826831716087811
+      },
+      "p_stage_ready": 0.4036,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1286,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havqidel6vri8q_desktop": {
+      "id": "thing-06havqidel6vri8q_desktop",
+      "thing_id": "thing-06havqidel6vri8q",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8837535091935061,
+        "newspaper_or_slop_tell": 0.03913197079723718,
+        "matches_project_aesthetic": 0.8859143800909514
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8837535091935061,
+        "newspaper_or_slop_tell": 0.03913197079723718,
+        "matches_project_aesthetic": 0.8859143800909514
+      },
+      "p_stage_ready": 0.8838,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1452,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havunsg0etnufp_mobile": {
+      "id": "thing-06havunsg0etnufp_mobile",
+      "thing_id": "thing-06havunsg0etnufp",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9607504587402159,
+        "newspaper_or_slop_tell": 0.3294334452164888,
+        "matches_project_aesthetic": 0.3930468811721941
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9607504587402159,
+        "newspaper_or_slop_tell": 0.3294334452164888,
+        "matches_project_aesthetic": 0.3930468811721941
+      },
+      "p_stage_ready": 0.5318,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 779,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havrp20ari83ga_desktop": {
+      "id": "thing-06havrp20ari83ga_desktop",
+      "thing_id": "thing-06havrp20ari83ga",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9025839470769863,
+        "newspaper_or_slop_tell": 0.09069127947141882,
+        "matches_project_aesthetic": 0.9075901524184438
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9025839470769863,
+        "newspaper_or_slop_tell": 0.09069127947141882,
+        "matches_project_aesthetic": 0.9075901524184438
+      },
+      "p_stage_ready": 0.9026,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1366,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havunsg0etnufp_desktop": {
+      "id": "thing-06havunsg0etnufp_desktop",
+      "thing_id": "thing-06havunsg0etnufp",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9715397677387068,
+        "newspaper_or_slop_tell": 0.3551294601569431,
+        "matches_project_aesthetic": 0.4096759972006936
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9715397677387068,
+        "newspaper_or_slop_tell": 0.3551294601569431,
+        "matches_project_aesthetic": 0.4096759972006936
+      },
+      "p_stage_ready": 0.5273,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 938,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb04q98mulqcfm_desktop": {
+      "id": "thing-06hb04q98mulqcfm_desktop",
+      "thing_id": "thing-06hb04q98mulqcfm",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.974894274583817,
+        "newspaper_or_slop_tell": 0.883580569820492,
+        "matches_project_aesthetic": 0.8306212315193248
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.974894274583817,
+        "newspaper_or_slop_tell": 0.883580569820492,
+        "matches_project_aesthetic": 0.8306212315193248
+      },
+      "p_stage_ready": 0.1164,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 830,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb04q98mulqcfm_mobile": {
+      "id": "thing-06hb04q98mulqcfm_mobile",
+      "thing_id": "thing-06hb04q98mulqcfm",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.883674309723856,
+        "newspaper_or_slop_tell": 0.9306646966218068,
+        "matches_project_aesthetic": 0.8038555494050823
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.883674309723856,
+        "newspaper_or_slop_tell": 0.9306646966218068,
+        "matches_project_aesthetic": 0.8038555494050823
+      },
+      "p_stage_ready": 0.0693,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 916,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb0qi511mo3so4_mobile": {
+      "id": "thing-06hb0qi511mo3so4_mobile",
+      "thing_id": "thing-06hb0qi511mo3so4",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9254840936958604,
+        "newspaper_or_slop_tell": 0.0517488870799831,
+        "matches_project_aesthetic": 0.8287477721884899
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9254840936958604,
+        "newspaper_or_slop_tell": 0.0517488870799831,
+        "matches_project_aesthetic": 0.8287477721884899
+      },
+      "p_stage_ready": 0.8771,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1152,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb0sq2mllp7k6r_desktop": {
+      "id": "thing-06hb0sq2mllp7k6r_desktop",
+      "thing_id": "thing-06hb0sq2mllp7k6r",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8469200203069978,
+        "newspaper_or_slop_tell": 0.028752373085798717,
+        "matches_project_aesthetic": 0.930283541622566
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8469200203069978,
+        "newspaper_or_slop_tell": 0.028752373085798717,
+        "matches_project_aesthetic": 0.930283541622566
+      },
+      "p_stage_ready": 0.8469,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 851,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb0sq2mllp7k6r_mobile": {
+      "id": "thing-06hb0sq2mllp7k6r_mobile",
+      "thing_id": "thing-06hb0sq2mllp7k6r",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.39791967548843954,
+        "newspaper_or_slop_tell": 0.06934011075627826,
+        "matches_project_aesthetic": 0.8169027341980201
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.39791967548843954,
+        "newspaper_or_slop_tell": 0.06934011075627826,
+        "matches_project_aesthetic": 0.8169027341980201
+      },
+      "p_stage_ready": 0.3979,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 931,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb0qi511mo3so4_desktop": {
+      "id": "thing-06hb0qi511mo3so4_desktop",
+      "thing_id": "thing-06hb0qi511mo3so4",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.07270265179369731,
+        "newspaper_or_slop_tell": 0.3856344641512036,
+        "matches_project_aesthetic": 0.20411499404537323
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.07270265179369731,
+        "newspaper_or_slop_tell": 0.3856344641512036,
+        "matches_project_aesthetic": 0.20411499404537323
+      },
+      "p_stage_ready": 0.0727,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1195,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb1hrgo77h4kth_mobile": {
+      "id": "thing-06hb1hrgo77h4kth_mobile",
+      "thing_id": "thing-06hb1hrgo77h4kth",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9411629562125322,
+        "newspaper_or_slop_tell": 0.032459088200127606,
+        "matches_project_aesthetic": 0.8855899309203442
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9411629562125322,
+        "newspaper_or_slop_tell": 0.032459088200127606,
+        "matches_project_aesthetic": 0.8855899309203442
+      },
+      "p_stage_ready": 0.9134,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1241,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb2joo8o1bqi6l_mobile": {
+      "id": "thing-06hb2joo8o1bqi6l_mobile",
+      "thing_id": "thing-06hb2joo8o1bqi6l",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9620942213954433,
+        "newspaper_or_slop_tell": 0.030706613612345498,
+        "matches_project_aesthetic": 0.8859747020369082
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9620942213954433,
+        "newspaper_or_slop_tell": 0.030706613612345498,
+        "matches_project_aesthetic": 0.8859747020369082
+      },
+      "p_stage_ready": 0.924,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1037,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb1hrgo77h4kth_desktop": {
+      "id": "thing-06hb1hrgo77h4kth_desktop",
+      "thing_id": "thing-06hb1hrgo77h4kth",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9134967283560429,
+        "newspaper_or_slop_tell": 0.032900738451572736,
+        "matches_project_aesthetic": 0.8939745348397498
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9134967283560429,
+        "newspaper_or_slop_tell": 0.032900738451572736,
+        "matches_project_aesthetic": 0.8939745348397498
+      },
+      "p_stage_ready": 0.9037,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1188,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb2joo8o1bqi6l_desktop": {
+      "id": "thing-06hb2joo8o1bqi6l_desktop",
+      "thing_id": "thing-06hb2joo8o1bqi6l",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9728166483506394,
+        "newspaper_or_slop_tell": 0.03671444923192243,
+        "matches_project_aesthetic": 0.8978444305779124
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9728166483506394,
+        "newspaper_or_slop_tell": 0.03671444923192243,
+        "matches_project_aesthetic": 0.8978444305779124
+      },
+      "p_stage_ready": 0.9306,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1058,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havl6qe19ol044_desktop": {
+      "id": "thing-06havl6qe19ol044_desktop",
+      "thing_id": "thing-06havl6qe19ol044",
+      "viewport": "desktop",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9025708567197276,
+        "newspaper_or_slop_tell": 0.034908444504375545,
+        "matches_project_aesthetic": 0.9067504102557867
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9025708567197276,
+        "newspaper_or_slop_tell": 0.034908444504375545,
+        "matches_project_aesthetic": 0.9067504102557867
+      },
+      "p_stage_ready": 0.9026,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 956,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havl6qe19ol044_mobile": {
+      "id": "thing-06havl6qe19ol044_mobile",
+      "thing_id": "thing-06havl6qe19ol044",
+      "viewport": "mobile",
+      "split": "val",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.883903718570653,
+        "newspaper_or_slop_tell": 0.035938536099239526,
+        "matches_project_aesthetic": 0.8973790334414997
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.883903718570653,
+        "newspaper_or_slop_tell": 0.035938536099239526,
+        "matches_project_aesthetic": 0.8973790334414997
+      },
+      "p_stage_ready": 0.8839,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1052,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havmnqvums8sjt_mobile": {
+      "id": "thing-06havmnqvums8sjt_mobile",
+      "thing_id": "thing-06havmnqvums8sjt",
+      "viewport": "mobile",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9654305923114459,
+        "newspaper_or_slop_tell": 0.03482993857630423,
+        "matches_project_aesthetic": 0.8490629101443161
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9654305923114459,
+        "newspaper_or_slop_tell": 0.03482993857630423,
+        "matches_project_aesthetic": 0.8490629101443161
+      },
+      "p_stage_ready": 0.9071,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1409,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havmnqvums8sjt_desktop": {
+      "id": "thing-06havmnqvums8sjt_desktop",
+      "thing_id": "thing-06havmnqvums8sjt",
+      "viewport": "desktop",
+      "split": "train",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9097530265566416,
+        "newspaper_or_slop_tell": 0.058937359215230516,
+        "matches_project_aesthetic": 0.8260295276771102
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9097530265566416,
+        "newspaper_or_slop_tell": 0.058937359215230516,
+        "matches_project_aesthetic": 0.8260295276771102
+      },
+      "p_stage_ready": 0.8679,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1490,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha1sr9i26tg8ns_mobile": {
+      "id": "thing-06ha1sr9i26tg8ns_mobile",
+      "thing_id": "thing-06ha1sr9i26tg8ns",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.4655213059061662,
+        "newspaper_or_slop_tell": 0.8744929436509815,
+        "matches_project_aesthetic": 0.6283374797235302
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.4655213059061662,
+        "newspaper_or_slop_tell": 0.8744929436509815,
+        "matches_project_aesthetic": 0.6283374797235302
+      },
+      "p_stage_ready": 0.1255,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 935,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb02bl2n09tr52_desktop": {
+      "id": "thing-06hb02bl2n09tr52_desktop",
+      "thing_id": "thing-06hb02bl2n09tr52",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9618362243474433,
+        "newspaper_or_slop_tell": 0.5930758832121209,
+        "matches_project_aesthetic": 0.8099002020119644
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9618362243474433,
+        "newspaper_or_slop_tell": 0.5930758832121209,
+        "matches_project_aesthetic": 0.8099002020119644
+      },
+      "p_stage_ready": 0.4069,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1307,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06ha1sr9i26tg8ns_desktop": {
+      "id": "thing-06ha1sr9i26tg8ns_desktop",
+      "thing_id": "thing-06ha1sr9i26tg8ns",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.37835052023932325,
+        "newspaper_or_slop_tell": 0.797565129881114,
+        "matches_project_aesthetic": 0.6505223293247254
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.37835052023932325,
+        "newspaper_or_slop_tell": 0.797565129881114,
+        "matches_project_aesthetic": 0.6505223293247254
+      },
+      "p_stage_ready": 0.2024,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1356,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb2k17tuqape2a_mobile": {
+      "id": "thing-06hb2k17tuqape2a_mobile",
+      "thing_id": "thing-06hb2k17tuqape2a",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.7046339340964048,
+        "newspaper_or_slop_tell": 0.06061415318777311,
+        "matches_project_aesthetic": 0.8360790920512217
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.7046339340964048,
+        "newspaper_or_slop_tell": 0.06061415318777311,
+        "matches_project_aesthetic": 0.8360790920512217
+      },
+      "p_stage_ready": 0.7046,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 673,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb0bld9dec4ctg_mobile": {
+      "id": "thing-06hb0bld9dec4ctg_mobile",
+      "thing_id": "thing-06hb0bld9dec4ctg",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8901486514628536,
+        "newspaper_or_slop_tell": 0.12170125000171848,
+        "matches_project_aesthetic": 0.7630505570674261
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8901486514628536,
+        "newspaper_or_slop_tell": 0.12170125000171848,
+        "matches_project_aesthetic": 0.7630505570674261
+      },
+      "p_stage_ready": 0.8207,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1113,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb02bl2n09tr52_mobile": {
+      "id": "thing-06hb02bl2n09tr52_mobile",
+      "thing_id": "thing-06hb02bl2n09tr52",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9326753376210266,
+        "newspaper_or_slop_tell": 0.6854602875421867,
+        "matches_project_aesthetic": 0.7139145183566993
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9326753376210266,
+        "newspaper_or_slop_tell": 0.6854602875421867,
+        "matches_project_aesthetic": 0.7139145183566993
+      },
+      "p_stage_ready": 0.3145,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 2226,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb0bld9dec4ctg_desktop": {
+      "id": "thing-06hb0bld9dec4ctg_desktop",
+      "thing_id": "thing-06hb0bld9dec4ctg",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8982378987799009,
+        "newspaper_or_slop_tell": 0.13480193034721927,
+        "matches_project_aesthetic": 0.8565654779931021
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8982378987799009,
+        "newspaper_or_slop_tell": 0.13480193034721927,
+        "matches_project_aesthetic": 0.8565654779931021
+      },
+      "p_stage_ready": 0.8609,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1163,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb0lc6hteai8mm_mobile": {
+      "id": "thing-06hb0lc6hteai8mm_mobile",
+      "thing_id": "thing-06hb0lc6hteai8mm",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9203404358616618,
+        "newspaper_or_slop_tell": 0.03871258420175944,
+        "matches_project_aesthetic": 0.8760450966875454
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9203404358616618,
+        "newspaper_or_slop_tell": 0.03871258420175944,
+        "matches_project_aesthetic": 0.8760450966875454
+      },
+      "p_stage_ready": 0.8982,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1188,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06hb2k17tuqape2a_desktop": {
+      "id": "thing-06hb2k17tuqape2a_desktop",
+      "thing_id": "thing-06hb2k17tuqape2a",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9224531463455636,
+        "newspaper_or_slop_tell": 0.034956086677523035,
+        "matches_project_aesthetic": 0.8980019589231661
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9224531463455636,
+        "newspaper_or_slop_tell": 0.034956086677523035,
+        "matches_project_aesthetic": 0.8980019589231661
+      },
+      "p_stage_ready": 0.9102,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1222,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havlupq6kjigs8_desktop": {
+      "id": "thing-06havlupq6kjigs8_desktop",
+      "thing_id": "thing-06havlupq6kjigs8",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9332282168597728,
+        "newspaper_or_slop_tell": 0.8260588646017665,
+        "matches_project_aesthetic": 0.887688885105255
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9332282168597728,
+        "newspaper_or_slop_tell": 0.8260588646017665,
+        "matches_project_aesthetic": 0.887688885105255
+      },
+      "p_stage_ready": 0.1739,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 865,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06hb0lc6hteai8mm_desktop": {
+      "id": "thing-06hb0lc6hteai8mm_desktop",
+      "thing_id": "thing-06hb0lc6hteai8mm",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9392867266741496,
+        "newspaper_or_slop_tell": 0.03720439626871418,
+        "matches_project_aesthetic": 0.9093821473311693
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9392867266741496,
+        "newspaper_or_slop_tell": 0.03720439626871418,
+        "matches_project_aesthetic": 0.9093821473311693
+      },
+      "p_stage_ready": 0.9243,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1528,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havmnqape3al10_mobile": {
+      "id": "thing-06havmnqape3al10_mobile",
+      "thing_id": "thing-06havmnqape3al10",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.8740161429796529,
+        "newspaper_or_slop_tell": 0.8556724586935618,
+        "matches_project_aesthetic": 0.8815217113132654
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.8740161429796529,
+        "newspaper_or_slop_tell": 0.8556724586935618,
+        "matches_project_aesthetic": 0.8815217113132654
+      },
+      "p_stage_ready": 0.1443,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 733,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havmnqfbogmvrq_desktop": {
+      "id": "thing-06havmnqfbogmvrq_desktop",
+      "thing_id": "thing-06havmnqfbogmvrq",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.5913946560812539,
+        "newspaper_or_slop_tell": 0.6456716527092938,
+        "matches_project_aesthetic": 0.8883931871652168
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.5913946560812539,
+        "newspaper_or_slop_tell": 0.6456716527092938,
+        "matches_project_aesthetic": 0.8883931871652168
+      },
+      "p_stage_ready": 0.3543,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 922,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havmnqape3al10_desktop": {
+      "id": "thing-06havmnqape3al10_desktop",
+      "thing_id": "thing-06havmnqape3al10",
+      "viewport": "desktop",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.9385619904327831,
+        "newspaper_or_slop_tell": 0.6485576409435884,
+        "matches_project_aesthetic": 0.9177225903797863
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.9385619904327831,
+        "newspaper_or_slop_tell": 0.6485576409435884,
+        "matches_project_aesthetic": 0.9177225903797863
+      },
+      "p_stage_ready": 0.3514,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1122,
+      "input_tokens": 1507,
+      "output_tokens": 0,
+      "cost_usd": 0.0001507
+    },
+    "thing-06havlupq6kjigs8_mobile": {
+      "id": "thing-06havlupq6kjigs8_mobile",
+      "thing_id": "thing-06havlupq6kjigs8",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": false,
+        "newspaper_or_slop_tell": true,
+        "matches_project_aesthetic": false
+      },
+      "stage_pass": false,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.5088034114333546,
+        "newspaper_or_slop_tell": 0.8821632415960263,
+        "matches_project_aesthetic": 0.7094655620580184
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.5088034114333546,
+        "newspaper_or_slop_tell": 0.8821632415960263,
+        "matches_project_aesthetic": 0.7094655620580184
+      },
+      "p_stage_ready": 0.1178,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 942,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    },
+    "thing-06havmnqfbogmvrq_mobile": {
+      "id": "thing-06havmnqfbogmvrq_mobile",
+      "thing_id": "thing-06havmnqfbogmvrq",
+      "viewport": "mobile",
+      "split": "test",
+      "labels": {
+        "readable_above_fold_mobile": true,
+        "newspaper_or_slop_tell": false,
+        "matches_project_aesthetic": true
+      },
+      "stage_pass": true,
+      "raw_probs": {
+        "readable_above_fold_mobile": 0.7803488076517778,
+        "newspaper_or_slop_tell": 0.5672030530856,
+        "matches_project_aesthetic": 0.835563474118678
+      },
+      "dims": {
+        "readable_above_fold_mobile": 0.7803488076517778,
+        "newspaper_or_slop_tell": 0.5672030530856,
+        "matches_project_aesthetic": 0.835563474118678
+      },
+      "p_stage_ready": 0.4328,
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1202,
+      "input_tokens": 1493,
+      "output_tokens": 0,
+      "cost_usd": 0.0001493
+    }
+  }
+}

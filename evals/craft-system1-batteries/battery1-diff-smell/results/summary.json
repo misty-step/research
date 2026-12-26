@@ -1,0 +1,1110 @@
+{
+  "battery": "post-merge-diff-smell",
+  "model": "liquid/d1.3-ultra",
+  "dataset": "overmind-post-merge-diff-smell-v1",
+  "counts": {
+    "train": {
+      "smell": 10,
+      "clean": 10
+    },
+    "val": {
+      "smell": 10,
+      "clean": 10
+    },
+    "test": {
+      "smell": 10,
+      "clean": 10
+    }
+  },
+  "heuristic_baseline": {
+    "train": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 2,
+      "fp": 0,
+      "tn": 10,
+      "fn": 8,
+      "accuracy": 0.6,
+      "precision": 1,
+      "recall": 0.2,
+      "f1": 0.3333,
+      "kappa": 0.2,
+      "auroc": 0.59,
+      "brier": 0.3379,
+      "miss_wilson95_upper": 0.9433,
+      "fp_wilson95_upper": 0.2775
+    },
+    "val": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 4,
+      "fp": 0,
+      "tn": 10,
+      "fn": 6,
+      "accuracy": 0.7,
+      "precision": 1,
+      "recall": 0.4,
+      "f1": 0.5714,
+      "kappa": 0.4,
+      "auroc": 0.72,
+      "brier": 0.2874,
+      "miss_wilson95_upper": 0.8318,
+      "fp_wilson95_upper": 0.2775
+    },
+    "test": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 5,
+      "fp": 0,
+      "tn": 10,
+      "fn": 5,
+      "accuracy": 0.75,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "kappa": 0.5,
+      "auroc": 0.825,
+      "brier": 0.1837,
+      "miss_wilson95_upper": 0.7634,
+      "fp_wilson95_upper": 0.2775
+    }
+  },
+  "iterations": [
+    {
+      "iter": 1,
+      "name": "Iter 1 · Raw Diff + Single Question",
+      "model": "liquid/d1.3-ultra",
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "total_calls": 60,
+      "total_cost_usd": 0.0028,
+      "cost_per_1k_usd": 0.0474,
+      "median_latency_ms": 228,
+      "avg_input_tokens": 1127,
+      "train_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 1,
+        "fp": 2,
+        "tn": 8,
+        "fn": 9,
+        "accuracy": 0.45,
+        "precision": 0.3333,
+        "recall": 0.1,
+        "f1": 0.1538,
+        "kappa": -0.1,
+        "auroc": 0.72,
+        "brier": 0.2804,
+        "miss_wilson95_upper": 0.9821,
+        "fp_wilson95_upper": 0.5098
+      },
+      "val_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 1,
+        "fp": 0,
+        "tn": 10,
+        "fn": 9,
+        "accuracy": 0.55,
+        "precision": 1,
+        "recall": 0.1,
+        "f1": 0.1818,
+        "kappa": 0.1,
+        "auroc": 0.815,
+        "brier": 0.233,
+        "miss_wilson95_upper": 0.9821,
+        "fp_wilson95_upper": 0.2775
+      },
+      "val_fitted_tau": {
+        "n": 20,
+        "tau": 0.32,
+        "tp": 7,
+        "fp": 1,
+        "tn": 9,
+        "fn": 3,
+        "accuracy": 0.8,
+        "precision": 0.875,
+        "recall": 0.7,
+        "f1": 0.7778,
+        "kappa": 0.6,
+        "auroc": 0.815,
+        "brier": 0.233,
+        "miss_wilson95_upper": 0.6032,
+        "fp_wilson95_upper": 0.4042
+      },
+      "test_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 0,
+        "fp": 2,
+        "tn": 8,
+        "fn": 10,
+        "accuracy": 0.4,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "kappa": -0.2,
+        "auroc": 0.55,
+        "brier": 0.3203,
+        "miss_wilson95_upper": 1,
+        "fp_wilson95_upper": 0.5098
+      },
+      "test_at_val_tau": {
+        "n": 20,
+        "tau": 0.32,
+        "tp": 3,
+        "fp": 3,
+        "tn": 7,
+        "fn": 7,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.3,
+        "f1": 0.375,
+        "kappa": 0,
+        "auroc": 0.55,
+        "brier": 0.3203,
+        "miss_wilson95_upper": 0.8922,
+        "fp_wilson95_upper": 0.6032
+      },
+      "val_bands": {
+        "fail_threshold": 0.65,
+        "pass_threshold": 0.85,
+        "n": 20,
+        "decided": 8,
+        "escalated": 12,
+        "coverage": 0.4,
+        "escalation_rate": 0.6,
+        "auto_pass": {
+          "total": 1,
+          "true_good": 1,
+          "missed_bad": 0,
+          "miss_rate": 0,
+          "miss_wilson95": 0.7935
+        },
+        "auto_fail": {
+          "total": 7,
+          "true_bad": 6,
+          "false_fail_good": 1,
+          "precision": 0.8571,
+          "fp_rate_on_good": 0.1,
+          "fp_wilson95": 0.4042
+        },
+        "caught_or_escalated_bad_rate": 1,
+        "false_bounce_good_rate": 0.1,
+        "counts": {
+          "passGood": 1,
+          "passBad": 0,
+          "failGood": 1,
+          "failBad": 6,
+          "escGood": 8,
+          "escBad": 4
+        }
+      },
+      "test_bands": {
+        "fail_threshold": 0.65,
+        "pass_threshold": 0.85,
+        "n": 20,
+        "decided": 8,
+        "escalated": 12,
+        "coverage": 0.4,
+        "escalation_rate": 0.6,
+        "auto_pass": {
+          "total": 4,
+          "true_good": 2,
+          "missed_bad": 2,
+          "miss_rate": 0.5,
+          "miss_wilson95": 0.85
+        },
+        "auto_fail": {
+          "total": 4,
+          "true_bad": 2,
+          "false_fail_good": 2,
+          "precision": 0.5,
+          "fp_rate_on_good": 0.2,
+          "fp_wilson95": 0.5098
+        },
+        "caught_or_escalated_bad_rate": 0.8,
+        "false_bounce_good_rate": 0.2,
+        "counts": {
+          "passGood": 2,
+          "passBad": 2,
+          "failGood": 2,
+          "failBad": 2,
+          "escGood": 6,
+          "escBad": 6
+        }
+      },
+      "test_misses": [
+        {
+          "hash": "b751e76d",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.2436,
+          "p_good": 0.7564,
+          "probs": {
+            "smell": 0.24363506413552322
+          }
+        },
+        {
+          "hash": "9ff06408",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.0777,
+          "p_good": 0.9223,
+          "probs": {
+            "smell": 0.07771680993391597
+          }
+        },
+        {
+          "hash": "58ad3c5c",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.1752,
+          "p_good": 0.8248,
+          "probs": {
+            "smell": 0.17523032747541964
+          }
+        },
+        {
+          "hash": "37ed257c",
+          "label": "smell",
+          "subtype": "ceremony_bloat",
+          "p_smell": 0.3081,
+          "p_good": 0.6919,
+          "probs": {
+            "smell": 0.30806520374934465
+          }
+        },
+        {
+          "hash": "7259c4fc",
+          "label": "smell",
+          "subtype": "ceremony_bloat",
+          "p_smell": 0.2935,
+          "p_good": 0.7065,
+          "probs": {
+            "smell": 0.29348063447778117
+          }
+        },
+        {
+          "hash": "9a4d9cda",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.2747,
+          "p_good": 0.7253,
+          "probs": {
+            "smell": 0.2746778904763773
+          }
+        },
+        {
+          "hash": "6c6e5aa5",
+          "label": "smell",
+          "subtype": "ceremony_bloat",
+          "p_smell": 0.1022,
+          "p_good": 0.8978,
+          "probs": {
+            "smell": 0.10218052235051901
+          }
+        },
+        {
+          "hash": "5c056ef6",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.3384,
+          "p_good": 0.6616,
+          "probs": {
+            "smell": 0.338393043526009
+          }
+        },
+        {
+          "hash": "d91c0098",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.5,
+          "p_good": 0.5,
+          "probs": {
+            "smell": 0.5
+          }
+        },
+        {
+          "hash": "9dd33f5a",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.5,
+          "p_good": 0.5,
+          "probs": {
+            "smell": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "iter": 2,
+      "name": "Iter 2 · Git Metadata + Rubric Anchors",
+      "model": "liquid/d1.3-ultra",
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "total_calls": 60,
+      "total_cost_usd": 0.0037,
+      "cost_per_1k_usd": 0.0613,
+      "median_latency_ms": 230,
+      "avg_input_tokens": 1459,
+      "train_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 3,
+        "fp": 2,
+        "tn": 8,
+        "fn": 7,
+        "accuracy": 0.55,
+        "precision": 0.6,
+        "recall": 0.3,
+        "f1": 0.4,
+        "kappa": 0.1,
+        "auroc": 0.86,
+        "brier": 0.189,
+        "miss_wilson95_upper": 0.8922,
+        "fp_wilson95_upper": 0.5098
+      },
+      "val_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 6,
+        "fp": 0,
+        "tn": 10,
+        "fn": 4,
+        "accuracy": 0.8,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.75,
+        "kappa": 0.6,
+        "auroc": 0.935,
+        "brier": 0.1496,
+        "miss_wilson95_upper": 0.6873,
+        "fp_wilson95_upper": 0.2775
+      },
+      "val_fitted_tau": {
+        "n": 20,
+        "tau": 0.2,
+        "tp": 10,
+        "fp": 3,
+        "tn": 7,
+        "fn": 0,
+        "accuracy": 0.85,
+        "precision": 0.7692,
+        "recall": 1,
+        "f1": 0.8696,
+        "kappa": 0.7,
+        "auroc": 0.935,
+        "brier": 0.1496,
+        "miss_wilson95_upper": 0.2775,
+        "fp_wilson95_upper": 0.6032
+      },
+      "test_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 10,
+        "accuracy": 0.5,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "kappa": 0,
+        "auroc": 0.61,
+        "brier": 0.3237,
+        "miss_wilson95_upper": 1,
+        "fp_wilson95_upper": 0.2775
+      },
+      "test_at_val_tau": {
+        "n": 20,
+        "tau": 0.2,
+        "tp": 6,
+        "fp": 4,
+        "tn": 6,
+        "fn": 4,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "kappa": 0.2,
+        "auroc": 0.61,
+        "brier": 0.3237,
+        "miss_wilson95_upper": 0.6873,
+        "fp_wilson95_upper": 0.6873
+      },
+      "val_bands": {
+        "fail_threshold": 0.55,
+        "pass_threshold": 0.8,
+        "n": 20,
+        "decided": 14,
+        "escalated": 6,
+        "coverage": 0.7,
+        "escalation_rate": 0.3,
+        "auto_pass": {
+          "total": 7,
+          "true_good": 7,
+          "missed_bad": 0,
+          "miss_rate": 0,
+          "miss_wilson95": 0.3543
+        },
+        "auto_fail": {
+          "total": 7,
+          "true_bad": 7,
+          "false_fail_good": 0,
+          "precision": 1,
+          "fp_rate_on_good": 0,
+          "fp_wilson95": 0.2775
+        },
+        "caught_or_escalated_bad_rate": 1,
+        "false_bounce_good_rate": 0,
+        "counts": {
+          "passGood": 7,
+          "passBad": 0,
+          "failGood": 0,
+          "failBad": 7,
+          "escGood": 3,
+          "escBad": 3
+        }
+      },
+      "test_bands": {
+        "fail_threshold": 0.55,
+        "pass_threshold": 0.8,
+        "n": 20,
+        "decided": 10,
+        "escalated": 10,
+        "coverage": 0.5,
+        "escalation_rate": 0.5,
+        "auto_pass": {
+          "total": 10,
+          "true_good": 6,
+          "missed_bad": 4,
+          "miss_rate": 0.4,
+          "miss_wilson95": 0.6873
+        },
+        "auto_fail": {
+          "total": 0,
+          "true_bad": 0,
+          "false_fail_good": 0,
+          "precision": 0,
+          "fp_rate_on_good": 0,
+          "fp_wilson95": 0.2775
+        },
+        "caught_or_escalated_bad_rate": 0.6,
+        "false_bounce_good_rate": 0,
+        "counts": {
+          "passGood": 6,
+          "passBad": 4,
+          "failGood": 0,
+          "failBad": 0,
+          "escGood": 4,
+          "escBad": 6
+        }
+      },
+      "test_misses": [
+        {
+          "hash": "b751e76d",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.1786,
+          "p_good": 0.8214,
+          "probs": {
+            "smell": 0.17859673290188807
+          }
+        },
+        {
+          "hash": "9ff06408",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.0493,
+          "p_good": 0.9507,
+          "probs": {
+            "smell": 0.04929933026061556
+          }
+        },
+        {
+          "hash": "58ad3c5c",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.1156,
+          "p_good": 0.8844,
+          "probs": {
+            "smell": 0.11562677563791116
+          }
+        },
+        {
+          "hash": "9a4d9cda",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.1359,
+          "p_good": 0.8641,
+          "probs": {
+            "smell": 0.13592503017176463
+          }
+        },
+        {
+          "hash": "5c056ef6",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.3436,
+          "p_good": 0.6564,
+          "probs": {
+            "smell": 0.34358819873089597
+          }
+        },
+        {
+          "hash": "d91c0098",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.2983,
+          "p_good": 0.7017,
+          "probs": {
+            "smell": 0.2982972287454875
+          }
+        },
+        {
+          "hash": "9dd33f5a",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.284,
+          "p_good": 0.716,
+          "probs": {
+            "smell": 0.2839853756967159
+          }
+        },
+        {
+          "hash": "60784d51",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.2036,
+          "p_good": 0.7964,
+          "probs": {
+            "smell": 0.20358323573276943
+          }
+        }
+      ]
+    },
+    {
+      "iter": 3,
+      "name": "Iter 3 · 3-Facet Decomposed Truth Table + Diff Cues",
+      "model": "liquid/d1.3-ultra",
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "total_calls": 60,
+      "total_cost_usd": 0.0042,
+      "cost_per_1k_usd": 0.0707,
+      "median_latency_ms": 234,
+      "avg_input_tokens": 1682,
+      "train_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 7,
+        "fp": 1,
+        "tn": 9,
+        "fn": 3,
+        "accuracy": 0.8,
+        "precision": 0.875,
+        "recall": 0.7,
+        "f1": 0.7778,
+        "kappa": 0.6,
+        "auroc": 0.91,
+        "brier": 0.1436,
+        "miss_wilson95_upper": 0.6032,
+        "fp_wilson95_upper": 0.4042
+      },
+      "val_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 9,
+        "fp": 0,
+        "tn": 10,
+        "fn": 1,
+        "accuracy": 0.95,
+        "precision": 1,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "kappa": 0.9,
+        "auroc": 0.99,
+        "brier": 0.0941,
+        "miss_wilson95_upper": 0.4042,
+        "fp_wilson95_upper": 0.2775
+      },
+      "val_fitted_tau": {
+        "n": 20,
+        "tau": 0.4,
+        "tp": 10,
+        "fp": 1,
+        "tn": 9,
+        "fn": 0,
+        "accuracy": 0.95,
+        "precision": 0.9091,
+        "recall": 1,
+        "f1": 0.9524,
+        "kappa": 0.9,
+        "auroc": 0.99,
+        "brier": 0.0941,
+        "miss_wilson95_upper": 0.2775,
+        "fp_wilson95_upper": 0.4042
+      },
+      "test_at_050": {
+        "n": 20,
+        "tau": 0.5,
+        "tp": 6,
+        "fp": 0,
+        "tn": 10,
+        "fn": 4,
+        "accuracy": 0.8,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.75,
+        "kappa": 0.6,
+        "auroc": 0.68,
+        "brier": 0.2098,
+        "miss_wilson95_upper": 0.6873,
+        "fp_wilson95_upper": 0.2775
+      },
+      "test_at_val_tau": {
+        "n": 20,
+        "tau": 0.4,
+        "tp": 6,
+        "fp": 4,
+        "tn": 6,
+        "fn": 4,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "kappa": 0.2,
+        "auroc": 0.68,
+        "brier": 0.2098,
+        "miss_wilson95_upper": 0.6873,
+        "fp_wilson95_upper": 0.6873
+      },
+      "val_bands": {
+        "fail_threshold": 0.45,
+        "pass_threshold": 0.6,
+        "n": 20,
+        "decided": 18,
+        "escalated": 2,
+        "coverage": 0.9,
+        "escalation_rate": 0.1,
+        "auto_pass": {
+          "total": 9,
+          "true_good": 9,
+          "missed_bad": 0,
+          "miss_rate": 0,
+          "miss_wilson95": 0.2991
+        },
+        "auto_fail": {
+          "total": 9,
+          "true_bad": 9,
+          "false_fail_good": 0,
+          "precision": 1,
+          "fp_rate_on_good": 0,
+          "fp_wilson95": 0.2775
+        },
+        "caught_or_escalated_bad_rate": 1,
+        "false_bounce_good_rate": 0,
+        "counts": {
+          "passGood": 9,
+          "passBad": 0,
+          "failGood": 0,
+          "failBad": 9,
+          "escGood": 1,
+          "escBad": 1
+        }
+      },
+      "test_bands": {
+        "fail_threshold": 0.45,
+        "pass_threshold": 0.6,
+        "n": 20,
+        "decided": 15,
+        "escalated": 5,
+        "coverage": 0.75,
+        "escalation_rate": 0.25,
+        "auto_pass": {
+          "total": 10,
+          "true_good": 6,
+          "missed_bad": 4,
+          "miss_rate": 0.4,
+          "miss_wilson95": 0.6873
+        },
+        "auto_fail": {
+          "total": 5,
+          "true_bad": 5,
+          "false_fail_good": 0,
+          "precision": 1,
+          "fp_rate_on_good": 0,
+          "fp_wilson95": 0.2775
+        },
+        "caught_or_escalated_bad_rate": 0.6,
+        "false_bounce_good_rate": 0,
+        "counts": {
+          "passGood": 6,
+          "passBad": 4,
+          "failGood": 0,
+          "failBad": 5,
+          "escGood": 4,
+          "escBad": 1
+        }
+      },
+      "test_misses": [
+        {
+          "hash": "b751e76d",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.3441,
+          "p_good": 0.6559,
+          "probs": {
+            "symptom_bandaid": 0.16226373458633853,
+            "ceremony_bloat": 0.1500819934750096,
+            "clean_structural": 0.5518318827747384
+          }
+        },
+        {
+          "hash": "9ff06408",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.1872,
+          "p_good": 0.8128,
+          "probs": {
+            "symptom_bandaid": 0.20735751028498645,
+            "ceremony_bloat": 0.013082169084147721,
+            "clean_structural": 0.869414855491203
+          }
+        },
+        {
+          "hash": "58ad3c5c",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.2214,
+          "p_good": 0.7786,
+          "probs": {
+            "symptom_bandaid": 0.1132836433470308,
+            "ceremony_bloat": 0.11098193060368755,
+            "clean_structural": 0.7606000926486188
+          }
+        },
+        {
+          "hash": "9a4d9cda",
+          "label": "smell",
+          "subtype": "symptom_bandaid",
+          "p_smell": 0.2684,
+          "p_good": 0.7316,
+          "probs": {
+            "symptom_bandaid": 0.23108208925246893,
+            "ceremony_bloat": 0.02764180172240543,
+            "clean_structural": 0.70170269741311
+          }
+        },
+        {
+          "hash": "d91c0098",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.4146,
+          "p_good": 0.5854,
+          "probs": {
+            "symptom_bandaid": 0.4197810547128066,
+            "ceremony_bloat": 0.05207994887051023,
+            "clean_structural": 0.6511787787376215
+          }
+        },
+        {
+          "hash": "f47c97da",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.4374,
+          "p_good": 0.5626,
+          "probs": {
+            "symptom_bandaid": 0.2982971549040952,
+            "ceremony_bloat": 0.20735756826718255,
+            "clean_structural": 0.5745776480239246
+          }
+        },
+        {
+          "hash": "9dd33f5a",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.4083,
+          "p_good": 0.5917,
+          "probs": {
+            "symptom_bandaid": 0.4197810547128064,
+            "ceremony_bloat": 0.030579838245488523,
+            "clean_structural": 0.6459092097445989
+          }
+        },
+        {
+          "hash": "60784d51",
+          "label": "clean",
+          "subtype": "clean_fix",
+          "p_smell": 0.4167,
+          "p_good": 0.5833,
+          "probs": {
+            "symptom_bandaid": 0.15455941642194387,
+            "ceremony_bloat": 0.3080651285515185,
+            "clean_structural": 0.5802189452871936
+          }
+        }
+      ]
+    }
+  ],
+  "winner": {
+    "iter": 3,
+    "name": "Iter 3 · 3-Facet Decomposed Truth Table + Diff Cues",
+    "model": "liquid/d1.3-ultra",
+    "served_model": "liquid/d1.3-ultra-20261130",
+    "total_calls": 60,
+    "total_cost_usd": 0.0042,
+    "cost_per_1k_usd": 0.0707,
+    "median_latency_ms": 234,
+    "avg_input_tokens": 1682,
+    "train_at_050": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 7,
+      "fp": 1,
+      "tn": 9,
+      "fn": 3,
+      "accuracy": 0.8,
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.7778,
+      "kappa": 0.6,
+      "auroc": 0.91,
+      "brier": 0.1436,
+      "miss_wilson95_upper": 0.6032,
+      "fp_wilson95_upper": 0.4042
+    },
+    "val_at_050": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 9,
+      "fp": 0,
+      "tn": 10,
+      "fn": 1,
+      "accuracy": 0.95,
+      "precision": 1,
+      "recall": 0.9,
+      "f1": 0.9474,
+      "kappa": 0.9,
+      "auroc": 0.99,
+      "brier": 0.0941,
+      "miss_wilson95_upper": 0.4042,
+      "fp_wilson95_upper": 0.2775
+    },
+    "val_fitted_tau": {
+      "n": 20,
+      "tau": 0.4,
+      "tp": 10,
+      "fp": 1,
+      "tn": 9,
+      "fn": 0,
+      "accuracy": 0.95,
+      "precision": 0.9091,
+      "recall": 1,
+      "f1": 0.9524,
+      "kappa": 0.9,
+      "auroc": 0.99,
+      "brier": 0.0941,
+      "miss_wilson95_upper": 0.2775,
+      "fp_wilson95_upper": 0.4042
+    },
+    "test_at_050": {
+      "n": 20,
+      "tau": 0.5,
+      "tp": 6,
+      "fp": 0,
+      "tn": 10,
+      "fn": 4,
+      "accuracy": 0.8,
+      "precision": 1,
+      "recall": 0.6,
+      "f1": 0.75,
+      "kappa": 0.6,
+      "auroc": 0.68,
+      "brier": 0.2098,
+      "miss_wilson95_upper": 0.6873,
+      "fp_wilson95_upper": 0.2775
+    },
+    "test_at_val_tau": {
+      "n": 20,
+      "tau": 0.4,
+      "tp": 6,
+      "fp": 4,
+      "tn": 6,
+      "fn": 4,
+      "accuracy": 0.6,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "kappa": 0.2,
+      "auroc": 0.68,
+      "brier": 0.2098,
+      "miss_wilson95_upper": 0.6873,
+      "fp_wilson95_upper": 0.6873
+    },
+    "val_bands": {
+      "fail_threshold": 0.45,
+      "pass_threshold": 0.6,
+      "n": 20,
+      "decided": 18,
+      "escalated": 2,
+      "coverage": 0.9,
+      "escalation_rate": 0.1,
+      "auto_pass": {
+        "total": 9,
+        "true_good": 9,
+        "missed_bad": 0,
+        "miss_rate": 0,
+        "miss_wilson95": 0.2991
+      },
+      "auto_fail": {
+        "total": 9,
+        "true_bad": 9,
+        "false_fail_good": 0,
+        "precision": 1,
+        "fp_rate_on_good": 0,
+        "fp_wilson95": 0.2775
+      },
+      "caught_or_escalated_bad_rate": 1,
+      "false_bounce_good_rate": 0,
+      "counts": {
+        "passGood": 9,
+        "passBad": 0,
+        "failGood": 0,
+        "failBad": 9,
+        "escGood": 1,
+        "escBad": 1
+      }
+    },
+    "test_bands": {
+      "fail_threshold": 0.45,
+      "pass_threshold": 0.6,
+      "n": 20,
+      "decided": 15,
+      "escalated": 5,
+      "coverage": 0.75,
+      "escalation_rate": 0.25,
+      "auto_pass": {
+        "total": 10,
+        "true_good": 6,
+        "missed_bad": 4,
+        "miss_rate": 0.4,
+        "miss_wilson95": 0.6873
+      },
+      "auto_fail": {
+        "total": 5,
+        "true_bad": 5,
+        "false_fail_good": 0,
+        "precision": 1,
+        "fp_rate_on_good": 0,
+        "fp_wilson95": 0.2775
+      },
+      "caught_or_escalated_bad_rate": 0.6,
+      "false_bounce_good_rate": 0,
+      "counts": {
+        "passGood": 6,
+        "passBad": 4,
+        "failGood": 0,
+        "failBad": 5,
+        "escGood": 4,
+        "escBad": 1
+      }
+    },
+    "test_misses": [
+      {
+        "hash": "b751e76d",
+        "label": "smell",
+        "subtype": "symptom_bandaid",
+        "p_smell": 0.3441,
+        "p_good": 0.6559,
+        "probs": {
+          "symptom_bandaid": 0.16226373458633853,
+          "ceremony_bloat": 0.1500819934750096,
+          "clean_structural": 0.5518318827747384
+        }
+      },
+      {
+        "hash": "9ff06408",
+        "label": "smell",
+        "subtype": "symptom_bandaid",
+        "p_smell": 0.1872,
+        "p_good": 0.8128,
+        "probs": {
+          "symptom_bandaid": 0.20735751028498645,
+          "ceremony_bloat": 0.013082169084147721,
+          "clean_structural": 0.869414855491203
+        }
+      },
+      {
+        "hash": "58ad3c5c",
+        "label": "smell",
+        "subtype": "symptom_bandaid",
+        "p_smell": 0.2214,
+        "p_good": 0.7786,
+        "probs": {
+          "symptom_bandaid": 0.1132836433470308,
+          "ceremony_bloat": 0.11098193060368755,
+          "clean_structural": 0.7606000926486188
+        }
+      },
+      {
+        "hash": "9a4d9cda",
+        "label": "smell",
+        "subtype": "symptom_bandaid",
+        "p_smell": 0.2684,
+        "p_good": 0.7316,
+        "probs": {
+          "symptom_bandaid": 0.23108208925246893,
+          "ceremony_bloat": 0.02764180172240543,
+          "clean_structural": 0.70170269741311
+        }
+      },
+      {
+        "hash": "d91c0098",
+        "label": "clean",
+        "subtype": "clean_fix",
+        "p_smell": 0.4146,
+        "p_good": 0.5854,
+        "probs": {
+          "symptom_bandaid": 0.4197810547128066,
+          "ceremony_bloat": 0.05207994887051023,
+          "clean_structural": 0.6511787787376215
+        }
+      },
+      {
+        "hash": "f47c97da",
+        "label": "clean",
+        "subtype": "clean_fix",
+        "p_smell": 0.4374,
+        "p_good": 0.5626,
+        "probs": {
+          "symptom_bandaid": 0.2982971549040952,
+          "ceremony_bloat": 0.20735756826718255,
+          "clean_structural": 0.5745776480239246
+        }
+      },
+      {
+        "hash": "9dd33f5a",
+        "label": "clean",
+        "subtype": "clean_fix",
+        "p_smell": 0.4083,
+        "p_good": 0.5917,
+        "probs": {
+          "symptom_bandaid": 0.4197810547128064,
+          "ceremony_bloat": 0.030579838245488523,
+          "clean_structural": 0.6459092097445989
+        }
+      },
+      {
+        "hash": "60784d51",
+        "label": "clean",
+        "subtype": "clean_fix",
+        "p_smell": 0.4167,
+        "p_good": 0.5833,
+        "probs": {
+          "symptom_bandaid": 0.15455941642194387,
+          "ceremony_bloat": 0.3080651285515185,
+          "clean_structural": 0.5802189452871936
+        }
+      }
+    ]
+  }
+}

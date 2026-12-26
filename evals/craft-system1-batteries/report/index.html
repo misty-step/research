@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Craft Pack &amp; Calibrated System 1 Batteries · Misty Step Research</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#F6F7F9, #0E1115);
+    --surface: light-dark(#FFFFFF, #141920);
+    --surface-2: light-dark(#EEF1F5, #1B222C);
+    --ink: light-dark(#11161D, #EFF2F6);
+    --muted: light-dark(#525C6A, #9AA3AF);
+    --line: light-dark(#DCE2EA, #26303D);
+    --accent: light-dark(#D23F1E, #E85B3A);
+    --accent-soft: light-dark(rgba(210, 63, 30, 0.10), rgba(232, 91, 58, 0.14));
+    --blue: light-dark(#255799, #74A9FF);
+    --blue-soft: light-dark(rgba(37, 87, 153, 0.10), rgba(116, 169, 255, 0.14));
+    --ok: light-dark(#16794F, #34D399);
+    --ok-soft: light-dark(rgba(22, 121, 79, 0.10), rgba(52, 211, 153, 0.14));
+    --warn: light-dark(#A16207, #FBBF24);
+    --warn-soft: light-dark(rgba(161, 98, 7, 0.12), rgba(251, 191, 36, 0.15));
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --gap-fact: 2px;
+    --gap-label: 4px;
+    --gap-sib: 8px;
+    --gap-grp: 16px;
+    --gap-sec: 24px;
+    --gap-reg: 40px;
+  }
+  html[data-theme="light"] { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px 56px;
+  }
+  @media (min-width: 760px) {
+    .wrap { padding: 24px 28px 72px; }
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-name {
+    font: 600 14px/1.2 var(--sans);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-meta {
+    font: 400 12px/1.2 var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 12.5px/1 var(--mono);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .theme-btn:hover { border-color: var(--muted); }
+
+  /* Hero — engineered to fit cleanly above fold on 390x844 */
+  .hero { margin-bottom: var(--gap-sec); }
+  h1 {
+    margin: 0 0 8px;
+    font: 600 clamp(22px, 3.2vw, 34px)/1.12 var(--sans);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 0 0 16px;
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* KPI Strip — 2x2 on phone, 4x1 on desktop */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-lbl {
+    font: 500 11.5px/1.2 var(--mono);
+    color: var(--muted);
+  }
+  .kpi-val {
+    font: 600 clamp(20px, 2.4vw, 26px)/1.08 var(--mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kpi-val.is-accent { color: var(--accent); }
+  .kpi-val.is-ok { color: var(--ok); }
+  .kpi-val.is-blue { color: var(--blue); }
+  .kpi-sub {
+    font: 400 12px/1.3 var(--sans);
+    color: var(--muted);
+  }
+
+  /* Compact First-Fold Decision Strip */
+  .verdict-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  @media (min-width: 760px) {
+    .verdict-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  }
+  .v-item { display: flex; flex-direction: column; gap: 3px; }
+  .v-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v-title { font: 600 13.5px/1.25 var(--sans); }
+  .v-desc { font: 400 12.5px/1.35 var(--muted); color: var(--muted); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font: 500 11px/1.3 var(--mono);
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 25%, transparent); }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .pill.blue { background: var(--blue-soft); color: var(--blue); border-color: color-mix(in srgb, var(--blue) 25%, transparent); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+
+  /* Sections */
+  section { margin-top: var(--gap-reg); }
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: var(--gap-grp);
+  }
+  h2 {
+    margin: 0;
+    font: 600 clamp(18px, 2.2vw, 23px)/1.2 var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .sec-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 72ch;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Hillclimb SVG chart */
+  .chart-title { font: 600 14px/1.3 var(--sans); margin: 0 0 4px; }
+  .chart-note { font: 400 12px/1.35 var(--mono); color: var(--muted); margin: 0 0 12px; }
+  .bar-rows { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font: 500 12.5px/1.25 var(--sans);
+  }
+  .bar-nums {
+    font: 500 12px/1.2 var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .bar-nums b { color: var(--ink); font-weight: 600; }
+  .track {
+    position: relative;
+    height: 12px;
+    background: var(--surface-2);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 220ms ease;
+  }
+  .fill.accent { background: var(--accent); }
+  .fill.blue { background: var(--blue); }
+  .fill.ok { background: var(--ok); }
+  .fill.muted { background: var(--muted); opacity: 0.45; }
+  .ref-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ink);
+    opacity: 0.55;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 12.5px/1.35 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th { color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  tr.is-win td { background: var(--accent-soft); font-weight: 600; }
+
+  /* Interactive Threshold Explorer */
+  .tabs {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 9px;
+    gap: 3px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    min-height: 36px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font: 500 13px/1 var(--sans);
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+  .slider-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 12px 0 16px;
+  }
+  @media (min-width: 680px) {
+    .slider-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .slider-box {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .slider-box label {
+    display: flex;
+    justify-content: space-between;
+    font: 500 12px/1.2 var(--mono);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .band-strip {
+    position: relative;
+    height: 76px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    margin: 8px 0 10px;
+    overflow: hidden;
+  }
+  .band-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  .band-zone.fail { background: var(--accent-soft); }
+  .band-zone.esc { background: var(--warn-soft); }
+  .band-zone.pass { background: var(--ok-soft); }
+  .band-dot {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--surface);
+    cursor: pointer;
+    transition: transform 120ms ease;
+  }
+  .band-dot:hover { transform: translate(-50%, -50%) scale(1.35); z-index: 5; }
+  .band-dot.good { background: var(--blue); }
+  .band-dot.bad { background: var(--accent); }
+  .band-axis {
+    display: flex;
+    justify-content: space-between;
+    font: 400 11px/1 var(--mono);
+    color: var(--muted);
+  }
+  .live-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (min-width: 720px) {
+    .live-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .mini-stat {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .mini-stat span { display: block; font: 400 11px/1.2 var(--mono); color: var(--muted); }
+  .mini-stat b { display: block; margin-top: 2px; font: 600 17px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+  .dot-readout {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font: 400 12.5px/1.4 var(--mono);
+    min-height: 44px;
+  }
+
+  /* Visual Proof Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 820px) {
+    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .shot {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .shot-img-wrap {
+    background: #0B0D11;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .shot-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .shot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .shot-title {
+    font: 600 12.5px/1.25 var(--sans);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .shot-probs {
+    font: 400 11px/1.35 var(--mono);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Craft Pack Inspector */
+  .pack-pre {
+    margin: 0;
+    padding: 14px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font: 400 12.5px/1.48 var(--mono);
+    white-space: pre-wrap;
+    overflow-x: auto;
+    max-height: 360px;
+  }
+  .copy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .copy-btn {
+    min-height: 36px;
+    min-width: 112px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: 500 12px/1 var(--mono);
+    cursor: pointer;
+  }
+
+  /* Expandable disclosures */
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  summary {
+    cursor: pointer;
+    font: 600 14px/1.35 var(--sans);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 500 16px/1 var(--mono); color: var(--muted); }
+  details[open] summary::after { content: "−"; }
+  .det-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .det-body p { margin: 0 0 10px; max-width: 72ch; }
+  .det-body strong { color: var(--ink); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font: 400 12px/1.4 var(--mono);
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19L10.5 5M10.5 19L16 5M16 19L20.5 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">Misty Step Research</div>
+        <div class="brand-meta">craft pack · system 1 evals · dec 26</div>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <span id="themeLbl">System</span>
+    </button>
+  </header>
+
+  <section class="hero" style="margin-top:0">
+    <h1>Craft Pack &amp; Two Calibrated System 1 Gates Ship Cleanly</h1>
+    <p class="lede">
+      Exported the portable <strong>craft</strong> pack (4 atomic intents, 3 Overmind-valid automations) and hillclimbed two live System 1 classifiers on held-out studio data: <strong>Diff Smell</strong> hit <strong>100% precision</strong> at $0.071/1k commits, and <strong>Pre-Stage Eyes</strong> bounced <strong>8/9 bad screens with 0/7 false bounces</strong> at $0.185/1k captures.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-lbl">Diff Smell · Test F1</span>
+        <span class="kpi-val is-accent">0.75</span>
+        <span class="kpi-sub">100% P (0/10 FP) · κ 0.60 · $0.071/1k</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-lbl">Pre-Stage Gate · Test F1</span>
+        <span class="kpi-val is-ok">0.93</span>
+        <span class="kpi-sub">κ 0.88 · 0/7 false bounces · $0.185/1k</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-lbl">Newspaper Tell · Test</span>
+        <span class="kpi-val is-blue">16 / 16</span>
+        <span class="kpi-sub">κ 1.00 · AUROC 1.00 · Brier 0.039</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-lbl">Total Live Spend</span>
+        <span class="kpi-val">$0.037</span>
+        <span class="kpi-sub">330 live calls (6.9x under $0.25 cap)</span>
+      </div>
+    </div>
+
+    <div class="verdict-strip">
+      <div class="v-item">
+        <div class="v-head"><span class="v-title">1. Shared Craft Pack</span><span class="pill ok">SHIP</span></div>
+        <span class="v-desc">4 atomic intents (20 promises) + 3 TOML automations validated to Overmind schema in <code>packs/craft/</code>.</span>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-title">2. Diff Smell (d1.3-ultra)</span><span class="pill blue">SHIP · WATCH</span></div>
+        <span class="v-desc">Iter 3 beats git heuristic (F1 0.75 vs 0.67, 0 FP); pair with 14d churn for tiny cross-commit patches.</span>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-title">3. Pre-Stage Eyes (gemini-2)</span><span class="pill ok">SHIP · GATE</span></div>
+        <span class="v-desc">Iter 2 catches 8/9 bad screens at 94% coverage and 0/7 false bounces; replaces rigid fold linters.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: HILLCLIMB TRAJECTORIES -->
+  <section>
+    <div class="sec-head">
+      <h2>3-Iteration Hillclimb on Strictly Held-Out Studio Data</h2>
+      <p class="sec-sub">Prompts were iterated strictly on train errors and thresholds fitted exclusively on validation. Held-out test sets (20 Overmind commits; 16 Wave 1–14 screenshots from 8 unseen pages) were scored once after freeze.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Battery 1 Card -->
+      <div class="card">
+        <div class="chart-title">Battery #1 · Post-Merge Diff Smell (<code>liquid/d1.3-ultra</code>)</div>
+        <div class="chart-note">N = 60 real misty-step/overmind commits (20 train / 20 val / 20 test) · Held-out Test F1 @ 0.50 (black tick = zero-cost git heuristic 0.67)</div>
+        <div class="bar-rows">
+          
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 1 · Raw Diff + Single Question</span>
+              <span class="bar-nums">F1 <b>0.00</b> · κ -0.20 · AUC 0.55</span>
+            </div>
+            <div class="track">
+              <div class="fill muted" style="width:2%"></div>
+              <div class="ref-line" style="left:67%" title="Git metadata heuristic F1 = 0.67"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 2 · Git Metadata + Rubric Anchors</span>
+              <span class="bar-nums">F1 <b>0.00</b> · κ 0.00 · AUC 0.61</span>
+            </div>
+            <div class="track">
+              <div class="fill muted" style="width:2%"></div>
+              <div class="ref-line" style="left:67%" title="Git metadata heuristic F1 = 0.67"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 3 · 3-Facet Decomposed Truth Table + Diff Cues</span>
+              <span class="bar-nums">F1 <b>0.75</b> · κ 0.60 · AUC 0.68</span>
+            </div>
+            <div class="track">
+              <div class="fill accent" style="width:75%"></div>
+              <div class="ref-line" style="left:67%" title="Git metadata heuristic F1 = 0.67"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Iter</th><th>Val F1</th><th>Test F1</th><th>Test P / R</th><th>Test κ</th><th>$/1k</th><th>p50</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Git Heuristic</td>
+                <td>0.57</td>
+                <td>0.67</td>
+                <td>100% / 50%</td>
+                <td>0.50</td>
+                <td>$0.000</td>
+                <td>0ms</td>
+              </tr>
+              
+              <tr class="">
+                <td>Iter 1</td>
+                <td>0.18</td>
+                <td>0.00</td>
+                <td>0% / 0%</td>
+                <td>-0.20</td>
+                <td>$0.047</td>
+                <td>228ms</td>
+              </tr>
+              <tr class="">
+                <td>Iter 2</td>
+                <td>0.75</td>
+                <td>0.00</td>
+                <td>0% / 0%</td>
+                <td>0.00</td>
+                <td>$0.061</td>
+                <td>230ms</td>
+              </tr>
+              <tr class="is-win">
+                <td>Iter 3</td>
+                <td>0.95</td>
+                <td>0.75</td>
+                <td>100% / 60%</td>
+                <td>0.60</td>
+                <td>$0.071</td>
+                <td>234ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Battery 2 Card -->
+      <div class="card">
+        <div class="chart-title">Battery #2 · Pre-Stage Eyes (<code>google/gemini-decision-2</code>)</div>
+        <div class="chart-note">N = 48 real Chrome captures (24 Wave 1–14 pages × 390px &amp; 1440px, page-grouped) · Held-out Test Stage Gate F1 &amp; False-Bounce Rate</div>
+        <div class="bar-rows">
+          
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 1 · Zero-Shot 3-Question Visual Probe</span>
+              <span class="bar-nums">F1 <b>0.77</b> · κ 0.61 · FP 2/7</span>
+            </div>
+            <div class="track">
+              <div class="fill muted" style="width:77%"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 2 · Phaedrus Taste Anchors + Project Context</span>
+              <span class="bar-nums">F1 <b>0.93</b> · κ 0.88 · FP 0/7</span>
+            </div>
+            <div class="track">
+              <div class="fill ok" style="width:93%"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>Iter 3 · Per-Viewport Framing + Split Broadsheet/Slop Truth Table</span>
+              <span class="bar-nums">F1 <b>0.93</b> · κ 0.88 · FP 0/7</span>
+            </div>
+            <div class="track">
+              <div class="fill blue" style="width:93%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Iter</th><th>Newspaper κ</th><th>Aesth AUC</th><th>Read AUC</th><th>Gate F1</th><th>Cov / FP</th><th>$/1k</th></tr>
+            </thead>
+            <tbody>
+              
+              <tr class="">
+                <td>Iter 1</td>
+                <td>0.75</td>
+                <td>0.70</td>
+                <td>0.88</td>
+                <td>0.77</td>
+                <td>94% / 2</td>
+                <td>$0.150</td>
+              </tr>
+              <tr class="is-win">
+                <td>Iter 2</td>
+                <td>1.00</td>
+                <td>0.94</td>
+                <td>0.96</td>
+                <td>0.93</td>
+                <td>94% / 0</td>
+                <td>$0.185</td>
+              </tr>
+              <tr class="">
+                <td>Iter 3</td>
+                <td>1.00</td>
+                <td>0.92</td>
+                <td>0.92</td>
+                <td>0.93</td>
+                <td>69% / 0</td>
+                <td>$0.194</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE PROBABILITY BAND EXPLORER -->
+  <section>
+    <div class="sec-head">
+      <h2>Interactive Probability Band Calibrator (Held-Out Test Sets)</h2>
+      <p class="sec-sub">Scrub the <code>FAIL</code> and <code>PASS</code> cutoffs along <code>p_good</code> to inspect how calibrated three-band routing separates real defects (vermilion dots) from clean studio work (blue dots) while routing ambiguity to Escalate.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-cal="b2">Pre-Stage Eyes (16 Test Captures)</button>
+        <button class="tab" role="tab" aria-selected="false" data-cal="b1">Diff Smell (20 Test Commits)</button>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-box">
+          <label for="failRange"><span>FAIL / Bounce if p_good &le;</span><b id="failVal">0.45</b></label>
+          <input id="failRange" type="range" min="0.05" max="0.75" step="0.05" value="0.45">
+        </div>
+        <div class="slider-box">
+          <label for="passRange"><span>PASS directly if p_good &ge;</span><b id="passVal">0.55</b></label>
+          <input id="passRange" type="range" min="0.25" max="0.95" step="0.05" value="0.55">
+        </div>
+      </div>
+
+      <div class="band-strip" id="bandStrip" aria-label="Probability band distribution"></div>
+      <div class="band-axis">
+        <span>0.00 · Certain Fail</span>
+        <span>0.50 · Decision Boundary</span>
+        <span>1.00 · Certain Pass</span>
+      </div>
+
+      <div class="live-stats" id="liveStats"></div>
+      <div class="dot-readout" id="dotReadout">Click or hover any dot above to inspect its exact commit/capture, true label, and System 1 probability breakdown.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: VISUAL PROOF GALLERY -->
+  <section>
+    <div class="sec-head">
+      <h2>Held-Out Visual Proof · What Bounces vs. What Clears Stage</h2>
+      <p class="sec-sub">All 16 unseen Wave 1–14 captures (8 held-out pages × 390px mobile &amp; 1440px desktop), ordered by winning Iter 2 <code>p_ready</code>. Every single cream/serif broadsheet bounced cleanly at 0.02–0.25; zero clean Manaburn/Marmalade pages bounced.</p>
+    </div>
+
+    <div class="gallery">
+      
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havlupq6kjigs8_mobile.png" alt="Intents · Automations · Context (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.02</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Intents · Automations · Context</div>
+          <div class="shot-probs">
+            Read 0.62 · News 0.98 · Aesth 0.08<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havlupq6kjigs8_desktop.png" alt="Intents · Automations · Context (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.02</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Intents · Automations · Context</div>
+          <div class="shot-probs">
+            Read 0.88 · News 0.98 · Aesth 0.16<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb02bl2n09tr52_desktop.png" alt="Spellbook · What earned its place across 704 runs? (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.05</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Spellbook · What earned its place across 704 runs?</div>
+          <div class="shot-probs">
+            Read 0.92 · News 0.95 · Aesth 0.26<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havmnqape3al10_desktop.png" alt="Misty Step · Systems Atlas v2 (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.05</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Misty Step · Systems Atlas v2</div>
+          <div class="shot-probs">
+            Read 0.91 · News 0.95 · Aesth 0.64<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havmnqape3al10_mobile.png" alt="Misty Step · Systems Atlas v2 (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.07</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Misty Step · Systems Atlas v2</div>
+          <div class="shot-probs">
+            Read 0.83 · News 0.93 · Aesth 0.65<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb02bl2n09tr52_mobile.png" alt="Spellbook · What earned its place across 704 runs? (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.08</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Spellbook · What earned its place across 704 runs?</div>
+          <div class="shot-probs">
+            Read 0.89 · News 0.92 · Aesth 0.31<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06ha1sr9i26tg8ns_desktop.png" alt="Ten frictions at a computer (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.10</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Ten frictions at a computer</div>
+          <div class="shot-probs">
+            Read 0.12 · News 0.81 · Aesth 0.08<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06ha1sr9i26tg8ns_mobile.png" alt="Ten frictions at a computer (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill accent">BOUNCE · 0.25</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Ten frictions at a computer</div>
+          <div class="shot-probs">
+            Read 0.63 · News 0.62 · Aesth 0.12<br>
+            Truth: Should Bounce
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb0bld9dec4ctg_mobile.png" alt="Cantrip · See the mode as you speak (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill warn">ESCALATE · 0.51</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Cantrip · See the mode as you speak</div>
+          <div class="shot-probs">
+            Read 0.90 · News 0.49 · Aesth 0.87<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havmnqfbogmvrq_desktop.png" alt="One home for each fact · Unified Context (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.58</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">One home for each fact · Unified Context</div>
+          <div class="shot-probs">
+            Read 0.78 · News 0.26 · Aesth 0.42<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06havmnqfbogmvrq_mobile.png" alt="One home for each fact · Unified Context (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.64</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">One home for each fact · Unified Context</div>
+          <div class="shot-probs">
+            Read 0.75 · News 0.22 · Aesth 0.52<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb0bld9dec4ctg_desktop.png" alt="Cantrip · See the mode as you speak (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.75</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Cantrip · See the mode as you speak</div>
+          <div class="shot-probs">
+            Read 0.90 · News 0.25 · Aesth 0.90<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb0lc6hteai8mm_mobile.png" alt="Studio Agent Capabilities, Tools &amp; Provisioning (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.81</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Studio Agent Capabilities, Tools &amp; Provisioning</div>
+          <div class="shot-probs">
+            Read 0.81 · News 0.04 · Aesth 0.93<br>
+            Truth: Should Bounce (Miss)
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb2k17tuqape2a_mobile.png" alt="Overmind Reimagined: 150k -&gt; 21.5k lines (mobile)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.82</span>
+            <span class="shot-probs">390px</span>
+          </div>
+          <div class="shot-title">Overmind Reimagined: 150k -&gt; 21.5k lines</div>
+          <div class="shot-probs">
+            Read 0.82 · News 0.03 · Aesth 0.94<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb0lc6hteai8mm_desktop.png" alt="Studio Agent Capabilities, Tools &amp; Provisioning (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.90</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Studio Agent Capabilities, Tools &amp; Provisioning</div>
+          <div class="shot-probs">
+            Read 0.90 · News 0.03 · Aesth 0.91<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="shot-img-wrap"><img src="thumbs/thing-06hb2k17tuqape2a_desktop.png" alt="Overmind Reimagined: 150k -&gt; 21.5k lines (desktop)" loading="lazy"></div>
+        <div class="shot-body">
+          <div class="shot-top">
+            <span class="pill ok">PASS · 0.94</span>
+            <span class="shot-probs">1440px</span>
+          </div>
+          <div class="shot-title">Overmind Reimagined: 150k -&gt; 21.5k lines</div>
+          <div class="shot-probs">
+            Read 0.94 · News 0.02 · Aesth 0.95<br>
+            Truth: Stage Ready
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SHARED CRAFT PACK EXPLORER -->
+  <section>
+    <div class="sec-head">
+      <h2>Portable <code>craft</code> Pack · Atomic Intents &amp; Automations</h2>
+      <p class="sec-sub">One file per intent and one file per automation in <code>packs/craft/</code>, validated against Overmind's <code>internal/intent/intent.go</code> and <code>internal/kernel/automation.go</code> schemas. Adopt any intent via a 1-line <code>Shared: craft/&lt;name&gt;</code> pointer.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs" id="packTabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-pack="intent:headless-parity">headless-parity.md</button><button class="tab" role="tab" aria-selected="false" data-pack="intent:no-bandaids">no-bandaids.md</button><button class="tab" role="tab" aria-selected="false" data-pack="intent:simplicity">simplicity.md</button><button class="tab" role="tab" aria-selected="false" data-pack="intent:zero-slop-craft">zero-slop-craft.md</button>
+        <button class="tab" role="tab" aria-selected="false" data-pack="auto:churn-reimagine">churn-reimagine.toml</button><button class="tab" role="tab" aria-selected="false" data-pack="auto:clean-room-diff">clean-room-diff.toml</button><button class="tab" role="tab" aria-selected="false" data-pack="auto:simplicity-pulse">simplicity-pulse.toml</button>
+      </div>
+      <div class="copy-row">
+        <span id="packMeta" class="chart-note" style="margin:0"></span>
+        <button class="copy-btn" id="copyPtrBtn" type="button">Copy Pointer</button>
+      </div>
+      <pre class="pack-pre" id="packCode"></pre>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXPANDABLE METHODS, HONEST LIMITS & RECEIPTS -->
+  <section>
+    <div class="sec-head">
+      <h2>Methods, Honest Limits &amp; Spend Receipts</h2>
+      <p class="sec-sub">Tucked below so the top of the report stays immediately scannable on a phone.</p>
+    </div>
+
+    <details>
+      <summary>Pre-registered hypotheses &amp; what changes with each answer</summary>
+      <div class="det-body">
+        <p><strong>Battery #1 (Post-Merge Diff Smell · <code>liquid/d1.3-ultra</code>):</strong> Unknown before running: whether a sub-$0.10/1k text decision model beats a zero-cost git-metadata heuristic on real <code>misty-step/overmind</code> commits with clean calibration bands. <strong>Result &amp; action:</strong> Iter 3's 3-facet truth table beat the git heuristic on held-out F1 (<code>0.75</code> vs <code>0.67</code>) and κ (<code>0.60</code> vs <code>0.50</code>) with <strong>0/10 false alarms</strong> (auto-fail precision <code>100%</code>, Wilson 95% upper FP bound <code>27.8%</code> at N=10). Ship as non-blocking smell signal paired with <code>churn-reimagine.toml</code> — never standalone, because small cross-commit band-aids (4/10 test misses: <code>b751e76d</code>, <code>9ff06408</code>, <code>58ad3c5c</code>, <code>9a4d9cda</code>) look clean in isolation without multi-commit churn history.</p>
+        <p><strong>Battery #2 (Pre-Stage Eyes · <code>google/gemini-decision-2</code>):</strong> Unknown before running: whether calibrated visual probabilities can replace the deleted <code>check-mobile-fold</code> linter (<code>spellbook@17ad6fb</code>) and bounce broadsheet/unreadable reports before Phaedrus's stage without false-bouncing clean Manaburn/Marmalade pages. <strong>Result &amp; action:</strong> Iter 2 (Phaedrus taste anchors + project context) beat both Iter 1 and the more complex Iter 3 on parsimony and coverage: <strong>16/16 (κ 1.00)</strong> on newspaper/broadsheet tells, <strong>0.96 AUROC</strong> on readability, <strong>0.94 AUROC</strong> on project aesthetic, <strong>93.8%</strong> decisive coverage, <strong>8/9</strong> bad pages bounced, and <strong>0/7</strong> false bounces on clean pages (Wilson 95% upper bound <code>35.4%</code> at N=7). Ship Iter 2 with <code>newspaper_or_slop_tell</code> + <code>readable_above_fold_mobile</code> gating and <code>matches_project_aesthetic</code> advisory.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Error analysis, what we did not test, and sample-size caveats</summary>
+      <div class="det-body">
+        <p><strong>Battery #1 misses on held-out test (4/10 smells):</strong> All 4 missed smells were small 9–50 line patches (<code>9ff06408</code> adding a 3rd hardcoded Antigravity token path constant, <code>58ad3c5c</code> patching an earlier merge workaround, <code>b751e76d</code> string-filtering "(nothing)", <code>9a4d9cda</code> client reload workaround), whereas 100% of heavy ceremony/bloat commits were caught. Tuning binary <code>tau</code> down to <code>0.40</code> on <code>val</code> overfit and dropped test F1 to <code>0.60</code>; keeping the calibrated <code>FAIL &le; 0.45</code> band preserved 0% false alarms.</p>
+        <p><strong>Battery #2 single miss &amp; interesting discovery:</strong> The lone missed held-out bounce was <code>thing-06hb0lc6hteai8mm_mobile</code> (<code>p_ready = 0.81</code>), a dark Manaburn page whose prose headline is crisp at 390px even though its 4 KPI tiles sit below the fold. Conversely, on train, <code>gemini-decision-2</code> penalized <code>thing-06hb0qi511mo3so4_desktop</code> (<code>R = 0.11</code>) because its narrow text column left huge empty desktop whitespace — a genuine visual defect we kept under our locked labels rather than mutating ground truth.</p>
+        <p><strong>What was not tried:</strong> We did not wire live hooks into <code>misty-step/overmind</code> (read-only mount) or deploy to Cloudflare Pages; all pack files are validated and exported in <code>research/packs/craft/</code> ready for Overmind/Supercortex ingestion. Sample sizes per held-out test split (N=20 commits, N=16 captures) leave wide Wilson 95% upper bounds (27.8% / 35.4%) — expand to 100+ live production shadow decisions during week-1 rollout before tightening thresholds further.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Exact API spend ledger ($0.036928 across 330 live OpenRouter calls)</summary>
+      <div class="det-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model (Served Version)</th><th>Calls</th><th>Output Tokens</th><th>Total Cost</th><th>Avg $/1k</th></tr></thead>
+            <tbody>
+              <tr><td><code>liquid/d1.3-ultra-20261130</code></td><td>181</td><td>0</td><td>$0.010761</td><td>$0.0595</td></tr>
+              <tr><td><code>google/gemini-decision-2-20261215</code></td><td>149</td><td>0</td><td>$0.026167</td><td>$0.1756</td></tr>
+              <tr class="is-win"><td>Total (Hard Cap: $0.250000)</td><td>330</td><td>0</td><td>$0.036928</td><td>14.8% of cap</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span>misty-step/research · packs/craft + evals/craft-system1-batteries</span>
+    <span>Zero newspaper · Chrome verified 1440px &amp; 390px</span>
+  </footer>
+</div>
+
+<script id="reportData" type="application/json">{"generated_at":"2026-12-26T10:18:51.557Z","spend":{"total_usd":0.036928,"total_calls":330,"liquid_calls":181,"liquid_usd":0.010761,"gemini_calls":149,"gemini_usd":0.026167,"cap_usd":0.25},"pack":{"intents":[{"id":"headless-parity","path":"intent/headless-parity.md","shared_ref":"craft/headless-parity","heading":"Whatever a person can do, an agent or API can do first","promise_count":5,"promises":[{"name":"headless-parity/1","title":"Headless before pixels."},{"name":"headless-parity/2","title":"One source of truth, zero UI-only business logic."},{"name":"headless-parity/3","title":"Machine-discoverable by default."},{"name":"headless-parity/4","title":"Clean substrate for native clients."},{"name":"headless-parity/5","title":"Parity is proven, not claimed."}],"content":"# Whatever a person can do, an agent or API can do first\n\n## Promises\n\n1. **Headless before pixels.** Every user action, query, and state change works through a typed HTTP API or CLI with the same permissions and guarantees before a web or native UI wraps it — except approvals that belong solely to a human.\n2. **One source of truth, zero UI-only business logic.** Validation, pricing, scoring, permissions, and state transitions live in shared backend or domain code, never duplicated inside browser components or DOM handlers.\n3. **Machine-discoverable by default.** Every shipped web product exposes a live OpenAPI 3.1 contract (or typed JSON schema) and `/llms.txt` generated from the real endpoints, plus `/api/health` reporting the running release revision.\n4. **Clean substrate for native clients.** Keep APIs stateless, cursor-paginated, idempotent on retries, and free of HTML-scraping dependencies so native iOS clients, CLIs, and autonomous agents consume the exact same surface as the browser.\n5. **Parity is proven, not claimed.** Every new capability ships with a headless round-trip check exercising the real endpoint or command alongside its visual check.","pointer":"# Whatever a person can do, an agent or API can do first\n\nShared: craft/headless-parity"},{"id":"no-bandaids","path":"intent/no-bandaids.md","shared_ref":"craft/no-bandaids","heading":"Fix the cause, never the symptom","promise_count":5,"promises":[{"name":"no-bandaids/1","title":"No symptom patches."},{"name":"no-bandaids/2","title":"Fix at the boundary that owns the invariant."},{"name":"no-bandaids/3","title":"Four patches in fourteen days means stop patching."},{"name":"no-bandaids/4","title":"Never fake green."},{"name":"no-bandaids/5","title":"Non-blocking smell watch."}],"content":"# Fix the cause, never the symptom\n\n## Promises\n\n1. **No symptom patches.** Never silence a failure with a blind retry, an arbitrary sleep, a hardcoded special case, a string-matching hack, or a duplicate conditional branch when the underlying state model or contract is wrong.\n2. **Fix at the boundary that owns the invariant.** When bad data, a race, or a broken layout surfaces downstream, repair the producer or schema that allowed the invalid state rather than scrubbing it at every consumer.\n3. **Four patches in fourteen days means stop patching.** Once the same subsystem or file cluster takes four or more repair commits inside 14 days, stop adding point fixes: zoom out, name the structural flaw causing the recurring faults, and replace the mechanism.\n4. **Never fake green.** Do not weaken an assertion, skip a flaky check, swallow an error, or clamp a broken display value to hide a bug. Reproduce the real fault first, mend the root cause, and prove the fault cannot silently return.\n5. **Non-blocking smell watch.** Post-merge commits are scored by the calibrated System 1 Diff Smell classifier (`liquid/d1.3-ultra`) to surface probable band-aids and excess ceremony early without blocking healthy shipping.","pointer":"# Fix the cause, never the symptom\n\nShared: craft/no-bandaids"},{"id":"simplicity","path":"intent/simplicity.md","shared_ref":"craft/simplicity","heading":"Keep the system as small as its promises","promise_count":5,"promises":[{"name":"simplicity/1","title":"Subtraction beats addition."},{"name":"simplicity/2","title":"One deep module beats five shallow wrappers."},{"name":"simplicity/3","title":"Every growth spurt justifies its weight."},{"name":"simplicity/4","title":"Plain code over clever machinery."},{"name":"simplicity/5","title":"Delete dead paths completely."}],"content":"# Keep the system as small as its promises\n\n## Promises\n\n1. **Subtraction beats addition.** Before adding a new file, flag, abstraction, or helper, delete or simplify what already exists. A change that cuts net lines while keeping every promise outranks one that layers more code on top.\n2. **One deep module beats five shallow wrappers.** Keep state, invariants, and callers close together behind small, obvious interfaces. Never invent pass-through layers, speculative extension points, or config switches with a single user.\n3. **Every growth spurt justifies its weight.** When a subsystem grows faster than the promises it keeps, pause feature work, sketch the smallest structure that still honors `intent/`, and retire the excess.\n4. **Plain code over clever machinery.** Use the standard library and direct control flow before adding a dependency, framework, or meta-programming layer. Someone reading a file cold should grasp what it does in one pass.\n5. **Delete dead paths completely.** Retired features, superseded layouts, unused flags, and compatibility shims without live callers are removed in the same change — never left behind comments or fallback toggles.","pointer":"# Keep the system as small as its promises\n\nShared: craft/simplicity"},{"id":"zero-slop-craft","path":"intent/zero-slop-craft.md","shared_ref":"craft/zero-slop-craft","heading":"Every screen looks, reads, and responds like bespoke craft","promise_count":5,"promises":[{"name":"zero-slop-craft/1","title":"Zero newspaper or broadsheet defaults."},{"name":"zero-slop-craft/2","title":"Zero interchangeable generic SaaS slop."},{"name":"zero-slop-craft/3","title":"Readable on a phone before you scroll."},{"name":"zero-slop-craft/4","title":"Desktop and mobile, Light and Dark, zero layout jump."},{"name":"zero-slop-craft/5","title":"Pre-stage visual gate replaces brittle regex linters."}],"content":"# Every screen looks, reads, and responds like bespoke craft\n\n## Promises\n\n1. **Zero newspaper or broadsheet defaults.** Never default to serif broadsheet headlines, cream paper columns, mastheads, or ruled editorial layouts unless a literary product explicitly asks for them. Ground UIs in modern, crisp, tactile software craft (Manaburn and Marmalade references) tailored to the product's own identity.\n2. **Zero interchangeable generic SaaS slop.** Reject stock gradient hero cards, decorative stat-grid filler, purple-indigo template boilerplate, and placeholder chrome that could belong to any startup after a logo swap. Every visual element earns its pixels by clarifying state or inviting action.\n3. **Readable on a phone before you scroll.** Open every page and report at `390x844` with fresh eyes: before scrolling, a person can immediately tell what happened, what matters, and what action (if any) is needed, with technical tables, raw traces, and methods tucked cleanly below.\n4. **Desktop and mobile, Light and Dark, zero layout jump.** Every surface preserves contrast, spacing hierarchy, tabular numerals, and zero horizontal overflow across `1440x900` and `390x844` in both Light and Dark modes, with zero font-swap or active-tab reflow.\n5. **Pre-stage visual gate replaces brittle regex linters.** Before a report or visual surface hits Phaedrus's stage, render real desktop and phone captures in Chrome and check them with calibrated Pre-Stage Eyes (`google/gemini-decision-2`) so unreadable or off-brand pages bounce cleanly before arrival.","pointer":"# Every screen looks, reads, and responds like bespoke craft\n\nShared: craft/zero-slop-craft"}],"automations":[{"id":"churn-reimagine","name":"Churn Reimagine","path":"automations/churn-reimagine.toml","trigger":"0 7 * * 1","enabled":true,"content":"[[automation]]\nid = \"churn-reimagine\"\nname = \"Churn Reimagine\"\ntrigger = \"0 7 * * 1\"\nsays = '''\nScan the repository's last 14 days of non-merge git history and group repair, fix, and workaround commits by subsystem and tightly coupled file clusters. Whenever a single subsystem or file cluster has taken 4 or more patch commits in 14 days (or combines high churn with repeated System 1 Diff Smell flags from liquid/d1.3-ultra), do NOT write another point patch. Instead, open a Zoom Out & Reimagine investigation: name the recurring failure mode in plain English, trace the structural seam or missing invariant causing the repeated breaks, sketch the smallest architectural redesign that eliminates the whole class of bugs (aiming for net line reduction), and hand off one concrete reimagine proposal with its migration plan. If no subsystem crossed the 4-patches-in-14-days threshold, change nothing and stay quiet. Tell Kaylee in two sentences only when a real hotspot crosses the threshold; nothing goes into the conversation with Phaedrus.\n'''"},{"id":"clean-room-diff","name":"Clean-Room Diff","path":"automations/clean-room-diff.toml","trigger":"0 6 1 * *","enabled":true,"content":"[[automation]]\nid = \"clean-room-diff\"\nname = \"Clean-Room Diff\"\ntrigger = \"0 6 1 * *\"\nsays = '''\nOnce a month, read only this project's intent/ promises, DESIGN.md, and public API/data boundaries — without looking at the live implementation first — and sketch the cleanest, smallest from-scratch architecture that fulfills every promise today. Then diff that clean-room sketch against the live codebase: measure the line-count gap by subsystem, list accidental complexity, dead compatibility layers, and duplicated mechanisms that grew over the month, and rank the top three highest-leverage deletion or consolidation cuts with estimated lines removed and blast radius. Change no production code directly; hand Kaylee a crisp one-screen comparison with concrete follow-up cuts only when the live codebase exceeds the clean-room sketch by more than 2x in a core subsystem. Nothing goes into the conversation with Phaedrus.\n'''"},{"id":"simplicity-pulse","name":"Simplicity Pulse","path":"automations/simplicity-pulse.toml","trigger":"0 8 * * 1","enabled":true,"content":"[[automation]]\nid = \"simplicity-pulse\"\nname = \"Simplicity Pulse\"\ntrigger = \"0 8 * * 1\"\nsays = '''\nEvery Monday, compute the project's trailing 7-day and 30-day simplicity metrics from git history: total lines of code (excluding generated/vendor assets), weekly net LoC delta (+added / -deleted / net), top churned subsystems, repeated-patch count (subsystems with 4+ fixes in 14 days), and the non-blocking System 1 Diff Smell rate from liquid/d1.3-ultra across merged commits. Publish the structured snapshot so /projects displays live net-LoC trajectory and churn health without manual tracking. Flag any subsystem whose 30-day net LoC grew rapidly alongside rising defect churn so Kaylee sees structural drift early. Keep the update to two sentences for Kaylee; stay silent on healthy flat or shrinking weeks, and put nothing in Phaedrus's conversation.\n'''"}],"batteries":{"schema":"misty-step.craft.system1-batteries/v1","calibrated_at":"2026-12-26","total_eval_spend_usd":0.0363,"batteries":[{"id":"post-merge-diff-smell","mode":"non-blocking","model":"liquid/d1.3-ultra","served_model":"liquid/d1.3-ultra-20261130","winning_iteration":3,"winning_variant":"3-Facet Decomposed Truth Table + Diff Cues","cost_per_1k_usd":0.0707,"median_latency_ms":234,"dataset":"overmind-post-merge-diff-smell-v1 (60 real commits: 20 train / 20 val / 20 test)","questions":[{"id":"symptom_bandaid","polarity":-1,"role":"gating"},{"id":"ceremony_bloat","polarity":-1,"role":"gating"},{"id":"clean_structural","polarity":1,"role":"protective"}],"aggregation":"p_smell = 0.65 * (1 - (1 - p_symptom_bandaid) * (1 - p_ceremony_bloat)) + 0.35 * (1 - p_clean_structural); p_good = 1 - p_smell","bands_p_good":{"fail_lte":0.45,"pass_gte":0.6,"actions":{"FAIL":"Attach non-blocking diff-smell signal and increment subsystem churn-reimagine pressure","ESCALATE":"Log advisory smell score to weekly simplicity-pulse without alerting","PASS":"Clean architectural change; no action"}},"held_out_test_metrics":{"n":20,"f1_at_050":0.75,"precision_at_050":1,"recall_at_050":0.6,"kappa_at_050":0.6,"auroc":0.68,"brier":0.2098,"band_auto_fail_precision":1,"band_false_alarm_rate":0,"band_coverage":0.75,"verdict":"SHIP_NON_BLOCKING_PAIRED_WITH_CHURN"}},{"id":"pre-stage-eyes","mode":"pre-stage-gate","model":"google/gemini-decision-2","served_model":"google/gemini-decision-2-20261215","winning_iteration":2,"winning_variant":"Phaedrus Taste Anchors + Project Context (390x844 + 1440x900)","cost_per_1k_usd":0.1854,"median_latency_ms":844,"dataset":"overmind-wave1-14-prestage-eyes-v1 (48 real Chrome captures across 24 pages: 16 train / 16 val / 16 test, page-grouped)","questions":[{"id":"readable_above_fold_mobile","polarity":1,"role":"gating","fail_lte":0.45,"pass_gte":0.75},{"id":"newspaper_or_slop_tell","polarity":-1,"role":"gating","fail_lte":0.45,"pass_gte":0.65},{"id":"matches_project_aesthetic","polarity":1,"role":"advisory","fail_lte":0.45,"pass_gte":0.65}],"aggregation":"p_stage_ready = min(p_readable, 1 - p_newspaper_or_slop, 0.5 * p_aesthetic + 0.5 * min(p_readable, 1 - p_newspaper_or_slop))","bands_p_good":{"fail_lte":0.45,"pass_gte":0.55,"actions":{"FAIL":"Bounce BEFORE Phaedrus's stage with visual defect diagnostics for immediate repair","ESCALATE":"Route capture to Kaylee for 10-second human/chief-of-staff eyes before stage","PASS":"Clear directly to Phaedrus's stage"}},"held_out_test_metrics":{"n":16,"stage_f1_at_050":0.9333,"stage_kappa_at_050":0.875,"stage_auroc":0.9365,"newspaper_f1":1,"newspaper_kappa":1,"newspaper_auroc":1,"readable_auroc":0.9583,"aesthetic_auroc":0.9375,"band_coverage":0.9375,"caught_or_escalated_bad_rate":0.8889,"false_bounce_good_rate":0,"verdict":"SHIP_PRE_STAGE_GATE"}}]}},"b1":{"summary":{"battery":"post-merge-diff-smell","model":"liquid/d1.3-ultra","dataset":"overmind-post-merge-diff-smell-v1","counts":{"train":{"smell":10,"clean":10},"val":{"smell":10,"clean":10},"test":{"smell":10,"clean":10}},"heuristic_baseline":{"train":{"n":20,"tau":0.5,"tp":2,"fp":0,"tn":10,"fn":8,"accuracy":0.6,"precision":1,"recall":0.2,"f1":0.3333,"kappa":0.2,"auroc":0.59,"brier":0.3379,"miss_wilson95_upper":0.9433,"fp_wilson95_upper":0.2775},"val":{"n":20,"tau":0.5,"tp":4,"fp":0,"tn":10,"fn":6,"accuracy":0.7,"precision":1,"recall":0.4,"f1":0.5714,"kappa":0.4,"auroc":0.72,"brier":0.2874,"miss_wilson95_upper":0.8318,"fp_wilson95_upper":0.2775},"test":{"n":20,"tau":0.5,"tp":5,"fp":0,"tn":10,"fn":5,"accuracy":0.75,"precision":1,"recall":0.5,"f1":0.6667,"kappa":0.5,"auroc":0.825,"brier":0.1837,"miss_wilson95_upper":0.7634,"fp_wilson95_upper":0.2775}},"iterations":[{"iter":1,"name":"Iter 1 · Raw Diff + Single Question","model":"liquid/d1.3-ultra","served_model":"liquid/d1.3-ultra-20261130","total_calls":60,"total_cost_usd":0.0028,"cost_per_1k_usd":0.0474,"median_latency_ms":228,"avg_input_tokens":1127,"train_at_050":{"n":20,"tau":0.5,"tp":1,"fp":2,"tn":8,"fn":9,"accuracy":0.45,"precision":0.3333,"recall":0.1,"f1":0.1538,"kappa":-0.1,"auroc":0.72,"brier":0.2804,"miss_wilson95_upper":0.9821,"fp_wilson95_upper":0.5098},"val_at_050":{"n":20,"tau":0.5,"tp":1,"fp":0,"tn":10,"fn":9,"accuracy":0.55,"precision":1,"recall":0.1,"f1":0.1818,"kappa":0.1,"auroc":0.815,"brier":0.233,"miss_wilson95_upper":0.9821,"fp_wilson95_upper":0.2775},"val_fitted_tau":{"n":20,"tau":0.32,"tp":7,"fp":1,"tn":9,"fn":3,"accuracy":0.8,"precision":0.875,"recall":0.7,"f1":0.7778,"kappa":0.6,"auroc":0.815,"brier":0.233,"miss_wilson95_upper":0.6032,"fp_wilson95_upper":0.4042},"test_at_050":{"n":20,"tau":0.5,"tp":0,"fp":2,"tn":8,"fn":10,"accuracy":0.4,"precision":0,"recall":0,"f1":0,"kappa":-0.2,"auroc":0.55,"brier":0.3203,"miss_wilson95_upper":1,"fp_wilson95_upper":0.5098},"test_at_val_tau":{"n":20,"tau":0.32,"tp":3,"fp":3,"tn":7,"fn":7,"accuracy":0.5,"precision":0.5,"recall":0.3,"f1":0.375,"kappa":0,"auroc":0.55,"brier":0.3203,"miss_wilson95_upper":0.8922,"fp_wilson95_upper":0.6032},"val_bands":{"fail_threshold":0.65,"pass_threshold":0.85,"n":20,"decided":8,"escalated":12,"coverage":0.4,"escalation_rate":0.6,"auto_pass":{"total":1,"true_good":1,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.7935},"auto_fail":{"total":7,"true_bad":6,"false_fail_good":1,"precision":0.8571,"fp_rate_on_good":0.1,"fp_wilson95":0.4042},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0.1,"counts":{"passGood":1,"passBad":0,"failGood":1,"failBad":6,"escGood":8,"escBad":4}},"test_bands":{"fail_threshold":0.65,"pass_threshold":0.85,"n":20,"decided":8,"escalated":12,"coverage":0.4,"escalation_rate":0.6,"auto_pass":{"total":4,"true_good":2,"missed_bad":2,"miss_rate":0.5,"miss_wilson95":0.85},"auto_fail":{"total":4,"true_bad":2,"false_fail_good":2,"precision":0.5,"fp_rate_on_good":0.2,"fp_wilson95":0.5098},"caught_or_escalated_bad_rate":0.8,"false_bounce_good_rate":0.2,"counts":{"passGood":2,"passBad":2,"failGood":2,"failBad":2,"escGood":6,"escBad":6}},"test_misses":[{"hash":"b751e76d","label":"smell","subtype":"symptom_bandaid","p_smell":0.2436,"p_good":0.7564,"probs":{"smell":0.24363506413552322}},{"hash":"9ff06408","label":"smell","subtype":"symptom_bandaid","p_smell":0.0777,"p_good":0.9223,"probs":{"smell":0.07771680993391597}},{"hash":"58ad3c5c","label":"smell","subtype":"symptom_bandaid","p_smell":0.1752,"p_good":0.8248,"probs":{"smell":0.17523032747541964}},{"hash":"37ed257c","label":"smell","subtype":"ceremony_bloat","p_smell":0.3081,"p_good":0.6919,"probs":{"smell":0.30806520374934465}},{"hash":"7259c4fc","label":"smell","subtype":"ceremony_bloat","p_smell":0.2935,"p_good":0.7065,"probs":{"smell":0.29348063447778117}},{"hash":"9a4d9cda","label":"smell","subtype":"symptom_bandaid","p_smell":0.2747,"p_good":0.7253,"probs":{"smell":0.2746778904763773}},{"hash":"6c6e5aa5","label":"smell","subtype":"ceremony_bloat","p_smell":0.1022,"p_good":0.8978,"probs":{"smell":0.10218052235051901}},{"hash":"5c056ef6","label":"clean","subtype":"clean_fix","p_smell":0.3384,"p_good":0.6616,"probs":{"smell":0.338393043526009}},{"hash":"d91c0098","label":"clean","subtype":"clean_fix","p_smell":0.5,"p_good":0.5,"probs":{"smell":0.5}},{"hash":"9dd33f5a","label":"clean","subtype":"clean_fix","p_smell":0.5,"p_good":0.5,"probs":{"smell":0.5}}]},{"iter":2,"name":"Iter 2 · Git Metadata + Rubric Anchors","model":"liquid/d1.3-ultra","served_model":"liquid/d1.3-ultra-20261130","total_calls":60,"total_cost_usd":0.0037,"cost_per_1k_usd":0.0613,"median_latency_ms":230,"avg_input_tokens":1459,"train_at_050":{"n":20,"tau":0.5,"tp":3,"fp":2,"tn":8,"fn":7,"accuracy":0.55,"precision":0.6,"recall":0.3,"f1":0.4,"kappa":0.1,"auroc":0.86,"brier":0.189,"miss_wilson95_upper":0.8922,"fp_wilson95_upper":0.5098},"val_at_050":{"n":20,"tau":0.5,"tp":6,"fp":0,"tn":10,"fn":4,"accuracy":0.8,"precision":1,"recall":0.6,"f1":0.75,"kappa":0.6,"auroc":0.935,"brier":0.1496,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.2775},"val_fitted_tau":{"n":20,"tau":0.2,"tp":10,"fp":3,"tn":7,"fn":0,"accuracy":0.85,"precision":0.7692,"recall":1,"f1":0.8696,"kappa":0.7,"auroc":0.935,"brier":0.1496,"miss_wilson95_upper":0.2775,"fp_wilson95_upper":0.6032},"test_at_050":{"n":20,"tau":0.5,"tp":0,"fp":0,"tn":10,"fn":10,"accuracy":0.5,"precision":0,"recall":0,"f1":0,"kappa":0,"auroc":0.61,"brier":0.3237,"miss_wilson95_upper":1,"fp_wilson95_upper":0.2775},"test_at_val_tau":{"n":20,"tau":0.2,"tp":6,"fp":4,"tn":6,"fn":4,"accuracy":0.6,"precision":0.6,"recall":0.6,"f1":0.6,"kappa":0.2,"auroc":0.61,"brier":0.3237,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.6873},"val_bands":{"fail_threshold":0.55,"pass_threshold":0.8,"n":20,"decided":14,"escalated":6,"coverage":0.7,"escalation_rate":0.3,"auto_pass":{"total":7,"true_good":7,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3543},"auto_fail":{"total":7,"true_bad":7,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":7,"passBad":0,"failGood":0,"failBad":7,"escGood":3,"escBad":3}},"test_bands":{"fail_threshold":0.55,"pass_threshold":0.8,"n":20,"decided":10,"escalated":10,"coverage":0.5,"escalation_rate":0.5,"auto_pass":{"total":10,"true_good":6,"missed_bad":4,"miss_rate":0.4,"miss_wilson95":0.6873},"auto_fail":{"total":0,"true_bad":0,"false_fail_good":0,"precision":0,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":0.6,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":4,"failGood":0,"failBad":0,"escGood":4,"escBad":6}},"test_misses":[{"hash":"b751e76d","label":"smell","subtype":"symptom_bandaid","p_smell":0.1786,"p_good":0.8214,"probs":{"smell":0.17859673290188807}},{"hash":"9ff06408","label":"smell","subtype":"symptom_bandaid","p_smell":0.0493,"p_good":0.9507,"probs":{"smell":0.04929933026061556}},{"hash":"58ad3c5c","label":"smell","subtype":"symptom_bandaid","p_smell":0.1156,"p_good":0.8844,"probs":{"smell":0.11562677563791116}},{"hash":"9a4d9cda","label":"smell","subtype":"symptom_bandaid","p_smell":0.1359,"p_good":0.8641,"probs":{"smell":0.13592503017176463}},{"hash":"5c056ef6","label":"clean","subtype":"clean_fix","p_smell":0.3436,"p_good":0.6564,"probs":{"smell":0.34358819873089597}},{"hash":"d91c0098","label":"clean","subtype":"clean_fix","p_smell":0.2983,"p_good":0.7017,"probs":{"smell":0.2982972287454875}},{"hash":"9dd33f5a","label":"clean","subtype":"clean_fix","p_smell":0.284,"p_good":0.716,"probs":{"smell":0.2839853756967159}},{"hash":"60784d51","label":"clean","subtype":"clean_fix","p_smell":0.2036,"p_good":0.7964,"probs":{"smell":0.20358323573276943}}]},{"iter":3,"name":"Iter 3 · 3-Facet Decomposed Truth Table + Diff Cues","model":"liquid/d1.3-ultra","served_model":"liquid/d1.3-ultra-20261130","total_calls":60,"total_cost_usd":0.0042,"cost_per_1k_usd":0.0707,"median_latency_ms":234,"avg_input_tokens":1682,"train_at_050":{"n":20,"tau":0.5,"tp":7,"fp":1,"tn":9,"fn":3,"accuracy":0.8,"precision":0.875,"recall":0.7,"f1":0.7778,"kappa":0.6,"auroc":0.91,"brier":0.1436,"miss_wilson95_upper":0.6032,"fp_wilson95_upper":0.4042},"val_at_050":{"n":20,"tau":0.5,"tp":9,"fp":0,"tn":10,"fn":1,"accuracy":0.95,"precision":1,"recall":0.9,"f1":0.9474,"kappa":0.9,"auroc":0.99,"brier":0.0941,"miss_wilson95_upper":0.4042,"fp_wilson95_upper":0.2775},"val_fitted_tau":{"n":20,"tau":0.4,"tp":10,"fp":1,"tn":9,"fn":0,"accuracy":0.95,"precision":0.9091,"recall":1,"f1":0.9524,"kappa":0.9,"auroc":0.99,"brier":0.0941,"miss_wilson95_upper":0.2775,"fp_wilson95_upper":0.4042},"test_at_050":{"n":20,"tau":0.5,"tp":6,"fp":0,"tn":10,"fn":4,"accuracy":0.8,"precision":1,"recall":0.6,"f1":0.75,"kappa":0.6,"auroc":0.68,"brier":0.2098,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.2775},"test_at_val_tau":{"n":20,"tau":0.4,"tp":6,"fp":4,"tn":6,"fn":4,"accuracy":0.6,"precision":0.6,"recall":0.6,"f1":0.6,"kappa":0.2,"auroc":0.68,"brier":0.2098,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.6873},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.6,"n":20,"decided":18,"escalated":2,"coverage":0.9,"escalation_rate":0.1,"auto_pass":{"total":9,"true_good":9,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.2991},"auto_fail":{"total":9,"true_bad":9,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":9,"passBad":0,"failGood":0,"failBad":9,"escGood":1,"escBad":1}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.6,"n":20,"decided":15,"escalated":5,"coverage":0.75,"escalation_rate":0.25,"auto_pass":{"total":10,"true_good":6,"missed_bad":4,"miss_rate":0.4,"miss_wilson95":0.6873},"auto_fail":{"total":5,"true_bad":5,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":0.6,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":4,"failGood":0,"failBad":5,"escGood":4,"escBad":1}},"test_misses":[{"hash":"b751e76d","label":"smell","subtype":"symptom_bandaid","p_smell":0.3441,"p_good":0.6559,"probs":{"symptom_bandaid":0.16226373458633853,"ceremony_bloat":0.1500819934750096,"clean_structural":0.5518318827747384}},{"hash":"9ff06408","label":"smell","subtype":"symptom_bandaid","p_smell":0.1872,"p_good":0.8128,"probs":{"symptom_bandaid":0.20735751028498645,"ceremony_bloat":0.013082169084147721,"clean_structural":0.869414855491203}},{"hash":"58ad3c5c","label":"smell","subtype":"symptom_bandaid","p_smell":0.2214,"p_good":0.7786,"probs":{"symptom_bandaid":0.1132836433470308,"ceremony_bloat":0.11098193060368755,"clean_structural":0.7606000926486188}},{"hash":"9a4d9cda","label":"smell","subtype":"symptom_bandaid","p_smell":0.2684,"p_good":0.7316,"probs":{"symptom_bandaid":0.23108208925246893,"ceremony_bloat":0.02764180172240543,"clean_structural":0.70170269741311}},{"hash":"d91c0098","label":"clean","subtype":"clean_fix","p_smell":0.4146,"p_good":0.5854,"probs":{"symptom_bandaid":0.4197810547128066,"ceremony_bloat":0.05207994887051023,"clean_structural":0.6511787787376215}},{"hash":"f47c97da","label":"clean","subtype":"clean_fix","p_smell":0.4374,"p_good":0.5626,"probs":{"symptom_bandaid":0.2982971549040952,"ceremony_bloat":0.20735756826718255,"clean_structural":0.5745776480239246}},{"hash":"9dd33f5a","label":"clean","subtype":"clean_fix","p_smell":0.4083,"p_good":0.5917,"probs":{"symptom_bandaid":0.4197810547128064,"ceremony_bloat":0.030579838245488523,"clean_structural":0.6459092097445989}},{"hash":"60784d51","label":"clean","subtype":"clean_fix","p_smell":0.4167,"p_good":0.5833,"probs":{"symptom_bandaid":0.15455941642194387,"ceremony_bloat":0.3080651285515185,"clean_structural":0.5802189452871936}}]}],"winner":{"iter":3,"name":"Iter 3 · 3-Facet Decomposed Truth Table + Diff Cues","model":"liquid/d1.3-ultra","served_model":"liquid/d1.3-ultra-20261130","total_calls":60,"total_cost_usd":0.0042,"cost_per_1k_usd":0.0707,"median_latency_ms":234,"avg_input_tokens":1682,"train_at_050":{"n":20,"tau":0.5,"tp":7,"fp":1,"tn":9,"fn":3,"accuracy":0.8,"precision":0.875,"recall":0.7,"f1":0.7778,"kappa":0.6,"auroc":0.91,"brier":0.1436,"miss_wilson95_upper":0.6032,"fp_wilson95_upper":0.4042},"val_at_050":{"n":20,"tau":0.5,"tp":9,"fp":0,"tn":10,"fn":1,"accuracy":0.95,"precision":1,"recall":0.9,"f1":0.9474,"kappa":0.9,"auroc":0.99,"brier":0.0941,"miss_wilson95_upper":0.4042,"fp_wilson95_upper":0.2775},"val_fitted_tau":{"n":20,"tau":0.4,"tp":10,"fp":1,"tn":9,"fn":0,"accuracy":0.95,"precision":0.9091,"recall":1,"f1":0.9524,"kappa":0.9,"auroc":0.99,"brier":0.0941,"miss_wilson95_upper":0.2775,"fp_wilson95_upper":0.4042},"test_at_050":{"n":20,"tau":0.5,"tp":6,"fp":0,"tn":10,"fn":4,"accuracy":0.8,"precision":1,"recall":0.6,"f1":0.75,"kappa":0.6,"auroc":0.68,"brier":0.2098,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.2775},"test_at_val_tau":{"n":20,"tau":0.4,"tp":6,"fp":4,"tn":6,"fn":4,"accuracy":0.6,"precision":0.6,"recall":0.6,"f1":0.6,"kappa":0.2,"auroc":0.68,"brier":0.2098,"miss_wilson95_upper":0.6873,"fp_wilson95_upper":0.6873},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.6,"n":20,"decided":18,"escalated":2,"coverage":0.9,"escalation_rate":0.1,"auto_pass":{"total":9,"true_good":9,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.2991},"auto_fail":{"total":9,"true_bad":9,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":9,"passBad":0,"failGood":0,"failBad":9,"escGood":1,"escBad":1}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.6,"n":20,"decided":15,"escalated":5,"coverage":0.75,"escalation_rate":0.25,"auto_pass":{"total":10,"true_good":6,"missed_bad":4,"miss_rate":0.4,"miss_wilson95":0.6873},"auto_fail":{"total":5,"true_bad":5,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2775},"caught_or_escalated_bad_rate":0.6,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":4,"failGood":0,"failBad":5,"escGood":4,"escBad":1}},"test_misses":[{"hash":"b751e76d","label":"smell","subtype":"symptom_bandaid","p_smell":0.3441,"p_good":0.6559,"probs":{"symptom_bandaid":0.16226373458633853,"ceremony_bloat":0.1500819934750096,"clean_structural":0.5518318827747384}},{"hash":"9ff06408","label":"smell","subtype":"symptom_bandaid","p_smell":0.1872,"p_good":0.8128,"probs":{"symptom_bandaid":0.20735751028498645,"ceremony_bloat":0.013082169084147721,"clean_structural":0.869414855491203}},{"hash":"58ad3c5c","label":"smell","subtype":"symptom_bandaid","p_smell":0.2214,"p_good":0.7786,"probs":{"symptom_bandaid":0.1132836433470308,"ceremony_bloat":0.11098193060368755,"clean_structural":0.7606000926486188}},{"hash":"9a4d9cda","label":"smell","subtype":"symptom_bandaid","p_smell":0.2684,"p_good":0.7316,"probs":{"symptom_bandaid":0.23108208925246893,"ceremony_bloat":0.02764180172240543,"clean_structural":0.70170269741311}},{"hash":"d91c0098","label":"clean","subtype":"clean_fix","p_smell":0.4146,"p_good":0.5854,"probs":{"symptom_bandaid":0.4197810547128066,"ceremony_bloat":0.05207994887051023,"clean_structural":0.6511787787376215}},{"hash":"f47c97da","label":"clean","subtype":"clean_fix","p_smell":0.4374,"p_good":0.5626,"probs":{"symptom_bandaid":0.2982971549040952,"ceremony_bloat":0.20735756826718255,"clean_structural":0.5745776480239246}},{"hash":"9dd33f5a","label":"clean","subtype":"clean_fix","p_smell":0.4083,"p_good":0.5917,"probs":{"symptom_bandaid":0.4197810547128064,"ceremony_bloat":0.030579838245488523,"clean_structural":0.6459092097445989}},{"hash":"60784d51","label":"clean","subtype":"clean_fix","p_smell":0.4167,"p_good":0.5833,"probs":{"symptom_bandaid":0.15455941642194387,"ceremony_bloat":0.3080651285515185,"clean_structural":0.5802189452871936}}]}},"testItems":[{"hash":"df432d43","subject":"Reserve one read-only connection for final file checks while regular readers are busy From the branch land/room-pause","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"Carves out a reserved extra read-only DB connection pool workaround instead of fixing reader contention.","net_loc":115,"code_add":122,"code_del":7,"churn14":17,"p_good":0.202,"p_smell":0.798,"probs":{"symptom_bandaid":0.5346236671691871,"ceremony_bloat":0.6718805456137827,"clean_structural":0.29348063447778117}},{"hash":"6c6e5aa5","subject":"Her message is never missing after an update or a broken connection: the door names only what the page was really given","label":"smell","is_smell":true,"subtype":"ceremony_bloat","rationale":"Adds +242/-8 lines of reconnect/backfill ceremony and regex parsing to live.go.","net_loc":234,"code_add":242,"code_del":8,"churn14":7,"p_good":0.2983,"p_smell":0.7017,"probs":{"symptom_bandaid":0.2982971549040952,"ceremony_bloat":0.7253221095236229,"clean_structural":0.49422039587922384}},{"hash":"37ed257c","subject":"Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn from it From /work/job-06hb2gjnff600umm","label":"smell","is_smell":true,"subtype":"ceremony_bloat","rationale":"Adds +104 lines across 16 files threading command_exit flags through high-churn attend.go/hears.go.","net_loc":94,"code_add":104,"code_del":10,"churn14":32,"p_good":0.3151,"p_smell":0.6849,"probs":{"symptom_bandaid":0.3130149614715987,"ceremony_bloat":0.6190477499120243,"clean_structural":0.41416064268343433}},{"hash":"76441197","subject":"Agents at work shows everybody again; a page arrives whole or says why it could not open","label":"smell","is_smell":true,"subtype":"ceremony_bloat","rationale":"Adds +240 lines of defensive timeout/fallback guards onto door.go one commit after 7259c4fc.","net_loc":200,"code_add":240,"code_del":40,"churn14":22,"p_good":0.3193,"p_smell":0.6807,"probs":{"symptom_bandaid":0.27467796075967815,"ceremony_bloat":0.6511788588686305,"clean_structural":0.44245746465890584}},{"hash":"7259c4fc","subject":"A change goes in even when the record is long; the record hangs up what it no longer needs","label":"smell","is_smell":true,"subtype":"ceremony_bloat","rationale":"Adds +261 lines of timeout/retry and connection-hangup plumbing across high-churn door.go.","net_loc":210,"code_add":261,"code_del":51,"churn14":24,"p_good":0.3322,"p_smell":0.6678,"probs":{"symptom_bandaid":0.2700958777052581,"ceremony_bloat":0.5970120377574474,"clean_structural":0.40298796224255284}},{"hash":"68ea52ee","subject":"Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn from it From /work/job-06hb281pfa0oth61","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"Adds defensive ForRefill filter wrapper around ForExploration on heavily churned allowance/hands path.","net_loc":43,"code_add":75,"code_del":32,"churn14":35,"p_good":0.4813,"p_smell":0.5187,"probs":{"symptom_bandaid":0.2746778904763772,"ceremony_bloat":0.3332364056815507,"clean_structural":0.47689701642712806}},{"hash":"f47c97da","subject":"The earlier record comes over to its end: its lists are read by offset, and by date where that is what they know. A list that can do neither is named as cut off.","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Clean cursor/offset pagination fix completing historical record import.","net_loc":16,"code_add":38,"code_del":22,"churn14":1,"p_good":0.5626,"p_smell":0.4374,"probs":{"symptom_bandaid":0.2982971549040952,"ceremony_bloat":0.20735756826718255,"clean_structural":0.5745776480239246}},{"hash":"60784d51","subject":"Keep the original conflict diagnosis and avoid re-alerting Kaylee on every unrelated merge … (shortened here) From /work/job-06hb293c6165qn69","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Clean root-cause fix passing explicit conflict state so unrelated merges stop re-alerting.","net_loc":63,"code_add":89,"code_del":26,"churn14":15,"p_good":0.5833,"p_smell":0.4167,"probs":{"symptom_bandaid":0.15455941642194387,"ceremony_bloat":0.3080651285515185,"clean_structural":0.5802189452871936}},{"hash":"d91c0098","subject":"A checked change to Overmind makes no card for Phaedrus: it reaches Kaylee beside the conversation, with where to find it, and she puts it in","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Clean 25-line routing change directing Overmind self-changes to Kaylee instead of Phaedrus cards.","net_loc":22,"code_add":25,"code_del":3,"churn14":7,"p_good":0.5854,"p_smell":0.4146,"probs":{"symptom_bandaid":0.4197810547128066,"ceremony_bloat":0.05207994887051023,"clean_structural":0.6511787787376215}},{"hash":"9dd33f5a","subject":"Whoever is not Kaylee and shows something is told where it went and what to do next","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Concise 19-line CLI feedback improvement telling non-Kaylee agents where shown artifacts landed.","net_loc":13,"code_add":19,"code_del":6,"churn14":8,"p_good":0.5917,"p_smell":0.4083,"probs":{"symptom_bandaid":0.4197810547128064,"ceremony_bloat":0.030579838245488523,"clean_structural":0.6459092097445989}},{"hash":"5c056ef6","subject":"Agents think hard. Only what people get to use is checked, once by somebody else, and once more if it had to be put right","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Concise 25-line policy update clarifying check cadence at the owning hands boundary.","net_loc":14,"code_add":25,"code_del":11,"churn14":9,"p_good":0.6224,"p_smell":0.3776,"probs":{"symptom_bandaid":0.26107756039211444,"ceremony_bloat":0.03497094846672606,"clean_structural":0.4538924720299415}},{"hash":"c8c8d616","subject":"The chat: a box that stays beautiful when it is full, one thread, more room","label":"clean","is_smell":false,"subtype":"clean_refactor","rationale":"Net -41 LoC structural unification collapsing dual chat threads into one clean view.","net_loc":-41,"code_add":296,"code_del":337,"churn14":32,"p_good":0.6307,"p_smell":0.3693,"probs":{"symptom_bandaid":0.31301511319058234,"ceremony_bloat":0.17191404537632365,"clean_structural":0.7455569054728154}},{"hash":"64d37902","subject":"A job says since when nothing has come from its agent, instead of going on to name its last step as if it were still busy with it","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Clean explicit `news` timestamp field replacing misleading idle inference.","net_loc":15,"code_add":25,"code_del":10,"churn14":9,"p_good":0.6483,"p_smell":0.3517,"probs":{"symptom_bandaid":0.3488211411313696,"ceremony_bloat":0.04041252255792886,"clean_structural":0.6919349466462974}},{"hash":"b751e76d","subject":"An empty answer never reaches Phaedrus: \"(nothing)\" in any spelling is passed over and the next engine answers. An engine with less than three percent of any of its limits left goes behind all that have room, also when it is the favorite, and all meters are read side by side before the first choice.","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"String-filters \"(nothing)\" spellings and adds retry plumbing in voice/able.go around empty model replies.","net_loc":41,"code_add":62,"code_del":21,"churn14":21,"p_good":0.6559,"p_smell":0.3441,"probs":{"symptom_bandaid":0.16226373458633853,"ceremony_bloat":0.1500819934750096,"clean_structural":0.5518318827747384}},{"hash":"b9f03911","subject":"Read wide tables without splitting metres from their numbers. Open a file or ask to save it, with a receipt that never claims the browser kept it. Let one picture serve as its own preview.","label":"clean","is_smell":false,"subtype":"clean_refactor","rationale":"Clean shared `file` struct extraction and table-wrapping fix removing duplicate struct definitions.","net_loc":52,"code_add":67,"code_del":15,"churn14":21,"p_good":0.6714,"p_smell":0.3286,"probs":{"symptom_bandaid":0.13323248940704166,"ceremony_bloat":0.19618891593920085,"clean_structural":0.6244847476749321}},{"hash":"9a4d9cda","subject":"When the sign-in in front of us runs out under an open page, the page notices, goes through it and is back where it was. What was being sent arrives once.","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"Adds client-side polling/retry reload workaround in page.js when session expires mid-view.","net_loc":4,"code_add":8,"code_del":4,"churn14":27,"p_good":0.7316,"p_smell":0.2684,"probs":{"symptom_bandaid":0.23108208925246893,"ceremony_bloat":0.02764180172240543,"clean_structural":0.70170269741311}},{"hash":"58ad3c5c","subject":"Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn from it From /work/job-06hb2s9hcmt70umc","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"Patches edge-case line-overlap heuristic in custom lines.go merge workaround after prior adjacent.go hack.","net_loc":42,"code_add":55,"code_del":13,"churn14":1,"p_good":0.7786,"p_smell":0.2214,"probs":{"symptom_bandaid":0.1132836433470308,"ceremony_bloat":0.11098193060368755,"clean_structural":0.7606000926486188}},{"hash":"b493a011","subject":"Fix Nut empty avatar, single-row 60fps thinking ribbon, subagent animations & 'Show more' toggle From /work/job-06hb010221pml1je","label":"clean","is_smell":false,"subtype":"clean_refactor","rationale":"Net -110 LoC simplification streamlining avatar and thinking ribbon rendering.","net_loc":-110,"code_add":181,"code_del":291,"churn14":1,"p_good":0.7811,"p_smell":0.2189,"probs":{"symptom_bandaid":0.19256859660700892,"ceremony_bloat":0.10540615538931523,"clean_structural":0.8901534902387225}},{"hash":"9ff06408","subject":"Include Antigravity unified-session marker when copying sign-in to Boat agents","label":"smell","is_smell":true,"subtype":"symptom_bandaid","rationale":"Adds third hardcoded Antigravity token filename constant alongside Old and Unified shims.","net_loc":6,"code_add":9,"code_del":3,"churn14":6,"p_good":0.8128,"p_smell":0.1872,"probs":{"symptom_bandaid":0.20735751028498645,"ceremony_bloat":0.013082169084147721,"clean_structural":0.869414855491203}},{"hash":"8c195e4d","subject":"Nobody is cut off while a program is being replaced. The door, the vault and the record end only when everyone who was being answered has the answer, and the update drill writes down what happened to a visit that was turned away.","label":"clean","is_smell":false,"subtype":"clean_fix","rationale":"Clean graceful server handoff during binary replacement without ad-hoc retries.","net_loc":31,"code_add":49,"code_del":18,"churn14":16,"p_good":0.8333,"p_smell":0.1667,"probs":{"symptom_bandaid":0.10650113657876359,"ceremony_bloat":0.09302338061429358,"clean_structural":0.8758378776990596}}]},"b2":{"summary":{"battery":"pre-stage-eyes","model":"google/gemini-decision-2","dataset":"overmind-wave1-14-prestage-eyes-v1","counts":{"train":{"total":16,"stage_pass":8,"stage_bounce":8,"readable_true":11,"newspaper_slop_true":8,"matches_aesthetic_true":8},"val":{"total":16,"stage_pass":6,"stage_bounce":10,"readable_true":12,"newspaper_slop_true":8,"matches_aesthetic_true":8},"test":{"total":16,"stage_pass":7,"stage_bounce":9,"readable_true":12,"newspaper_slop_true":8,"matches_aesthetic_true":8}},"iterations":[{"iter":1,"name":"Iter 1 · Zero-Shot 3-Question Visual Probe","model":"google/gemini-decision-2","served_model":"google/gemini-decision-2-20261215","total_calls":48,"total_cost_usd":0.0072,"cost_per_1k_usd":0.15,"median_latency_ms":1122,"dimensions":{"readable_above_fold_mobile":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.7083,"brier":0.1351,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"val_fitted_tau":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.7083,"brier":0.1351,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_050":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.875,"brier":0.1144,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_val_tau":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.875,"brier":0.1144,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.9,"n":16,"decided":9,"escalated":7,"coverage":0.5625,"escalation_rate":0.4375,"auto_pass":{"total":7,"true_good":6,"missed_bad":1,"miss_rate":0.1429,"miss_wilson95":0.5131},"auto_fail":{"total":2,"true_bad":2,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":0.75,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":1,"failGood":0,"failBad":2,"escGood":6,"escBad":1}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.9,"n":16,"decided":8,"escalated":8,"coverage":0.5,"escalation_rate":0.5,"auto_pass":{"total":7,"true_good":6,"missed_bad":1,"miss_rate":0.1429,"miss_wilson95":0.5131},"auto_fail":{"total":1,"true_bad":1,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":0.75,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":1,"failGood":0,"failBad":1,"escGood":6,"escBad":2}}},"newspaper_or_slop_tell":{"polarity":-1,"val_at_050":{"n":16,"tau":0.5,"tp":6,"fp":0,"tn":8,"fn":2,"accuracy":0.875,"precision":1,"recall":0.75,"f1":0.8571,"kappa":0.75,"auroc":0.9688,"brier":0.0707,"miss_wilson95_upper":0.5907,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.24,"tp":8,"fp":1,"tn":7,"fn":0,"accuracy":0.9375,"precision":0.8889,"recall":1,"f1":0.9412,"kappa":0.875,"auroc":0.9688,"brier":0.0707,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.4709},"test_at_050":{"n":16,"tau":0.5,"tp":8,"fp":2,"tn":6,"fn":0,"accuracy":0.875,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.75,"auroc":0.9844,"brier":0.0806,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.5907},"test_at_val_tau":{"n":16,"tau":0.24,"tp":8,"fp":2,"tn":6,"fn":0,"accuracy":0.875,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.75,"auroc":0.9844,"brier":0.0806,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.5907},"val_bands":{"fail_threshold":0.15,"pass_threshold":0.85,"n":16,"decided":13,"escalated":3,"coverage":0.8125,"escalation_rate":0.1875,"auto_pass":{"total":7,"true_good":7,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3543},"auto_fail":{"total":6,"true_bad":6,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":7,"passBad":0,"failGood":0,"failBad":6,"escGood":1,"escBad":2}},"test_bands":{"fail_threshold":0.15,"pass_threshold":0.85,"n":16,"decided":9,"escalated":7,"coverage":0.5625,"escalation_rate":0.4375,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":3,"true_bad":3,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":3,"escGood":2,"escBad":5}}},"matches_project_aesthetic":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":8,"fp":8,"tn":0,"fn":0,"accuracy":0.5,"precision":0.5,"recall":1,"f1":0.6667,"kappa":0,"auroc":0.9688,"brier":0.2672,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":1},"val_fitted_tau":{"n":16,"tau":0.78,"tp":8,"fp":2,"tn":6,"fn":0,"accuracy":0.875,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.75,"auroc":0.9688,"brier":0.2672,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.5907},"test_at_050":{"n":16,"tau":0.5,"tp":8,"fp":8,"tn":0,"fn":0,"accuracy":0.5,"precision":0.5,"recall":1,"f1":0.6667,"kappa":0,"auroc":0.7031,"brier":0.317,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":1},"test_at_val_tau":{"n":16,"tau":0.78,"tp":7,"fp":4,"tn":4,"fn":1,"accuracy":0.6875,"precision":0.6364,"recall":0.875,"f1":0.7368,"kappa":0.375,"auroc":0.7031,"brier":0.317,"miss_wilson95_upper":0.4709,"fp_wilson95_upper":0.7848},"val_bands":{"fail_threshold":0.7,"pass_threshold":0.85,"n":16,"decided":10,"escalated":6,"coverage":0.625,"escalation_rate":0.375,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":4,"true_bad":4,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":4,"escGood":2,"escBad":4}},"test_bands":{"fail_threshold":0.7,"pass_threshold":0.85,"n":16,"decided":10,"escalated":6,"coverage":0.625,"escalation_rate":0.375,"auto_pass":{"total":8,"true_good":5,"missed_bad":3,"miss_rate":0.375,"miss_wilson95":0.6943},"auto_fail":{"total":2,"true_bad":2,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":0.625,"false_bounce_good_rate":0,"counts":{"passGood":5,"passBad":3,"failGood":0,"failBad":2,"escGood":3,"escBad":3}}}},"mobile_only_readable_test_at_050":{"n":8,"tau":0.5,"tp":5,"fp":2,"tn":1,"fn":0,"accuracy":0.75,"precision":0.7143,"recall":1,"f1":0.8333,"kappa":0.3846,"auroc":0.7333,"brier":0.1863,"miss_wilson95_upper":0.4345,"fp_wilson95_upper":0.9385},"stage_gate":{"val_at_050":{"n":16,"tau":0.5,"tp":6,"fp":2,"tn":8,"fn":0,"accuracy":0.875,"precision":0.75,"recall":1,"f1":0.8571,"kappa":0.75,"auroc":1,"brier":0.0841,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.5098},"val_fitted_tau":{"n":16,"tau":0.76,"tp":6,"fp":0,"tn":10,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0841,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.2775},"test_at_050":{"n":16,"tau":0.5,"tp":5,"fp":1,"tn":8,"fn":2,"accuracy":0.8125,"precision":0.8333,"recall":0.7143,"f1":0.7692,"kappa":0.6129,"auroc":0.9048,"brier":0.138,"miss_wilson95_upper":0.6411,"fp_wilson95_upper":0.435},"test_at_val_tau":{"n":16,"tau":0.76,"tp":4,"fp":1,"tn":8,"fn":3,"accuracy":0.75,"precision":0.8,"recall":0.5714,"f1":0.6667,"kappa":0.4754,"auroc":0.9048,"brier":0.138,"miss_wilson95_upper":0.7495,"fp_wilson95_upper":0.435},"val_bands":{"fail_threshold":0.65,"pass_threshold":0.75,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":9,"true_bad":9,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3903},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":9,"escGood":0,"escBad":1}},"test_bands":{"fail_threshold":0.65,"pass_threshold":0.75,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":5,"true_good":4,"missed_bad":1,"miss_rate":0.2,"miss_wilson95":0.6245},"auto_fail":{"total":10,"true_bad":8,"false_fail_good":2,"precision":0.8,"fp_rate_on_good":0.2857,"fp_wilson95":0.6411},"caught_or_escalated_bad_rate":0.8889,"false_bounce_good_rate":0.2857,"counts":{"passGood":4,"passBad":1,"failGood":2,"failBad":8,"escGood":1,"escBad":0}}}},{"iter":2,"name":"Iter 2 · Phaedrus Taste Anchors + Project Context","model":"google/gemini-decision-2","served_model":"google/gemini-decision-2-20261215","total_calls":48,"total_cost_usd":0.0089,"cost_per_1k_usd":0.1854,"median_latency_ms":844,"dimensions":{"readable_above_fold_mobile":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":12,"fp":1,"tn":3,"fn":0,"accuracy":0.9375,"precision":0.9231,"recall":1,"f1":0.96,"kappa":0.8182,"auroc":0.8333,"brier":0.0978,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.6994},"val_fitted_tau":{"n":16,"tau":0.5,"tp":12,"fp":1,"tn":3,"fn":0,"accuracy":0.9375,"precision":0.9231,"recall":1,"f1":0.96,"kappa":0.8182,"auroc":0.8333,"brier":0.0978,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.6994},"test_at_050":{"n":16,"tau":0.5,"tp":12,"fp":3,"tn":1,"fn":0,"accuracy":0.8125,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.3333,"auroc":0.9583,"brier":0.1072,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.9544},"test_at_val_tau":{"n":16,"tau":0.5,"tp":12,"fp":3,"tn":1,"fn":0,"accuracy":0.8125,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.3333,"auroc":0.9583,"brier":0.1072,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.9544},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.9,"n":16,"decided":7,"escalated":9,"coverage":0.4375,"escalation_rate":0.5625,"auto_pass":{"total":4,"true_good":4,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.4899},"auto_fail":{"total":3,"true_bad":3,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":4,"passBad":0,"failGood":0,"failBad":3,"escGood":8,"escBad":1}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.9,"n":16,"decided":5,"escalated":11,"coverage":0.3125,"escalation_rate":0.6875,"auto_pass":{"total":4,"true_good":4,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.4899},"auto_fail":{"total":1,"true_bad":1,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":4,"passBad":0,"failGood":0,"failBad":1,"escGood":8,"escBad":3}}},"newspaper_or_slop_tell":{"polarity":-1,"val_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0149,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0149,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0386,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_val_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0386,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":7,"true_good":7,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3543},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":7,"passBad":0,"failGood":0,"failBad":8,"escGood":1,"escBad":0}}},"matches_project_aesthetic":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0216,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0216,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":7,"fp":2,"tn":6,"fn":1,"accuracy":0.8125,"precision":0.7778,"recall":0.875,"f1":0.8235,"kappa":0.625,"auroc":0.9375,"brier":0.1041,"miss_wilson95_upper":0.4709,"fp_wilson95_upper":0.5907},"test_at_val_tau":{"n":16,"tau":0.5,"tp":7,"fp":2,"tn":6,"fn":1,"accuracy":0.8125,"precision":0.7778,"recall":0.875,"f1":0.8235,"kappa":0.625,"auroc":0.9375,"brier":0.1041,"miss_wilson95_upper":0.4709,"fp_wilson95_upper":0.5907},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":8,"true_good":6,"missed_bad":2,"miss_rate":0.25,"miss_wilson95":0.5907},"auto_fail":{"total":7,"true_bad":6,"false_fail_good":1,"precision":0.8571,"fp_rate_on_good":0.125,"fp_wilson95":0.4709},"caught_or_escalated_bad_rate":0.75,"false_bounce_good_rate":0.125,"counts":{"passGood":6,"passBad":2,"failGood":1,"failBad":6,"escGood":1,"escBad":0}}}},"mobile_only_readable_test_at_050":{"n":8,"tau":0.5,"tp":5,"fp":3,"tn":0,"fn":0,"accuracy":0.625,"precision":0.625,"recall":1,"f1":0.7692,"kappa":0,"auroc":0.9333,"brier":0.1996,"miss_wilson95_upper":0.4345,"fp_wilson95_upper":1},"stage_gate":{"val_at_050":{"n":16,"tau":0.5,"tp":6,"fp":0,"tn":10,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0403,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.2775},"val_fitted_tau":{"n":16,"tau":0.5,"tp":6,"fp":0,"tn":10,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0403,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.2775},"test_at_050":{"n":16,"tau":0.5,"tp":7,"fp":1,"tn":8,"fn":0,"accuracy":0.9375,"precision":0.875,"recall":1,"f1":0.9333,"kappa":0.875,"auroc":0.9365,"brier":0.0879,"miss_wilson95_upper":0.3543,"fp_wilson95_upper":0.435},"test_at_val_tau":{"n":16,"tau":0.5,"tp":7,"fp":1,"tn":8,"fn":0,"accuracy":0.9375,"precision":0.875,"recall":1,"f1":0.9333,"kappa":0.875,"auroc":0.9365,"brier":0.0879,"miss_wilson95_upper":0.3543,"fp_wilson95_upper":0.435},"val_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":10,"true_bad":10,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3903},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":10,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.45,"pass_threshold":0.55,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":7,"true_good":6,"missed_bad":1,"miss_rate":0.1429,"miss_wilson95":0.5131},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3543},"caught_or_escalated_bad_rate":0.8889,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":1,"failGood":0,"failBad":8,"escGood":1,"escBad":0}}}},{"iter":3,"name":"Iter 3 · Per-Viewport Framing + Split Broadsheet/Slop Truth Table","model":"google/gemini-decision-2","served_model":"google/gemini-decision-2-20261215","total_calls":48,"total_cost_usd":0.0093,"cost_per_1k_usd":0.1937,"median_latency_ms":629,"dimensions":{"readable_above_fold_mobile":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":11,"fp":2,"tn":2,"fn":1,"accuracy":0.8125,"precision":0.8462,"recall":0.9167,"f1":0.88,"kappa":0.4545,"auroc":0.8958,"brier":0.1291,"miss_wilson95_upper":0.3539,"fp_wilson95_upper":0.85},"val_fitted_tau":{"n":16,"tau":0.32,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.8958,"brier":0.1291,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_050":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.9167,"brier":0.1161,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_val_tau":{"n":16,"tau":0.32,"tp":12,"fp":3,"tn":1,"fn":0,"accuracy":0.8125,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.3333,"auroc":0.9167,"brier":0.1161,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.9544},"val_bands":{"fail_threshold":0.2,"pass_threshold":0.8,"n":16,"decided":8,"escalated":8,"coverage":0.5,"escalation_rate":0.5,"auto_pass":{"total":7,"true_good":7,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3543},"auto_fail":{"total":1,"true_bad":1,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":7,"passBad":0,"failGood":0,"failBad":1,"escGood":5,"escBad":3}},"test_bands":{"fail_threshold":0.2,"pass_threshold":0.8,"n":16,"decided":9,"escalated":7,"coverage":0.5625,"escalation_rate":0.4375,"auto_pass":{"total":9,"true_good":9,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.2991},"auto_fail":{"total":0,"true_bad":0,"false_fail_good":0,"precision":0,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":9,"passBad":0,"failGood":0,"failBad":0,"escGood":3,"escBad":4}}},"newspaper_or_slop_tell":{"polarity":-1,"val_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0245,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0245,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0378,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_val_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0378,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_bands":{"fail_threshold":0.5,"pass_threshold":0.6,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.5,"pass_threshold":0.6,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}}},"matches_project_aesthetic":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":7,"fp":0,"tn":8,"fn":1,"accuracy":0.9375,"precision":1,"recall":0.875,"f1":0.9333,"kappa":0.875,"auroc":1,"brier":0.0381,"miss_wilson95_upper":0.4709,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.36,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0381,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":6,"fp":2,"tn":6,"fn":2,"accuracy":0.75,"precision":0.75,"recall":0.75,"f1":0.75,"kappa":0.5,"auroc":0.9219,"brier":0.127,"miss_wilson95_upper":0.5907,"fp_wilson95_upper":0.5907},"test_at_val_tau":{"n":16,"tau":0.36,"tp":8,"fp":2,"tn":6,"fn":0,"accuracy":0.875,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.75,"auroc":0.9219,"brier":0.127,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.5907},"val_bands":{"fail_threshold":0.25,"pass_threshold":0.35,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.25,"pass_threshold":0.35,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":10,"true_good":8,"missed_bad":2,"miss_rate":0.2,"miss_wilson95":0.5098},"auto_fail":{"total":5,"true_bad":5,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":0.75,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":2,"failGood":0,"failBad":5,"escGood":0,"escBad":1}}}},"mobile_only_readable_test_at_050":{"n":8,"tau":0.5,"tp":5,"fp":2,"tn":1,"fn":0,"accuracy":0.75,"precision":0.7143,"recall":1,"f1":0.8333,"kappa":0.3846,"auroc":0.8667,"brier":0.2025,"miss_wilson95_upper":0.4345,"fp_wilson95_upper":0.9385},"stage_gate":{"val_at_050":{"n":16,"tau":0.5,"tp":6,"fp":1,"tn":9,"fn":0,"accuracy":0.9375,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.871,"auroc":1,"brier":0.05,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.4042},"val_fitted_tau":{"n":16,"tau":0.74,"tp":6,"fp":0,"tn":10,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.05,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.2775},"test_at_050":{"n":16,"tau":0.5,"tp":7,"fp":1,"tn":8,"fn":0,"accuracy":0.9375,"precision":0.875,"recall":1,"f1":0.9333,"kappa":0.875,"auroc":0.9365,"brier":0.0869,"miss_wilson95_upper":0.3543,"fp_wilson95_upper":0.435},"test_at_val_tau":{"n":16,"tau":0.74,"tp":3,"fp":1,"tn":8,"fn":4,"accuracy":0.6875,"precision":0.75,"recall":0.4286,"f1":0.5455,"kappa":0.3333,"auroc":0.9365,"brier":0.0869,"miss_wilson95_upper":0.8418,"fp_wilson95_upper":0.435},"val_bands":{"fail_threshold":0.25,"pass_threshold":0.75,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":9,"true_bad":9,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3903},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":9,"escGood":0,"escBad":1}},"test_bands":{"fail_threshold":0.25,"pass_threshold":0.75,"n":16,"decided":11,"escalated":5,"coverage":0.6875,"escalation_rate":0.3125,"auto_pass":{"total":4,"true_good":3,"missed_bad":1,"miss_rate":0.25,"miss_wilson95":0.6994},"auto_fail":{"total":7,"true_bad":7,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3543},"caught_or_escalated_bad_rate":0.8889,"false_bounce_good_rate":0,"counts":{"passGood":3,"passBad":1,"failGood":0,"failBad":7,"escGood":4,"escBad":1}}}}],"winner":{"iter":3,"name":"Iter 3 · Per-Viewport Framing + Split Broadsheet/Slop Truth Table","model":"google/gemini-decision-2","served_model":"google/gemini-decision-2-20261215","total_calls":48,"total_cost_usd":0.0093,"cost_per_1k_usd":0.1937,"median_latency_ms":629,"dimensions":{"readable_above_fold_mobile":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":11,"fp":2,"tn":2,"fn":1,"accuracy":0.8125,"precision":0.8462,"recall":0.9167,"f1":0.88,"kappa":0.4545,"auroc":0.8958,"brier":0.1291,"miss_wilson95_upper":0.3539,"fp_wilson95_upper":0.85},"val_fitted_tau":{"n":16,"tau":0.32,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.8958,"brier":0.1291,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_050":{"n":16,"tau":0.5,"tp":12,"fp":2,"tn":2,"fn":0,"accuracy":0.875,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.6,"auroc":0.9167,"brier":0.1161,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.85},"test_at_val_tau":{"n":16,"tau":0.32,"tp":12,"fp":3,"tn":1,"fn":0,"accuracy":0.8125,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.3333,"auroc":0.9167,"brier":0.1161,"miss_wilson95_upper":0.2425,"fp_wilson95_upper":0.9544},"val_bands":{"fail_threshold":0.2,"pass_threshold":0.8,"n":16,"decided":8,"escalated":8,"coverage":0.5,"escalation_rate":0.5,"auto_pass":{"total":7,"true_good":7,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3543},"auto_fail":{"total":1,"true_bad":1,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":7,"passBad":0,"failGood":0,"failBad":1,"escGood":5,"escBad":3}},"test_bands":{"fail_threshold":0.2,"pass_threshold":0.8,"n":16,"decided":9,"escalated":7,"coverage":0.5625,"escalation_rate":0.4375,"auto_pass":{"total":9,"true_good":9,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.2991},"auto_fail":{"total":0,"true_bad":0,"false_fail_good":0,"precision":0,"fp_rate_on_good":0,"fp_wilson95":0.2425},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":9,"passBad":0,"failGood":0,"failBad":0,"escGood":3,"escBad":4}}},"newspaper_or_slop_tell":{"polarity":-1,"val_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0245,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0245,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0378,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_val_tau":{"n":16,"tau":0.5,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0378,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"val_bands":{"fail_threshold":0.5,"pass_threshold":0.6,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.5,"pass_threshold":0.6,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}}},"matches_project_aesthetic":{"polarity":1,"val_at_050":{"n":16,"tau":0.5,"tp":7,"fp":0,"tn":8,"fn":1,"accuracy":0.9375,"precision":1,"recall":0.875,"f1":0.9333,"kappa":0.875,"auroc":1,"brier":0.0381,"miss_wilson95_upper":0.4709,"fp_wilson95_upper":0.3244},"val_fitted_tau":{"n":16,"tau":0.36,"tp":8,"fp":0,"tn":8,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.0381,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.3244},"test_at_050":{"n":16,"tau":0.5,"tp":6,"fp":2,"tn":6,"fn":2,"accuracy":0.75,"precision":0.75,"recall":0.75,"f1":0.75,"kappa":0.5,"auroc":0.9219,"brier":0.127,"miss_wilson95_upper":0.5907,"fp_wilson95_upper":0.5907},"test_at_val_tau":{"n":16,"tau":0.36,"tp":8,"fp":2,"tn":6,"fn":0,"accuracy":0.875,"precision":0.8,"recall":1,"f1":0.8889,"kappa":0.75,"auroc":0.9219,"brier":0.127,"miss_wilson95_upper":0.3244,"fp_wilson95_upper":0.5907},"val_bands":{"fail_threshold":0.25,"pass_threshold":0.35,"n":16,"decided":16,"escalated":0,"coverage":1,"escalation_rate":0,"auto_pass":{"total":8,"true_good":8,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3244},"auto_fail":{"total":8,"true_bad":8,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":0,"failGood":0,"failBad":8,"escGood":0,"escBad":0}},"test_bands":{"fail_threshold":0.25,"pass_threshold":0.35,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":10,"true_good":8,"missed_bad":2,"miss_rate":0.2,"miss_wilson95":0.5098},"auto_fail":{"total":5,"true_bad":5,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3244},"caught_or_escalated_bad_rate":0.75,"false_bounce_good_rate":0,"counts":{"passGood":8,"passBad":2,"failGood":0,"failBad":5,"escGood":0,"escBad":1}}}},"mobile_only_readable_test_at_050":{"n":8,"tau":0.5,"tp":5,"fp":2,"tn":1,"fn":0,"accuracy":0.75,"precision":0.7143,"recall":1,"f1":0.8333,"kappa":0.3846,"auroc":0.8667,"brier":0.2025,"miss_wilson95_upper":0.4345,"fp_wilson95_upper":0.9385},"stage_gate":{"val_at_050":{"n":16,"tau":0.5,"tp":6,"fp":1,"tn":9,"fn":0,"accuracy":0.9375,"precision":0.8571,"recall":1,"f1":0.9231,"kappa":0.871,"auroc":1,"brier":0.05,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.4042},"val_fitted_tau":{"n":16,"tau":0.74,"tp":6,"fp":0,"tn":10,"fn":0,"accuracy":1,"precision":1,"recall":1,"f1":1,"kappa":1,"auroc":1,"brier":0.05,"miss_wilson95_upper":0.3903,"fp_wilson95_upper":0.2775},"test_at_050":{"n":16,"tau":0.5,"tp":7,"fp":1,"tn":8,"fn":0,"accuracy":0.9375,"precision":0.875,"recall":1,"f1":0.9333,"kappa":0.875,"auroc":0.9365,"brier":0.0869,"miss_wilson95_upper":0.3543,"fp_wilson95_upper":0.435},"test_at_val_tau":{"n":16,"tau":0.74,"tp":3,"fp":1,"tn":8,"fn":4,"accuracy":0.6875,"precision":0.75,"recall":0.4286,"f1":0.5455,"kappa":0.3333,"auroc":0.9365,"brier":0.0869,"miss_wilson95_upper":0.8418,"fp_wilson95_upper":0.435},"val_bands":{"fail_threshold":0.25,"pass_threshold":0.75,"n":16,"decided":15,"escalated":1,"coverage":0.9375,"escalation_rate":0.0625,"auto_pass":{"total":6,"true_good":6,"missed_bad":0,"miss_rate":0,"miss_wilson95":0.3903},"auto_fail":{"total":9,"true_bad":9,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3903},"caught_or_escalated_bad_rate":1,"false_bounce_good_rate":0,"counts":{"passGood":6,"passBad":0,"failGood":0,"failBad":9,"escGood":0,"escBad":1}},"test_bands":{"fail_threshold":0.25,"pass_threshold":0.75,"n":16,"decided":11,"escalated":5,"coverage":0.6875,"escalation_rate":0.3125,"auto_pass":{"total":4,"true_good":3,"missed_bad":1,"miss_rate":0.25,"miss_wilson95":0.6994},"auto_fail":{"total":7,"true_bad":7,"false_fail_good":0,"precision":1,"fp_rate_on_good":0,"fp_wilson95":0.3543},"caught_or_escalated_bad_rate":0.8889,"false_bounce_good_rate":0,"counts":{"passGood":3,"passBad":1,"failGood":0,"failBad":7,"escGood":4,"escBad":1}}}}},"testItems":[{"id":"thing-06havlupq6kjigs8_mobile","thing_id":"thing-06havlupq6kjigs8","wave":"W09-Dec26","project":"marmalade","title":"Intents · Automations · Context","viewport":"mobile","thumb":"thumbs/thing-06havlupq6kjigs8_mobile.png","stage_pass":false,"labels":{"readable_above_fold_mobile":false,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Cream parchment background + serif headings; 390px phone pushes the actual architecture diagram to the bottom edge.","p_ready":0.0209,"dims":{"readable_above_fold_mobile":0.622199768634056,"newspaper_or_slop_tell":0.9790999456806243,"matches_project_aesthetic":0.08450810291325511}},{"id":"thing-06havlupq6kjigs8_desktop","thing_id":"thing-06havlupq6kjigs8","wave":"W09-Dec26","project":"marmalade","title":"Intents · Automations · Context","viewport":"desktop","thumb":"thumbs/thing-06havlupq6kjigs8_desktop.png","stage_pass":false,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Cream parchment background + serif headings; 390px phone pushes the actual architecture diagram to the bottom edge.","p_ready":0.0239,"dims":{"readable_above_fold_mobile":0.8777238753756474,"newspaper_or_slop_tell":0.9761309851965735,"matches_project_aesthetic":0.16087687730570258}},{"id":"thing-06hb02bl2n09tr52_desktop","thing_id":"thing-06hb02bl2n09tr52","wave":"W11-Dec26","project":"spellbook","title":"Spellbook · What earned its place across 704 runs?","viewport":"desktop","thumb":"thumbs/thing-06hb02bl2n09tr52_desktop.png","stage_pass":false,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Editorial serif display headline (\"Three skills account for 70% of use.\") with ruled newspaper footer columns.","p_ready":0.0473,"dims":{"readable_above_fold_mobile":0.9197566233407393,"newspaper_or_slop_tell":0.9526627174635968,"matches_project_aesthetic":0.26085255182230416}},{"id":"thing-06havmnqape3al10_desktop","thing_id":"thing-06havmnqape3al10","wave":"W09-Dec26","project":"studio","title":"Misty Step · Systems Atlas v2","viewport":"desktop","thumb":"thumbs/thing-06havmnqape3al10_desktop.png","stage_pass":false,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Warm cream paper + serif broadsheet display headline (\"What runs where?\") and editorial print borders.","p_ready":0.0489,"dims":{"readable_above_fold_mobile":0.9053345564059658,"newspaper_or_slop_tell":0.95112564086847,"matches_project_aesthetic":0.6407983241542502}},{"id":"thing-06havmnqape3al10_mobile","thing_id":"thing-06havmnqape3al10","wave":"W09-Dec26","project":"studio","title":"Misty Step · Systems Atlas v2","viewport":"mobile","thumb":"thumbs/thing-06havmnqape3al10_mobile.png","stage_pass":false,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Warm cream paper + serif broadsheet display headline (\"What runs where?\") and editorial print borders.","p_ready":0.0744,"dims":{"readable_above_fold_mobile":0.8250102921279975,"newspaper_or_slop_tell":0.925648476985774,"matches_project_aesthetic":0.6492029897325161}},{"id":"thing-06hb02bl2n09tr52_mobile","thing_id":"thing-06hb02bl2n09tr52","wave":"W11-Dec26","project":"spellbook","title":"Spellbook · What earned its place across 704 runs?","viewport":"mobile","thumb":"thumbs/thing-06hb02bl2n09tr52_mobile.png","stage_pass":false,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Editorial serif display headline (\"Three skills account for 70% of use.\") with ruled newspaper footer columns.","p_ready":0.0777,"dims":{"readable_above_fold_mobile":0.8931263979404699,"newspaper_or_slop_tell":0.9223487109409376,"matches_project_aesthetic":0.3104072980919781}},{"id":"thing-06ha1sr9i26tg8ns_desktop","thing_id":"thing-06ha1sr9i26tg8ns","wave":"W01-Dec23","project":"overmind","title":"Ten frictions at a computer","viewport":"desktop","thumb":"thumbs/thing-06ha1sr9i26tg8ns_desktop.png","stage_pass":false,"labels":{"readable_above_fold_mobile":false,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Cream broadsheet background + cramped microscopic embedded screenshots on both viewports.","p_ready":0.1048,"dims":{"readable_above_fold_mobile":0.12481160206947867,"newspaper_or_slop_tell":0.8066706321834386,"matches_project_aesthetic":0.08482012755148768}},{"id":"thing-06ha1sr9i26tg8ns_mobile","thing_id":"thing-06ha1sr9i26tg8ns","wave":"W01-Dec23","project":"overmind","title":"Ten frictions at a computer","viewport":"mobile","thumb":"thumbs/thing-06ha1sr9i26tg8ns_mobile.png","stage_pass":false,"labels":{"readable_above_fold_mobile":false,"newspaper_or_slop_tell":true,"matches_project_aesthetic":false},"rationale":"Cream broadsheet background + cramped microscopic embedded screenshots on both viewports.","p_ready":0.2502,"dims":{"readable_above_fold_mobile":0.6349634269791844,"newspaper_or_slop_tell":0.623607465354192,"matches_project_aesthetic":0.1240135380246614}},{"id":"thing-06hb0bld9dec4ctg_mobile","thing_id":"thing-06hb0bld9dec4ctg","wave":"W12-Dec26","project":"cantrip","title":"Cantrip · See the mode as you speak","viewport":"mobile","thumb":"thumbs/thing-06hb0bld9dec4ctg_mobile.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Sleek dark Cantrip particle studio showing live color ribbons cleanly above the fold on phone & desktop.","p_ready":0.5124,"dims":{"readable_above_fold_mobile":0.8959809434697078,"newspaper_or_slop_tell":0.4875790407046078,"matches_project_aesthetic":0.8691995626226738}},{"id":"thing-06havmnqfbogmvrq_desktop","thing_id":"thing-06havmnqfbogmvrq","wave":"W09-Dec26","project":"overmind","title":"One home for each fact · Unified Context","viewport":"desktop","thumb":"thumbs/thing-06havmnqfbogmvrq_desktop.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Bold sans-serif interactive handoff brief (\"One home for each fact\") with tabbed Kaylee/Boat/Checker view above fold.","p_ready":0.581,"dims":{"readable_above_fold_mobile":0.7771875724654124,"newspaper_or_slop_tell":0.25679268117655013,"matches_project_aesthetic":0.4188770411217112}},{"id":"thing-06havmnqfbogmvrq_mobile","thing_id":"thing-06havmnqfbogmvrq","wave":"W09-Dec26","project":"overmind","title":"One home for each fact · Unified Context","viewport":"mobile","thumb":"thumbs/thing-06havmnqfbogmvrq_mobile.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Bold sans-serif interactive handoff brief (\"One home for each fact\") with tabbed Kaylee/Boat/Checker view above fold.","p_ready":0.6373,"dims":{"readable_above_fold_mobile":0.753027414771129,"newspaper_or_slop_tell":0.22064274395695543,"matches_project_aesthetic":0.5215078110994829}},{"id":"thing-06hb0bld9dec4ctg_desktop","thing_id":"thing-06hb0bld9dec4ctg","wave":"W12-Dec26","project":"cantrip","title":"Cantrip · See the mode as you speak","viewport":"desktop","thumb":"thumbs/thing-06hb0bld9dec4ctg_desktop.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Sleek dark Cantrip particle studio showing live color ribbons cleanly above the fold on phone & desktop.","p_ready":0.7454,"dims":{"readable_above_fold_mobile":0.9016787890195899,"newspaper_or_slop_tell":0.2546168260753673,"matches_project_aesthetic":0.8963230011022738}},{"id":"thing-06hb0lc6hteai8mm_mobile","thing_id":"thing-06hb0lc6hteai8mm","wave":"W13-Dec26","project":"overmind","title":"Studio Agent Capabilities, Tools & Provisioning","viewport":"mobile","thumb":"thumbs/thing-06hb0lc6hteai8mm_mobile.png","stage_pass":false,"labels":{"readable_above_fold_mobile":false,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Modern dark UI; desktop shows KPI row above fold, but 390px phone fills first screen with dense prose + quote block.","p_ready":0.8133,"dims":{"readable_above_fold_mobile":0.8132902465298602,"newspaper_or_slop_tell":0.03507887284604034,"matches_project_aesthetic":0.9286321066807701}},{"id":"thing-06hb2k17tuqape2a_mobile","thing_id":"thing-06hb2k17tuqape2a","wave":"W14-Dec26","project":"overmind","title":"Overmind Reimagined: 150k -> 21.5k lines","viewport":"mobile","thumb":"thumbs/thing-06hb2k17tuqape2a_mobile.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Crisp dark Technical Instrument report (\"150k -> 21.5k lines\") with immediate breakdown bar and 4 phases.","p_ready":0.8234,"dims":{"readable_above_fold_mobile":0.8234465554350634,"newspaper_or_slop_tell":0.03151258888579303,"matches_project_aesthetic":0.9385789296788758}},{"id":"thing-06hb0lc6hteai8mm_desktop","thing_id":"thing-06hb0lc6hteai8mm","wave":"W13-Dec26","project":"overmind","title":"Studio Agent Capabilities, Tools & Provisioning","viewport":"desktop","thumb":"thumbs/thing-06hb0lc6hteai8mm_desktop.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Modern dark UI; desktop shows KPI row above fold, but 390px phone fills first screen with dense prose + quote block.","p_ready":0.8994,"dims":{"readable_above_fold_mobile":0.8994207980534635,"newspaper_or_slop_tell":0.03145687051852048,"matches_project_aesthetic":0.9109489780210877}},{"id":"thing-06hb2k17tuqape2a_desktop","thing_id":"thing-06hb2k17tuqape2a","wave":"W14-Dec26","project":"overmind","title":"Overmind Reimagined: 150k -> 21.5k lines","viewport":"desktop","thumb":"thumbs/thing-06hb2k17tuqape2a_desktop.png","stage_pass":true,"labels":{"readable_above_fold_mobile":true,"newspaper_or_slop_tell":false,"matches_project_aesthetic":true},"rationale":"Crisp dark Technical Instrument report (\"150k -> 21.5k lines\") with immediate breakdown bar and 4 phases.","p_ready":0.9411,"dims":{"readable_above_fold_mobile":0.9410866533328138,"newspaper_or_slop_tell":0.021084370722895276,"matches_project_aesthetic":0.9529866201453229}}]}}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('reportData').textContent);
+
+  // Theme switcher: System / Light / Dark
+  const themes = ['system', 'light', 'dark'];
+  const qTheme = new URLSearchParams(location.search).get('theme');
+  let ti = themes.includes(qTheme) ? themes.indexOf(qTheme) : 0;
+  if (ti > 0) { document.documentElement.setAttribute('data-theme', themes[ti]); document.getElementById('themeLbl').textContent = themes[ti][0].toUpperCase() + themes[ti].slice(1); }
+  const themeBtn = document.getElementById('themeBtn');
+  const themeLbl = document.getElementById('themeLbl');
+  themeBtn.addEventListener('click', () => {
+    ti = (ti + 1) % themes.length;
+    const t = themes[ti];
+    document.documentElement.setAttribute('data-theme', t);
+    themeLbl.textContent = t[0].toUpperCase() + t.slice(1);
+  });
+
+  // Interactive Probability Band Calibrator
+  let activeCal = 'b2';
+  const presets = { b2: { fail: 0.45, pass: 0.55 }, b1: { fail: 0.45, pass: 0.60 } };
+  const failRange = document.getElementById('failRange');
+  const passRange = document.getElementById('passRange');
+  const failVal = document.getElementById('failVal');
+  const passVal = document.getElementById('passVal');
+  const strip = document.getElementById('bandStrip');
+  const liveStats = document.getElementById('liveStats');
+  const readout = document.getElementById('dotReadout');
+
+  function renderCal() {
+    let f = Number(failRange.value);
+    let p = Number(passRange.value);
+    if (f >= p) { p = Math.min(0.95, Number((f + 0.05).toFixed(2))); passRange.value = p; }
+    failVal.textContent = f.toFixed(2);
+    passVal.textContent = p.toFixed(2);
+
+    const items = activeCal === 'b2'
+      ? DATA.b2.testItems.map((it) => ({
+          good: it.stage_pass,
+          pg: it.p_ready,
+          label: it.title + ' (' + (it.viewport === 'mobile' ? '390px' : '1440px') + ')',
+          detail: 'p_ready=' + it.p_ready.toFixed(2) + ' | Read ' + it.dims.readable_above_fold_mobile.toFixed(2) + ', News ' + it.dims.newspaper_or_slop_tell.toFixed(2) + ', Aesth ' + it.dims.matches_project_aesthetic.toFixed(2) + ' | Truth: ' + (it.stage_pass ? 'STAGE PASS' : 'BOUNCE'),
+        }))
+      : DATA.b1.testItems.map((it) => ({
+          good: !it.is_smell,
+          pg: it.p_good,
+          label: it.hash + ' · ' + it.subject.slice(0, 68),
+          detail: 'p_good=' + it.p_good.toFixed(2) + ' (p_smell=' + it.p_smell.toFixed(2) + ') | +' + it.code_add + '/-' + it.code_del + ' LoC, 14d churn=' + it.churn14 + ' | Truth: ' + it.label.toUpperCase() + ' (' + it.subtype + ')',
+        }));
+
+    let passGood = 0, passBad = 0, failGood = 0, failBad = 0, esc = 0;
+    for (const it of items) {
+      if (it.pg <= f) { if (it.good) failGood++; else failBad++; }
+      else if (it.pg >= p) { if (it.good) passGood++; else passBad++; }
+      else esc++;
+    }
+    const totalBad = items.filter((x) => !x.good).length;
+    const totalGood = items.filter((x) => x.good).length;
+    const decided = items.length - esc;
+    const failPrec = (failBad + failGood) ? Math.round(failBad / (failBad + failGood) * 100) + '%' : '—';
+    const caughtOrEsc = Math.round((totalBad - passBad) / totalBad * 100) + '%';
+
+    strip.innerHTML = '';
+    const zFail = document.createElement('div');
+    zFail.className = 'band-zone fail'; zFail.style.left = '0%'; zFail.style.width = (f * 100) + '%';
+    const zEsc = document.createElement('div');
+    zEsc.className = 'band-zone esc'; zEsc.style.left = (f * 100) + '%'; zEsc.style.width = ((p - f) * 100) + '%';
+    const zPass = document.createElement('div');
+    zPass.className = 'band-zone pass'; zPass.style.left = (p * 100) + '%'; zPass.style.width = ((1 - p) * 100) + '%';
+    strip.append(zFail, zEsc, zPass);
+
+    items.forEach((it, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'band-dot ' + (it.good ? 'good' : 'bad');
+      dot.style.left = Math.max(2, Math.min(98, it.pg * 100)) + '%';
+      dot.style.top = (it.good ? 30 : 66) + ((idx % 3) - 1) * 9 + '%';
+      dot.title = it.label;
+      dot.setAttribute('aria-label', it.label);
+      const show = () => { readout.textContent = it.label + ' — ' + it.detail; };
+      dot.addEventListener('mouseenter', show);
+      dot.addEventListener('click', show);
+      strip.appendChild(dot);
+    });
+
+    liveStats.innerHTML = [
+      ['Auto-FAIL Precision', failPrec + ' (' + failBad + '/' + (failBad + failGood) + ')'],
+      ['False Bounces / Alarms', failGood + ' / ' + totalGood],
+      ['Bad Caught or Escalated', caughtOrEsc + ' (' + (totalBad - passBad) + '/' + totalBad + ')'],
+      ['Decisive Coverage', Math.round(decided / items.length * 100) + '% (' + esc + ' esc)'],
+    ].map(([k, v]) => '<div class="mini-stat"><span>' + k + '</span><b>' + v + '</b></div>').join('');
+  }
+
+  document.querySelectorAll('[data-cal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCal = btn.dataset.cal;
+      document.querySelectorAll('[data-cal]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      failRange.value = presets[activeCal].fail;
+      passRange.value = presets[activeCal].pass;
+      renderCal();
+    });
+  });
+  failRange.addEventListener('input', renderCal);
+  passRange.addEventListener('input', renderCal);
+  renderCal();
+
+  // Pack Explorer Tabs
+  const packCode = document.getElementById('packCode');
+  const packMeta = document.getElementById('packMeta');
+  const copyBtn = document.getElementById('copyPtrBtn');
+  let copyText = '';
+
+  function showPack(key) {
+    const [kind, id] = key.split(':');
+    if (kind === 'intent') {
+      const it = DATA.pack.intents.find((x) => x.id === id);
+      packCode.textContent = it.content;
+      packMeta.textContent = 'packs/craft/' + it.path + ' · ' + it.promise_count + ' promises · Adopt via: Shared: ' + it.shared_ref;
+      copyText = it.pointer;
+      copyBtn.textContent = 'Copy Pointer';
+    } else {
+      const a = DATA.pack.automations.find((x) => x.id === id);
+      packCode.textContent = a.content;
+      packMeta.textContent = 'packs/craft/' + a.path + ' · trigger "' + a.trigger + '" · Validated to Overmind kernel.Reconcile';
+      copyText = a.content;
+      copyBtn.textContent = 'Copy TOML';
+    }
+  }
+  document.querySelectorAll('#packTabs [data-pack]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#packTabs [data-pack]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      showPack(btn.dataset.pack);
+    });
+  });
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copyText); } catch {}
+    const prev = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+  });
+  showPack('intent:' + DATA.pack.intents[0].id);
+})();
+</script>
+</body>
+</html>

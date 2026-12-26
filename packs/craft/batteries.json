@@ -1,0 +1,87 @@
+{
+  "schema": "misty-step.craft.system1-batteries/v1",
+  "calibrated_at": "2026-12-26",
+  "total_eval_spend_usd": 0.0363,
+  "batteries": [
+    {
+      "id": "post-merge-diff-smell",
+      "mode": "non-blocking",
+      "model": "liquid/d1.3-ultra",
+      "served_model": "liquid/d1.3-ultra-20261130",
+      "winning_iteration": 3,
+      "winning_variant": "3-Facet Decomposed Truth Table + Diff Cues",
+      "cost_per_1k_usd": 0.0707,
+      "median_latency_ms": 234,
+      "dataset": "overmind-post-merge-diff-smell-v1 (60 real commits: 20 train / 20 val / 20 test)",
+      "questions": [
+        { "id": "symptom_bandaid", "polarity": -1, "role": "gating" },
+        { "id": "ceremony_bloat", "polarity": -1, "role": "gating" },
+        { "id": "clean_structural", "polarity": 1, "role": "protective" }
+      ],
+      "aggregation": "p_smell = 0.65 * (1 - (1 - p_symptom_bandaid) * (1 - p_ceremony_bloat)) + 0.35 * (1 - p_clean_structural); p_good = 1 - p_smell",
+      "bands_p_good": {
+        "fail_lte": 0.45,
+        "pass_gte": 0.60,
+        "actions": {
+          "FAIL": "Attach non-blocking diff-smell signal and increment subsystem churn-reimagine pressure",
+          "ESCALATE": "Log advisory smell score to weekly simplicity-pulse without alerting",
+          "PASS": "Clean architectural change; no action"
+        }
+      },
+      "held_out_test_metrics": {
+        "n": 20,
+        "f1_at_050": 0.75,
+        "precision_at_050": 1.0,
+        "recall_at_050": 0.6,
+        "kappa_at_050": 0.6,
+        "auroc": 0.68,
+        "brier": 0.2098,
+        "band_auto_fail_precision": 1.0,
+        "band_false_alarm_rate": 0.0,
+        "band_coverage": 0.75,
+        "verdict": "SHIP_NON_BLOCKING_PAIRED_WITH_CHURN"
+      }
+    },
+    {
+      "id": "pre-stage-eyes",
+      "mode": "pre-stage-gate",
+      "model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "winning_iteration": 2,
+      "winning_variant": "Phaedrus Taste Anchors + Project Context (390x844 + 1440x900)",
+      "cost_per_1k_usd": 0.1854,
+      "median_latency_ms": 844,
+      "dataset": "overmind-wave1-14-prestage-eyes-v1 (48 real Chrome captures across 24 pages: 16 train / 16 val / 16 test, page-grouped)",
+      "questions": [
+        { "id": "readable_above_fold_mobile", "polarity": 1, "role": "gating", "fail_lte": 0.45, "pass_gte": 0.75 },
+        { "id": "newspaper_or_slop_tell", "polarity": -1, "role": "gating", "fail_lte": 0.45, "pass_gte": 0.65 },
+        { "id": "matches_project_aesthetic", "polarity": 1, "role": "advisory", "fail_lte": 0.45, "pass_gte": 0.65 }
+      ],
+      "aggregation": "p_stage_ready = min(p_readable, 1 - p_newspaper_or_slop, 0.5 * p_aesthetic + 0.5 * min(p_readable, 1 - p_newspaper_or_slop))",
+      "bands_p_good": {
+        "fail_lte": 0.45,
+        "pass_gte": 0.55,
+        "actions": {
+          "FAIL": "Bounce BEFORE Phaedrus's stage with visual defect diagnostics for immediate repair",
+          "ESCALATE": "Route capture to Kaylee for 10-second human/chief-of-staff eyes before stage",
+          "PASS": "Clear directly to Phaedrus's stage"
+        }
+      },
+      "held_out_test_metrics": {
+        "n": 16,
+        "stage_f1_at_050": 0.9333,
+        "stage_kappa_at_050": 0.875,
+        "stage_auroc": 0.9365,
+        "newspaper_f1": 1.0,
+        "newspaper_kappa": 1.0,
+        "newspaper_auroc": 1.0,
+        "readable_auroc": 0.9583,
+        "aesthetic_auroc": 0.9375,
+        "band_coverage": 0.9375,
+        "caught_or_escalated_bad_rate": 0.8889,
+        "false_bounce_good_rate": 0.0,
+        "verdict": "SHIP_PRE_STAGE_GATE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[[automation]]
+id = "clean-room-diff"
+name = "Clean-Room Diff"
+trigger = "0 6 1 * *"
+says = '''
+Once a month, read only this project's intent/ promises, DESIGN.md, and public API/data boundaries — without looking at the live implementation first — and sketch the cleanest, smallest from-scratch architecture that fulfills every promise today. Then diff that clean-room sketch against the live codebase: measure the line-count gap by subsystem, list accidental complexity, dead compatibility layers, and duplicated mechanisms that grew over the month, and rank the top three highest-leverage deletion or consolidation cuts with estimated lines removed and blast radius. Change no production code directly; hand Kaylee a crisp one-screen comparison with concrete follow-up cuts only when the live codebase exceeds the clean-room sketch by more than 2x in a core subsystem. Nothing goes into the conversation with Phaedrus.
+'''
