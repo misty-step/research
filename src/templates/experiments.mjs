@@ -401,6 +401,7 @@ export function renderExperiment(e, options) {
         </div>
       </section>
       ${facts(e)}
+      ${e.artifact_links.includes('/artifacts/agent-pilots/report.html') ? '<p><a href="/artifacts/agent-pilots/report.html">Explore both pilots and inspect each attempt</a></p>' : ''}
       ${renderSynthesis(e)}
       ${renderReceiptAndRepro(e)}
       <details><summary>Controls &amp; Method</summary><h2>Controls</h2>${list(e.controls)}<h2>Method &amp; limits</h2>${list(e.method)}</details>

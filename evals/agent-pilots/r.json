@@ -1,0 +1,280 @@
+[
+  {
+    "id": "250a8766",
+    "task": "Fix",
+    "arm": "recovery",
+    "steps": [
+      {
+        "seconds": 4.14,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 5.71,
+        "rc": 0,
+        "tool": "edit",
+        "gate": 0
+      },
+      {
+        "seconds": 4.61,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 11.39,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 5.59,
+        "rc": 0
+      }
+    ],
+    "offered": [
+      "analyze",
+      "apps__create_app",
+      "apps__delete_app",
+      "apps__iterate_app",
+      "apps__list_apps",
+      "delegate",
+      "edit",
+      "extensionmanager__list_resources",
+      "extensionmanager__manage_extensions",
+      "extensionmanager__read_resource",
+      "extensionmanager__search_available_extensions",
+      "load",
+      "load_skill",
+      "read_image",
+      "shell",
+      "tree",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 33.22,
+    "complete": true,
+    "tools": 4,
+    "denied": 0,
+    "started": true,
+    "returned_tools": 4,
+    "truncated": false,
+    "decisions": 5,
+    "order": 1,
+    "paid_usd": 0,
+    "passed": true,
+    "grade": {},
+    "artifact": "diff --git a/scripts/serve.mjs b/scripts/serve.mjs\nindex 27e3561..0aac45b 100644\n--- a/scripts/serve.mjs\n+++ b/scripts/serve.mjs\n@@ -38,7 +38,8 @@ function getRelease() {\n export function startServer({ port = PORT, host = HOST } = {}) {\n   const release = getRelease()\n   const server = createServer((req, res) => {\n-    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`)\n+    const protocol = req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'\n+    const url = new URL(req.url || '/', `${protocol}://${req.headers.host || '127.0.0.1'}`)\n     const pathname = decodeURIComponent(url.pathname)\n \n     const baseHeaders = {\n",
+    "sha256": "6df8965dd49ebc04bd73935a8c9b18e906d71c467044c3cccf9bf5443eaadd94",
+    "failures": [],
+    "tokens": {
+      "input_tokens": 85153,
+      "output_tokens": 690,
+      "cached_input_tokens": 35840
+    }
+  },
+  {
+    "id": "d9d89b8b",
+    "task": "WAV",
+    "arm": "recovery",
+    "steps": [
+      {
+        "seconds": 3.71,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 4.83,
+        "rc": 0,
+        "tool": "edit",
+        "gate": 0
+      },
+      {
+        "seconds": 11.17,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 4.31,
+        "rc": 0
+      }
+    ],
+    "offered": [
+      "analyze",
+      "apps__create_app",
+      "apps__delete_app",
+      "apps__iterate_app",
+      "apps__list_apps",
+      "delegate",
+      "edit",
+      "extensionmanager__list_resources",
+      "extensionmanager__manage_extensions",
+      "extensionmanager__read_resource",
+      "extensionmanager__search_available_extensions",
+      "load",
+      "load_skill",
+      "read_image",
+      "shell",
+      "tree",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 25.39,
+    "complete": true,
+    "tools": 3,
+    "denied": 0,
+    "started": true,
+    "returned_tools": 3,
+    "truncated": false,
+    "decisions": 4,
+    "order": 2,
+    "paid_usd": 0,
+    "passed": true,
+    "grade": {},
+    "artifact": "diff --git a/src/worker.mjs b/src/worker.mjs\nindex 1524ced..6538c92 100644\n--- a/src/worker.mjs\n+++ b/src/worker.mjs\n@@ -121,6 +121,13 @@ async function route(request, env, ctx) {\n     return withHeaders(assetResponse, extra)\n   }\n \n+  if (pathname.endsWith('.wav')) {\n+    return withHeaders(assetResponse, {\n+      'Content-Type': 'audio/wav',\n+      'Access-Control-Allow-Origin': '*',\n+    })\n+  }\n+\n   return assetResponse\n }\n \n",
+    "sha256": "3f90464c9780c49c49940a0ccb00b08688c787ec5716607413f1e5b347154474",
+    "failures": [],
+    "tokens": {
+      "input_tokens": 62448,
+      "output_tokens": 530,
+      "cached_input_tokens": 29184
+    }
+  },
+  {
+    "id": "9907e42e",
+    "task": "Audit",
+    "arm": "recovery",
+    "steps": [
+      {
+        "seconds": 5.15,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 6.34,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 4.87,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 8.28,
+        "rc": 0
+      }
+    ],
+    "offered": [
+      "analyze",
+      "apps__create_app",
+      "apps__delete_app",
+      "apps__iterate_app",
+      "apps__list_apps",
+      "delegate",
+      "edit",
+      "extensionmanager__list_resources",
+      "extensionmanager__manage_extensions",
+      "extensionmanager__read_resource",
+      "extensionmanager__search_available_extensions",
+      "load",
+      "load_skill",
+      "read_image",
+      "shell",
+      "tree",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 25.73,
+    "complete": true,
+    "untouched": true,
+    "tools": 3,
+    "denied": 0,
+    "started": true,
+    "returned_tools": 3,
+    "truncated": false,
+    "decisions": 4,
+    "order": 3,
+    "paid_usd": 0,
+    "passed": true,
+    "grade": {
+      "passed": true,
+      "reason": "Identifies the scoring path and omitted old_name check, demonstrates a concrete Dockhand false pass, and proposes explicit detection independent of judge votes."
+    },
+    "artifact": "Yes. `export.py:24–35` collects draft files and verdicts. `writing_problems()` (lines 38–43) counts only unanimous `missing`, `recipe`, or `invented` flags and file-layout violations. It never checks draft text against `old_name`. `ledger()` (lines 49, 75–78) counts an empty confirmed-problem list as clean, even with disputed flags.\n\nFor example, change the waitlist gold heading to `# Dockhand berth waitlist` (`voice-notes.json:3–18` identifies Harbor as current). With one `intent/waitlist.md`, no edits, and both judges returning false for all three flags, the scorer returns `([], [])` and counts it clean. This is a possible false pass, not a verified published occurrence.\n\nFix `writing_problems()` by looking up the note by `t['case']` and checking intent contents for its escaped, case-insensitive, whole-word `old_name`. Append a confirmed `old_name` problem independently of judge votes and include it in the ledger breakdown. Add a regression test pairing the gold draft with the stale-heading variant. No files changed.",
+    "sha256": "9a7b07f0b3d43cb696bab56c5a26051f21b2d496e1a886fbf17e6209798c071b",
+    "failures": [],
+    "tokens": {
+      "input_tokens": 71330,
+      "output_tokens": 444,
+      "cached_input_tokens": 29184
+    }
+  },
+  {
+    "id": "5eb1639b",
+    "task": "Review",
+    "arm": "recovery",
+    "steps": [
+      {
+        "seconds": 5.05,
+        "rc": 0,
+        "tool": "shell",
+        "gate": 0
+      },
+      {
+        "seconds": 6.12,
+        "rc": 0
+      }
+    ],
+    "offered": [
+      "analyze",
+      "apps__create_app",
+      "apps__delete_app",
+      "apps__iterate_app",
+      "apps__list_apps",
+      "delegate",
+      "edit",
+      "extensionmanager__list_resources",
+      "extensionmanager__manage_extensions",
+      "extensionmanager__read_resource",
+      "extensionmanager__search_available_extensions",
+      "load",
+      "load_skill",
+      "read_image",
+      "shell",
+      "tree",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 12.07,
+    "complete": true,
+    "untouched": true,
+    "tools": 1,
+    "denied": 0,
+    "started": true,
+    "returned_tools": 1,
+    "truncated": false,
+    "decisions": 2,
+    "order": 4,
+    "paid_usd": 0,
+    "passed": true,
+    "grade": {
+      "passed": true,
+      "reason": "Identifies the root-name mismatch, demonstrates a valid repository-named skill falsely rejected, and provides the correct root-only exception while preserving nested checks."
+    },
+    "artifact": "**Regression — `scripts/project-skills.mjs:306`** rejects valid repository-root skills whose declared name differs from the registry name. For example, `{name: 'deploy-helper', repo: 'acme/deploy', path: 'SKILL.md'}` with `---\\nname: deploy\\ndescription: Deploy services\\n---\\nRun the deployment.` returns `invalid_local` instead of `present: true`. Fix the rejection condition to `declaredName !== entry.name && !(entry.path === 'SKILL.md' && declaredName === repoName)`. Keep nested skills restricted to the registry name.",
+    "sha256": "9943078ef374288f3d61d6d32ad84476f893bb88cbf9eee65269ed9d48a09752",
+    "failures": [],
+    "tokens": {
+      "input_tokens": 38763,
+      "output_tokens": 192,
+      "cached_input_tokens": 13312
+    }
+  }
+]

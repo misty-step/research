@@ -4,6 +4,18 @@
  * it). Numbers come from the ledger, never from here.
  */
 export const FINDINGS = {
+  'open-harness-pilot': {
+    varied: ['the tool loop and its release launch options'],
+    better: { verified: 'higher', starts: 'lower' },
+    winner: { arms: [], statement: 'Three loops tied on correctness. Neither challenger saved the required 20% per pass.' },
+    limitations: ['Four selected tasks in one Boat. A local subscription adapter supplied decisions.', 'Goose failed before inference. The repaired launcher is a separate follow-up.'],
+  },
+  'scout-prompt-pilot': {
+    varied: ['the instruction before the task'],
+    better: { verified: 'higher', seconds: 'lower', simplicity: 'higher', elegance: 'higher', buggy: 'lower' },
+    winner: { arms: [], statement: 'No prompt cleared both the paired win and time thresholds.' },
+    limitations: ['Two tasks repeated twice. One ambiguous asset path accounts for the primary pass gap.', 'One model family generated and judged patches. No human calibration.'],
+  },
   'taste-critic-stage2': {
     varied: ['which image models read the screenshots', 'whether page structure is used too', 'how the inputs are combined'],
     better: Object.fromEntries(['b', 'a'].flatMap((b) => [[`${b}_pairs`, 'higher'], [`${b}_micro`, 'higher'], [`${b}_macro`, 'higher'], [`${b}_ece_raw`, 'lower'], [`${b}_log_loss_iso`, 'lower'], [`${b}_brier_iso`, 'lower']])),

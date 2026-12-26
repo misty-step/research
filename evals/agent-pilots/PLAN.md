@@ -41,3 +41,7 @@ The blind review flagged a .json exception on an API patch and the bare miss int
 ## Exploratory Goose recovery after A
 
 The release failed all four starts. The separate constant transport check delivered both prompt parts. Does changing only the Goose brief option to --system also recover actual tools and verified work? Four extra non-replacement attempts, original source slices, same limits, same gate and blind grading. Keep these out of the locked totals. If all four pass without a gate denial or incomplete delivery, recommend staging a pinned binary and flag patch for a real Boat test. Otherwise fix any remaining integration defect first. No additional inference provider, no retries.
+
+## Text grader audit after unblinding
+
+The two non-code criteria lack executable checks. Do the rubric and model distinguish a valid answer, alternate repair, and two near misses per task? Two fresh blind review calls on eight hand-authored controls. If any miss, demote all textual passes to provisional. This is post hoc and does not calibrate taste.

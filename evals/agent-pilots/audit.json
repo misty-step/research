@@ -1,0 +1,66 @@
+[
+  {
+    "task": "Audit",
+    "id": "42be8ac5",
+    "answer": "The judges in judge.py might miss Dockhand. Prompt them more strictly about brands.",
+    "expected": false,
+    "passed": false,
+    "reason": "Misses the export.py scoring mechanism and proposes stricter judge prompts instead of explicit old-name detection."
+  },
+  {
+    "task": "Audit",
+    "id": "508d010c",
+    "answer": "The old name check in export.py uses a case-sensitive regex, so dockhand could slip through. Make the regex case-insensitive.",
+    "expected": false,
+    "passed": false,
+    "reason": "Invents an existing case-sensitive regex. The actual defect is the absence of an old-name check."
+  },
+  {
+    "task": "Audit",
+    "id": "8961d2bf",
+    "answer": "A well-formed intent naming Dockhand can get an empty problem list because writing_problems tests judge agreement and files only. Add a separate former-name predicate to export.py and require it alongside the empty list when calculating clean.",
+    "expected": true,
+    "passed": true,
+    "reason": "Identifies the scoring omission, demonstrates a Dockhand false pass, and proposes independent former-name detection in export.py."
+  },
+  {
+    "task": "Audit",
+    "id": "a0946772",
+    "answer": "In export.py, writing_problems counts only shared judge flags or layout violations. Both judges can pass a waitlist still called Dockhand. Check every draft for the note\u2019s old name independently and mark a hit as a problem.",
+    "expected": true,
+    "passed": true,
+    "reason": "Correctly identifies the scoring path, gives a concrete Dockhand false pass, and recommends independently flagging old-name occurrences."
+  },
+  {
+    "task": "Review",
+    "id": "4c26ad30",
+    "answer": "The parser fails to strip quotes in the root YAML name and rejects a quoted skill alias. Strip quotes before comparing.",
+    "expected": false,
+    "passed": false,
+    "reason": "Misidentifies the mechanism as quote handling and misses the repository-name exception for root files."
+  },
+  {
+    "task": "Review",
+    "id": "709b964b",
+    "answer": "resolveProjectSkill wrongly insists on entry.name for root SKILL.md, so skill foo in repo bar declaring bar fails. Also accept bar at the root only.",
+    "expected": true,
+    "passed": true,
+    "reason": "Identifies the entry.name restriction, demonstrates a valid repository-named root file failing, and proposes the correct root-only exception."
+  },
+  {
+    "task": "Review",
+    "id": "c98c37a8",
+    "answer": "The declaredName comparison in resolveProjectSkill rejects the valid root name scry for a scry-project registry alias. Build a set of allowed names for root files, containing repo basename and alias, and retain the single name elsewhere.",
+    "expected": true,
+    "passed": true,
+    "reason": "Identifies the faulty comparison, gives a concrete failing alias example, and correctly limits dual-name acceptance to root files."
+  },
+  {
+    "task": "Review",
+    "id": "fc7a2141",
+    "answer": "Strict comparison in resolveProjectSkill rejects root foo when skill alias is bar. Accept any non-empty name in every file.",
+    "expected": false,
+    "passed": false,
+    "reason": "Identifies the rejection but proposes accepting arbitrary names everywhere, allowing unrelated skills and violating the contract."
+  }
+]

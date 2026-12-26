@@ -2,13 +2,22 @@
 spool/supervision plumbing and shell environment for the disposable test machine.
 The local bridge checks the actual overmind gate before forwarding decisions.
 """
-import sys, subprocess, hashlib
+
+import hashlib
+import subprocess
+import sys
 from pathlib import Path
-src=Path(sys.argv[1]).read_bytes()
-assert hashlib.sha256(src).hexdigest()== 'ad7977dbf6329a3336c9c9c76435c854404383363617d535ff9b2297e3e8f84b'
-s=src.decode()
-s=s[:s.index('func relayPaid')]+s[s.index('func plainError'):]
-s=s[:s.index('dir := ownDirectory()')] + '''
+
+src = Path(sys.argv[1]).read_bytes()
+assert (
+    hashlib.sha256(src).hexdigest()
+    == "ad7977dbf6329a3336c9c9c76435c854404383363617d535ff9b2297e3e8f84b"
+)
+s = src.decode()
+s = s[: s.index("func relayPaid")] + s[s.index("func plainError") :]
+s = (
+    s[: s.index("dir := ownDirectory()")]
+    + """
  cmd := exec.CommandContext(ctx,"bash","-c",command)
  cmd.WaitDelay=time.Second
  out,err:=cmd.CombinedOutput()
@@ -41,9 +50,17 @@ func relayPaid(ctx context.Context,path string,b []byte)(int,[]byte,time.Duratio
  return r.StatusCode,raw,0,err
 }
 func main(){ k:=&keeper{}; k.paid(context.Background(),Task{Brief:os.Args[1],Ask:Message{Text:os.Args[2]}}) }
-'''
-s=s.replace('package runner','package main').replace('"path/filepath"','"net/http"').replace('"strconv"','"os"').replace('"syscall"','')
-s=s.replace('body, _ := blank.JSON(spine.JSON(history), blank.Known)','body := encode(history)').replace('spine.JSON','encode')
-s='\n'.join(line for line in s.splitlines() if '"overmind/internal/' not in line)
-Path('/tmp/pilot-native.go').write_text(s)
-subprocess.run(['go','build','-o','/tmp/native','/tmp/pilot-native.go'],check=True)
+"""
+)
+s = (
+    s.replace("package runner", "package main")
+    .replace('"path/filepath"', '"net/http"')
+    .replace('"strconv"', '"os"')
+    .replace('"syscall"', "")
+)
+s = s.replace(
+    "body, _ := blank.JSON(spine.JSON(history), blank.Known)", "body := encode(history)"
+).replace("spine.JSON", "encode")
+s = "\n".join(line for line in s.splitlines() if '"overmind/internal/' not in line)
+Path("/tmp/pilot-native.go").write_text(s)
+subprocess.run(["go", "build", "-o", "/tmp/native", "/tmp/pilot-native.go"], check=True)

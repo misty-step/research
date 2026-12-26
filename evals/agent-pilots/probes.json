@@ -1,0 +1,145 @@
+[
+  {
+    "id": "dcba85e5",
+    "task": "Probe",
+    "arm": "overmind",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "shell"
+    ],
+    "rc": 0,
+    "seconds": 0.34,
+    "complete": true,
+    "stage": "probeA",
+    "model_calls": 0
+  },
+  {
+    "id": "84e0b4d1",
+    "task": "Probe",
+    "arm": "prime",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "python_repl"
+    ],
+    "rc": 0,
+    "seconds": 12.15,
+    "complete": true,
+    "stage": "probeA",
+    "model_calls": 0,
+    "setup": "kernel download offline"
+  },
+  {
+    "id": "bd338fd0",
+    "task": "Probe",
+    "arm": "goose",
+    "steps": [],
+    "rc": 2,
+    "seconds": 0.3,
+    "complete": false,
+    "stage": "probeA",
+    "model_calls": 0,
+    "setup": "conflicting flags"
+  },
+  {
+    "id": "d7d94b32",
+    "task": "Probe",
+    "arm": "pi",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "read",
+      "bash",
+      "edit",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 0.66,
+    "complete": true,
+    "stage": "probeA",
+    "model_calls": 0
+  },
+  {
+    "id": "5f054e28",
+    "task": "Probe",
+    "arm": "prime",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "python_repl"
+    ],
+    "rc": 0,
+    "seconds": 10.28,
+    "complete": true,
+    "stage": "warmA",
+    "model_calls": 0,
+    "setup": "resolver missing"
+  },
+  {
+    "id": "9dcfaa5f",
+    "task": "Probe",
+    "arm": "goose",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "analyze",
+      "apps__create_app",
+      "apps__delete_app",
+      "apps__iterate_app",
+      "apps__list_apps",
+      "delegate",
+      "edit",
+      "extensionmanager__list_resources",
+      "extensionmanager__manage_extensions",
+      "extensionmanager__read_resource",
+      "extensionmanager__search_available_extensions",
+      "load",
+      "load_skill",
+      "read_image",
+      "shell",
+      "tree",
+      "write"
+    ],
+    "rc": 0,
+    "seconds": 0.46,
+    "complete": true,
+    "stage": "warmA",
+    "model_calls": 0,
+    "setup": "system and text both arrived"
+  },
+  {
+    "id": "72ef9ad4",
+    "task": "Probe",
+    "arm": "prime",
+    "steps": [],
+    "rc": 1,
+    "seconds": 0.3,
+    "complete": false,
+    "stage": "warmB",
+    "model_calls": 0,
+    "setup": "existing session directory before launch"
+  },
+  {
+    "id": "f7881560",
+    "task": "Probe",
+    "arm": "prime",
+    "steps": [
+      {}
+    ],
+    "offered": [
+      "python_repl"
+    ],
+    "rc": 0,
+    "seconds": 4.58,
+    "complete": true,
+    "stage": "warmC",
+    "model_calls": 0,
+    "setup": "kernel installed"
+  }
+]

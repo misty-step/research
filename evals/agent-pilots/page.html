@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>What changes when an agent starts work? · Misty Step Research</title>
+<!--styles--><!--licenses-->
+</head><body>
+<header><nav><strong><!--mark--> Misty Step <span>Research</span></strong>
+<a href="#loops">Harnesses</a><a href="#scout">Prompts</a>
+<button id="theme" aria-label="Theme, system" title="System theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+</nav></header>
+<main>
+<div class="date">26 December 2026 &nbsp; / &nbsp; Two agent pilots</div>
+<h1>Three harnesses tied.<br>Goose <em>couldn’t start.</em></h1>
+<p class="intro">One launch option stopped Goose on every task. Changing it brought back four passes. Asking agents to write a design memo cost 62 extra seconds across four attempts.</p>
+<figure id="overview">
+<figcaption><b>Verified work</b> <span>One attempt per square</span></figcaption>
+<div id="matrix"></div>
+<div class="legend"><span>Passed</span><span>Failed to start</span><span>Separate follow-up</span></div>
+<p class="note">Select a square to see the attempt. Each column holds the task fixed.</p>
+</figure>
+<div class="byline">One Boat machine · 28 planned attempts · 4 follow-ups · $0 in paid calls</div>
+<section><h2><small>01</small>Impetus</h2>
+<p>Overmind assigns software jobs to agents. Its December release added three harnesses, the programs that let a model read files, run commands and deliver work. Picking a faulty one can lose the job before the model sees it.</p>
+<p>The studio also has to decide what its instruction library, Spellbook, should ask agents to do first. A written comparison might prevent an expensive mistake. A mandatory memo costs time on every change.</p></section>
+<section><h2><small>02</small>Observation</h2>
+<p>The release check tested a stand-in for Goose. On this Boat the command was missing. With the official binary installed, version 1.64.0 refused the two options Overmind passed together.</p>
+<pre class="receipt">goose run  --instructions brief.md  --text …<br><strong>Exit 2</strong>   The options conflict.</pre>
+<p>Spellbook’s earlier guidance test ended at <b>47/48</b> with long, minimal and absent rules alike. That left little room to improve. This time one task required a design decision shared between two servers.</p>
+<details><summary>Prior evidence and versions</summary>
+<p>Release 0.1.0-dev.62607daa872e, job 06haiuetr3sb9vr6. The earlier guard checks used real Pi and Prime Agent. The scoring investigation concerns a possible false pass. The original clean-draft totals held after the historical fix. Spellbook ef0eef10, evals/README.md, round two. Research’s Go prompt sweep varied wrapper length on one build per cell. Neither prior prompt test isolated a scout memo.</p>
+<p>Here we ran Pi 1.12.0, Prime Agent 0.10.10, Goose 1.64.0 and the Overmind Go loop from the release. All model work used GPT-6.3 Astra at low effort through Codex 0.180.0 on subscription.</p>
+</details></section>
+<section><h2><small>03</small>Hypothesis</h2>
+<h3>A &nbsp; Tool access</h3>
+<p>At least one new harness will lose a completion to startup or tool friction. Advance a challenger only if it matches native passes without added delivery or safety failures and saves at least <b>20%</b> per verified outcome.</p>
+<h3>B &nbsp; Research before coding</h3>
+<p>The memo will prevent defects but take longer. Advance a prompt only with two more wins than losses against bare, wins on both tasks, no extra failures and at most <b>25%</b> more total time. Advancement means a fresh test on unfamiliar work.</p>
+</section>
+<section id="loops"><h2><small>04</small>Experiment</h2>
+<h3>A &nbsp; Four ways to run the same tasks</h3>
+<p>Each harness got one attempt at a preview bug, WAV file support, a scoring investigation and a review with a planted regression. Three delivered identical fixes on both code tasks. All six of their written diagnoses passed blind review.</p>
+<figure><figcaption><b id="aCaption">Seconds per verified outcome</b></figcaption>
+<div class="choices" id="aChoices"></div><div id="aChart"></div><p id="aNote" class="note"></p></figure>
+<p>Prime used 11 Python calls where Pi and Overmind used 15 tool calls each. A Python call can bundle several operations. Prime also consumed 45% more tokens in total than Overmind. Its time saving was only 6.3%.</p>
+<details><summary>Reliability, tokens and cost by harness</summary><div id="aTotals"></div>
+<p>Every one of the 41 released tool calls returned a result. We observed no gate denials or truncated final answers in the 12 starts. Ordinary tasks did not exercise a forbidden action. A returned tool result can contain a command error.</p>
+<p>Charges count marginal paid inference only. Subscription capacity, machine rental and reviewer time are excluded. Input includes cached tokens. Replaying full context through a fresh Codex process each decision inflates these counts. A process exit around 0.30 seconds includes the supervisor’s polling interval.</p></details>
+<h3>What changed for Goose</h3>
+<p>We kept all four starts as losses. In a separate follow-up we supplied the brief with <code>--system</code> and the task with <code>--text</code>. Both reached the receiver. Goose completed <b>4/4</b> in 96.41 seconds. This later run lacked a concurrent control. The local model-list lookup returned 501 and Goose continued. Even this follow-up saved only 16.4% per pass against the original native run.</p>
+<details><summary>Isolation, gate and delivery checks</summary>
+<p>Kaylee could not enforce the call, time and spend limits across fresh machines. Each harness attempt ran inside a new Linux namespace with separate processes, network, home and workspace on one Boat. Only the local decision socket connected the loop to the host. Eight synthetic setup attempts used constant replies without inference. Prime’s kernel download failed offline and again without DNS. One setup collided with an existing directory. A fresh setup with DNS succeeded. The scored Prime runs used that prepared Python runtime. Goose was downloaded separately.</p>
+<p>We used the release CLI options and the native Go decision loop. A local bridge replaced the paid transport and supervisor. For each decision it gave a fresh read-only Codex session the harness transcript and tool schemas, then translated one JSON choice into a tool call or final answer. The installed Overmind gate checked each proposed action on the host. A refusal would stop the trial. This bypasses production retry and spool plumbing. It cannot certify the release hooks, failover or provider streaming.</p>
+<p>Completion required a clean exit and final answer, with the full answer checked in stdout. Tool results were counted in the last request. We found no cut-off answers among successful starts. The gate ran at the bridge for all four loops. We did not reproduce the release’s Pi extension or refusal retries. The subscription adapter and hard limit of six decisions favor tools that combine operations. No DeepSeek or OpenRouter calls ran.</p>
+</details>
+<h3 id="scout">B &nbsp; Does a design memo pay?</h3>
+<p>Fresh Codex sessions got the goal alone, a short cue to read and compare, or a request for a written scout memo. Each tackled Spellbook’s skill parser and Research’s API routing twice. Bare already inspected source and tests. Commands named the README in all eight prompted runs and two of four bare runs.</p>
+<figure><figcaption><b>Time for four attempts</b><span>Budget · 299.84 s</span></figcaption>
+<div id="bChart"></div><p class="note">The vertical line marks 125% of bare time. The memo crossed it by 2.15 seconds.</p></figure>
+<div id="bTotals"></div>
+<p>In one bare run the agent looked for <code>/experiments.json</code> instead of <code>/api/experiments.json</code>. Both preview and production routing failed. The brief said “corresponding .json assets” and omitted an example path. The slice had no built files.</p>
+<figure><figcaption><b>Four paired comparisons</b></figcaption>
+<div class="choices" id="bChoices"></div><div id="pairs"></div><p class="note" id="pairNote" aria-live="polite"></p></figure>
+<p>A passing patch always beat a failing one. When both passed, a blind reviewer’s combined simplicity and elegance score decided the pair. Two failures tied. The memo won three times and lost once. It beat bare on the parser twice. It took 25.9% longer overall. The 2.15-second excess could easily be timing noise. The short cue tied twice there and split the API runs.</p>
+<details><summary>What the extra check changed</summary>
+<p>The reviewer spotted an exception for dotted URLs. We then asked all six API patches for an existing <code>/api/experiments/r-9.json</code>. A slug may contain letters, digits and hyphens only. One memo patch returned the asset on both servers. That makes the expanded defect count 1/4 for bare, 0/4 for cue and 1/4 for memo. The original decision rule stays fixed.</p>
+<p>Removing the ambiguous second API block entirely leaves memo with two wins and one loss, both wins on the parser. That also misses the promotion threshold. All four memo runs produced the file. The cue did not require a separate artifact, so we cannot confirm every internal comparison.</p>
+</details>
+<h3>How we checked the work</h3>
+<p>We pinned tasks before generation, shuffled the arms within blocks and used two workers. No scored retries. Each attempt had 180 seconds. A missing submission lost. The prompt pilot used direct Codex in separate workspaces on that Boat, with no six-decision limit. The two studies used different tasks and tool interfaces. Their times cannot be compared directly. Each prompt run used one user turn. Codex did not expose a reliable count of internal model rounds. Total time sums individual durations, including failed attempts. Parallel work can affect those times.</p>
+<details><summary>Cases, prompts and blind grading</summary>
+<p>Agents saw source slices as a single commit without future history. The parser used Spellbook a19d8d8a and its existing ten hidden checks. The review used the same base with the wrong-one-name patch. Research snapshots were ab83c28 for HTTPS, e2e3a9e for WAV, a7f4614 for scoring and 3d3b714 for the API. Slices omit some test dependencies. Only the hidden checks determine behavioral credit.</p>
+<p>Fresh sessions of the same model saw the common goal and anonymous diffs or written diagnoses in random-ID order. They received no intervention, memo, time, harness labels or traces. For the two diagnoses we required mechanism, consequence and repair. The four follow-ups were graded separately. Identity could leak through writing style.</p>
+<p>Simplicity ranges from sprawling or duplicated (0), through localized but avoidable work (1), to minimal moving parts (2). Elegance ranges from brittle (0), through coherent but missing a local pattern (1), to a clean boundary that reuses local abstractions (2). A separate judge session graded all six patches per task. No held-out human ratings were available. Treat these style judgments as exploratory.</p>
+<div id="tasks"></div></details>
+<details><summary>Calibration and uncertainty</summary>
+<p>Across 16 code controls we missed 0/8 faults and rejected 0/8 valid solutions, including variants of shipped fixes. The 95% upper error limit is 31.2% for each. Calibration revealed a duplicate nosniff header on the shipped preview. Before grading we accepted repeated identical values. A later blind audit of eight written controls missed 0/4 faults and rejected 0/4 valid answers. Both upper limits are 52.7%.</p>
+<p>For zero observed errors in n independent cases, the one-sided exact upper bound is 1 − 0.05^(1/n). Even 4/4 verified leaves room for a 52.7% failure rate under that model. Cases and mutations share code. Repeated tasks and one judge family weaken independence. These bounds illustrate scale, not population guarantees.</p></details>
+<details><summary>Raw ledgers and stopping rules</summary>
+<p>Each row includes an anonymous ID, source task, arm, timing, tokens, score and the submitted patch or diagnosis. The order field records starts within a study. Model messages, credentials and provider IDs are excluded.</p>
+<div id="downloads"></div><pre id="plan"></pre></details>
+</section>
+<section><h2><small>05</small>Conclusion &amp; confidence</h2>
+<p><b>High confidence in the launch failure.</b> The installed version rejected the same pair four times before inference. Bake a pinned Goose binary into the Boat image, change <code>internal/runner/open_harness.go</code> to use separate system and task arguments, and test the actual binary with an allowed read and a denied write before enabling it. Check resume separately.</p>
+<p><b>Low confidence in a speed ranking.</b> Keep Overmind’s default. Pi saved 5.2% per pass and Prime saved 6.3%. Add per-job time and decision limits, an aggregate cost stop and isolated snapshot loading before comparing providers on separate Boats.</p>
+<p><b>Low confidence in a general prompt effect.</b> Leave Spellbook’s default brief alone. For cross-runtime work, give one concrete path and require a shared behavior check on both servers. Retest a short cue on unfamiliar tasks with complete fixtures and independent human ratings before requiring a memo.</p>
+</section>
+<footer>Misty Step Research &nbsp; / &nbsp; December 2026 <a href="#top">Back to top</a></footer>
+</main>
+<dialog id="drawer" aria-labelledby="runTitle"><form method="dialog"><button>Close</button></form><h3 id="runTitle"></h3><div id="runBody"></div></dialog>
+<!--data--><!--logic--></body></html>

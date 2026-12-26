@@ -1,3 +1,4 @@
+import { report } from '../evals/agent-pilots/report.mjs'
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -108,6 +109,9 @@ export function build() {
   const effortOut = join(DIST, 'artifacts', 'claude-56-effort-and-pdf-eval')
   cpSync(join(effortEval, 'results'), effortOut, { recursive: true })
   cpSync(effortEval, join(effortOut, 'harness'), { recursive: true, filter: (f) => f !== join(effortEval, 'results') && !f.includes('__pycache__') })
+
+  writeOut('artifacts/agent-pilots/report.html', report(false))
+  for (const file of ['report.js', 'PLAN.md']) cpSync(join(ROOT, 'evals/agent-pilots', file), join(DIST, 'artifacts/agent-pilots', file))
 
   const ergonomics = join(ROOT, 'evals', 'overmind-ergonomics')
   cpSync(ergonomics, join(DIST, 'artifacts', 'overmind-intent-ergonomics'), { recursive: true, filter: (f) => !f.includes('__pycache__') })

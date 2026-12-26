@@ -21,6 +21,8 @@ function armSample(e, row) {
   if (e.taste_critic)
     return Object.entries(e.taste_critic.benchmarks).map(([id, b]) => ({ n: b.pairs, unit: `design pairs in Benchmark ${id.toUpperCase()}` }))
   const fixed = {
+    'open-harness-pilot': [4, 'harness attempts'],
+    'scout-prompt-pilot': [4, 'coding attempts'],
     'audio-transcription-model-eval': [24, 'speech clips'],
     'review-topology-bakeoff': [90, 'reviews'],
     'decision-model-bakeoff': [120, 'requests'],

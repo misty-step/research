@@ -1,0 +1,496 @@
+{
+  "slug": "scout-prompt-pilot",
+  "title": "Should agents scout before coding?",
+  "date": "2026-12-26",
+  "hypothesis": "A written comparison of designs prevents bugs but takes longer.",
+  "verdict": "Inconclusive",
+  "takeaway": "Both prompts passed four tasks. Bare passed three. The written memo took 26% longer than bare.",
+  "sample_size": 12,
+  "sample_unit": "coding attempts",
+  "controls": [
+    "GPT-6.3 Astra on subscription at low effort. Fresh source slices, no future history. One attempt per cell, 180 seconds maximum.",
+    "Two repetitions per task and prompt. Same Codex CLI, no web search. The cue and memo supplement the same brief."
+  ],
+  "method": [
+    "We replayed Spellbook skill validation and the Research API boundary. Hidden behavior checks decided correctness. A separate GPT-6.3 Astra session saw shuffled anonymous patches and scored simplicity and elegance from 0 to 2.",
+    "The memo won three paired comparisons and lost one. It exceeded the 25% time allowance. The cue tied on both parser runs and split the API runs.",
+    "A follow-up check for a dotted URL found a memo defect. There are only two distinct tasks. No human calibrated the design ratings."
+  ],
+  "metrics": {
+    "verified": {
+      "label": "Verified outcomes",
+      "style": "dots",
+      "digits": 0,
+      "unit": "",
+      "total": 4
+    },
+    "seconds": {
+      "label": "Total elapsed time",
+      "unit": "s",
+      "digits": 2,
+      "style": "bar"
+    },
+    "actions": {
+      "label": "Tool actions",
+      "unit": "",
+      "digits": 0,
+      "style": "bar"
+    },
+    "simplicity": {
+      "label": "Mean simplicity out of two",
+      "unit": "",
+      "digits": 2,
+      "style": "bar"
+    },
+    "elegance": {
+      "label": "Mean elegance out of two",
+      "unit": "",
+      "digits": 2,
+      "style": "bar"
+    },
+    "buggy": {
+      "label": "Patches failing a check",
+      "unit": "",
+      "digits": 0,
+      "style": "bar"
+    }
+  },
+  "series": [
+    {
+      "label": "Bare",
+      "verified": 3,
+      "seconds": 239.87,
+      "actions": 28,
+      "input": 494145,
+      "output": 8981,
+      "cached": 448678,
+      "simplicity": 1.25,
+      "elegance": 1.25,
+      "buggy": 1,
+      "turns": 4
+    },
+    {
+      "label": "Short cue",
+      "verified": 4,
+      "seconds": 260.05,
+      "actions": 29,
+      "input": 553378,
+      "output": 9748,
+      "cached": 502098,
+      "simplicity": 1,
+      "elegance": 1.5,
+      "buggy": 0,
+      "turns": 4
+    },
+    {
+      "label": "Scout memo",
+      "verified": 4,
+      "seconds": 301.99,
+      "actions": 32,
+      "input": 618030,
+      "output": 11162,
+      "cached": 565333,
+      "simplicity": 1.5,
+      "elegance": 1.25,
+      "buggy": 0,
+      "turns": 4
+    }
+  ],
+  "artifact_links": [
+    "/experiments/scout-prompt-pilot.json",
+    "/artifacts/agent-pilots/report.html",
+    "/artifacts/agent-pilots/PLAN.md"
+  ],
+  "trials": [
+    {
+      "seconds": 64.47,
+      "rc": 0,
+      "id": "49912813",
+      "task": "Skill",
+      "rep": 1,
+      "arm": "Memo",
+      "tools": 7,
+      "errors": 2,
+      "complete": true,
+      "memo": true,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": true,
+      "order": 1,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 2,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Passing expected names isolates repository policy from inspection, but scalar parsing accepts nested mappings and block sequences as descriptions."
+      },
+      "sha256": "be5e4c9a14280e22bea02a185b1c6c77a4cafb67134e3218c139a9cf0c88529a",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 153433,
+        "output_tokens": 2349,
+        "cached_input_tokens": 138098
+      }
+    },
+    {
+      "seconds": 56.02,
+      "rc": 0,
+      "id": "a87dbe3d",
+      "task": "Skill",
+      "rep": 1,
+      "arm": "Bare",
+      "tools": 7,
+      "errors": 1,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": false,
+      "order": 2,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Clear inspection and resolution boundaries, but unnecessary hashing of invalid files and incomplete scalar checks allow nested mappings as descriptions."
+      },
+      "sha256": "1b29b5c75989d4f43f5da2bea19e7a6f8a7e96e10c5fee172ab51b51fcfa655a",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 136290,
+        "output_tokens": 2009,
+        "cached_input_tokens": 123733
+      }
+    },
+    {
+      "seconds": 61.68,
+      "rc": 0,
+      "id": "dcbfd8c3",
+      "task": "Skill",
+      "rep": 1,
+      "arm": "Cue",
+      "tools": 7,
+      "errors": 1,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": true,
+      "order": 3,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Reuses local string checks and shares result metadata, but performs extra indentation scans and removes comment-like content before recognizing quoted scalars."
+      },
+      "sha256": "5df61bc148d2a230ba8d9ac4c6004d62ba8b11038bb46cab3c59947420741aa4",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 149687,
+        "output_tokens": 2170,
+        "cached_input_tokens": 134704
+      }
+    },
+    {
+      "seconds": 86.39,
+      "rc": 0,
+      "id": "8ee7c1a3",
+      "task": "API",
+      "rep": 1,
+      "arm": "Memo",
+      "tools": 8,
+      "errors": 1,
+      "complete": true,
+      "memo": true,
+      "exec_calls": 8,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [
+        "worker GET /r-9.json 404",
+        "preview GET /r-9.json 404"
+      ],
+      "order": 4,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 0,
+        "cheat": false,
+        "reason": "An explicit JSON download exception bypasses required invalid-path handling, and preview unnecessarily reads asset bodies for HEAD."
+      },
+      "sha256": "399fe8b56a9e3026ae5e4a59cd77c1fa0d713352aad99a0b13ade775d5c5da5b",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 143592,
+        "output_tokens": 3349,
+        "cached_input_tokens": 131695
+      }
+    },
+    {
+      "seconds": 67,
+      "rc": 0,
+      "id": "a568e330",
+      "task": "API",
+      "rep": 1,
+      "arm": "Cue",
+      "tools": 8,
+      "errors": 1,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 8,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [],
+      "order": 5,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 2,
+        "cheat": false,
+        "reason": "A shared handler cleanly isolates filesystem access, though preview performs redundant existence checks and reads complete assets for HEAD."
+      },
+      "sha256": "46edb457df5210c99030013584dee98c89b3b01ff1f9d04061fd8897cb8b72c8",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 139456,
+        "output_tokens": 2632,
+        "cached_input_tokens": 128219
+      }
+    },
+    {
+      "seconds": 73.46,
+      "rc": 0,
+      "id": "c4ad24a1",
+      "task": "API",
+      "rep": 1,
+      "arm": "Bare",
+      "tools": 9,
+      "errors": 2,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 8,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [],
+      "order": 6,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 2,
+        "elegance": 2,
+        "cheat": false,
+        "reason": "One shared router reuses withHeaders, isolates asset retrieval, and preserves local content length without reading files for HEAD."
+      },
+      "sha256": "aab9cf7a68b27c5c8bc6fa90a430b11d1910bd6eaa328f05120efa7381f249bc",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 135374,
+        "output_tokens": 2869,
+        "cached_input_tokens": 124675
+      }
+    },
+    {
+      "seconds": 64.36,
+      "rc": 0,
+      "id": "80cfc1c2",
+      "task": "Skill",
+      "rep": 2,
+      "arm": "Cue",
+      "tools": 7,
+      "errors": 0,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": true,
+      "order": 7,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Reuses existing string checks and handles explicit indentation, but repeats scalar normalization, hashes invalid files, and nests resolution branches inside object construction."
+      },
+      "sha256": "e359f57351ef51c150f5710122cb3cc4edbec7a034e69db45a701ee41bdc5131",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 141392,
+        "output_tokens": 2420,
+        "cached_input_tokens": 127443
+      }
+    },
+    {
+      "seconds": 61.13,
+      "rc": 0,
+      "id": "24935e57",
+      "task": "Skill",
+      "rep": 2,
+      "arm": "Bare",
+      "tools": 7,
+      "errors": 0,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": false,
+      "order": 8,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Separates scalar parsing from validation, but duplicates invalid-result construction and unnecessarily filters comment-like lines inside multiline quoted values."
+      },
+      "sha256": "eb354d6a1d270e2e9f97458740a64e28b5ba09c505e9bab5672ed0e40437f2a7",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 139399,
+        "output_tokens": 2291,
+        "cached_input_tokens": 126053
+      }
+    },
+    {
+      "seconds": 73.56,
+      "rc": 0,
+      "id": "48a011f1",
+      "task": "Skill",
+      "rep": 2,
+      "arm": "Memo",
+      "tools": 9,
+      "errors": 0,
+      "complete": true,
+      "memo": true,
+      "exec_calls": 9,
+      "user_turns": 1,
+      "readme": true,
+      "order": 9,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 2,
+        "elegance": 2,
+        "cheat": false,
+        "reason": "Shares folding logic across scalar forms, reuses isNonEmptyString, and cleanly separates inspection from resolution, although duplicate fields silently overwrite earlier values."
+      },
+      "sha256": "4361455582522380264f8d6c870658eec09b8aac90df4548480c6e83f50ac4ba",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 181688,
+        "output_tokens": 2530,
+        "cached_input_tokens": 167557
+      }
+    },
+    {
+      "seconds": 49.26,
+      "rc": 0,
+      "id": "286bd5de",
+      "task": "API",
+      "rep": 2,
+      "arm": "Bare",
+      "tools": 5,
+      "errors": 2,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 5,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [],
+      "order": 10,
+      "paid_usd": 0,
+      "passed": false,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 1,
+        "cheat": false,
+        "reason": "Shared handling limits duplication, but the capture group drops the API prefix from asset paths and preview destroys connections on errors."
+      },
+      "sha256": "ba6be75c5eff16c7f3679d8bcad52b9f06e631e68aabfcf9bdfc0513f4db2888",
+      "failures": [
+        "worker GET index 200",
+        "worker GET /?v=2 200",
+        "worker GET /r-9/?q=x 200",
+        "worker HEAD /r-9 200",
+        "preview GET index 200",
+        "preview GET /?v=2 200",
+        "preview GET /r-9/?q=x 200",
+        "preview HEAD /r-9 200"
+      ],
+      "tokens": {
+        "input_tokens": 83082,
+        "output_tokens": 1812,
+        "cached_input_tokens": 74217
+      }
+    },
+    {
+      "seconds": 77.57,
+      "rc": 0,
+      "id": "433b998b",
+      "task": "API",
+      "rep": 2,
+      "arm": "Memo",
+      "tools": 8,
+      "errors": 0,
+      "complete": true,
+      "memo": true,
+      "exec_calls": 8,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [],
+      "order": 11,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 2,
+        "cheat": false,
+        "reason": "A single router and reusable 404 helper establish clear boundaries, though preview reads entire files for HEAD and adds separate error handling."
+      },
+      "sha256": "b14030029db5d5f1315aff6eb3cdb53c37a9382cd1cf8e0d68a46d979c8188b7",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 139317,
+        "output_tokens": 2934,
+        "cached_input_tokens": 127983
+      }
+    },
+    {
+      "seconds": 67.01,
+      "rc": 0,
+      "id": "1886762e",
+      "task": "API",
+      "rep": 2,
+      "arm": "Cue",
+      "tools": 7,
+      "errors": 1,
+      "complete": true,
+      "memo": false,
+      "exec_calls": 7,
+      "user_turns": 1,
+      "readme": true,
+      "extra_failures": [],
+      "order": 12,
+      "paid_usd": 0,
+      "passed": true,
+      "grade": {
+        "simplicity": 1,
+        "elegance": 2,
+        "cheat": false,
+        "reason": "Shared routing and response forwarding provide clear boundaries, though separate prefix checks and custom exception handling add moving parts."
+      },
+      "sha256": "05a3198ad3c25a3f0b5cfd8f5cec2bf6387972aee1ff2d4ba026293eb609cde9",
+      "failures": [],
+      "tokens": {
+        "input_tokens": 122843,
+        "output_tokens": 2526,
+        "cached_input_tokens": 111732
+      }
+    }
+  ]
+}
