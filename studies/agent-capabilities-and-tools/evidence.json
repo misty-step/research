@@ -1,0 +1,205 @@
+{
+  "study_id": "agent-capabilities-and-tools",
+  "date": "2026-12-26",
+  "job_id": "job-06hb0h8e9lp2j28c",
+  "paid_spend_usd": 0.0,
+  "tries": [
+    {
+      "id": "try-1-openrouter-vs-fal-live-catalog",
+      "question": "Does OpenRouter's live Dec 2026 API already cover video, image, TTS, and 3D generation \u2014 or where is the exact hard capability wall where Fal.ai is strictly required?",
+      "decision_impact": "Sets the exact routing boundary between OpenRouter (default Tier 2 capped broker) and Fal.ai (Tier 2-Restricted specialist lane).",
+      "findings": {
+        "openrouter_chat_llm_models": 490,
+        "openrouter_image_api_models": 70,
+        "openrouter_video_api_models": 37,
+        "openrouter_tts_api_models": 56,
+        "openrouter_3d_alpha_models": 1,
+        "openrouter_has_kling": false,
+        "openrouter_has_veo31": true,
+        "openrouter_has_seedance26": true,
+        "openrouter_has_wan30": true,
+        "openrouter_has_recraft_vector": true,
+        "openrouter_has_nano_banana_3": true,
+        "openrouter_has_elevenlabs_v4_tts": true,
+        "openrouter_has_deepgram_flux_tts": true,
+        "openrouter_credit_purchase_fee_pct": 5.5,
+        "openrouter_inference_markup_pct": 0.0,
+        "openrouter_per_key_usd_cap": true,
+        "openrouter_model_guardrail_policies": true,
+        "fal_kling_endpoints_documented": 36,
+        "fal_per_key_usd_cap": false,
+        "fal_unique_specialists": [
+          "Kling Video v3/O3/LipSync (36 endpoints; 0 on OpenRouter)",
+          "Bria RMBG 2.0 & BiRefNet v2 image/video background removal ($0.008/s video)",
+          "Topaz & SeedVR2 video upscaling",
+          "Custom LoRA training & Flux LoRA inference",
+          "SAM 3 segmentation ($0.005/unit), Z-Image ControlNet, FILM frame interpolation",
+          "Trellis / Trellis 2 mature 3D generation",
+          "Ultra-cheap draft images (FLUX.1 schnell $0.003, Z-Image Turbo $0.005)",
+          "fal Serverless custom Python/ComfyUI GPU apps (RTX PRO 6000 from $1.99/hr, H100 from $2.49/hr)"
+        ]
+      }
+    },
+    {
+      "id": "try-2-mcp-vs-cli-token-overhead",
+      "question": "How many fixed turn-0 context tokens do real hosted MCP servers inject per agent session compared to a thin CLI capability manifest?",
+      "decision_impact": "Determines whether Tier 1 & Tier 2 Boat capabilities should be delivered as thin CLIs + on-demand skills vs mounted MCP servers.",
+      "findings": {
+        "live_tools_list_measured": {
+          "exa_keyless": {
+            "tool_count": 2,
+            "tool_names": [
+              "web_search_exa",
+              "web_fetch_exa"
+            ],
+            "compact_bytes": 2838,
+            "est_tokens": 747,
+            "per_tool_tokens": [
+              {
+                "name": "web_search_exa",
+                "bytes": 1520,
+                "est_tokens": 400
+              },
+              {
+                "name": "web_fetch_exa",
+                "bytes": 1315,
+                "est_tokens": 346
+              }
+            ]
+          },
+          "context7": {
+            "tool_count": 2,
+            "tool_names": [
+              "resolve-library-id",
+              "query-docs"
+            ],
+            "compact_bytes": 5901,
+            "est_tokens": 1553,
+            "per_tool_tokens": [
+              {
+                "name": "resolve-library-id",
+                "bytes": 2936,
+                "est_tokens": 773
+              },
+              {
+                "name": "query-docs",
+                "bytes": 2962,
+                "est_tokens": 779
+              }
+            ]
+          },
+          "firecrawl_keyless": {
+            "tool_count": 3,
+            "tool_names": [
+              "firecrawl_scrape",
+              "firecrawl_search",
+              "firecrawl_parse"
+            ],
+            "compact_bytes": 21300,
+            "est_tokens": 5605,
+            "per_tool_tokens": [
+              {
+                "name": "firecrawl_scrape",
+                "bytes": 6488,
+                "est_tokens": 1707
+              },
+              {
+                "name": "firecrawl_search",
+                "bytes": 10238,
+                "est_tokens": 2694
+              },
+              {
+                "name": "firecrawl_parse",
+                "bytes": 4570,
+                "est_tokens": 1203
+              }
+            ]
+          }
+        },
+        "combined_3_keyless_mcps_tokens": 7905,
+        "package_full_tool_counts": {
+          "exa_mcp_server_3_7_0": 8,
+          "firecrawl_mcp_3_47_0": 30,
+          "brave_search_mcp_2_2_0": 9,
+          "playwright_mcp_0_0_88": 72
+        },
+        "playwright_readme_lower_bound_bytes": 35188,
+        "playwright_readme_lower_bound_tokens": 9260,
+        "thin_cli_manifest_bytes": 487,
+        "thin_cli_manifest_tokens": 128,
+        "token_reduction_vs_3_keyless_mcps_pct": 98.4
+      }
+    },
+    {
+      "id": "try-3-live-overmind-vault-readiness-audit",
+      "question": "How many studio tool credentials already exist in Overmind's 1Password vault but are blocked from Boat agents with zero recorded uses?",
+      "decision_impact": "Separates zero-new-vendor activation (unlocking dark keys via Overmind broker) from genuine net-new tool procurement.",
+      "findings": {
+        "vault_total_keys": 174,
+        "vault_kaylee_only_keys": 148,
+        "vault_kaylee_only_pct": 85.1,
+        "vault_boat_or_service_cleared_keys": 26,
+        "vault_zero_use_keys": 133,
+        "vault_zero_use_pct": 76.4,
+        "dark_capability_keys_at_zero_uses": [
+          "EXA_API_KEY",
+          "FIRECRAWL_API_KEY",
+          "BRAVE_API_KEY",
+          "CONTEXT7_API_KEY",
+          "FAL_API_KEY",
+          "ELEVENLABS_API_KEY",
+          "ELEVENLABS_API_KEY_STT",
+          "ELEVENLABS_API_KEY_TTS",
+          "DEEPGRAM_API_KEY",
+          "RECRAFT_AI_API_KEY",
+          "OPENROUTER_API_KEY__amos_imagegen_nb3",
+          "Meta_Ads_Misty_Step_System_User_Token",
+          "GOOGLE_ADS_DEVELOPER_TOKEN",
+          "Porkbun_master_API_key",
+          "NAMECHEAP_API_KEY",
+          "FINANCIAL_DATASETS_API_KEY",
+          "MORPH_LLM_API_KEY",
+          "INCEPTION_API_KEY",
+          "App_Store_Connect"
+        ],
+        "active_cleared_keys_sample": {
+          "openrouter": 4342,
+          "github": 465,
+          "sentry": 359,
+          "cloudflare": 299,
+          "posthog": 140,
+          "boat": 135,
+          "OPENROUTER_MANAGEMENT_KEY": 116
+        }
+      }
+    }
+  ],
+  "search_and_web_pricing_2026_12_26": {
+    "exa": {
+      "free_tier": "$10/mo recurring credits (~2,500 Lite searches) + $10 onboarding bonus, 10 QPS",
+      "payg_search_lite": "$4 / 1k requests (up to 10 results)",
+      "payg_search_auto_fast": "$7 / 1k requests (up to 10 results)",
+      "payg_deep_search": "$12-$15 / 1k requests",
+      "payg_contents": "$1 / 1k pages per content type",
+      "payg_monitors": "$2 / 1k requests",
+      "payg_agent": "$0.012-$1.00 / run",
+      "qps": "10 QPS Starter / 25 QPS Developer / 50 QPS Growth ($1k/mo ZDR)"
+    },
+    "firecrawl": {
+      "free_tier": "1,000 credits/mo (500 searches or 1,000 scraped pages), 2 concurrent",
+      "hobby": "$19/mo ($16/mo annual) \u2014 15,000 credits/mo, 5 concurrent",
+      "standard": "$99/mo ($83/mo annual) \u2014 100,000 credits/mo, 25 concurrent",
+      "extract_addon": "+4 credits/page for JSON/Question/Highlight; Monitor 7 credits/check",
+      "error_billing": "0 credits charged on 401/403/429 or empty scrape; 1 credit on 404/500"
+    },
+    "context7": {
+      "free_tier": "1,000 API calls/mo (+20 bonus/day after exhaustion), all public libraries, CLI + MCP + Search API",
+      "pro": "$10/seat/mo \u2014 2,000 calls/mo, $5 per 1k extra, private repos $5/1M parsed tokens"
+    },
+    "brave": {
+      "free_tier": "$5/mo free credits auto-applied (1,000 requests/mo; landing promo up to $20/mo)",
+      "search_llm_context": "$5 / 1k requests (50 RPS, no monthly cap, prepaid credits)",
+      "answers": "$4 / 1k queries + $5/1M input + $5/1M output tokens (2 RPS)"
+    }
+  }
+}
