@@ -1,0 +1,515 @@
+{
+  "audited_at": "2026-12-26T03:29:33.302Z",
+  "targets": [
+    {
+      "slug": "research-radar",
+      "name": "Misty Step Research · Radar",
+      "url": "https://research.mistystep.io/radar",
+      "archetype": "Data-viz workbench",
+      "runs": {
+        "desktop-light": {
+          "elapsedMs": 1707,
+          "screenshot": "assets/live-shots/research-radar-desktop-light.png",
+          "metrics": {
+            "url": "https://research.mistystep.io/radar",
+            "title": "Radar · Studio models and tools · Misty Step Research",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0.0004,
+            "broadsheetScore": 65,
+            "errors": 1,
+            "warnings": 3,
+            "totalFindings": 4,
+            "uniqueRulesTriggered": 2
+          },
+          "byRule": {
+            "layout/card-row-baseline-drift": 3,
+            "slop/newspaper-broadsheet": 1
+          },
+          "findings": [
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 22px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 22
+            },
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 50px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 50
+            },
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 7px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 7
+            },
+            {
+              "rule": "slop/newspaper-broadsheet",
+              "severity": "error",
+              "message": "Newspaper broadsheet aesthetic score = 65/100 (warmCream=true, serifH1=true [\"Instrument Serif\"], heavyRule=false, chrome=false).",
+              "selector": "h1.rj-hero-title",
+              "broadsheetScore": 65,
+              "isWarmCream": true,
+              "isSerifH1": true,
+              "h1Font": "\"Instrument Serif\", serif"
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "desktop-dark": {
+          "elapsedMs": 1405,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://research.mistystep.io/radar",
+            "title": "Radar · Studio models and tools · Misty Step Research",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 0,
+            "warnings": 3,
+            "totalFindings": 3,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "layout/card-row-baseline-drift": 3
+          },
+          "findings": [
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 22px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 22
+            },
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 50px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 50
+            },
+            {
+              "rule": "layout/card-row-baseline-drift",
+              "severity": "warn",
+              "message": "Horizontal row of 2 cards has 7px vertical baseline drift on primary CTA (reserve consistent title/body height).",
+              "selector": "div.rj-swimlane-grid",
+              "slot": "primary CTA",
+              "spreadPx": 7
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-light": {
+          "elapsedMs": 1383,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://research.mistystep.io/radar",
+            "title": "Radar · Studio models and tools · Misty Step Research",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 65,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "slop/newspaper-broadsheet": 1
+          },
+          "findings": [
+            {
+              "rule": "slop/newspaper-broadsheet",
+              "severity": "error",
+              "message": "Newspaper broadsheet aesthetic score = 65/100 (warmCream=true, serifH1=true [\"Instrument Serif\"], heavyRule=false, chrome=false).",
+              "selector": "h1.rj-hero-title",
+              "broadsheetScore": 65,
+              "isWarmCream": true,
+              "isSerifH1": true,
+              "h1Font": "\"Instrument Serif\", serif"
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-dark": {
+          "elapsedMs": 1383,
+          "screenshot": "assets/live-shots/research-radar-mobile-dark.png",
+          "metrics": {
+            "url": "https://research.mistystep.io/radar",
+            "title": "Radar · Studio models and tools · Misty Step Research",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 0,
+            "warnings": 0,
+            "totalFindings": 0,
+            "uniqueRulesTriggered": 0
+          },
+          "byRule": {},
+          "findings": [],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        }
+      }
+    },
+    {
+      "slug": "spellbook",
+      "name": "Spellbook · Skill Catalog",
+      "url": "https://spellbook.mistystep.io",
+      "archetype": "Engineering reference",
+      "runs": {
+        "desktop-light": {
+          "elapsedMs": 1837,
+          "screenshot": "assets/live-shots/spellbook-desktop-light.png",
+          "metrics": {
+            "url": "https://spellbook.mistystep.io/",
+            "title": "spellbook",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0.0121,
+            "broadsheetScore": 35,
+            "errors": 1,
+            "warnings": 1,
+            "totalFindings": 2,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "layout/cls-layout-shift": 2
+          },
+          "findings": [
+            {
+              "rule": "layout/cls-layout-shift",
+              "severity": "warn",
+              "message": "Measured Cumulative Layout Shift (CLS) = 0.0121 across 1 shift(s).",
+              "selector": "div.hero-copy",
+              "cls": 0.0121,
+              "entries": [
+                {
+                  "value": 0.01213,
+                  "startTime": 166,
+                  "sources": [
+                    "div.hero-copy",
+                    "node",
+                    "nav.masthead-links"
+                  ]
+                }
+              ]
+            },
+            {
+              "rule": "layout/cls-layout-shift",
+              "severity": "error",
+              "message": "Interactive state mutates font-weight/border-width causing horizontal jitter: .doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }.",
+              "selector": ".doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }",
+              "count": 1
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "desktop-dark": {
+          "elapsedMs": 1343,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://spellbook.mistystep.io/",
+            "title": "spellbook",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "layout/cls-layout-shift": 1
+          },
+          "findings": [
+            {
+              "rule": "layout/cls-layout-shift",
+              "severity": "error",
+              "message": "Interactive state mutates font-weight/border-width causing horizontal jitter: .doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }.",
+              "selector": ".doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }",
+              "count": 1
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-light": {
+          "elapsedMs": 1335,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://spellbook.mistystep.io/",
+            "title": "spellbook",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "layout/cls-layout-shift": 1
+          },
+          "findings": [
+            {
+              "rule": "layout/cls-layout-shift",
+              "severity": "error",
+              "message": "Interactive state mutates font-weight/border-width causing horizontal jitter: .doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }.",
+              "selector": ".doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }",
+              "count": 1
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-dark": {
+          "elapsedMs": 1423,
+          "screenshot": "assets/live-shots/spellbook-mobile-dark.png",
+          "metrics": {
+            "url": "https://spellbook.mistystep.io/",
+            "title": "spellbook",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "layout/cls-layout-shift": 1
+          },
+          "findings": [
+            {
+              "rule": "layout/cls-layout-shift",
+              "severity": "error",
+              "message": "Interactive state mutates font-weight/border-width causing horizontal jitter: .doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }.",
+              "selector": ".doc-nav-list a[aria-current=\"page\"] { font-weight: var(--label-weight) }",
+              "count": 1
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        }
+      }
+    },
+    {
+      "slug": "winding-way",
+      "name": "Winding Way · Learning Guide",
+      "url": "https://windingway.mistystep.io",
+      "archetype": "Consumer guide & directory",
+      "runs": {
+        "desktop-light": {
+          "elapsedMs": 1592,
+          "screenshot": "assets/live-shots/winding-way-desktop-light.png",
+          "metrics": {
+            "url": "https://windingway.mistystep.io/",
+            "title": "Learning resources for families · Winding Way",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 65,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "slop/newspaper-broadsheet": 1
+          },
+          "findings": [
+            {
+              "rule": "slop/newspaper-broadsheet",
+              "severity": "error",
+              "message": "Newspaper broadsheet aesthetic score = 65/100 (warmCream=true, serifH1=true [Georgia], heavyRule=false, chrome=false).",
+              "selector": "h1",
+              "broadsheetScore": 65,
+              "isWarmCream": true,
+              "isSerifH1": true,
+              "h1Font": "Georgia, \"Times New Roman\", serif"
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "desktop-dark": {
+          "elapsedMs": 1421,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://windingway.mistystep.io/",
+            "title": "Learning resources for families · Winding Way",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 0,
+            "warnings": 0,
+            "totalFindings": 0,
+            "uniqueRulesTriggered": 0
+          },
+          "byRule": {},
+          "findings": [],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-light": {
+          "elapsedMs": 1409,
+          "screenshot": null,
+          "metrics": {
+            "url": "https://windingway.mistystep.io/",
+            "title": "Learning resources for families · Winding Way",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "light",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 65,
+            "errors": 1,
+            "warnings": 0,
+            "totalFindings": 1,
+            "uniqueRulesTriggered": 1
+          },
+          "byRule": {
+            "slop/newspaper-broadsheet": 1
+          },
+          "findings": [
+            {
+              "rule": "slop/newspaper-broadsheet",
+              "severity": "error",
+              "message": "Newspaper broadsheet aesthetic score = 65/100 (warmCream=true, serifH1=true [Georgia], heavyRule=false, chrome=false).",
+              "selector": "h1",
+              "broadsheetScore": 65,
+              "isWarmCream": true,
+              "isSerifH1": true,
+              "h1Font": "Georgia, \"Times New Roman\", serif"
+            }
+          ],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        },
+        "mobile-dark": {
+          "elapsedMs": 1412,
+          "screenshot": "assets/live-shots/winding-way-mobile-dark.png",
+          "metrics": {
+            "url": "https://windingway.mistystep.io/",
+            "title": "Learning resources for families · Winding Way",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "colorScheme": "dark",
+            "overflowPx": 0,
+            "cls": 0,
+            "broadsheetScore": 35,
+            "errors": 0,
+            "warnings": 0,
+            "totalFindings": 0,
+            "uniqueRulesTriggered": 0
+          },
+          "byRule": {},
+          "findings": [],
+          "runtime": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        }
+      }
+    }
+  ]
+}

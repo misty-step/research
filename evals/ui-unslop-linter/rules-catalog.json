@@ -1,0 +1,241 @@
+{
+  "schema": "misty-step.ui-unslop-catalog/v1",
+  "generated_at": "2026-12-26",
+  "sources": [
+    {
+      "id": "jaimintf-10-rules",
+      "ref": "captures/x/bookmarks/2026/12/2136486360114659450.md",
+      "author": "@jaimintf",
+      "title": "everyone talks about taste. here's the math behind it (10 before/after slides)"
+    },
+    {
+      "id": "gkurttech-unslop-1",
+      "ref": "captures/x/bookmarks/2026/12/2136110923098083595.md",
+      "author": "@JTBeers quoting @gkurttech (X:2136014514784989589)",
+      "title": "How to unslop your UI, part 1 (10 AI UI tells & fixes)"
+    },
+    {
+      "id": "pablo-serval-foundations",
+      "ref": "captures/readwise/2026/12/01majhdg94k2fd4gsfj7a3x8gd.md",
+      "author": "Pablo (@semantic_mess, Serval)",
+      "title": "Design system foundations for the AI era (Surface engine + /become-designer)"
+    },
+    {
+      "id": "batukrskl-ux-writing",
+      "ref": "captures/triage-ledger.md#X:2134670869678948489",
+      "author": "@batukrskl (itsbatu.com/skills/ux-writing)",
+      "title": "/ux-writing skill & zero-dependency vague-copy linter"
+    },
+    {
+      "id": "phaedrus-rulings",
+      "ref": "ruling-06hb0e5a7tpqnsbg, ruling-06hb0e5agjv83059",
+      "author": "Phaedrus (standing studio rulings)",
+      "title": "Zero newspaper broadsheet default; zero static icons inside particle animations; zero left-border stripes"
+    }
+  ],
+  "deterministic_rules": [
+    {
+      "id": "layout/sidebar-column-alignment",
+      "family": "Geometry & Layout Shift",
+      "source": "@jaimintf #1 (Line up the sidebar)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Sidebars and vertical navs give icons, labels, and counts one aligned column each (<= 3 x-clusters, <= 2.5px sibling drift)."
+    },
+    {
+      "id": "layout/card-row-baseline-drift",
+      "family": "Geometry & Layout Shift",
+      "source": "@jaimintf #5 (Line up the prices)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Sibling cards in one horizontal row reserve title height so prices/metrics and trailing CTAs align on one baseline (<= 4px spread)."
+    },
+    {
+      "id": "layout/cls-layout-shift",
+      "family": "Geometry & Layout Shift",
+      "source": "@JTBeers / @gkurttech #7 (No layout shift)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Zero layout shift: PerformanceObserver CLS <= 0.01, images/videos reserve explicit width/height or aspect-ratio, and hover/active CSS never mutates font-weight, border-width, or padding."
+    },
+    {
+      "id": "layout/nested-modal",
+      "family": "Geometry & Layout Shift",
+      "source": "@gkurttech #3 (Never nest modals)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Never stack a dialog on top of another dialog; flatten secondary flows inline or stepped."
+    },
+    {
+      "id": "layout/horizontal-overflow",
+      "family": "Geometry & Layout Shift",
+      "source": "Manaburn mobile parity (390px + 1440px)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Zero horizontal overflow (scrollWidth <= innerWidth) at both 1440px desktop and 390px mobile."
+    },
+    {
+      "id": "interaction/tiny-row-action-only",
+      "family": "Geometry & Layout Shift",
+      "source": "@gkurttech #8 (Make the full row clickable)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Data rows with a single view/open action must make the entire row clickable rather than forcing users onto a tiny trailing link."
+    },
+    {
+      "id": "surface/nested-radius-concentric",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "@jaimintf #3 (Keep the border even)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Nested rounded elements obey concentric radius math: r_inner <= max(2px, r_outer - padding)."
+    },
+    {
+      "id": "surface/double-edge-border-plus-shadow",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "Pablo / Serval (/become-designer linked card rule)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Do not draw both a visible border and an elevation drop shadow on the same surface (elevation already draws the edge)."
+    },
+    {
+      "id": "surface/contrast-and-edge-collapse",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "Pablo / Serval (OKLCH surface steps & contrast solver)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Text maintains >= 4.5:1 WCAG AA contrast (3:1 large) over resolved ancestor surfaces, and card/input borders stay >= 1.12:1 visible in both Light and Dark."
+    },
+    {
+      "id": "slop/colored-left-border",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "@gkurttech #1 (No colored left borders) & Phaedrus ruling",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Zero thick (>= 2.5px) colored left-border accent stripes bolted onto cards, rows, or callouts."
+    },
+    {
+      "id": "slop/badge-wall-non-exception",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "@gkurttech #6 (Badges are for exceptions)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Reserve status badges for exceptions; flag tables/lists where >= 75% of rows wear routine positive/normal badges."
+    },
+    {
+      "id": "slop/newspaper-broadsheet",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "Phaedrus ruling-06hb0e5a7tpqnsbg & job-06hb0e2pcounlbne",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Never default to newspaper broadsheet styling (warm cream paper + serif display h1 + editorial masthead rules/columns; score >= 40/100)."
+    },
+    {
+      "id": "slop/particle-static-icon",
+      "family": "Surface Engine & Anti-Slop",
+      "source": "Phaedrus ruling-06hb0e5agjv83059",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Never overlay static SVG or glyph icons inside particle canvas animations; express state natively via particle palette, shape, and motion."
+    },
+    {
+      "id": "viz/chart-curve-overshoot",
+      "family": "Data-Viz & SVG Math",
+      "source": "@jaimintf #2 (Remove false peaks)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Smooth SVG line curves must stay clamped between measured segment endpoints (monotone cubic, zero Bezier overshoot > 1.5px)."
+    },
+    {
+      "id": "viz/round-linecap-gap-collapse",
+      "family": "Data-Viz & SVG Math",
+      "source": "@jaimintf #7 (Show each round)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "Segmented SVG arcs using stroke-linecap: round must trim half stroke-width from each end so gaps stay > stroke-width and never seal shut."
+    },
+    {
+      "id": "viz/qr-quiet-zone",
+      "family": "Data-Viz & SVG Math",
+      "source": "@jaimintf #9 (Give QR codes space)",
+      "severity": "error",
+      "tier": "gate",
+      "summary": "QR codes must preserve at least a 4-module blank quiet zone around every edge (>= 11% of symbol width)."
+    },
+    {
+      "id": "ux/vague-or-fluff-copy",
+      "family": "Live UX-Writing Copy",
+      "source": "@batukrskl /ux-writing (X:2134670869678948489) & @gkurttech #2/#4",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Flags vague buttons/links (Submit, OK, Click here, Learn more, Read more), generic/blaming errors, 'Are you sure?', dead empty states, cutesy AI fluff ('Let's go!', 'Supercharge'), 'Please' in controls, '(s)' plurals, and instruction placeholders."
+    },
+    {
+      "id": "ux/terminology-and-casing-drift",
+      "family": "Live UX-Writing Copy",
+      "source": "@batukrskl /ux-writing (One thing, one name + Sentence case)",
+      "severity": "warn",
+      "tier": "advisory",
+      "summary": "Flags conflicting synonyms on the same rendered page (Sign in vs Log in, Settings vs Preferences, Email vs E-mail) and mixed Title Case vs Sentence case drift across controls."
+    }
+  ],
+  "vlm_rubric_features": [
+    {
+      "key": "portrait_eye_alignment",
+      "source": "@jaimintf #8 (Line up the eyes)",
+      "why_vlm": "Requires perceptual face/eye detection across heterogeneous photography crops."
+    },
+    {
+      "key": "domain_axis_continuity",
+      "source": "@jaimintf #6 (Keep each night together)",
+      "why_vlm": "Choosing noon vs midnight as an axis origin depends on domain semantics, not DOM geometry."
+    },
+    {
+      "key": "spatial_route_framing",
+      "source": "@jaimintf #4 (Show the whole route)",
+      "why_vlm": "Judging whether an interactive map canvas or route stays cleanly visible above a sheet requires visual scene understanding."
+    },
+    {
+      "key": "pivot_stability",
+      "source": "@jaimintf #10 (Keep the bag centered)",
+      "why_vlm": "Visual base center of an asymmetric 3D product differs from its bounding-box center."
+    },
+    {
+      "key": "copy_bloat",
+      "source": "@gkurttech #2 (Delete extra text)",
+      "why_vlm": "Distinguishing genuinely helpful context from redundant filler paragraphs requires reading comprehension in layout context."
+    },
+    {
+      "key": "subtractive_restraint",
+      "source": "@gkurttech #5 (Critique it, then delete more)",
+      "why_vlm": "Deciding whether filter bars or metadata lines earn their pixel budget is a holistic design-judgment call."
+    },
+    {
+      "key": "skeleton_geometry_match",
+      "source": "@gkurttech #10 (Use one skeleton)",
+      "why_vlm": "Comparing a transient loading skeleton's silhouette against the loaded screen's visual rhythm requires image comparison."
+    }
+  ],
+  "already_built_in_misty_step": [
+    {
+      "rule": "OKLCH surface steps + 8%/14% ink-blend hover/press contrast solver + geometric elevation shadows",
+      "source": "Pablo / Serval",
+      "where": "supercortex/evals/manaburn-surface-engine/ (benchmarked 864/864 pass vs Manaburn v0.16.0)"
+    },
+    {
+      "rule": "Static source-file UX-writing regex scanner & CSS active font-weight shift + package-layer Tarjan SCC gate",
+      "source": "@batukrskl / @gwevans6 / @tantaman",
+      "where": "supercortex/evals/ux-writing-and-layer-gate/ (0% golden FPR, 11-35ms p50 on static source)"
+    },
+    {
+      "rule": "Study real apps / Marmalade visual anchor routing to prevent newspaper & Generic SaaS collapse",
+      "source": "@gkurttech #9 (Study real apps) & Phaedrus ruling",
+      "where": "research/evals/spellbook-compositional/ (job-06hb0e2pcounlbne: 3.3/100 broadsheet, 0/3 Generic SaaS)"
+    },
+    {
+      "rule": "VLM detectors: stripe, radii, soup, bento, jargon, slop, hierarchy, mobile, craft, newspaper, particle_icon",
+      "source": "Phaedrus rulings & Taste Critic v2",
+      "where": "supercortex/scripts/taste-critic/rubric.json (207 auto-harvested pairs, 454 targets)"
+    }
+  ]
+}

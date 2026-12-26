@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "schema": "misty-step.taste-critic-rubric-additions/v1",
+    "target_file": "supercortex/scripts/taste-critic/rubric.json",
+    "compatible_with": "Qwen2.5-VL-7B-Instruct (scripts/taste-critic/critic.py & evaluate.py)",
+    "existing_rubric_keys_preserved": [
+      "pair", "stripe", "radii", "soup", "bento", "jargon",
+      "slop", "hierarchy", "mobile", "craft", "verdict", "newspaper", "particle_icon"
+    ],
+    "provenance": [
+      "captures/x/bookmarks/2026/12/2136486360114659450.md (@jaimintf)",
+      "captures/x/bookmarks/2026/12/2136110923098083595.md (@JTBeers / @gkurttech)",
+      "captures/readwise/2026/12/01majhdg94k2fd4gsfj7a3x8gd.md (Pablo / Serval)",
+      "captures/triage-ledger.md X:2134670869678948489 (@batukrskl /ux-writing)"
+    ]
+  },
+  "additions": {
+    "portrait_eye_alignment": [
+      "When multiple human portraits or team avatars appear in a row, do their eye heights and crop scales align on one level instead of jumping up and down?",
+      "aligned",
+      "misaligned",
+      "not_applicable"
+    ],
+    "domain_axis_continuity": [
+      "Do timelines, schedules, and charts choose an axis origin and scale that keep natural domain units intact (never splitting overnight cycles at midnight or fabricating arbitrary gaps)?",
+      "intact",
+      "broken",
+      "not_applicable"
+    ],
+    "spatial_route_framing": [
+      "Do floating sheets, drawers, or bottom panels leave the focal map, route endpoints, or primary visualization completely visible and unoccluded?",
+      "clear",
+      "occluded",
+      "not_applicable"
+    ],
+    "pivot_stability": [
+      "Do rotating or 3D/turntable visual objects stay anchored around the visual center of their base rather than wobbling off-center?",
+      "centered",
+      "off_center",
+      "not_applicable"
+    ],
+    "copy_bloat": [
+      "Does the screen pad obvious headings, inputs, or buttons with redundant explanatory sentences instead of letting labels and visual hierarchy speak?",
+      "no",
+      "yes"
+    ],
+    "subtractive_restraint": [
+      "Was secondary chrome (redundant timestamps, unused filter bars, decorative counts, repeated status pills) cut away so only decision-relevant elements remain?",
+      "restrained",
+      "cluttered"
+    ],
+    "skeleton_geometry_match": [
+      "When loading states appear, do they use one cohesive skeleton matching the final content geometry rather than mismatched generic shimmering bars?",
+      "matched",
+      "mismatched",
+      "not_applicable"
+    ]
+  }
+}

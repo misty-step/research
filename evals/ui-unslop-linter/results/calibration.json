@@ -1,0 +1,52 @@
+{
+  "calibrated_at": "2026-12-26T03:32:59.345Z",
+  "total_rules": 18,
+  "planted": {
+    "caught": 18,
+    "missed": [],
+    "recall": 1,
+    "metrics": {
+      "url": "http://127.0.0.1:41111/planted",
+      "title": "Planted Bugs Calibration Fixture (All 18 Rules)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "colorScheme": "light",
+      "overflowPx": 180,
+      "cls": 0.0938,
+      "broadsheetScore": 100,
+      "errors": 13,
+      "warnings": 18,
+      "totalFindings": 31,
+      "uniqueRulesTriggered": 18
+    },
+    "byRule": {
+      "layout/horizontal-overflow": 1,
+      "layout/cls-layout-shift": 3,
+      "layout/sidebar-column-alignment": 1,
+      "layout/card-row-baseline-drift": 1,
+      "layout/nested-modal": 1,
+      "interaction/tiny-row-action-only": 1,
+      "surface/nested-radius-concentric": 1,
+      "surface/double-edge-border-plus-shadow": 1,
+      "surface/contrast-and-edge-collapse": 2,
+      "slop/colored-left-border": 1,
+      "slop/badge-wall-non-exception": 1,
+      "slop/newspaper-broadsheet": 1,
+      "slop/particle-static-icon": 1,
+      "viz/chart-curve-overshoot": 1,
+      "viz/round-linecap-gap-collapse": 1,
+      "viz/qr-quiet-zone": 1,
+      "ux/vague-or-fluff-copy": 10,
+      "ux/terminology-and-casing-drift": 2
+    }
+  },
+  "golden": {
+    "light_findings": [],
+    "dark_findings": [],
+    "mobile_dark_findings": [],
+    "total_false_positives": 0,
+    "fpr": 0
+  }
+}

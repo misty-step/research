@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Golden Calibration Fixture (Manaburn Instrument)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas: light-dark(#f8fafc, #0c0f14);
+    --surface: light-dark(#ffffff, #141922);
+    --ink: light-dark(#0f172a, #f1f5f9);
+    --muted: light-dark(#475569, #94a3b8);
+    --line: light-dark(#cbd5e1, #2d3748);
+    --accent: light-dark(#1d4ed8, #60a5fa);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  h1 {
+    font: 600 24px/1.2 -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .top-tabs { display: flex; gap: 8px; }
+  .tab {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font: 500 14px/1.2 inherit;
+    cursor: pointer;
+  }
+  .tab:hover, .tab.active {
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    border-color: var(--accent);
+  }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+  /* Clean 3-column aligned sidebar: icons at x=12, labels at x=36, counts aligned right */
+  aside.clean-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    height: fit-content;
+    min-height: 200px;
+  }
+  .clean-sidebar a {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .clean-sidebar .count { color: var(--muted); font-size: 13px; }
+
+  main { display: grid; gap: 20px; min-width: 0; }
+
+  /* Clean aligned cards with reserved 3-line title height */
+  .clean-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .clean-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .clean-card h3 { margin: 0; font-size: 16px; line-height: 1.35; min-height: 4.05em; }
+  .clean-card .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .clean-card button {
+    margin-top: auto;
+    background: var(--accent);
+    color: light-dark(#ffffff, #0b1120);
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font: 600 14px/1.2 inherit;
+    cursor: pointer;
+  }
+
+  /* Concentric nested radius: outer 20px, padding 12px, inner 8px */
+  .clean-radius-outer {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 12px;
+    width: 280px;
+  }
+  .clean-radius-inner {
+    background: var(--canvas);
+    border-radius: 8px;
+    padding: 14px;
+    height: 68px;
+    color: var(--ink);
+  }
+
+  /* Full-row clickable table, exception-only badge */
+  table.clean-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  table.clean-table tr { cursor: pointer; }
+  table.clean-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .pill-delay { display: inline-block; padding: 2px 8px; border-radius: 999px; background: light-dark(#fef3c7, #451a03); color: light-dark(#92400e, #fcd34d); font-size: 12px; font-weight: 600; }
+  .muted { color: var(--muted); }
+
+  /* Reserved aspect-ratio image (CLS = 0) */
+  .media-box { width: 240px; aspect-ratio: 2 / 1; }
+  .media-box img { width: 100%; height: 100%; display: block; border-radius: 8px; }
+
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .clean-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Operations console</h1>
+    <nav class="top-tabs">
+      <button class="tab active">Active shipments</button>
+      <button class="tab">Export report</button>
+      <a class="tab" href="#signin" style="text-decoration:none">Sign in</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="clean-sidebar" aria-label="Workspace">
+      <a href="#a"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg><span>Inbox</span><span class="count">4</span></a>
+      <a href="#b"><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="currentColor"/></svg><span>Scheduled</span><span class="count">12</span></a>
+      <a href="#c"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg><span>Reels</span><span class="count">8</span></a>
+      <a href="#d"><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="currentColor"/></svg><span>Posters</span><span class="count">3</span></a>
+      <a href="#e"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg><span>Settings</span><span class="count">1</span></a>
+    </aside>
+
+    <main>
+      <div class="media-box">
+        <img width="240" height="120" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="Route preview">
+      </div>
+
+      <section class="clean-grid">
+        <article class="clean-card">
+          <h3>Poppy lamp</h3>
+          <div class="price">$89</div>
+          <button>Add to bag</button>
+        </article>
+        <article class="clean-card">
+          <h3>Folded linen desk lamp</h3>
+          <div class="price">$145</div>
+          <button>Add to bag</button>
+        </article>
+        <article class="clean-card">
+          <h3>Mini opal glass table lamp in alabaster</h3>
+          <div class="price">$110</div>
+          <button>Add to bag</button>
+        </article>
+      </section>
+
+      <div class="clean-radius-outer"><div class="clean-radius-inner">Concentric 20px outer, 12px inset, 8px inner</div></div>
+
+      <!-- Monotone cubic chart curve: control points clamped strictly between segment endpoints -->
+      <svg width="320" height="120" viewBox="0 0 320 120" aria-label="Wind gusts monotone">
+        <path fill="none" stroke="currentColor" stroke-width="2"
+          d="M 20 100 C 48 100, 72 40, 100 40 C 128 40, 152 40, 180 40 C 210 40, 260 75, 300 75" />
+      </svg>
+
+      <!-- Compensated round-linecap arc: stroke-width 10, gap 16 (> 10) -->
+      <svg width="120" height="120" viewBox="0 0 120 120" aria-label="Interval timer clean">
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#22c55e"
+          stroke-width="10" stroke-linecap="round" stroke-dasharray="14 16" />
+      </svg>
+
+      <!-- QR code with 4-module quiet zone (viewBox 29x29, dark modules in [4..25]) -->
+      <svg width="116" height="116" viewBox="0 0 29 29" data-qr="true" aria-label="Ticket QR code" style="background:#fff">
+        <rect x="0" y="0" width="29" height="29" fill="#ffffff"/>
+        <rect x="4" y="4" width="7" height="7" fill="#000"/>
+        <rect x="18" y="4" width="7" height="7" fill="#000"/>
+        <rect x="4" y="18" width="7" height="7" fill="#000"/>
+        <rect x="13" y="8" width="1" height="1" fill="#000"/>
+        <rect x="15" y="10" width="1" height="1" fill="#000"/>
+        <rect x="13" y="13" width="1" height="1" fill="#000"/>
+        <rect x="17" y="15" width="1" height="1" fill="#000"/>
+        <rect x="14" y="17" width="1" height="1" fill="#000"/>
+        <rect x="19" y="19" width="1" height="1" fill="#000"/>
+        <rect x="22" y="22" width="1" height="1" fill="#000"/>
+        <rect x="24" y="24" width="1" height="1" fill="#000"/>
+      </svg>
+
+      <!-- Clean particle canvas without static icon overlay -->
+      <canvas width="96" height="96" aria-label="Agent orbit animation"></canvas>
+
+      <!-- Exception-only badge + full-row clickable -->
+      <table class="clean-table">
+        <tbody>
+          <tr onclick="void 0"><td>Rotterdam to Oslo</td><td class="muted">Delivered Dec 18</td></tr>
+          <tr onclick="void 0"><td>Porto to Dublin</td><td class="muted">Arrives Dec 22</td></tr>
+          <tr onclick="void 0"><td>Hamburg to Gdansk</td><td class="muted">Arrives Dec 24</td></tr>
+          <tr onclick="void 0"><td>Antwerp to Bergen</td><td><span class="pill-delay">Delayed</span></td></tr>
+          <tr onclick="void 0"><td>Malmo to Tallinn</td><td class="muted">Arrives Dec 26</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Clean UX writing -->
+      <section>
+        <p role="alert">Your card was declined. Try another card or contact your bank.</p>
+        <p>Delete "Q4 roadmap"? Shared links stop working and you cannot undo this.</p>
+        <div class="empty-box"><p>No projects yet. Create a project to track team milestones.</p><button>Create project</button></div>
+        <input type="email" placeholder="mira@acme.com" aria-label="Work email">
+      </section>
+    </main>
+  </div>
+</body>
+</html>

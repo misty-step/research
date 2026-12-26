@@ -1,0 +1,102 @@
+{
+  "1440-light": {
+    "metrics": {
+      "url": "http://127.0.0.1:41353/",
+      "title": "UI Unslop & Modern Design Foundations · Misty Step Research",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "colorScheme": "light",
+      "overflowPx": 0,
+      "cls": 0,
+      "broadsheetScore": 0,
+      "errors": 0,
+      "warnings": 0,
+      "totalFindings": 0,
+      "uniqueRulesTriggered": 0
+    },
+    "findings": [],
+    "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "screenshot": "/tmp/unslop-report-proofs/report-1440-light.png"
+  },
+  "1440-dark": {
+    "metrics": {
+      "url": "http://127.0.0.1:41353/",
+      "title": "UI Unslop & Modern Design Foundations · Misty Step Research",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "colorScheme": "dark",
+      "overflowPx": 0,
+      "cls": 0,
+      "broadsheetScore": 0,
+      "errors": 0,
+      "warnings": 0,
+      "totalFindings": 0,
+      "uniqueRulesTriggered": 0
+    },
+    "findings": [],
+    "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "screenshot": "/tmp/unslop-report-proofs/report-1440-dark.png"
+  },
+  "390-light": {
+    "metrics": {
+      "url": "http://127.0.0.1:41353/",
+      "title": "UI Unslop & Modern Design Foundations · Misty Step Research",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "overflowPx": 0,
+      "cls": 0,
+      "broadsheetScore": 0,
+      "errors": 0,
+      "warnings": 0,
+      "totalFindings": 0,
+      "uniqueRulesTriggered": 0
+    },
+    "findings": [],
+    "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "screenshot": "/tmp/unslop-report-proofs/report-390-light.png"
+  },
+  "390-dark": {
+    "metrics": {
+      "url": "http://127.0.0.1:41353/",
+      "title": "UI Unslop & Modern Design Foundations · Misty Step Research",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "dark",
+      "overflowPx": 0,
+      "cls": 0,
+      "broadsheetScore": 0,
+      "errors": 0,
+      "warnings": 0,
+      "totalFindings": 0,
+      "uniqueRulesTriggered": 0
+    },
+    "findings": [],
+    "runtime": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "screenshot": "/tmp/unslop-report-proofs/report-390-dark.png"
+  }
+}
