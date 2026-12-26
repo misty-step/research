@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overmind Dispatch — Live Telemetry Console</title>
+  <style>
+    :root {
+      --bg-canvas: #0E0F12;
+      --bg-surface: #13151A;
+      --bg-elevated: #16181D;
+      --bg-hover: #1C1F26;
+      --bg-active: #202430;
+      --border-hairline: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent-indigo: #5E6AD2;
+      --accent-indigo-soft: rgba(94, 106, 210, 0.16);
+      --accent-emerald: #22C55E;
+      --accent-emerald-soft: rgba(34, 197, 94, 0.14);
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #F43F5E;
+      --accent-rose-soft: rgba(244, 63, 94, 0.16);
+      --accent-sky: #38BDF8;
+      --font-sans: "IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 15, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86EFAC;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .meta-stat {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-stat strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      padding: 3px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 1px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-active);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--accent-indigo-soft);
+      color: #C7D2FE;
+    }
+
+    .tab-count.alert {
+      background: var(--accent-rose-soft);
+      color: #FDA4AF;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 360px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 7px 36px 7px 32px;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-indigo);
+      background: var(--bg-elevated);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      border-radius: 3px;
+      padding: 0 5px;
+      pointer-events: none;
+    }
+
+    /* Telemetry Strip (KPIs) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .kpi-delta {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .kpi-delta.good { color: #86EFAC; }
+    .kpi-delta.warn { color: #FCD34D; }
+    .kpi-delta.bad { color: #FDA4AF; }
+
+    /* Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .panel-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .panel-body {
+      padding: 14px 16px 16px;
+      min-width: 0;
+    }
+
+    /* Latency SVG Chart */
+    .chart-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .chart-readout strong {
+      color: var(--text-primary);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .latency-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-point-hit {
+      cursor: pointer;
+    }
+
+    .chart-point-hit:focus {
+      outline: none;
+    }
+
+    .chart-point-hit:focus .point-ring,
+    .chart-point-hit:hover .point-ring {
+      opacity: 1;
+    }
+
+    /* Ring Gauge */
+    .gauge-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .gauge-svg-wrap {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .gauge-legend {
+      flex: 1 1 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace: Table + Inspector */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.dispatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .dispatch-table thead th {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sort-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sort-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .sort-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .sort-ind {
+      font-size: 10px;
+      opacity: 0.45;
+    }
+
+    .sort-btn[data-active="true"] .sort-ind {
+      opacity: 1;
+      color: var(--accent-indigo);
+    }
+
+    .dispatch-table tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+
+    .dispatch-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .dispatch-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .dispatch-table tbody tr:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: -2px;
+    }
+
+    .dispatch-table tbody tr[aria-selected="true"] {
+      background: var(--bg-active);
+      box-shadow: inset 3px 0 0 var(--accent-indigo);
+    }
+
+    .dispatch-table td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .job-id-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lane-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .lane-pill.sys1 {
+      border-color: rgba(94, 106, 210, 0.35);
+      color: #C7D2FE;
+      background: rgba(94, 106, 210, 0.12);
+    }
+
+    .lane-pill.boat {
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.10);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .status-badge.ok {
+      background: var(--accent-emerald-soft);
+      color: #86EFAC;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+    }
+
+    .status-badge.timeout {
+      background: var(--accent-rose-soft);
+      color: #FDA4AF;
+      border: 1px solid rgba(244, 63, 94, 0.36);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .num-right {
+      text-align: right;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Inline Trace Inspector */
+    .inspector-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-job {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .metric-box-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .metric-box-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inspector-meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inspector-meta-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .inspector-meta-list li:last-child {
+      border-bottom: none;
+    }
+
+    .meta-k {
+      color: var(--text-secondary);
+    }
+
+    .meta-v {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    .trace-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .span-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .span-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .span-label-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .span-name {
+      color: var(--text-primary);
+    }
+
+    .span-ms {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .span-track {
+      height: 5px;
+      width: 100%;
+      background: var(--bg-canvas);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .span-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-indigo);
+    }
+
+    .span-fill.timeout {
+      background: var(--accent-rose);
+    }
+
+    .alert-note {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-rose-soft);
+      border: 1px solid rgba(244, 63, 94, 0.34);
+      color: #FECDD3;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .alert-note.ok {
+      background: var(--accent-emerald-soft);
+      border-color: rgba(34, 197, 94, 0.25);
+      color: #BBF7D0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .charts-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .shell {
+        padding: 14px 12px 24px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi-card {
+        padding: 10px 11px;
+      }
+      .kpi-value {
+        font-size: 18px;
+      }
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-wrap {
+        max-width: 100%;
+      }
+      .tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel-header,
+      .panel-body,
+      .inspector-body {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="#5E6AD2" stroke-width="1.5"/>
+            <rect x="9.5" y="1.5" width="5" height="5" rx="1" stroke="#F3F4F6" stroke-width="1.5"/>
+            <rect x="1.5" y="9.5" width="5" height="5" rx="1" stroke="#F3F4F6" stroke-width="1.5"/>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#22C55E"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Overmind Dispatch</h1>
+          <span class="brand-sub">System 1 &amp; Boat Worker Router</span>
+        </div>
+      </div>
+      <div class="status-strip" aria-label="Cluster status">
+        <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Router Live</span>
+        <span class="meta-stat">Region <strong class="mono">us-west-2</strong></span>
+        <span class="meta-stat">Window <strong class="mono">10m rolling</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Filter Tabs & Live Search -->
+    <section class="controls-bar" aria-label="Job filters and search">
+      <div class="tabs" role="tablist" aria-label="Dispatch lane filter">
+        <button type="button" class="tab-btn" role="tab" id="tab-all" aria-selected="true" data-filter="all">
+          All jobs <span class="tab-count tabular" id="count-all">6</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-exceptions" aria-selected="false" data-filter="exceptions">
+          Exceptions <span class="tab-count alert tabular" id="count-exceptions">1</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sys1" aria-selected="false" data-filter="system1">
+          System 1 <span class="tab-count tabular" id="count-sys1">3</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-boat" aria-selected="false" data-filter="boat">
+          Boat workers <span class="tab-count tabular" id="count-boat">3</span>
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="job-search"
+          class="search-input"
+          type="search"
+          placeholder="Filter by job ID, model, lane, status..."
+          aria-label="Search dispatch jobs"
+          autocomplete="off"
+        >
+        <span class="kbd-hint" aria-hidden="true">/</span>
+      </div>
+    </section>
+
+    <!-- Summary KPI Strip -->
+    <section class="kpi-grid" aria-label="Dispatch summary metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Active Batch</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value tabular">6 jobs</span>
+          <span class="kpi-delta good">5/6 clean</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Peak p95 Latency</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono">410ms</span>
+          <span class="kpi-delta warn">min 120ms</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Cache Hit Ratio</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono">91.0%</span>
+          <span class="kpi-delta good">budget ok</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Exceptions</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value mono">1</span>
+          <span class="kpi-delta bad">job-404 timeout</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-grid" aria-label="Telemetry visualizations">
+      <!-- Inline SVG Latency Trend Chart -->
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">p95 Dispatch Latency Trend</h2>
+            <span class="panel-subtitle">10 measured intervals (linear piecewise, exact bounds 120ms–410ms)</span>
+          </div>
+          <span class="panel-badge" id="chart-hover-badge">Sample T-0: 135ms</span>
+        </div>
+        <div class="panel-body">
+          <div class="chart-readout">
+            <span>Range: <strong class="mono">120ms</strong> – <strong class="mono">410ms</strong></span>
+            <span>Spikes: <strong class="mono">T-7 (390ms)</strong>, <strong class="mono">T-4 (410ms)</strong></span>
+          </div>
+          <div class="svg-wrap">
+            <svg
+              id="latency-chart"
+              class="latency-svg"
+              viewBox="0 0 640 220"
+              role="img"
+              aria-label="p95 latency trend chart across 10 intervals: 120, 128, 390, 134, 130, 410, 136, 132, 129, and 135 milliseconds"
+            >
+              <defs>
+                <linearGradient id="latencyFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5E6AD2" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#5E6AD2" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Horizontal Gridlines (exact 0, 120, 250, 410 ms) -->
+              <g stroke="rgba(255,255,255,0.09)" stroke-width="1">
+                <line x1="56" y1="31.18" x2="616" y2="31.18" stroke-dasharray="3 3" stroke="rgba(244,63,94,0.38)"/>
+                <line x1="56" y1="90.82" x2="616" y2="90.82"/>
+                <line x1="56" y1="139.27" x2="616" y2="139.27" stroke-dasharray="3 3" stroke="rgba(34,197,94,0.35)"/>
+                <line x1="56" y1="184" x2="616" y2="184" stroke="rgba(255,255,255,0.18)"/>
+              </g>
+
+              <!-- Y-Axis Labels -->
+              <g fill="#9CA3AF" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" text-anchor="end">
+                <text x="48" y="35">410ms</text>
+                <text x="48" y="94.5">250ms</text>
+                <text x="48" y="143">120ms</text>
+                <text x="48" y="187.5">0ms</text>
+              </g>
+
+              <!-- Linear Area Under Polyline (zero overshoot) -->
+              <polygon
+                fill="url(#latencyFill)"
+                points="56,139.27 118.22,136.29 180.44,38.64 242.67,134.05 304.89,135.55 367.11,31.18 429.33,133.31 491.56,134.80 553.78,135.92 616,133.68 616,184 56,184"
+              />
+
+              <!-- Straight-Segment Polyline (strictly bounded between 120ms and 410ms) -->
+              <polyline
+                fill="none"
+                stroke="#5E6AD2"
+                stroke-width="2.25"
+                stroke-linejoin="miter"
+                points="56,139.27 118.22,136.29 180.44,38.64 242.67,134.05 304.89,135.55 367.11,31.18 429.33,133.31 491.56,134.80 553.78,135.92 616,133.68"
+              />
+
+              <!-- Interactive Data Points -->
+              <g id="latency-points"></g>
+
+              <!-- X-Axis Labels -->
+              <g fill="#9CA3AF" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" text-anchor="middle">
+                <text x="56" y="204">T-9</text>
+                <text x="118.22" y="204">T-8</text>
+                <text x="180.44" y="204">T-7</text>
+                <text x="242.67" y="204">T-6</text>
+                <text x="304.89" y="204">T-5</text>
+                <text x="367.11" y="204">T-4</text>
+                <text x="429.33" y="204">T-3</text>
+                <text x="491.56" y="204">T-2</text>
+                <text x="553.78" y="204">T-1</text>
+                <text x="616" y="204">T-0</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3-Segment Circular SVG Ring Gauge -->
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Token Budget Allocation</h2>
+            <span class="panel-subtitle">3-segment prompt &amp; completion split</span>
+          </div>
+          <span class="panel-badge">1.42M tok</span>
+        </div>
+        <div class="panel-body">
+          <div class="gauge-layout">
+            <div class="gauge-svg-wrap">
+              <!-- r=72, C=452.389; 3 gaps of 4.0 = 12.0; active arc = 440.389
+                   91% = 400.75, 8% = 35.23, 1% = 4.40 -->
+              <svg
+                viewBox="0 0 180 180"
+                width="168"
+                height="168"
+                role="img"
+                aria-label="Token budget allocation ring gauge: Cached Reads 91%, Uncached Input 8%, Output 1%"
+              >
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="72"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.06)"
+                  stroke-width="14"
+                />
+                <g transform="rotate(-90 90 90)">
+                  <!-- Segment 1: Cached Reads 91% -->
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#5E6AD2"
+                    stroke-width="14"
+                    stroke-linecap="butt"
+                    stroke-dasharray="400.75 452.39"
+                    stroke-dashoffset="0"
+                  />
+                  <!-- Segment 2: Uncached Input 8% -->
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#38BDF8"
+                    stroke-width="14"
+                    stroke-linecap="butt"
+                    stroke-dasharray="35.23 452.39"
+                    stroke-dashoffset="-404.75"
+                  />
+                  <!-- Segment 3: Output 1% -->
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="72"
+                    fill="none"
+                    stroke="#22C55E"
+                    stroke-width="14"
+                    stroke-linecap="butt"
+                    stroke-dasharray="4.40 452.39"
+                    stroke-dashoffset="-443.98"
+                  />
+                </g>
+                <text x="90" y="84" text-anchor="middle" fill="#F3F4F6" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="22" font-weight="600">91%</text>
+                <text x="90" y="103" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Sans, sans-serif" font-size="11">Cached Reads</text>
+              </svg>
+            </div>
+
+            <div class="gauge-legend">
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-swatch" style="background:#5E6AD2" aria-hidden="true"></span>
+                  <span class="legend-name">Cached Reads</span>
+                </div>
+                <span class="legend-pct">91%</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-swatch" style="background:#38BDF8" aria-hidden="true"></span>
+                  <span class="legend-name">Uncached Input</span>
+                </div>
+                <span class="legend-pct">8%</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="legend-swatch" style="background:#22C55E" aria-hidden="true"></span>
+                  <span class="legend-name">Output</span>
+                </div>
+                <span class="legend-pct">1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Dispatch Runs Table + Inline Trace Inspector -->
+    <section class="workspace-grid" aria-label="Dispatch runs and trace inspector">
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Live Dispatch Runs</h2>
+            <span class="panel-subtitle">Click any row to inspect exact latency, model, and cost</span>
+          </div>
+          <span class="panel-badge" id="table-count-badge">6 of 6 jobs</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="dispatch-table" aria-label="Dispatch jobs">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending">
+                  <button type="button" class="sort-btn" data-sort="id" data-active="true">
+                    Job ID <span class="sort-ind" aria-hidden="true">▲</span>
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="lane">
+                    Lane <span class="sort-ind" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="model">
+                    Model <span class="sort-ind" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="num-right" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="latencyMs">
+                    Latency <span class="sort-ind" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="num-right" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="costUsd">
+                    Cost <span class="sort-ind" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="status">
+                    Status <span class="sort-ind" aria-hidden="true">↕</span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="dispatch-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Inline Trace Inspector Panel -->
+      <aside class="panel" aria-label="Inline trace inspector" aria-live="polite">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Inline Trace Inspector</h2>
+            <span class="panel-subtitle">Selected run execution breakdown</span>
+          </div>
+          <span class="panel-badge" id="inspector-trace-id">trc-404</span>
+        </div>
+
+        <div class="inspector-body" id="inspector-body">
+          <!-- Populated dynamically -->
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LATENCY_POINTS = [
+        { label: "T-9", ms: 120, x: 56, y: 139.27 },
+        { label: "T-8", ms: 128, x: 118.22, y: 136.29 },
+        { label: "T-7", ms: 390, x: 180.44, y: 38.64 },
+        { label: "T-6", ms: 134, x: 242.67, y: 134.05 },
+        { label: "T-5", ms: 130, x: 304.89, y: 135.55 },
+        { label: "T-4", ms: 410, x: 367.11, y: 31.18 },
+        { label: "T-3", ms: 136, x: 429.33, y: 133.31 },
+        { label: "T-2", ms: 132, x: 491.56, y: 134.80 },
+        { label: "T-1", ms: 129, x: 553.78, y: 135.92 },
+        { label: "T-0", ms: 135, x: 616, y: 133.68 }
+      ];
+
+      const JOBS = [
+        {
+          id: "job-401",
+          traceId: "trc-9f2a401",
+          lane: "System 1",
+          laneKey: "system1",
+          worker: "sys1-router-01",
+          model: "claude-3.5-haiku",
+          latencyMs: 128,
+          costUsd: 0.0014,
+          status: "Completed",
+          isException: false,
+          tokensIn: 18420,
+          tokensOut: 210,
+          cacheHit: "93%",
+          spans: [
+            { name: "Ingress & route classify", ms: 14 },
+            { name: "Prompt cache hydrate", ms: 22 },
+            { name: "Model inference", ms: 92 }
+          ],
+          note: "Completed cleanly on System 1 fast lane with warm prompt cache."
+        },
+        {
+          id: "job-402",
+          traceId: "trc-9f2a402",
+          lane: "Boat workers",
+          laneKey: "boat",
+          worker: "boat-wkr-04",
+          model: "gpt-4.1-mini",
+          latencyMs: 134,
+          costUsd: 0.0021,
+          status: "Completed",
+          isException: false,
+          tokensIn: 24100,
+          tokensOut: 340,
+          cacheHit: "90%",
+          spans: [
+            { name: "Queue lease & dispatch", ms: 18 },
+            { name: "Context fetch", ms: 26 },
+            { name: "Worker execution", ms: 90 }
+          ],
+          note: "Completed cleanly via Boat worker pool without retries."
+        },
+        {
+          id: "job-403",
+          traceId: "trc-9f2a403",
+          lane: "System 1",
+          laneKey: "system1",
+          worker: "sys1-router-02",
+          model: "gemini-2.5-flash",
+          latencyMs: 120,
+          costUsd: 0.0009,
+          status: "Completed",
+          isException: false,
+          tokensIn: 14900,
+          tokensOut: 165,
+          cacheHit: "94%",
+          spans: [
+            { name: "Ingress & route classify", ms: 11 },
+            { name: "Prompt cache hydrate", ms: 19 },
+            { name: "Model inference", ms: 90 }
+          ],
+          note: "Lowest latency run in current 10m rolling window."
+        },
+        {
+          id: "job-404",
+          traceId: "trc-9f2a404",
+          lane: "Boat workers",
+          laneKey: "boat",
+          worker: "boat-wkr-07",
+          model: "claude-3.7-sonnet",
+          latencyMs: 410,
+          costUsd: 0.0148,
+          status: "Timed out",
+          isException: true,
+          tokensIn: 48600,
+          tokensOut: 0,
+          cacheHit: "86%",
+          spans: [
+            { name: "Queue lease & dispatch", ms: 24 },
+            { name: "Tool sandbox attach", ms: 66 },
+            { name: "Upstream stream deadline exceeded", ms: 320, timeout: true }
+          ],
+          note: "Timed out at 410ms hard deadline while awaiting upstream Boat worker stream. Marked for automatic fallback."
+        },
+        {
+          id: "job-405",
+          traceId: "trc-9f2a405",
+          lane: "System 1",
+          laneKey: "system1",
+          worker: "sys1-router-01",
+          model: "gemini-2.5-flash",
+          latencyMs: 132,
+          costUsd: 0.0012,
+          status: "Completed",
+          isException: false,
+          tokensIn: 19800,
+          tokensOut: 195,
+          cacheHit: "92%",
+          spans: [
+            { name: "Ingress & route classify", ms: 13 },
+            { name: "Prompt cache hydrate", ms: 24 },
+            { name: "Model inference", ms: 95 }
+          ],
+          note: "Completed cleanly on System 1 primary router."
+        },
+        {
+          id: "job-406",
+          traceId: "trc-9f2a406",
+          lane: "Boat workers",
+          laneKey: "boat",
+          worker: "boat-wkr-02",
+          model: "gpt-4.1-mini",
+          latencyMs: 135,
+          costUsd: 0.0019,
+          status: "Completed",
+          isException: false,
+          tokensIn: 22350,
+          tokensOut: 290,
+          cacheHit: "91%",
+          spans: [
+            { name: "Queue lease & dispatch", ms: 16 },
+            { name: "Context fetch", ms: 25 },
+            { name: "Worker execution", ms: 94 }
+          ],
+          note: "Completed cleanly on Boat worker pool with nominal token efficiency."
+        }
+      ];
+
+      const state = {
+        filter: "all",
+        query: "",
+        sortKey: "id",
+        sortDir: "asc",
+        selectedId: "job-404"
+      };
+
+      const tbody = document.getElementById("dispatch-tbody");
+      const inspectorBody = document.getElementById("inspector-body");
+      const inspectorTraceId = document.getElementById("inspector-trace-id");
+      const tableCountBadge = document.getElementById("table-count-badge");
+      const searchInput = document.getElementById("job-search");
+      const hoverBadge = document.getElementById("chart-hover-badge");
+      const pointsGroup = document.getElementById("latency-points");
+
+      // Render SVG Latency Chart Points
+      function renderChartPoints() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        pointsGroup.innerHTML = "";
+        LATENCY_POINTS.forEach((pt) => {
+          const isSpike = pt.ms >= 390;
+          const g = document.createElementNS(svgNS, "g");
+          g.setAttribute("class", "chart-point-hit");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", `${pt.label}: ${pt.ms} milliseconds`);
+
+          const halo = document.createElementNS(svgNS, "circle");
+          halo.setAttribute("class", "point-ring");
+          halo.setAttribute("cx", pt.x);
+          halo.setAttribute("cy", pt.y);
+          halo.setAttribute("r", "9");
+          halo.setAttribute("fill", isSpike ? "rgba(244,63,94,0.22)" : "rgba(94,106,210,0.24)");
+          halo.setAttribute("opacity", isSpike ? "1" : "0");
+
+          const dot = document.createElementNS(svgNS, "circle");
+          dot.setAttribute("cx", pt.x);
+          dot.setAttribute("cy", pt.y);
+          dot.setAttribute("r", isSpike ? "4.5" : "3.5");
+          dot.setAttribute("fill", isSpike ? "#F43F5E" : "#5E6AD2");
+          dot.setAttribute("stroke", "#0E0F12");
+          dot.setAttribute("stroke-width", "1.5");
+
+          const hit = document.createElementNS(svgNS, "circle");
+          hit.setAttribute("cx", pt.x);
+          hit.setAttribute("cy", pt.y);
+          hit.setAttribute("r", "14");
+          hit.setAttribute("fill", "transparent");
+
+          const updateBadge = () => {
+            hoverBadge.textContent = `Sample ${pt.label}: ${pt.ms}ms`;
+          };
+          g.addEventListener("mouseenter", updateBadge);
+          g.addEventListener("focus", updateBadge);
+          g.addEventListener("click", updateBadge);
+
+          g.appendChild(halo);
+          g.appendChild(dot);
+          g.appendChild(hit);
+          pointsGroup.appendChild(g);
+        });
+      }
+
+      function getFilteredJobs() {
+        const q = state.query.trim().toLowerCase();
+        return JOBS.filter((job) => {
+          if (state.filter === "exceptions" && !job.isException) return false;
+          if (state.filter === "system1" && job.laneKey !== "system1") return false;
+          if (state.filter === "boat" && job.laneKey !== "boat") return false;
+          if (q) {
+            const hay = `${job.id} ${job.lane} ${job.model} ${job.status} ${job.worker}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          const k = state.sortKey;
+          let cmp = 0;
+          if (typeof a[k] === "number" && typeof b[k] === "number") {
+            cmp = a[k] - b[k];
+          } else {
+            cmp = String(a[k]).localeCompare(String(b[k]));
+          }
+          return state.sortDir === "asc" ? cmp : -cmp;
+        });
+      }
+
+      function renderInspector(job) {
+        if (!job) {
+          inspectorTraceId.textContent = "—";
+          inspectorBody.innerHTML = `<div class="empty-state">Select a dispatch row to inspect trace telemetry.</div>`;
+          return;
+        }
+        inspectorTraceId.textContent = job.traceId;
+        const statusClass = job.isException ? "timeout" : "ok";
+        const spansHtml = job.spans.map((s) => {
+          const pct = Math.max(6, Math.round((s.ms / job.latencyMs) * 100));
+          return `
+            <div class="span-row">
+              <div class="span-label-row">
+                <span class="span-name">${s.name}</span>
+                <span class="span-ms">${s.ms}ms</span>
+              </div>
+              <div class="span-track">
+                <div class="span-fill ${s.timeout ? "timeout" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        inspectorBody.innerHTML = `
+          <div class="inspector-head">
+            <span class="inspector-job">${job.id}</span>
+            <span class="status-badge ${statusClass}">
+              <span class="status-dot" aria-hidden="true"></span>${job.status}
+            </span>
+          </div>
+
+          <div class="inspector-grid">
+            <div class="metric-box">
+              <span class="metric-box-label">Exact Latency</span>
+              <span class="metric-box-val">${job.latencyMs}ms</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box-label">Model</span>
+              <span class="metric-box-val" title="${job.model}">${job.model}</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box-label">Cost</span>
+              <span class="metric-box-val">$${job.costUsd.toFixed(4)}</span>
+            </div>
+          </div>
+
+          <ul class="inspector-meta-list">
+            <li><span class="meta-k">Dispatch Lane</span><span class="meta-v">${job.lane}</span></li>
+            <li><span class="meta-k">Worker Node</span><span class="meta-v">${job.worker}</span></li>
+            <li><span class="meta-k">Tokens (In / Out)</span><span class="meta-v">${job.tokensIn.toLocaleString()} / ${job.tokensOut.toLocaleString()}</span></li>
+            <li><span class="meta-k">Cache Hit</span><span class="meta-v">${job.cacheHit}</span></li>
+          </ul>
+
+          <div>
+            <h3 class="trace-section-title">Execution Spans</h3>
+            <div class="span-list">${spansHtml}</div>
+          </div>
+
+          <div class="alert-note ${job.isException ? "" : "ok"}">${job.note}</div>
+        `;
+      }
+
+      function renderTable() {
+        const rows = getFilteredJobs();
+        tableCountBadge.textContent = `${rows.length} of ${JOBS.length} jobs`;
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No dispatch jobs match the current filter.</td></tr>`;
+          return;
+        }
+
+        if (!rows.some((r) => r.id === state.selectedId)) {
+          state.selectedId = rows[0].id;
+        }
+
+        tbody.innerHTML = rows.map((job) => {
+          const selected = job.id === state.selectedId;
+          const laneClass = job.laneKey === "system1" ? "sys1" : "boat";
+          const statusClass = job.isException ? "timeout" : "ok";
+          return `
+            <tr data-id="${job.id}" tabindex="0" aria-selected="${selected ? "true" : "false"}">
+              <td class="job-id-cell">${job.id}</td>
+              <td><span class="lane-pill ${laneClass}">${job.lane}</span></td>
+              <td class="mono">${job.model}</td>
+              <td class="mono num-right">${job.latencyMs}ms</td>
+              <td class="mono num-right">$${job.costUsd.toFixed(4)}</td>
+              <td>
+                <span class="status-badge ${statusClass}">
+                  <span class="status-dot" aria-hidden="true"></span>${job.status}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const selectedJob = JOBS.find((j) => j.id === state.selectedId);
+        renderInspector(selectedJob);
+      }
+
+      // Row Selection (Click & Keyboard)
+      tbody.addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-id]");
+        if (!tr) return;
+        state.selectedId = tr.dataset.id;
+        renderTable();
+      });
+
+      tbody.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const tr = e.target.closest("tr[data-id]");
+          if (!tr) return;
+          e.preventDefault();
+          state.selectedId = tr.dataset.id;
+          renderTable();
+        }
+      });
+
+      // Filter Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          renderTable();
+        });
+      });
+
+      // Live Search + '/' Shortcut
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        renderTable();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Sortable Table Headers
+      document.querySelectorAll(".sort-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = key;
+            state.sortDir = "asc";
+          }
+          document.querySelectorAll(".sort-btn").forEach((b) => {
+            const active = b === btn;
+            b.dataset.active = active ? "true" : "false";
+            const th = b.closest("th");
+            if (th) {
+              th.setAttribute("aria-sort", active ? (state.sortDir === "asc" ? "ascending" : "descending") : "none");
+            }
+            const ind = b.querySelector(".sort-ind");
+            if (ind) {
+              ind.textContent = active ? (state.sortDir === "asc" ? "▲" : "▼") : "↕";
+            }
+          });
+          renderTable();
+        });
+      });
+
+      renderChartPoints();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

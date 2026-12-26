@@ -1,0 +1,20 @@
+{
+  "id": "B1-marmalade-only__task-eval-brief",
+  "blind_code": "W2B-14",
+  "arm_id": "B1-marmalade-only",
+  "task_id": "task-eval-brief",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 86384,
+  "duration_seconds": 83.027861763,
+  "usage": {
+    "input_tokens": 13351,
+    "output_tokens": 15414,
+    "thinking_tokens": 937,
+    "cache_read_tokens": 0,
+    "total_tokens": 28765
+  },
+  "bytes": 44630,
+  "prompt_words": 311,
+  "prompt_sha256": "33f71de1294b88c9845cbf5f150d92c3c1eed943092d1a4971287a89b83eca20",
+  "artifact_sha256": "e0340447dd27ded3d1c9eb8dd08ec33b476076f50e3b793756c7ebd109d61f4b"
+}

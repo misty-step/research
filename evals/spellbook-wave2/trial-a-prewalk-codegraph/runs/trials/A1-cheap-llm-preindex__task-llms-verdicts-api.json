@@ -1,0 +1,98 @@
+{
+  "id": "A1-cheap-llm-preindex__task-llms-verdicts-api",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "task-llms-verdicts-api",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 35.63,
+  "total_input_tokens": 44136,
+  "total_cache_read_tokens": 121466,
+  "total_output_tokens": 3700,
+  "frontier_all_tokens": 95509,
+  "fast_all_tokens": 73793,
+  "dollar_equiv_usd": 0.10538,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 14 ++++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 18 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildVerdictsMap",
+        "passed": true,
+        "detail": "count=16 expected=16"
+      },
+      {
+        "name": "llms_summary_line",
+        "passed": true,
+        "detail": "found"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Compact verdict lookup by experiment slug"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 12.652668984,
+      "usage": {
+        "input_tokens": 28812,
+        "output_tokens": 1703,
+        "thinking_tokens": 387,
+        "cache_read_tokens": 43278,
+        "total_tokens": 30515
+      },
+      "stderr": "",
+      "response_preview": "### 1. Files to Modify & Relevant Exports\n\n* **[src/data/api.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-llms-verdicts-api/src/data/api.mjs)**\n  * Existing exports: `ORIGIN`, `API_VERSION`, `record(e)`, `documentRecord"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 22.977599938,
+      "usage": {
+        "input_tokens": 15324,
+        "output_tokens": 1997,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 78188,
+        "total_tokens": 17321
+      },
+      "stderr": "",
+      "response_preview": "`/api/verdicts.json` now exists and `/llms.txt` has the new summary line. `npm run build` succeeds, and the full `npm test` run passes (60 of 60).\n\n- **`buildVerdictsMap()`** in `src/data/api.mjs` returns `{ api_version, count, by_slug }`. "
+    }
+  ],
+  "rescored_verifier_fix": true
+}

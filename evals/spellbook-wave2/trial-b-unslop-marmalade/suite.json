@@ -1,0 +1,63 @@
+{
+  "suite_id": "wave2-trial-b-unslop-marmalade-v1",
+  "title": "Trial B · UI Unslop (@jaimintf 10 Rules + @gkurttech) × Marmalade Multi-Family Anchors",
+  "description": "Controlled 2×2 compositional study measuring whether UI Unslop geometry/copy rules alone avoid Generic SaaS and whether Marmalade + Unslop produces positive compositional synergy across Chrome DOM unslop checks, broadsheet score, visual diversity, calibrated Decision-2 vision, and blind cross-family Claude Sonnet 5.5 critique.",
+  "seed": "misty-step-wave2-trial-b-2026-12-26",
+  "blind_prefix": "W2B",
+  "tasks": [
+    {
+      "id": "task-pricing-matrix",
+      "label": "Scry Pro Plan & Usage Console",
+      "brief_file": "tasks/task-pricing-matrix.md"
+    },
+    {
+      "id": "task-latency-telemetry",
+      "label": "Overmind Dispatch Telemetry Console",
+      "brief_file": "tasks/task-latency-telemetry.md"
+    },
+    {
+      "id": "task-eval-brief",
+      "label": "System 1 Model Routing Decision Brief",
+      "brief_file": "tasks/task-eval-brief.md"
+    },
+    {
+      "id": "task-cantrip-instrument",
+      "label": "Cantrip Live Voice & Pairing Instrument",
+      "brief_file": "tasks/task-cantrip-instrument.md"
+    }
+  ],
+  "arms": [
+    {
+      "id": "B0-baseline",
+      "label": "B0 · Legacy Spellbook Baseline",
+      "complexity_rank": 0,
+      "blocks": ["arms/block-B0-baseline.md"],
+      "what_it_tells_us": "Measures base rate of broadsheet collapse and deterministic @jaimintf/@gkurttech DOM unslop defects on 4 held-out studio UI tasks under legacy Spellbook + editorial-ink defaults.",
+      "what_changes": "Anchors the baseline every Wave 2 visual intervention must beat."
+    },
+    {
+      "id": "B1-marmalade-only",
+      "label": "B1 · Marmalade Multi-Family Anchors Alone",
+      "complexity_rank": 1,
+      "blocks": ["arms/block-detox-base.md", "arms/block-marmalade.md"],
+      "what_it_tells_us": "Measures whether detox + Marmalade multi-family routing eliminates newspaper & Generic SaaS collapse on held-out geometry-heavy tasks, and how many @jaimintf/@gkurttech DOM defects remain without explicit unslop rules.",
+      "what_changes": "Establishes whether Marmalade alone is already clean on DOM geometry or still leaves alignment/radius/copy defects."
+    },
+    {
+      "id": "B2-unslop-only",
+      "label": "B2 · UI Unslop (@jaimintf + @gkurttech) Alone",
+      "complexity_rank": 1,
+      "blocks": ["arms/block-detox-base.md", "arms/block-unslop.md"],
+      "what_it_tells_us": "Tests whether concise @jaimintf geometry math + @gkurttech anti-slop rules cut DOM defects and avoid Generic SaaS without Marmalade visual family routing.",
+      "what_changes": "If B2 drifts into Generic SaaS or low visual diversity, we prove geometry rules cannot replace positive aesthetic anchors."
+    },
+    {
+      "id": "B3-marmalade-unslop",
+      "label": "B3 · Marmalade + UI Unslop (Composed)",
+      "complexity_rank": 2,
+      "blocks": ["arms/block-detox-base.md", "arms/block-marmalade.md", "arms/block-unslop.md"],
+      "what_it_tells_us": "Tests true compositional synergy (B3 vs B1 and B2): does pairing Marmalade multi-family anchors with concise @jaimintf + @gkurttech rules cut DOM defects AND keep 0% Generic SaaS without cramping visual diversity (>=50)?",
+      "what_changes": "If B3 beats B1 and B2 on v2 composite with diversity >=50, ship both together in Spellbook v2 design skill; if B3 hurts diversity/craft, keep Unslop strictly as a post-build Chrome linter gate."
+    }
+  ]
+}

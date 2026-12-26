@@ -1,0 +1,98 @@
+{
+  "id": "A3-stencil-prewalk__task-llms-verdicts-api",
+  "arm_id": "A3-stencil-prewalk",
+  "task_id": "task-llms-verdicts-api",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 42.01,
+  "total_input_tokens": 43031,
+  "total_cache_read_tokens": 176337,
+  "total_output_tokens": 3773,
+  "frontier_all_tokens": 110024,
+  "fast_all_tokens": 113117,
+  "dollar_equiv_usd": 0.10469,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 13 +++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 17 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildVerdictsMap",
+        "passed": true,
+        "detail": "count=16 expected=16"
+      },
+      {
+        "name": "llms_summary_line",
+        "passed": true,
+        "detail": "found"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Compact verdict lookup map by experiment slug"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_first_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 18.124525403,
+      "usage": {
+        "input_tokens": 13846,
+        "output_tokens": 1874,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 94304,
+        "total_tokens": 15720
+      },
+      "stderr": "",
+      "response_preview": "experimentsIndex isn't in src; check where it lives.\nUse a shell edit instead.\nI added and exported `buildVerdictsMap()` in `src/data/api.mjs`, and I haven't touched any other file. A quick node check returns `count` 16, but I haven't run `"
+    },
+    {
+      "phase": "fast_executor_finish",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 23.884380905,
+      "usage": {
+        "input_tokens": 29185,
+        "output_tokens": 1899,
+        "thinking_tokens": 537,
+        "cache_read_tokens": 82033,
+        "total_tokens": 31084
+      },
+      "stderr": "",
+      "response_preview": "Completed the remaining changes for `/api/verdicts.json` and `/llms.txt`:\n\n- **`src/routes.mjs`**\n  - Registered `'/api/verdicts.json': 'Compact verdict lookup map by experiment slug'` in `routes`.\n  - Added the live summary line in `genera"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

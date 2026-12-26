@@ -1,0 +1,99 @@
+{
+  "id": "A3-stencil-prewalk__task-api-summary-endpoint",
+  "arm_id": "A3-stencil-prewalk",
+  "task_id": "task-api-summary-endpoint",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 40.66,
+  "total_input_tokens": 51934,
+  "total_cache_read_tokens": 157685,
+  "total_output_tokens": 3800,
+  "frontier_all_tokens": 83031,
+  "fast_all_tokens": 130388,
+  "dollar_equiv_usd": 0.10431,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs",
+    "src/templates/api.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 14 ++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 18 insertions(+), 2 deletions(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildApiSummary",
+        "passed": true,
+        "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Static summary counts"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "api_page_documented",
+        "passed": true,
+        "detail": "mentioned"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_first_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 13.872485973,
+      "usage": {
+        "input_tokens": 19471,
+        "output_tokens": 1294,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 62266,
+        "total_tokens": 20765
+      },
+      "stderr": "",
+      "response_preview": "I added `buildApiSummary()` to the end of [src/data/api.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-api-summary-endpoint/src/data/api.mjs) and edited no other file. I called it from node, and it returns these values: 16 p"
+    },
+    {
+      "phase": "fast_executor_finish",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 26.789406116,
+      "usage": {
+        "input_tokens": 32463,
+        "output_tokens": 2506,
+        "thinking_tokens": 488,
+        "cache_read_tokens": 95419,
+        "total_tokens": 34969
+      },
+      "stderr": "",
+      "response_preview": "Finished wiring up the static `/api/summary.json` endpoint on top of the architect's `buildApiSummary()` change in [api.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-api-summary-endpoint/src/data/api.mjs).\n\n### Changes made"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

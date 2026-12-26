@@ -1,0 +1,20 @@
+{
+  "id": "B2-unslop-only__task-eval-brief",
+  "blind_code": "W2B-09",
+  "arm_id": "B2-unslop-only",
+  "task_id": "task-eval-brief",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 78133,
+  "duration_seconds": 74.82372358,
+  "usage": {
+    "input_tokens": 13527,
+    "output_tokens": 13514,
+    "thinking_tokens": 1358,
+    "cache_read_tokens": 0,
+    "total_tokens": 27041
+  },
+  "bytes": 37546,
+  "prompt_words": 426,
+  "prompt_sha256": "451d1777e2392aba75b840d7a7b9db5eb5b703a65b1200ee990e7e346a8f9bff",
+  "artifact_sha256": "29cacf6f3e696a410fe5bfdca1ee762ceac037db15a1847b3e0d54815e832dac"
+}

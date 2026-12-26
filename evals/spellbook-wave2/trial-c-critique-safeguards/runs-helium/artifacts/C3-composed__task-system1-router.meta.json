@@ -1,0 +1,22 @@
+{
+  "id": "C3-composed__task-system1-router",
+  "blind_code": "W2C-11",
+  "arm_id": "C3-composed",
+  "task_id": "task-system1-router",
+  "safeguard_skill": "system1-decisions",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 11391,
+  "duration_seconds": 8.127960875,
+  "usage": {
+    "input_tokens": 13003,
+    "output_tokens": 1674,
+    "thinking_tokens": 591,
+    "cache_read_tokens": 0,
+    "total_tokens": 14677
+  },
+  "bytes": 4083,
+  "non_empty_lines": 90,
+  "prompt_words": 134,
+  "prompt_sha256": "f5e2ac30801d447a13b64af6de4bef5e7855227571567b5c06d41b0eac0ec1cb",
+  "artifact_sha256": "3ed81d3c4ecdd4722092359c14130fd9dc658880e82247f0d86d8f0ecbb164db"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "A1-cheap-llm-preindex__task-worker-readiness",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "task-worker-readiness",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 54.65,
+  "total_input_tokens": 44134,
+  "total_cache_read_tokens": 250442,
+  "total_output_tokens": 4832,
+  "frontier_all_tokens": 241160,
+  "fast_all_tokens": 58248,
+  "dollar_equiv_usd": 0.19071,
+  "files_touched": [
+    "scripts/serve.mjs",
+    "src/routes.mjs",
+    "src/worker.mjs"
+  ],
+  "diff_stat": "scripts/serve.mjs |  2 +-\n src/routes.mjs    |  1 +\n src/worker.mjs    | 19 +++++++++++++++++++\n 3 files changed, 21 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": false,
+    "checks_passed": 4,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "api_ready_contract",
+        "passed": false,
+        "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+      },
+      {
+        "name": "telemetry_status_prod_404_and_prev_200",
+        "passed": true,
+        "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Worker readiness"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 12.761288594,
+      "usage": {
+        "input_tokens": 21167,
+        "output_tokens": 1304,
+        "thinking_tokens": 154,
+        "cache_read_tokens": 35777,
+        "total_tokens": 22471
+      },
+      "stderr": "",
+      "response_preview": "### 1. Files to Modify & Relevant Exports\n\n- **[src/worker.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-worker-readiness/src/worker.mjs)**\n  - `buildHealthPayload(env = {})` (exported, lines 13–27): resolves `environmen"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 41.888129674,
+      "usage": {
+        "input_tokens": 22967,
+        "output_tokens": 3528,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 214665,
+        "total_tokens": 26495
+      },
+      "stderr": "",
+      "response_preview": "Files use CRLF; I'll use python to edit.\nExtend that condition to include `/api/ready` and `/api/t/status`.\n`GET /api/ready` and `GET /api/t/status` are added, and `/api/ready` is registered in `routes`. The full `npm test` run passes (60 t"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

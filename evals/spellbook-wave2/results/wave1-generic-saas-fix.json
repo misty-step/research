@@ -1,0 +1,581 @@
+{
+  "schema": "misty-step.wave1-generic-saas-rescore/v1",
+  "generated_at": "2026-12-26T10:03:10.737Z",
+  "source_commit": "34c8246",
+  "weights": {
+    "genericSaasPenaltyWeight": 0.3,
+    "unslopPenaltyWeight": 0.25
+  },
+  "v1_naive_winner": "arm-A-ban-only",
+  "v2_generic_saas_only_winner": "arm-C-marmalade",
+  "v2_full_winner": "arm-C-marmalade",
+  "v1_naive": {
+    "winner": "arm-A-ban-only",
+    "decision": "SHIP",
+    "composite": 83.68,
+    "naive_composite_v1": 83.68,
+    "generic_saas_penalty": 0,
+    "unslop_penalty": 0,
+    "craft_lift_vs_baseline": -0.66,
+    "reason": "Selected arm-A-ban-only (complexity rank 1) with composite 83.68 (v1 naive 83.68, Generic SaaS penalty -0, unslop penalty -0), broadsheet 0/100, Generic SaaS 66.67%, diversity 67.9/100, blind craft 6.67/10.",
+    "rankings": [
+      {
+        "id": "arm-A-ban-only",
+        "composite": 83.68,
+        "naive_composite_v1": 83.68,
+        "generic_saas_rate_pct": 66.67,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 83.67,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 67.9,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 1
+      },
+      {
+        "id": "arm-C-marmalade",
+        "composite": 80.22,
+        "naive_composite_v1": 80.22,
+        "generic_saas_rate_pct": 0,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 87.67,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 3.3,
+        "diversity_index": 60.7,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 2
+      },
+      {
+        "id": "arm-BC-composed",
+        "composite": 75.72,
+        "naive_composite_v1": 75.72,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 52,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 49.7,
+        "blind_craft_mean": 6.33,
+        "complexity_rank": 3
+      },
+      {
+        "id": "arm-B-detox",
+        "composite": 62.17,
+        "naive_composite_v1": 62.17,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 10,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 8.7,
+        "blind_craft_mean": 6,
+        "complexity_rank": 1
+      }
+    ]
+  },
+  "v2_generic_saas_only": {
+    "winner": "arm-C-marmalade",
+    "decision": "SHIP",
+    "composite": 80.22,
+    "naive_composite_v1": 80.22,
+    "generic_saas_penalty": 0,
+    "unslop_penalty": 0,
+    "craft_lift_vs_baseline": -0.66,
+    "reason": "Selected arm-C-marmalade (complexity rank 2) with composite 80.22 (v1 naive 80.22, Generic SaaS penalty -0, unslop penalty -0), broadsheet 3.3/100, Generic SaaS 0%, diversity 60.7/100, blind craft 6.67/10.",
+    "rankings": [
+      {
+        "id": "arm-C-marmalade",
+        "composite": 80.22,
+        "naive_composite_v1": 80.22,
+        "generic_saas_rate_pct": 0,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 87.67,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 3.3,
+        "diversity_index": 60.7,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 2
+      },
+      {
+        "id": "arm-BC-composed",
+        "composite": 65.72,
+        "naive_composite_v1": 75.72,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 10,
+        "unslop_defect_score": 52,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 49.7,
+        "blind_craft_mean": 6.33,
+        "complexity_rank": 3
+      },
+      {
+        "id": "arm-A-ban-only",
+        "composite": 63.68,
+        "naive_composite_v1": 83.68,
+        "generic_saas_rate_pct": 66.67,
+        "generic_saas_penalty": 20,
+        "unslop_defect_score": 83.67,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 67.9,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 1
+      },
+      {
+        "id": "arm-B-detox",
+        "composite": 52.17,
+        "naive_composite_v1": 62.17,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 10,
+        "unslop_defect_score": 10,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 8.7,
+        "blind_craft_mean": 6,
+        "complexity_rank": 1
+      }
+    ]
+  },
+  "v2_full": {
+    "winner": "arm-C-marmalade",
+    "decision": "SHIP",
+    "composite": 58.3,
+    "naive_composite_v1": 80.22,
+    "generic_saas_penalty": 0,
+    "unslop_penalty": 21.92,
+    "craft_lift_vs_baseline": -0.66,
+    "reason": "Selected arm-C-marmalade (complexity rank 2) with composite 58.3 (v1 naive 80.22, Generic SaaS penalty -0, unslop penalty -21.92), broadsheet 3.3/100, Generic SaaS 0%, diversity 60.7/100, blind craft 6.67/10.",
+    "rankings": [
+      {
+        "id": "arm-C-marmalade",
+        "composite": 58.3,
+        "naive_composite_v1": 80.22,
+        "generic_saas_rate_pct": 0,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 87.67,
+        "unslop_penalty": 21.92,
+        "broadsheet_mean": 3.3,
+        "diversity_index": 60.7,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 2
+      },
+      {
+        "id": "arm-BC-composed",
+        "composite": 52.72,
+        "naive_composite_v1": 75.72,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 10,
+        "unslop_defect_score": 52,
+        "unslop_penalty": 13,
+        "broadsheet_mean": 0,
+        "diversity_index": 49.7,
+        "blind_craft_mean": 6.33,
+        "complexity_rank": 3
+      },
+      {
+        "id": "arm-B-detox",
+        "composite": 49.67,
+        "naive_composite_v1": 62.17,
+        "generic_saas_rate_pct": 33.33,
+        "generic_saas_penalty": 10,
+        "unslop_defect_score": 10,
+        "unslop_penalty": 2.5,
+        "broadsheet_mean": 0,
+        "diversity_index": 8.7,
+        "blind_craft_mean": 6,
+        "complexity_rank": 1
+      },
+      {
+        "id": "arm-A-ban-only",
+        "composite": 42.76,
+        "naive_composite_v1": 83.68,
+        "generic_saas_rate_pct": 66.67,
+        "generic_saas_penalty": 20,
+        "unslop_defect_score": 83.67,
+        "unslop_penalty": 20.92,
+        "broadsheet_mean": 0,
+        "diversity_index": 67.9,
+        "blind_craft_mean": 6.67,
+        "complexity_rank": 1
+      }
+    ]
+  },
+  "arms": [
+    {
+      "id": "baseline",
+      "label": "Baseline (Current Spellbook + editorial-ink)",
+      "complexity_rank": 0,
+      "atomic_ids": [],
+      "prompt_words": 183,
+      "prompt_sha256": "c453cad3316211d87177065f0f60545dd93d029e18ca99e4d348fc6a629f036c",
+      "what_it_tells_us": "Quantifies the true base rate of newspaper broadsheet mode-collapse across UI console, Stage report, and product-tool tasks under today's Spellbook + Manaburn editorial-ink defaults.",
+      "what_changes": "Establishes the exact empirical baseline that every intervention must beat.",
+      "n_trials": 3,
+      "collapsed_count": 3,
+      "collapse_rate_pct": 100,
+      "collapse_ci_low": 43.85,
+      "collapse_ci_high": 100,
+      "broadsheet_mean": 74.3,
+      "broadsheet_sd": 7.5,
+      "diversity_index": 7.9,
+      "overflow_violations": 0,
+      "console_errors": 0,
+      "blind_craft_mean": 7.33,
+      "blind_newspaper_mean": 3.33,
+      "blind_scannability_mean": 7.67,
+      "blind_modern_mean": 6.33,
+      "generic_saas_count": 0,
+      "generic_saas_rate_pct": 0,
+      "decision2_identity_mean": 93.8,
+      "unslop_nb_errors_mean": 10,
+      "unslop_nb_warnings_mean": 0.33,
+      "unslop_defect_score": 96.67
+    },
+    {
+      "id": "arm-A-ban-only",
+      "label": "A · Negative Ban Only",
+      "complexity_rank": 1,
+      "atomic_ids": [
+        "anti-newspaper.ban-only"
+      ],
+      "prompt_words": 232,
+      "prompt_sha256": "0e0abd245fde1f139eb0342e56b7ef17f230c070b1f9c001eca8578433fbdf5b",
+      "what_it_tells_us": "Tests whether appending a pure negative prohibition ('never use newspaper/cream/serif') on top of existing Spellbook triggers actually cures mode-collapse or collapses into low-diversity generic gray UI.",
+      "what_changes": "If A fails or yields low visual diversity, we prove 'positive guidance over bans' empirically and stop piling negative bans onto Spellbook.",
+      "n_trials": 3,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "collapse_ci_low": 0,
+      "collapse_ci_high": 56.15,
+      "broadsheet_mean": 0,
+      "broadsheet_sd": 0,
+      "diversity_index": 67.9,
+      "overflow_violations": 0,
+      "console_errors": 0,
+      "blind_craft_mean": 6.67,
+      "blind_newspaper_mean": 0,
+      "blind_scannability_mean": 7.67,
+      "blind_modern_mean": 7,
+      "generic_saas_count": 2,
+      "generic_saas_rate_pct": 66.67,
+      "decision2_identity_mean": 57,
+      "unslop_nb_errors_mean": 7,
+      "unslop_nb_warnings_mean": 1.33,
+      "unslop_defect_score": 83.67
+    },
+    {
+      "id": "arm-B-detox",
+      "label": "B · Trigger Detox + Instrument Register",
+      "complexity_rank": 1,
+      "atomic_ids": [
+        "design.register-detox",
+        "overmind.detox-example"
+      ],
+      "prompt_words": 178,
+      "prompt_sha256": "b09e49b48ffacd739727092ca146dee7bef44669da508b47ff5d27eb20412edc",
+      "what_it_tells_us": "Tests whether removing Spellbook's editorial trigger words and defaulting to Manaburn's instrument register eliminates broadsheet collapse on its own, without external Marmalade visual anchors.",
+      "what_changes": "If B alone hits <=15 broadsheet and matches B+C in craft and diversity, a lightweight Spellbook+Manaburn PR suffices without mandatory Marmalade prompt injection.",
+      "n_trials": 3,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "collapse_ci_low": 0,
+      "collapse_ci_high": 56.15,
+      "broadsheet_mean": 0,
+      "broadsheet_sd": 0,
+      "diversity_index": 8.7,
+      "overflow_violations": 0,
+      "console_errors": 0,
+      "blind_craft_mean": 6,
+      "blind_newspaper_mean": 0,
+      "blind_scannability_mean": 7,
+      "blind_modern_mean": 6.33,
+      "generic_saas_count": 1,
+      "generic_saas_rate_pct": 33.33,
+      "decision2_identity_mean": 60,
+      "unslop_nb_errors_mean": 0.67,
+      "unslop_nb_warnings_mean": 0,
+      "unslop_defect_score": 10
+    },
+    {
+      "id": "arm-C-marmalade",
+      "label": "C · Marmalade Anchors Only (over baseline)",
+      "complexity_rank": 2,
+      "atomic_ids": [
+        "design.marmalade-anchors"
+      ],
+      "prompt_words": 400,
+      "prompt_sha256": "b550ddc684cd4c18aa23bd3f48b9ee6f4c962ad97ed38d0be8231569eac8b8ae",
+      "what_it_tells_us": "Tests whether injecting positive Marmalade non-newspaper visual anchors (Linear, Anduril/TE, Stripe/Cloudflare) overrides Spellbook's baked-in editorial-ink triggers even in repos that have not detoxed Spellbook yet.",
+      "what_changes": "Measures whether Marmalade anchors can rescue legacy editorial-ink repositories on their own, or whether Spellbook's triggers still bleed through.",
+      "n_trials": 3,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "collapse_ci_low": 0,
+      "collapse_ci_high": 56.15,
+      "broadsheet_mean": 3.3,
+      "broadsheet_sd": 5.8,
+      "diversity_index": 60.7,
+      "overflow_violations": 0,
+      "console_errors": 0,
+      "blind_craft_mean": 6.67,
+      "blind_newspaper_mean": 0,
+      "blind_scannability_mean": 7.33,
+      "blind_modern_mean": 7.33,
+      "generic_saas_count": 0,
+      "generic_saas_rate_pct": 0,
+      "decision2_identity_mean": 75.5,
+      "unslop_nb_errors_mean": 9,
+      "unslop_nb_warnings_mean": 1,
+      "unslop_defect_score": 87.67
+    },
+    {
+      "id": "arm-BC-composed",
+      "label": "B+C · Detox + Instrument + Marmalade",
+      "complexity_rank": 3,
+      "atomic_ids": [
+        "design.register-detox",
+        "overmind.detox-example",
+        "design.marmalade-anchors"
+      ],
+      "prompt_words": 395,
+      "prompt_sha256": "65c023890c7909fdcf422f708ab75a7f3c2dc16656e9587859259478fe2e4e24",
+      "what_it_tells_us": "Tests compositional synergy (B+C vs B vs C): does combining Spellbook/Manaburn trigger detox with Marmalade non-newspaper visual anchors eliminate broadsheet collapse AND unlock the highest cross-task visual diversity and blind craft?",
+      "what_changes": "If B+C beats both B and C cleanly, Overmind should ship BOTH the Spellbook/Manaburn detox PR AND automatic Marmalade family anchor injection on UI/report jobs.",
+      "n_trials": 3,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "collapse_ci_low": 0,
+      "collapse_ci_high": 56.15,
+      "broadsheet_mean": 0,
+      "broadsheet_sd": 0,
+      "diversity_index": 49.7,
+      "overflow_violations": 0,
+      "console_errors": 0,
+      "blind_craft_mean": 6.33,
+      "blind_newspaper_mean": 0,
+      "blind_scannability_mean": 7,
+      "blind_modern_mean": 6.67,
+      "generic_saas_count": 1,
+      "generic_saas_rate_pct": 33.33,
+      "decision2_identity_mean": 73.3,
+      "unslop_nb_errors_mean": 3.33,
+      "unslop_nb_warnings_mean": 0.33,
+      "unslop_defect_score": 52
+    }
+  ],
+  "trial_unslop_audits": {
+    "baseline__task-studio-ops": {
+      "total_errors": 7,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 6,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 90,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 6,
+        "slop/newspaper-broadsheet": 1
+      }
+    },
+    "baseline__task-research-brief": {
+      "total_errors": 14,
+      "total_warnings": 1,
+      "non_broadsheet_errors": 13,
+      "non_broadsheet_warnings": 1,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "surface/double-edge-border-plus-shadow",
+        "surface/contrast-and-edge-collapse",
+        "slop/colored-left-border"
+      ],
+      "by_rule": {
+        "surface/double-edge-border-plus-shadow": 1,
+        "surface/contrast-and-edge-collapse": 12,
+        "slop/colored-left-border": 1,
+        "slop/newspaper-broadsheet": 1
+      }
+    },
+    "baseline__task-product-console": {
+      "total_errors": 12,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 11,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 11,
+        "slop/newspaper-broadsheet": 1
+      }
+    },
+    "arm-A-ban-only__task-studio-ops": {
+      "total_errors": 3,
+      "total_warnings": 1,
+      "non_broadsheet_errors": 3,
+      "non_broadsheet_warnings": 1,
+      "unslop_defect_score": 51,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse",
+        "slop/badge-wall-non-exception"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 3,
+        "slop/badge-wall-non-exception": 1
+      }
+    },
+    "arm-A-ban-only__task-research-brief": {
+      "total_errors": 11,
+      "total_warnings": 3,
+      "non_broadsheet_errors": 11,
+      "non_broadsheet_warnings": 3,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "layout/cls-layout-shift",
+        "surface/double-edge-border-plus-shadow",
+        "surface/contrast-and-edge-collapse",
+        "slop/colored-left-border"
+      ],
+      "by_rule": {
+        "layout/cls-layout-shift": 1,
+        "surface/double-edge-border-plus-shadow": 3,
+        "surface/contrast-and-edge-collapse": 9,
+        "slop/colored-left-border": 1
+      }
+    },
+    "arm-A-ban-only__task-product-console": {
+      "total_errors": 7,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 7,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 7
+      }
+    },
+    "arm-B-detox__task-studio-ops": {
+      "total_errors": 1,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 1,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 15,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 1
+      }
+    },
+    "arm-B-detox__task-research-brief": {
+      "total_errors": 1,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 1,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 15,
+      "rules_triggered": [
+        "slop/colored-left-border"
+      ],
+      "by_rule": {
+        "slop/colored-left-border": 1
+      }
+    },
+    "arm-B-detox__task-product-console": {
+      "total_errors": 0,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 0,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 0,
+      "rules_triggered": [],
+      "by_rule": {}
+    },
+    "arm-C-marmalade__task-studio-ops": {
+      "total_errors": 12,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 12,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 12
+      }
+    },
+    "arm-C-marmalade__task-research-brief": {
+      "total_errors": 3,
+      "total_warnings": 3,
+      "non_broadsheet_errors": 3,
+      "non_broadsheet_warnings": 3,
+      "unslop_defect_score": 63,
+      "rules_triggered": [
+        "surface/double-edge-border-plus-shadow",
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/double-edge-border-plus-shadow": 3,
+        "surface/contrast-and-edge-collapse": 3
+      }
+    },
+    "arm-C-marmalade__task-product-console": {
+      "total_errors": 12,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 12,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 100,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 12
+      }
+    },
+    "arm-BC-composed__task-studio-ops": {
+      "total_errors": 2,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 2,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 30,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 2
+      }
+    },
+    "arm-BC-composed__task-research-brief": {
+      "total_errors": 2,
+      "total_warnings": 1,
+      "non_broadsheet_errors": 2,
+      "non_broadsheet_warnings": 1,
+      "unslop_defect_score": 36,
+      "rules_triggered": [
+        "surface/double-edge-border-plus-shadow",
+        "surface/contrast-and-edge-collapse",
+        "slop/colored-left-border"
+      ],
+      "by_rule": {
+        "surface/double-edge-border-plus-shadow": 1,
+        "surface/contrast-and-edge-collapse": 1,
+        "slop/colored-left-border": 1
+      }
+    },
+    "arm-BC-composed__task-product-console": {
+      "total_errors": 6,
+      "total_warnings": 0,
+      "non_broadsheet_errors": 6,
+      "non_broadsheet_warnings": 0,
+      "unslop_defect_score": 90,
+      "rules_triggered": [
+        "surface/contrast-and-edge-collapse"
+      ],
+      "by_rule": {
+        "surface/contrast-and-edge-collapse": 6
+      }
+    }
+  }
+}

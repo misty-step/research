@@ -225,6 +225,9 @@ async function cmdGrade() {
     const blindNewspaperValues = rows.map((r) => r.blind_critic?.newspaper_score).filter((v) => typeof v === 'number')
     const blindScannabilityValues = rows.map((r) => r.blind_critic?.scannability_score).filter((v) => typeof v === 'number')
     const blindModernValues = rows.map((r) => r.blind_critic?.modern_software_score).filter((v) => typeof v === 'number')
+    const blindRatedRows = rows.filter((r) => r.blind_critic && typeof r.blind_critic.visual_family === 'string')
+    const genericSaasCount = blindRatedRows.filter((r) => r.blind_critic.visual_family === 'Generic SaaS').length
+    const genericSaasRatePct = blindRatedRows.length ? Number(((genericSaasCount / blindRatedRows.length) * 100).toFixed(2)) : 0
     return {
       id: arm.id,
       label: arm.label,
@@ -248,6 +251,8 @@ async function cmdGrade() {
       blind_newspaper_mean: blindNewspaperValues.length ? Number(mean(blindNewspaperValues).toFixed(2)) : 0,
       blind_scannability_mean: blindScannabilityValues.length ? Number(mean(blindScannabilityValues).toFixed(2)) : 0,
       blind_modern_mean: blindModernValues.length ? Number(mean(blindModernValues).toFixed(2)) : 0,
+      generic_saas_count: genericSaasCount,
+      generic_saas_rate_pct: genericSaasRatePct,
     }
   })
 

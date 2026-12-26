@@ -1,0 +1,22 @@
+{
+  "id": "C2-safeguard-only__task-eval-leakage",
+  "blind_code": "W2C-14",
+  "arm_id": "C2-safeguard-only",
+  "task_id": "task-eval-leakage",
+  "safeguard_skill": "eval-engineering",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 21222,
+  "duration_seconds": 18.169137293,
+  "usage": {
+    "input_tokens": 13215,
+    "output_tokens": 2733,
+    "thinking_tokens": 1687,
+    "cache_read_tokens": 0,
+    "total_tokens": 15948
+  },
+  "bytes": 3125,
+  "non_empty_lines": 110,
+  "prompt_words": 100,
+  "prompt_sha256": "925c32b55d28840b7f051c4bb1cd16a192640727d965dd1ca24a5154458f52f4",
+  "artifact_sha256": "c980e4c0a344e0c2fd6a0f1582d66de2755ace43a516cfc4a81c1a643d5fc19d"
+}

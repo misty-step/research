@@ -1,0 +1,20 @@
+{
+  "id": "B1-marmalade-only__task-pricing-matrix",
+  "blind_code": "W2B-03",
+  "arm_id": "B1-marmalade-only",
+  "task_id": "task-pricing-matrix",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 94275,
+  "duration_seconds": 90.363246762,
+  "usage": {
+    "input_tokens": 13215,
+    "output_tokens": 16719,
+    "thinking_tokens": 1399,
+    "cache_read_tokens": 0,
+    "total_tokens": 29934
+  },
+  "bytes": 46975,
+  "prompt_words": 311,
+  "prompt_sha256": "d3d57c64f9c601038e9591b0a8153bc5391508e3d5f58977faa26b9a719566e6",
+  "artifact_sha256": "4297574fdb966a70d75b0443cbcb84b2246db2e2a857ed627f5a469fdc6d1c7d"
+}

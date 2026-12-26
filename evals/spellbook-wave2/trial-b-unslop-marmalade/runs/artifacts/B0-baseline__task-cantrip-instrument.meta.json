@@ -1,0 +1,20 @@
+{
+  "id": "B0-baseline__task-cantrip-instrument",
+  "blind_code": "W2B-01",
+  "arm_id": "B0-baseline",
+  "task_id": "task-cantrip-instrument",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 83901,
+  "duration_seconds": 80.454292374,
+  "usage": {
+    "input_tokens": 12865,
+    "output_tokens": 14150,
+    "thinking_tokens": 1518,
+    "cache_read_tokens": 0,
+    "total_tokens": 27015
+  },
+  "bytes": 38011,
+  "prompt_words": 138,
+  "prompt_sha256": "dd0245fb700f4b22d2963ca3198fcf736e50219c5c0dc5120da3ac38cb14fe39",
+  "artifact_sha256": "12a8d6754336acc579c7d7ed2498f36045e96f2fb39838b5c3d5b8fe56dc442b"
+}

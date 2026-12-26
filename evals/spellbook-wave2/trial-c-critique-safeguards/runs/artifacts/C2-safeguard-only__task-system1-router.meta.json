@@ -1,0 +1,22 @@
+{
+  "id": "C2-safeguard-only__task-system1-router",
+  "blind_code": "W2C-02",
+  "arm_id": "C2-safeguard-only",
+  "task_id": "task-system1-router",
+  "safeguard_skill": "system1-decisions",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 15705,
+  "duration_seconds": 12.657286738,
+  "usage": {
+    "input_tokens": 12978,
+    "output_tokens": 1768,
+    "thinking_tokens": 960,
+    "cache_read_tokens": 0,
+    "total_tokens": 14746
+  },
+  "bytes": 2881,
+  "non_empty_lines": 93,
+  "prompt_words": 120,
+  "prompt_sha256": "60449294c6841ac906503a8c0ab36183686f6ab3338670455ff2b0f60b104350",
+  "artifact_sha256": "a0dc4b7ec2c25aff7147b96de54a36baac372e3a1ecc7d9b5102c943a185374a"
+}

@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scry Pro — Plans &amp; Billing</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #EEF2F6;
+      --bg-selected: #EFF6FF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-on-accent: #FFFFFF;
+      --border-default: #CBD5E1;
+      --border-strong: #94A3B8;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-subtle: #DBEAFE;
+      --accent-text: #1E3A8A;
+      --warn-bg: #FEF2F2;
+      --warn-border: #FCA5A5;
+      --warn-text: #991B1B;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --sidebar-w: 248px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-default);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-header {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* @jaimintf #1: Fixed grid columns for icon, label, trailing count */
+    .nav-item-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) 28px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .nav-item-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-item-btn[aria-current="page"] {
+      background: var(--bg-selected);
+      border-color: #BFDBFE;
+      color: var(--accent-text);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      justify-self: center;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-item-btn[aria-current="page"] .nav-count {
+      color: var(--accent-text);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    .sidebar-footer-label {
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .sidebar-footer-val {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 28px 32px 48px;
+      max-width: 1160px;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .page-meta {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Billing Cycle Segmented Toggle (@jaimintf #3: outer 10px, pad 3px => inner 7px) */
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      border-color: var(--border-default);
+      color: var(--text-primary);
+    }
+
+    .save-note {
+      font-size: 12px;
+      color: var(--accent-text);
+      margin-left: 4px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 3-Tier Plan Comparison Grid (@jaimintf #5: subgrid aligns prices & CTAs) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: 16px;
+      row-gap: 0;
+    }
+
+    /* Outer radius 20px, padding 14px => inner radius <= 6px (@jaimintf #3) */
+    .plan-card {
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-rows: subgrid;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .plan-card.is-current {
+      border-color: var(--accent);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 6px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .current-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-text);
+      background: var(--accent-subtle);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .plan-desc {
+      margin: 0;
+      padding: 0 4px 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 0 4px 14px;
+    }
+
+    .plan-amount {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .plan-period {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .plan-billing-sub {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Nested feature box: r_inner = 6px <= max(2px, 20px - 14px) */
+    .plan-features {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+    }
+
+    .feature-check {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .plan-cta-wrap {
+      align-self: end;
+    }
+
+    /* CTA button: r_inner = 6px <= max(2px, 20px - 14px) */
+    .plan-cta {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .plan-cta:hover {
+      background: var(--bg-subtle);
+    }
+
+    .plan-cta.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .plan-cta.is-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .plan-cta:disabled {
+      background: var(--bg-subtle);
+      border-color: var(--border-default);
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    /* Seats & Deck Quota Layout */
+    .seats-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .seats-layout.has-drawer {
+      grid-template-columns: minmax(0, 1fr) 340px;
+    }
+
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.seats-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .seats-table th {
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      white-space: nowrap;
+    }
+
+    .seats-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-default);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .seats-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Full-row clickable, zero layout shift */
+    .seat-row {
+      cursor: pointer;
+      background: var(--bg-surface);
+    }
+
+    .seat-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .seat-row[aria-selected="true"] {
+      background: var(--bg-selected);
+    }
+
+    .member-name {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .member-role {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .col-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Exception-only badge */
+    .exception-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .normal-cell {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Inline Detail Drawer (Outer radius 16px, padding 14px => inner radius <= 2px) */
+    .detail-drawer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-drawer.is-open {
+      display: flex;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .drawer-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .close-btn {
+      padding: 4px 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 2px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .drawer-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 2px;
+      padding: 10px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .quota-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quota-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .quota-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .quota-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .quota-fill.is-warn {
+      background: #DC2626;
+    }
+
+    .drawer-decks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-decks-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .deck-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .deck-row:last-child {
+      border-bottom: none;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .drawer-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .drawer-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .drawer-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .drawer-btn.is-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .status-toast {
+      font-size: 13px;
+      color: var(--accent-text);
+      background: var(--bg-selected);
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: none;
+    }
+
+    .status-toast.is-visible {
+      display: block;
+    }
+
+    /* Mobile backdrop */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 35;
+    }
+
+    .sidebar-backdrop.is-open {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .seats-layout.has-drawer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .plans-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        row-gap: 14px;
+      }
+
+      .plan-card {
+        grid-row: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .plan-cta-wrap {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.18s ease-out;
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .main {
+        padding: 18px 16px 36px;
+        gap: 22px;
+      }
+
+      .page-header {
+        align-items: flex-start;
+      }
+
+      .seats-table th,
+      .seats-table td {
+        padding: 10px 10px;
+        font-size: 13px;
+      }
+
+      .col-hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-bar">
+    <div class="mobile-brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Scry Pro</span>
+    </div>
+    <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="sidebarNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Menu
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebarNav" aria-label="Primary navigation">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <div class="brand-title">Scry Pro</div>
+          <div class="brand-sub">Misty Step</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li>
+            <button type="button" class="nav-item-btn" data-section="Overview">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="nav-label">Overview</span>
+              <span class="nav-count">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-section="Plans & Billing" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2.5 8.5h15" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="nav-label">Plans &amp; Billing</span>
+              <span class="nav-count">1</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-section="Deck Usage">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 6.5L10 3.5L16 6.5L10 9.5L4 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M4 10L10 13L16 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 13.5L10 16.5L16 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="nav-label">Deck Usage</span>
+              <span class="nav-count">14</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-section="Team Seats">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8" cy="7" r="2.75" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 16c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="14.2" cy="7.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14.5 12.2c1.6.4 2.8 1.5 2.8 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="nav-label">Team Seats</span>
+              <span class="nav-count">8</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-section="Invoices">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 3.5h10v13l-2.5-1.5-2.5 1.5-2.5-1.5L5 16.5v-13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7.5 7.5h5M7.5 10.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="nav-label">Invoices</span>
+              <span class="nav-count">6</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-section="API Keys">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="7.5" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10H17M14.5 10v2.5M17 10v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="nav-label">API Keys</span>
+              <span class="nav-count">2</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-label">Current workspace plan</div>
+        <div class="sidebar-footer-val num" id="sidebarPlanSummary">Studio · $19/mo</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">Plans &amp; Billing</h1>
+          <p class="page-meta num" id="pageMeta">Next renewal: Jan 15, 2027 · 6 active seats</p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Billing interval">
+          <button type="button" class="toggle-btn" id="btnMonthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="toggle-btn" id="btnAnnual" aria-pressed="false">
+            Annual <span class="save-note num">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+
+      <section aria-labelledby="plansHeading">
+        <div class="section-head">
+          <h2 class="section-title" id="plansHeading">Subscription tiers</h2>
+          <span class="section-meta num" id="billingCycleNote">Billed monthly in USD</span>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+          <!-- Solo -->
+          <article class="plan-card" data-plan="solo">
+            <div class="plan-top">
+              <h3 class="plan-name">Solo</h3>
+              <span class="current-tag" hidden>Current</span>
+            </div>
+            <p class="plan-desc">Individual spaced-repetition study across all devices.</p>
+            <div class="plan-price-row">
+              <span class="plan-amount num" data-monthly="$5" data-annual="$4">$5</span>
+              <span class="plan-period">/mo</span>
+              <span class="plan-billing-sub num" data-monthly="Billed monthly" data-annual="$48/yr">Billed monthly</span>
+            </div>
+            <div class="plan-features">
+              <ul class="feature-list">
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="num">1 seat, up to 2,500 cards</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>FSRS-5 scheduling engine</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Offline sync on mobile and desktop</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-cta-wrap">
+              <button type="button" class="plan-cta" data-select-plan="solo">Start Solo plan</button>
+            </div>
+          </article>
+
+          <!-- Studio -->
+          <article class="plan-card is-current" data-plan="studio">
+            <div class="plan-top">
+              <h3 class="plan-name">Studio</h3>
+              <span class="current-tag">Current</span>
+            </div>
+            <p class="plan-desc">Shared deck authoring and scheduled review queues for small research cohorts and tutors.</p>
+            <div class="plan-price-row">
+              <span class="plan-amount num" data-monthly="$19" data-annual="$15">$19</span>
+              <span class="plan-period">/mo</span>
+              <span class="plan-billing-sub num" data-monthly="Billed monthly" data-annual="$180/yr">Billed monthly</span>
+            </div>
+            <div class="plan-features">
+              <ul class="feature-list">
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="num">Up to 8 seats, 25,000 cards</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Shared deck versioning and exports</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Audio occlusion and LaTeX rendering</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-cta-wrap">
+              <button type="button" class="plan-cta is-primary" data-select-plan="studio" disabled>Switch to Studio</button>
+            </div>
+          </article>
+
+          <!-- Team -->
+          <article class="plan-card" data-plan="team">
+            <div class="plan-top">
+              <h3 class="plan-name">Team</h3>
+              <span class="current-tag" hidden>Current</span>
+            </div>
+            <p class="plan-desc">Organization-wide deck quotas, SAML single sign-on, audit logs, and dedicated retention analytics across departments and training programs.</p>
+            <div class="plan-price-row">
+              <span class="plan-amount num" data-monthly="$49" data-annual="$39">$49</span>
+              <span class="plan-period">/mo</span>
+              <span class="plan-billing-sub num" data-monthly="Billed monthly" data-annual="$468/yr">Billed monthly</span>
+            </div>
+            <div class="plan-features">
+              <ul class="feature-list">
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="num">Unlimited seats, 150,000 cards</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>SAML SSO and role-based permissions</span>
+                </li>
+                <li>
+                  <svg class="feature-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>API webhooks and invoice billing</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-cta-wrap">
+              <button type="button" class="plan-cta" data-select-plan="team">Upgrade to Team</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="seatsHeading">
+        <div class="section-head">
+          <h2 class="section-title" id="seatsHeading">Active seats &amp; deck quota</h2>
+          <span class="section-meta num">6 of 8 seats assigned · Select a row for details</span>
+        </div>
+
+        <div class="seats-layout" id="seatsLayout">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="seats-table" aria-label="Active seats and deck quota">
+                <thead>
+                  <tr>
+                    <th scope="col">Member</th>
+                    <th scope="col" class="col-hide-mobile">Role</th>
+                    <th scope="col" class="col-num">Decks</th>
+                    <th scope="col" class="col-num">Cards used</th>
+                    <th scope="col" class="col-num">Quota</th>
+                  </tr>
+                </thead>
+                <tbody id="seatsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="detail-drawer" id="detailDrawer" aria-label="Seat details">
+            <div class="drawer-head">
+              <div>
+                <h3 class="drawer-title" id="drawerName">Member</h3>
+                <p class="drawer-sub" id="drawerRoleEmail">Role · email</p>
+              </div>
+              <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close seat details">Close</button>
+            </div>
+
+            <div class="drawer-stats">
+              <div class="stat-box">
+                <div class="stat-label">Active decks</div>
+                <div class="stat-value num" id="drawerDecks">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">30-day reviews</div>
+                <div class="stat-value num" id="drawerReviews">0</div>
+              </div>
+            </div>
+
+            <div class="quota-bar-wrap">
+              <div class="quota-bar-label">
+                <span>Card quota usage</span>
+                <span class="num" id="drawerQuotaText">0 / 0</span>
+              </div>
+              <div class="quota-track" aria-hidden="true">
+                <div class="quota-fill" id="drawerQuotaFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="drawer-decks">
+              <div class="drawer-decks-title">Largest decks</div>
+              <div id="drawerDeckList"></div>
+            </div>
+
+            <div class="drawer-actions">
+              <button type="button" class="drawer-btn is-primary" id="increaseQuotaBtn">Increase card quota</button>
+              <button type="button" class="drawer-btn" id="exportSeatBtn">Export usage CSV</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const members = [
+        {
+          id: "phaedrus",
+          name: "Phaedrus",
+          email: "phaedrus@mistystep.io",
+          role: "Workspace admin",
+          decks: 4,
+          cardsUsed: 1840,
+          cardsLimit: 5000,
+          reviews30d: 1420,
+          exception: null,
+          topDecks: [
+            { name: "Classical Greek Morphology", cards: 890 },
+            { name: "Distributed Systems Papers", cards: 610 },
+            { name: "Linear Algebra Proofs", cards: 340 }
+          ]
+        },
+        {
+          id: "kaylee",
+          name: "Kaylee",
+          email: "kaylee@mistystep.io",
+          role: "Deck author",
+          decks: 3,
+          cardsUsed: 2450,
+          cardsLimit: 5000,
+          reviews30d: 1890,
+          exception: null,
+          topDecks: [
+            { name: "Organic Chemistry Reactions", cards: 1320 },
+            { name: "Lab Safety Protocols", cards: 680 },
+            { name: "Spectroscopy Peaks", cards: 450 }
+          ]
+        },
+        {
+          id: "amos",
+          name: "Amos",
+          email: "amos@mistystep.io",
+          role: "Member",
+          decks: 2,
+          cardsUsed: 1120,
+          cardsLimit: 5000,
+          reviews30d: 760,
+          exception: null,
+          topDecks: [
+            { name: "Rust Memory Model", cards: 740 },
+            { name: "Linux Kernel Syscalls", cards: 380 }
+          ]
+        },
+        {
+          id: "mina",
+          name: "Mina",
+          email: "mina@mistystep.io",
+          role: "Deck author",
+          decks: 5,
+          cardsUsed: 3100,
+          cardsLimit: 5000,
+          reviews30d: 2310,
+          exception: null,
+          topDecks: [
+            { name: "Japanese Kanji N2", cards: 1640 },
+            { name: "Pitch Accent Minimal Pairs", cards: 920 },
+            { name: "Technical Vocabulary", cards: 540 }
+          ]
+        },
+        {
+          id: "devon",
+          name: "Devon",
+          email: "devon@mistystep.io",
+          role: "Member",
+          decks: 6,
+          cardsUsed: 4900,
+          cardsLimit: 5000,
+          reviews30d: 3640,
+          exception: "Quota 98%",
+          topDecks: [
+            { name: "Neuroanatomy Atlas", cards: 2210 },
+            { name: "Pharmacology Mechanisms", cards: 1690 },
+            { name: "Clinical Vignettes", cards: 1000 }
+          ]
+        },
+        {
+          id: "sora",
+          name: "Sora",
+          email: "sora@mistystep.io",
+          role: "Member",
+          decks: 2,
+          cardsUsed: 940,
+          cardsLimit: 5000,
+          reviews30d: 580,
+          exception: null,
+          topDecks: [
+            { name: "Typeface Classification", cards: 560 },
+            { name: "Color Science Formulas", cards: 380 }
+          ]
+        }
+      ];
+
+      let billingCycle = "monthly";
+      let currentPlan = "studio";
+      let selectedMemberId = null;
+
+      const btnMonthly = document.getElementById("btnMonthly");
+      const btnAnnual = document.getElementById("btnAnnual");
+      const billingCycleNote = document.getElementById("billingCycleNote");
+      const sidebarPlanSummary = document.getElementById("sidebarPlanSummary");
+      const statusToast = document.getElementById("statusToast");
+      const seatsTbody = document.getElementById("seatsTbody");
+      const seatsLayout = document.getElementById("seatsLayout");
+      const detailDrawer = document.getElementById("detailDrawer");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const increaseQuotaBtn = document.getElementById("increaseQuotaBtn");
+      const exportSeatBtn = document.getElementById("exportSeatBtn");
+
+      const planMeta = {
+        solo: { label: "Solo", monthly: "$5/mo", annual: "$4/mo" },
+        studio: { label: "Studio", monthly: "$19/mo", annual: "$15/mo" },
+        team: { label: "Team", monthly: "$49/mo", annual: "$39/mo" }
+      };
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.classList.add("is-visible");
+      }
+
+      function updatePricingUI() {
+        btnMonthly.setAttribute("aria-pressed", String(billingCycle === "monthly"));
+        btnAnnual.setAttribute("aria-pressed", String(billingCycle === "annual"));
+        billingCycleNote.textContent = billingCycle === "monthly"
+          ? "Billed monthly in USD"
+          : "Billed annually in USD (20% discount)";
+
+        document.querySelectorAll(".plan-amount").forEach(function (el) {
+          el.textContent = el.dataset[billingCycle];
+        });
+        document.querySelectorAll(".plan-billing-sub").forEach(function (el) {
+          el.textContent = el.dataset[billingCycle];
+        });
+
+        const meta = planMeta[currentPlan];
+        sidebarPlanSummary.textContent = meta.label + " · " + meta[billingCycle];
+      }
+
+      function updatePlanCards() {
+        document.querySelectorAll(".plan-card").forEach(function (card) {
+          const plan = card.dataset.plan;
+          const isCurrent = plan === currentPlan;
+          card.classList.toggle("is-current", isCurrent);
+          const tag = card.querySelector(".current-tag");
+          if (tag) tag.hidden = !isCurrent;
+          const btn = card.querySelector(".plan-cta");
+          if (btn) {
+            btn.disabled = isCurrent;
+            btn.classList.toggle("is-primary", isCurrent);
+          }
+        });
+        updatePricingUI();
+      }
+
+      btnMonthly.addEventListener("click", function () {
+        billingCycle = "monthly";
+        updatePricingUI();
+      });
+
+      btnAnnual.addEventListener("click", function () {
+        billingCycle = "annual";
+        updatePricingUI();
+      });
+
+      document.querySelectorAll("[data-select-plan]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentPlan = btn.dataset.selectPlan;
+          updatePlanCards();
+          const meta = planMeta[currentPlan];
+          showToast("Workspace plan updated to " + meta.label + " (" + meta[billingCycle] + ").");
+        });
+      });
+
+      function renderSeats() {
+        seatsTbody.innerHTML = "";
+        members.forEach(function (m) {
+          const pct = Math.round((m.cardsUsed / m.cardsLimit) * 100);
+          const tr = document.createElement("tr");
+          tr.className = "seat-row";
+          tr.tabIndex = 0;
+          tr.setAttribute("aria-selected", String(m.id === selectedMemberId));
+
+          const quotaCellHtml = m.exception
+            ? '<span class="exception-badge">' + m.exception + '</span>'
+            : '<span class="normal-cell num">' + pct + '%</span>';
+
+          tr.innerHTML =
+            '<td><span class="member-name">' + m.name + '</span></td>' +
+            '<td class="col-hide-mobile"><span class="member-role">' + m.role + '</span></td>' +
+            '<td class="col-num">' + m.decks + '</td>' +
+            '<td class="col-num">' + m.cardsUsed.toLocaleString() + ' / ' + m.cardsLimit.toLocaleString() + '</td>' +
+            '<td class="col-num">' + quotaCellHtml + '</td>';
+
+          tr.addEventListener("click", function () {
+            openDrawer(m.id);
+          });
+          tr.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openDrawer(m.id);
+            }
+          });
+          seatsTbody.appendChild(tr);
+        });
+      }
+
+      function openDrawer(memberId) {
+        selectedMemberId = memberId;
+        const m = members.find(function (item) { return item.id === memberId; });
+        if (!m) return;
+
+        const pct = Math.min(100, Math.round((m.cardsUsed / m.cardsLimit) * 100));
+        document.getElementById("drawerName").textContent = m.name;
+        document.getElementById("drawerRoleEmail").textContent = m.role + " · " + m.email;
+        document.getElementById("drawerDecks").textContent = String(m.decks);
+        document.getElementById("drawerReviews").textContent = m.reviews30d.toLocaleString();
+        document.getElementById("drawerQuotaText").textContent =
+          m.cardsUsed.toLocaleString() + " / " + m.cardsLimit.toLocaleString() + " (" + pct + "%)";
+
+        const fill = document.getElementById("drawerQuotaFill");
+        fill.style.width = pct + "%";
+        fill.classList.toggle("is-warn", pct >= 90);
+
+        const deckList = document.getElementById("drawerDeckList");
+        deckList.innerHTML = "";
+        m.topDecks.forEach(function (d) {
+          const row = document.createElement("div");
+          row.className = "deck-row";
+          row.innerHTML = '<span>' + d.name + '</span><span class="num">' + d.cards.toLocaleString() + ' cards</span>';
+          deckList.appendChild(row);
+        });
+
+        detailDrawer.classList.add("is-open");
+        seatsLayout.classList.add("has-drawer");
+        renderSeats();
+      }
+
+      function closeDrawer() {
+        selectedMemberId = null;
+        detailDrawer.classList.remove("is-open");
+        seatsLayout.classList.remove("has-drawer");
+        renderSeats();
+      }
+
+      closeDrawerBtn.addEventListener("click", closeDrawer);
+
+      increaseQuotaBtn.addEventListener("click", function () {
+        const m = members.find(function (item) { return item.id === selectedMemberId; });
+        if (!m) return;
+        m.cardsLimit += 2500;
+        const pct = Math.round((m.cardsUsed / m.cardsLimit) * 100);
+        m.exception = pct >= 90 ? "Quota " + pct + "%" : null;
+        openDrawer(m.id);
+        showToast("Increased " + m.name + "'s card quota to " + m.cardsLimit.toLocaleString() + " cards.");
+      });
+
+      exportSeatBtn.addEventListener("click", function () {
+        const m = members.find(function (item) { return item.id === selectedMemberId; });
+        if (!m) return;
+        showToast("Prepared usage CSV for " + m.name + " (" + m.decks + " decks).");
+      });
+
+      // Sidebar navigation interaction
+      const navButtons = document.querySelectorAll(".nav-item-btn");
+      const pageTitle = document.getElementById("pageTitle");
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          navButtons.forEach(function (b) { b.removeAttribute("aria-current"); });
+          btn.setAttribute("aria-current", "page");
+          pageTitle.textContent = btn.dataset.section;
+          closeMobileMenu();
+        });
+      });
+
+      // Mobile drawer controls
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const sidebarNav = document.getElementById("sidebarNav");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function closeMobileMenu() {
+        sidebarNav.classList.remove("is-open");
+        sidebarBackdrop.classList.remove("is-open");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      mobileMenuBtn.addEventListener("click", function () {
+        const isOpen = sidebarNav.classList.toggle("is-open");
+        sidebarBackdrop.classList.toggle("is-open", isOpen);
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      sidebarBackdrop.addEventListener("click", closeMobileMenu);
+
+      updatePlanCards();
+      renderSeats();
+    })();
+  </script>
+</body>
+</html>

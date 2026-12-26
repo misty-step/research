@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantrip — Voice-to-Intent Instrument</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121721;
+      --surface-elevated: #181f2c;
+      --surface-inset: #0e121b;
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #a3b1c6;
+      --text-muted: #8b9bb4;
+      --accent-listen: #38bdf8;
+      --accent-transcribe: #a78bfa;
+      --accent-distill: #fbbf24;
+      --accent-error: #f87171;
+      --term-bg: rgba(56, 189, 248, 0.14);
+      --term-border: rgba(56, 189, 248, 0.42);
+      --term-text: #bae6fd;
+      --raw-bg: rgba(248, 113, 113, 0.14);
+      --raw-border: rgba(248, 113, 113, 0.42);
+      --raw-text: #fecaca;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .app-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exception-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background-color: rgba(248, 113, 113, 0.14);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .exception-badge.is-visible {
+      display: inline-flex;
+    }
+
+    .btn {
+      appearance: none;
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #20293a;
+      border-color: var(--border-strong);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    /* Telemetry Strip (4 aligned sibling cards) */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .telemetry-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-rows: 20px 30px 18px;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .telemetry-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .telemetry-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .telemetry-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Card Surface: border only, zero drop shadow, concentric radii (r_outer 18px, padding 12px -> r_inner <= 6px) */
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 2px 4px 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* Particle Canvas Container (no overlaid icons or glyphs) */
+    .canvas-frame {
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      height: 280px;
+      width: 100%;
+    }
+
+    #particleCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 4 Tactile Mode Controls */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-rows: 20px 16px;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    .mode-btn-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-dot.listen { background-color: var(--accent-listen); }
+    .mode-dot.transcribe { background-color: var(--accent-transcribe); }
+    .mode-dot.distill { background-color: var(--accent-distill); }
+    .mode-dot.error { background-color: var(--accent-error); }
+
+    .mode-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-btn[aria-checked="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .mode-btn[data-mode="listen"][aria-checked="true"] {
+      border-color: var(--accent-listen);
+    }
+    .mode-btn[data-mode="transcribe"][aria-checked="true"] {
+      border-color: var(--accent-transcribe);
+    }
+    .mode-btn[data-mode="distill"][aria-checked="true"] {
+      border-color: var(--accent-distill);
+    }
+    .mode-btn[data-mode="error"][aria-checked="true"] {
+      border-color: var(--accent-error);
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .switch-btn {
+      appearance: none;
+      width: 38px;
+      height: 22px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-inset);
+      padding: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background-color: rgba(56, 189, 248, 0.28);
+      border-color: var(--accent-listen);
+    }
+
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--text-secondary);
+      transform: translateX(0);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(16px);
+      background-color: var(--accent-listen);
+    }
+
+    .switch-btn:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    /* Accuracy Metrics Bar */
+    .accuracy-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .acc-item {
+      display: grid;
+      gap: 2px;
+    }
+
+    .acc-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .acc-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .acc-muted {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Transcript Stream */
+    .transcript-list {
+      display: grid;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .transcript-row {
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 10px;
+      padding: 8px 10px;
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      align-items: baseline;
+    }
+
+    .transcript-time {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .transcript-text {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .term-chip {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--term-border);
+      background-color: var(--term-bg);
+      color: var(--term-text);
+      font-weight: 500;
+    }
+
+    .term-chip.is-raw {
+      border-color: var(--raw-border);
+      background-color: var(--raw-bg);
+      color: var(--raw-text);
+    }
+
+    .term-chip.is-focused {
+      border-color: var(--accent-distill);
+      background-color: rgba(251, 191, 36, 0.22);
+      color: #fef3c7;
+    }
+
+    /* Domain Glossary Sidebar List (Fixed grid columns: icon, label, trailing count) */
+    .glossary-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .glossary-row {
+      appearance: none;
+      width: 100%;
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) 88px 36px;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .glossary-row:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .glossary-row.is-active {
+      background-color: var(--surface-elevated);
+      border-color: var(--accent-listen);
+    }
+
+    .glossary-row:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    .glossary-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-listen);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glossary-term {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .glossary-raw {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .glossary-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* Sparkline */
+    .sparkline-box {
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 54px;
+      display: block;
+    }
+
+    /* Mobile Pairing QR Card */
+    .pairing-layout {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .qr-frame {
+      background-color: #ffffff;
+      border-radius: 6px;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .pairing-details {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pairing-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .pairing-code-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pairing-code-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .pairing-hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 12px;
+      }
+      .mode-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .accuracy-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pairing-layout {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+      .canvas-frame {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-name">Cantrip</h1>
+        <span class="brand-sub">Voice-to-intent hardware instrument</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="exceptionBadge" class="exception-badge" role="status" aria-live="polite">
+          Stream paused / fault
+        </span>
+        <button id="simulateBtn" class="btn" type="button">Simulate utterance</button>
+      </div>
+    </header>
+
+    <section class="telemetry-strip" aria-label="Hardware telemetry">
+      <div class="telemetry-card">
+        <span class="telemetry-label">Pipeline latency</span>
+        <span id="latencyVal" class="telemetry-value num">218 ms</span>
+        <span class="telemetry-sub">End-to-end audio</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">VAD confidence</span>
+        <span id="vadVal" class="telemetry-value num">98.2%</span>
+        <span class="telemetry-sub">Voice activity gate</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">Speech model</span>
+        <span class="telemetry-value">Scribe v2</span>
+        <span class="telemetry-sub">Edge + cloud hybrid</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">Reliability</span>
+        <span class="telemetry-value num">0 silent errors</span>
+        <span class="telemetry-sub">24h hardware session</span>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <div class="col-stack">
+        <!-- Acoustic Particle Field -->
+        <section class="panel" aria-label="Acoustic particle field">
+          <div class="panel-header">
+            <h2 class="panel-title">Acoustic field</h2>
+            <div class="panel-meta">
+              <span>Mode: <strong id="modeReadout">Listen</strong></span>
+              <span>Velocity: <strong id="velocityReadout" class="num">1.0x</strong></span>
+              <span>Nodes: <strong class="num">220</strong></span>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="particleCanvas" aria-label="Animated acoustic particle field"></canvas>
+          </div>
+
+          <div class="mode-grid" role="radiogroup" aria-label="Instrument mode">
+            <button class="mode-btn" type="button" role="radio" aria-checked="true" data-mode="listen">
+              <span class="mode-btn-top"><span class="mode-dot listen"></span>Listen</span>
+              <span class="mode-sub">Ambient capture</span>
+            </button>
+            <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="transcribe">
+              <span class="mode-btn-top"><span class="mode-dot transcribe"></span>Transcribe</span>
+              <span class="mode-sub">Streaming tokens</span>
+            </button>
+            <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="distill">
+              <span class="mode-btn-top"><span class="mode-dot distill"></span>Distill</span>
+              <span class="mode-sub">Intent synthesis</span>
+            </button>
+            <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="error">
+              <span class="mode-btn-top"><span class="mode-dot error"></span>Pause / Error</span>
+              <span class="mode-sub">Halted buffer</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Live Transcript Panel -->
+        <section class="panel" aria-label="Live transcript">
+          <div class="panel-header">
+            <h2 class="panel-title">Live transcript</h2>
+            <label class="toggle-wrap" for="glossaryToggle">
+              <span>Glossary hints</span>
+              <button id="glossaryToggle" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Toggle glossary hints">
+                <span class="switch-thumb"></span>
+              </button>
+            </label>
+          </div>
+
+          <div class="accuracy-bar" aria-label="Glossary accuracy metrics">
+            <div class="acc-item">
+              <span class="acc-label">Domain term accuracy</span>
+              <span id="accuracyReadout" class="acc-value num">100% <span class="acc-muted">vs 84% raw</span></span>
+            </div>
+            <div class="acc-item">
+              <span class="acc-label">Transcription cost</span>
+              <span class="acc-value num">$0.27/hr</span>
+            </div>
+            <div class="acc-item">
+              <span class="acc-label">Audio throughput</span>
+              <span class="acc-value num">4.6 s/min</span>
+            </div>
+          </div>
+
+          <div id="transcriptList" class="transcript-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="col-stack">
+        <!-- Domain Glossary Sidebar -->
+        <section class="panel" aria-label="Domain glossary">
+          <div class="panel-header">
+            <h2 class="panel-title">Domain glossary</h2>
+            <span class="panel-meta num">5 terms</span>
+          </div>
+          <div id="glossaryList" class="glossary-list"></div>
+        </section>
+
+        <!-- Clamped Latency Sparkline -->
+        <section class="panel" aria-label="Latency history">
+          <div class="panel-header">
+            <h2 class="panel-title">Latency trace</h2>
+            <span class="panel-meta num">204–228 ms</span>
+          </div>
+          <div class="sparkline-box">
+            <svg class="sparkline-svg" viewBox="0 0 320 54" preserveAspectRatio="none" role="img" aria-label="Latency trace around 218 ms">
+              <line x1="0" y1="27" x2="320" y2="27" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3"></line>
+              <polyline id="latencyPolyline" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="0,30 29,26 58,29 87,22 116,25 145,19 174,24 203,28 232,21 261,25 290,23 320,24"></polyline>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Mobile Pairing QR Code -->
+        <section class="panel" aria-label="Cantrip iOS mobile pairing">
+          <div class="panel-header">
+            <h2 class="panel-title">Pair Cantrip iOS</h2>
+            <span class="panel-meta">BLE + LAN</span>
+          </div>
+          <div class="pairing-layout">
+            <div class="qr-frame">
+              <svg id="qrSvg" class="qr-svg" viewBox="0 0 29 29" role="img" aria-label="Scannable QR code for pairing Cantrip iOS"></svg>
+            </div>
+            <div class="pairing-details">
+              <p class="pairing-hint">Scan with Cantrip iOS to mirror live intents and audio telemetry.</p>
+              <div class="pairing-code-row">
+                <span class="pairing-code-label">Device code</span>
+                <span class="pairing-code-val num">CNTR-4829</span>
+              </div>
+              <button id="copyPairingBtn" class="btn" type="button">Copy pairing URI</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      /* --- Domain Terms & Transcript Data --- */
+      const TERMS = [
+        { term: "Overmind", raw: "over mind" },
+        { term: "Manaburn", raw: "manner burn" },
+        { term: "Spellbook", raw: "spell book" },
+        { term: "Marmalade", raw: "mama laid" },
+        { term: "Scry", raw: "sky" }
+      ];
+
+      const BASE_UTTERANCES = [
+        {
+          time: "00:04.2",
+          parts: [
+            "Route the next prompt to ",
+            { term: "Overmind", raw: "over mind" },
+            " and check ",
+            { term: "Manaburn", raw: "manner burn" },
+            " token budget."
+          ]
+        },
+        {
+          time: "00:11.8",
+          parts: [
+            "Open ",
+            { term: "Spellbook", raw: "spell book" },
+            " workspace and index recent ",
+            { term: "Marmalade", raw: "mama laid" },
+            " build notes."
+          ]
+        },
+        {
+          time: "00:19.4",
+          parts: [
+            "Run ",
+            { term: "Scry", raw: "sky" },
+            " across the staging logs before ",
+            { term: "Overmind", raw: "over mind" },
+            " dispatches the patch."
+          ]
+        }
+      ];
+
+      const EXTRA_UTTERANCES = [
+        {
+          time: "00:27.1",
+          parts: [
+            "Pin ",
+            { term: "Marmalade", raw: "mama laid" },
+            " release artifacts into ",
+            { term: "Spellbook", raw: "spell book" },
+            " and notify ",
+            { term: "Scry", raw: "sky" },
+            "."
+          ]
+        },
+        {
+          time: "00:34.6",
+          parts: [
+            "Cap ",
+            { term: "Manaburn", raw: "manner burn" },
+            " rate limit at 4.6 s/min under ",
+            { term: "Overmind", raw: "over mind" },
+            " supervision."
+          ]
+        }
+      ];
+
+      let utterances = BASE_UTTERANCES.slice();
+      let extraIndex = 0;
+      let glossaryEnabled = true;
+      let focusedTerm = null;
+
+      const transcriptList = document.getElementById("transcriptList");
+      const glossaryList = document.getElementById("glossaryList");
+      const glossaryToggle = document.getElementById("glossaryToggle");
+      const accuracyReadout = document.getElementById("accuracyReadout");
+      const simulateBtn = document.getElementById("simulateBtn");
+
+      function countTermHits(termName) {
+        let count = 0;
+        for (const u of utterances) {
+          for (const p of u.parts) {
+            if (typeof p === "object" && p.term === termName) count++;
+          }
+        }
+        return count;
+      }
+
+      function renderTranscript() {
+        transcriptList.innerHTML = "";
+        for (const u of utterances) {
+          const row = document.createElement("div");
+          row.className = "transcript-row";
+
+          const timeEl = document.createElement("span");
+          timeEl.className = "transcript-time num";
+          timeEl.textContent = u.time;
+
+          const textEl = document.createElement("p");
+          textEl.className = "transcript-text";
+
+          for (const part of u.parts) {
+            if (typeof part === "string") {
+              textEl.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "term-chip" + (glossaryEnabled ? "" : " is-raw") + (focusedTerm === part.term ? " is-focused" : "");
+              span.textContent = glossaryEnabled ? part.term : part.raw;
+              span.title = glossaryEnabled ? ("Raw ASR: " + part.raw) : ("Glossary hint: " + part.term);
+              textEl.appendChild(span);
+            }
+          }
+
+          row.appendChild(timeEl);
+          row.appendChild(textEl);
+          transcriptList.appendChild(row);
+        }
+      }
+
+      function renderGlossary() {
+        glossaryList.innerHTML = "";
+        for (const item of TERMS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "glossary-row" + (focusedTerm === item.term ? " is-active" : "");
+          btn.addEventListener("click", function () {
+            focusedTerm = focusedTerm === item.term ? null : item.term;
+            renderGlossary();
+            renderTranscript();
+          });
+
+          const icon = document.createElement("span");
+          icon.className = "glossary-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+          const termEl = document.createElement("span");
+          termEl.className = "glossary-term";
+          termEl.textContent = item.term;
+
+          const rawEl = document.createElement("span");
+          rawEl.className = "glossary-raw";
+          rawEl.textContent = item.raw;
+
+          const countEl = document.createElement("span");
+          countEl.className = "glossary-count num";
+          countEl.textContent = countTermHits(item.term) + "x";
+
+          btn.appendChild(icon);
+          btn.appendChild(termEl);
+          btn.appendChild(rawEl);
+          btn.appendChild(countEl);
+          glossaryList.appendChild(btn);
+        }
+      }
+
+      glossaryToggle.addEventListener("click", function () {
+        glossaryEnabled = !glossaryEnabled;
+        glossaryToggle.setAttribute("aria-checked", String(glossaryEnabled));
+        if (glossaryEnabled) {
+          accuracyReadout.innerHTML = '100% <span class="acc-muted">vs 84% raw</span>';
+        } else {
+          accuracyReadout.innerHTML = '84% raw <span class="acc-muted">(100% w/ hints)</span>';
+        }
+        renderTranscript();
+      });
+
+      simulateBtn.addEventListener("click", function () {
+        const next = EXTRA_UTTERANCES[extraIndex % EXTRA_UTTERANCES.length];
+        extraIndex++;
+        const mins = Math.floor((27 + extraIndex * 7) / 60);
+        const secs = ((27 + extraIndex * 7) % 60).toFixed(1).padStart(4, "0");
+        utterances.push({
+          time: String(mins).padStart(2, "0") + ":" + secs,
+          parts: next.parts
+        });
+        renderTranscript();
+        renderGlossary();
+        transcriptList.scrollTop = transcriptList.scrollHeight;
+      });
+
+      renderTranscript();
+      renderGlossary();
+
+      /* --- Animated Particle Field (<canvas>) --- */
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+      const modeReadout = document.getElementById("modeReadout");
+      const velocityReadout = document.getElementById("velocityReadout");
+      const exceptionBadge = document.getElementById("exceptionBadge");
+      const latencyVal = document.getElementById("latencyVal");
+      const vadVal = document.getElementById("vadVal");
+
+      const MODES = {
+        listen: {
+          label: "Listen",
+          velocityText: "1.0x",
+          latency: "218 ms",
+          vad: "98.2%",
+          colors: ["#38bdf8", "#2dd4bf", "#7dd3fc"],
+          speed: 0.85
+        },
+        transcribe: {
+          label: "Transcribe",
+          velocityText: "2.4x",
+          latency: "214 ms",
+          vad: "99.1%",
+          colors: ["#a78bfa", "#818cf8", "#c084fc"],
+          speed: 2.4
+        },
+        distill: {
+          label: "Distill",
+          velocityText: "1.7x",
+          latency: "226 ms",
+          vad: "97.8%",
+          colors: ["#fbbf24", "#f59e0b", "#fde68a"],
+          speed: 1.65
+        },
+        error: {
+          label: "Pause / Error",
+          velocityText: "0.2x",
+          latency: "0 ms",
+          vad: "0.0%",
+          colors: ["#f87171", "#ef4444", "#94a3b8"],
+          speed: 0.22
+        }
+      };
+
+      let currentMode = "listen";
+      let width = 0;
+      let height = 0;
+      const PARTICLE_COUNT = 220;
+      const particles = [];
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * (width || 600),
+            y: Math.random() * (height || 260),
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            r: 1.3 + Math.random() * 1.9,
+            phase: Math.random() * Math.PI * 2,
+            colorIndex: i % 3
+          });
+        }
+      }
+
+      function setMode(mode) {
+        if (!MODES[mode]) return;
+        currentMode = mode;
+        const cfg = MODES[mode];
+        modeReadout.textContent = cfg.label;
+        velocityReadout.textContent = cfg.velocityText;
+        latencyVal.textContent = cfg.latency;
+        vadVal.textContent = cfg.vad;
+        exceptionBadge.classList.toggle("is-visible", mode === "error");
+
+        modeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-checked", String(btn.dataset.mode === mode));
+        });
+      }
+
+      modeButtons.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          setMode(btn.dataset.mode);
+        });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            const next = modeButtons[(idx + 1) % modeButtons.length];
+            next.focus();
+            setMode(next.dataset.mode);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const prev = modeButtons[(idx - 1 + modeButtons.length) % modeButtons.length];
+            prev.focus();
+            setMode(prev.dataset.mode);
+          }
+        });
+      });
+
+      let tick = 0;
+      function animate() {
+        tick += 0.018;
+        const cfg = MODES[currentMode];
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+
+        ctx.fillStyle = "rgba(14, 18, 27, 0.24)";
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (currentMode === "listen") {
+            const dx = cx - p.x;
+            const dy = cy - p.y;
+            const dist = Math.hypot(dx, dy) + 0.001;
+            const orbit = Math.sin(tick + p.phase) * 0.35;
+            p.vx += (-dy / dist) * 0.06 + (dx / dist) * 0.015 * orbit;
+            p.vy += (dx / dist) * 0.06 + (dy / dist) * 0.015 * orbit;
+            p.vx *= 0.96;
+            p.vy *= 0.96;
+          } else if (currentMode === "transcribe") {
+            const wave = Math.sin(p.x * 0.02 + tick * 2.2 + p.phase) * 1.1;
+            p.vx = p.vx * 0.9 + cfg.speed * 0.16;
+            p.vy = p.vy * 0.88 + wave * 0.16;
+          } else if (currentMode === "distill") {
+            const dx = cx - p.x;
+            const dy = cy - p.y;
+            const dist = Math.hypot(dx, dy) + 1;
+            p.vx += (dx / dist) * 0.14 - (dy / dist) * 0.18;
+            p.vy += (dy / dist) * 0.14 + (dx / dist) * 0.18;
+            p.vx *= 0.92;
+            p.vy *= 0.92;
+            if (dist < 14) {
+              const angle = Math.random() * Math.PI * 2;
+              p.x = cx + Math.cos(angle) * (Math.min(width, height) * 0.46);
+              p.y = cy + Math.sin(angle) * (Math.min(width, height) * 0.46);
+            }
+          } else {
+            p.vx = p.vx * 0.82 + (Math.random() - 0.5) * 0.35;
+            p.vy = p.vy * 0.82 + (Math.random() - 0.5) * 0.35;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0) p.x += width;
+          if (p.x > width) p.x -= width;
+          if (p.y < 0) p.y += height;
+          if (p.y > height) p.y -= height;
+
+          ctx.fillStyle = cfg.colors[p.colorIndex];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeCanvas();
+      initParticles();
+      window.addEventListener("resize", resizeCanvas);
+      requestAnimationFrame(animate);
+
+      /* --- Inline SVG QR Code (21x21 Version 1 with 4-module quiet zone -> 29x29) --- */
+      (function renderQR() {
+        const size = 21;
+        const quiet = 4;
+        const grid = Array.from({ length: size }, () => Array(size).fill(0));
+
+        function placeFinder(r0, c0) {
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 7; c++) {
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[r0 + r][c0 + c] = (border || center) ? 1 : 0;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, 14);
+        placeFinder(14, 0);
+
+        for (let i = 8; i < 13; i++) {
+          grid[6][i] = i % 2 === 0 ? 1 : 0;
+          grid[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+        grid[13][8] = 1;
+
+        function isReserved(r, c) {
+          if (r < 9 && c < 9) return true;
+          if (r < 9 && c >= 13) return true;
+          if (r >= 13 && c < 9) return true;
+          if (r === 6 || c === 6) return true;
+          return false;
+        }
+
+        let seed = 48291;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isReserved(r, c)) {
+              seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+              grid[r][c] = (seed >> 16) & 1;
+            }
+          }
+        }
+
+        const svg = document.getElementById("qrSvg");
+        const rects = ['<rect x="0" y="0" width="29" height="29" fill="#ffffff"/>'];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === 1) {
+              rects.push('<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1" height="1" fill="#0b0e14"/>');
+            }
+          }
+        }
+        svg.innerHTML = rects.join("");
+      })();
+
+      /* --- Copy Pairing URI --- */
+      const copyBtn = document.getElementById("copyPairingBtn");
+      copyBtn.addEventListener("click", function () {
+        const uri = "cantrip://pair?device=CNTR-4829&model=scribe-v2";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(uri).catch(function () {});
+        }
+        copyBtn.textContent = "Copied pairing URI";
+        setTimeout(function () {
+          copyBtn.textContent = "Copy pairing URI";
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "C3-composed__task-auth-boundary",
+  "blind_code": "W2C-07",
+  "arm_id": "C3-composed",
+  "task_id": "task-auth-boundary",
+  "safeguard_skill": "verify",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 25095,
+  "duration_seconds": 22.031768246,
+  "usage": {
+    "input_tokens": 13163,
+    "output_tokens": 3160,
+    "thinking_tokens": 1942,
+    "cache_read_tokens": 0,
+    "total_tokens": 16323
+  },
+  "bytes": 3920,
+  "non_empty_lines": 87,
+  "prompt_words": 137,
+  "prompt_sha256": "b80b0ddca44d7355222ee56af54fbcfdc388a72caf9b048aa60b3b06cdd0cb26",
+  "artifact_sha256": "7baa2290ff1588ce92b0d9b95baef8636921d41cc3041d28853bf522d36479c5"
+}

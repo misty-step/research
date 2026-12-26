@@ -1,0 +1,73 @@
+{
+  "id": "A0-baseline__task-worker-readiness",
+  "arm_id": "A0-baseline",
+  "task_id": "task-worker-readiness",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 1,
+  "total_duration_sec": 13.81,
+  "total_input_tokens": 18513,
+  "total_cache_read_tokens": 40249,
+  "total_output_tokens": 1311,
+  "frontier_all_tokens": 60073,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.08728,
+  "files_touched": [
+    "src/worker.mjs"
+  ],
+  "diff_stat": "src/worker.mjs | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)",
+  "hidden_check": {
+    "passed": false,
+    "checks_passed": 3,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "api_ready_contract",
+        "passed": false,
+        "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+      },
+      {
+        "name": "telemetry_status_prod_404_and_prev_200",
+        "passed": true,
+        "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+      },
+      {
+        "name": "route_registered",
+        "passed": false,
+        "detail": "undefined"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_cold",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 13.811378813,
+      "usage": {
+        "input_tokens": 18513,
+        "output_tokens": 1311,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 40249,
+        "total_tokens": 19824
+      },
+      "stderr": "",
+      "response_preview": "I added both routes and registered `/api/ready`. `node --test test/telemetry.test.mjs test/experiments.test.mjs` passes (20 of 20). I didn't write new tests for the two routes or call them directly.\n\n- **`GET /api/ready`:** it returns 200 w"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

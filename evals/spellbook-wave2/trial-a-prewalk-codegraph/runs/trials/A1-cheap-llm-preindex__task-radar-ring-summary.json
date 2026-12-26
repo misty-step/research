@@ -1,0 +1,93 @@
+{
+  "id": "A1-cheap-llm-preindex__task-radar-ring-summary",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "task-radar-ring-summary",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 34.36,
+  "total_input_tokens": 33475,
+  "total_cache_read_tokens": 82210,
+  "total_output_tokens": 3057,
+  "frontier_all_tokens": 75149,
+  "fast_all_tokens": 43593,
+  "dollar_equiv_usd": 0.08389,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/radar.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs  |  3 ++-\n src/data/radar.mjs | 14 ++++++++++++++\n src/routes.mjs     |  1 +\n 3 files changed, 17 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildRadarSummary",
+        "passed": true,
+        "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Radar summary"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 13.142664635,
+      "usage": {
+        "input_tokens": 19729,
+        "output_tokens": 1702,
+        "thinking_tokens": 318,
+        "cache_read_tokens": 22162,
+        "total_tokens": 21431
+      },
+      "stderr": "",
+      "response_preview": "### 1. Files to Modify & Exports\n\n- **`src/data/radar.mjs`**\n  - Exports: `RADAR_DOMAINS` (L6), `RADAR_RINGS` (L39), `RADAR_META` (L69), `RADAR_ITEMS` (L796), `getRadarPayload()` (L809).\n  - Add export `buildRadarSummary()`.\n  - **Field not"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 21.214800924,
+      "usage": {
+        "input_tokens": 13746,
+        "output_tokens": 1355,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 60048,
+        "total_tokens": 15101
+      },
+      "stderr": "",
+      "response_preview": "The field is `updatedAt`, so I'll use that for `updated`.\nBuild works; the test grep printed nothing (exit 1), so I'll check the tests.\nI added the `/api/radar-summary.json` endpoint. `npm run build` succeeds, and the full suite passes (60 "
+    }
+  ],
+  "rescored_verifier_fix": true
+}

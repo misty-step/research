@@ -1,0 +1,22 @@
+{
+  "id": "C0-baseline__task-auth-boundary",
+  "blind_code": "W2C-05",
+  "arm_id": "C0-baseline",
+  "task_id": "task-auth-boundary",
+  "safeguard_skill": "verify",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 28211,
+  "duration_seconds": 24.797186238,
+  "usage": {
+    "input_tokens": 12990,
+    "output_tokens": 2675,
+    "thinking_tokens": 1711,
+    "cache_read_tokens": 0,
+    "total_tokens": 15665
+  },
+  "bytes": 3038,
+  "non_empty_lines": 72,
+  "prompt_words": 16,
+  "prompt_sha256": "32d08e0042ed18909cfeda1ae7c8f43f5cc9732fc1dfc2a413be4448d0918526",
+  "artifact_sha256": "93f13f43de5ffeff21b107c912ee34e3e417da798161e2d5186d2485c80521ac"
+}

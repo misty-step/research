@@ -1,0 +1,93 @@
+{
+  "verified_at": "2026-12-26T10:21:43.752Z",
+  "matrix": [
+    {
+      "id": "desktop-light",
+      "metrics": {
+        "url": "http://127.0.0.1:42755/",
+        "title": "Spellbook Wave 2 Workflow Eval & Hillclimbing Suite · Misty Step Research",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorScheme": "light",
+        "overflowPx": 0,
+        "cls": 0,
+        "broadsheetScore": 0,
+        "errors": 0,
+        "warnings": 0,
+        "totalFindings": 0,
+        "uniqueRulesTriggered": 0
+      },
+      "byRule": {},
+      "findings": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "desktop-dark",
+      "metrics": {
+        "url": "http://127.0.0.1:42755/",
+        "title": "Spellbook Wave 2 Workflow Eval & Hillclimbing Suite · Misty Step Research",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorScheme": "dark",
+        "overflowPx": 0,
+        "cls": 0,
+        "broadsheetScore": 0,
+        "errors": 0,
+        "warnings": 0,
+        "totalFindings": 0,
+        "uniqueRulesTriggered": 0
+      },
+      "byRule": {},
+      "findings": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "mobile-light",
+      "metrics": {
+        "url": "http://127.0.0.1:42755/",
+        "title": "Spellbook Wave 2 Workflow Eval & Hillclimbing Suite · Misty Step Research",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "colorScheme": "light",
+        "overflowPx": 0,
+        "cls": 0,
+        "broadsheetScore": 0,
+        "errors": 0,
+        "warnings": 0,
+        "totalFindings": 0,
+        "uniqueRulesTriggered": 0
+      },
+      "byRule": {},
+      "findings": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "mobile-dark",
+      "metrics": {
+        "url": "http://127.0.0.1:42755/",
+        "title": "Spellbook Wave 2 Workflow Eval & Hillclimbing Suite · Misty Step Research",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "colorScheme": "dark",
+        "overflowPx": 0,
+        "cls": 0,
+        "broadsheetScore": 0,
+        "errors": 0,
+        "warnings": 0,
+        "totalFindings": 0,
+        "uniqueRulesTriggered": 0
+      },
+      "byRule": {},
+      "findings": [],
+      "consoleErrors": []
+    }
+  ]
+}

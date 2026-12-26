@@ -1,0 +1,80 @@
+{
+  "id": "A0-baseline__task-llms-verdicts-api",
+  "arm_id": "A0-baseline",
+  "task_id": "task-llms-verdicts-api",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 1,
+  "total_duration_sec": 73.44,
+  "total_input_tokens": 31621,
+  "total_cache_read_tokens": 294180,
+  "total_output_tokens": 3886,
+  "frontier_all_tokens": 329687,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.24141,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 17 +++++++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 21 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildVerdictsMap",
+        "passed": true,
+        "detail": "count=16 expected=16"
+      },
+      {
+        "name": "llms_summary_line",
+        "passed": true,
+        "detail": "found"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Compact verdict lookup by experiment slug"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_cold",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 73.440923633,
+      "usage": {
+        "input_tokens": 31621,
+        "output_tokens": 3886,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 294180,
+        "total_tokens": 35507
+      },
+      "stderr": "",
+      "response_preview": "The function is named generateLlmsTxt, not buildLlmsTxt. No `experimentsIndex` seen yet.\nServer must map the route to the file; check how.\nI added `/api/verdicts.json` and the new summary line in `/llms.txt`. `npm run build` succeeds, and a"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

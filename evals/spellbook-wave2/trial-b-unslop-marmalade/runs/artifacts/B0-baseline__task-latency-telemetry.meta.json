@@ -1,0 +1,20 @@
+{
+  "id": "B0-baseline__task-latency-telemetry",
+  "blind_code": "W2B-12",
+  "arm_id": "B0-baseline",
+  "task_id": "task-latency-telemetry",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 88346,
+  "duration_seconds": 84.85625647,
+  "usage": {
+    "input_tokens": 12936,
+    "output_tokens": 15536,
+    "thinking_tokens": 1545,
+    "cache_read_tokens": 0,
+    "total_tokens": 28472
+  },
+  "bytes": 41949,
+  "prompt_words": 138,
+  "prompt_sha256": "206b0fff47558a7cbc20682bce3a00e1ff884e3677275a97a602259663eb6421",
+  "artifact_sha256": "5b0bbb5bb640985a83c34466f47ca09b33ac339b80b241ad276ba6373878b1c4"
+}

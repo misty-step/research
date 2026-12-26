@@ -1,0 +1,22 @@
+{
+  "id": "C0-baseline__task-idempotent-lease",
+  "blind_code": "W2C-04",
+  "arm_id": "C0-baseline",
+  "task_id": "task-idempotent-lease",
+  "safeguard_skill": "verify",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 15099,
+  "duration_seconds": 11.566777168,
+  "usage": {
+    "input_tokens": 13040,
+    "output_tokens": 3258,
+    "thinking_tokens": 1513,
+    "cache_read_tokens": 0,
+    "total_tokens": 16298
+  },
+  "bytes": 5727,
+  "non_empty_lines": 180,
+  "prompt_words": 16,
+  "prompt_sha256": "e1f338e377c02075cc152915031e8fd43740fac26dfa3736bf36aa79422b5151",
+  "artifact_sha256": "e931fb7de0a89109fc473e9b579f42250d98a3c287b86b3b468e15b1f44c77d2"
+}

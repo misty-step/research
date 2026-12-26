@@ -1,0 +1,5 @@
+Build a responsive interactive billing & plan management console for **Scry Pro** (Misty Step's spaced-repetition study app).
+Include:
+- A left sidebar navigation (collapsing cleanly on 390px mobile) with icon, label, and numeric count columns for: Overview (3), Plans & Billing (1), Deck Usage (14), Team Seats (8), Invoices (6), API Keys (2).
+- A **3-tier horizontal plan comparison row** (`Solo $5/mo`, `Studio $19/mo`, `Team $49/mo`) where tier descriptions naturally vary in length (1 line, 2 lines, and 3 lines respectively) and each card includes a nested feature box, monthly/annual toggle pricing, and a specific trailing CTA button (`Start Solo plan`, `Switch to Studio`, `Upgrade to Team`). Ensure all prices and trailing CTA buttons align across the row.
+- An active seats & deck-quota table for 6 members (`Phaedrus`, `Kaylee`, `Amos`, `Mina`, `Devon`, `Sora`) where 5 members are operating normally and only 1 (`Devon`) has an exception (`Quota 98%`). Clicking any row opens a clean inline detail drawer below/beside the table (never a nested modal).

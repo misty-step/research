@@ -1,0 +1,20 @@
+{
+  "id": "B2-unslop-only__task-cantrip-instrument",
+  "blind_code": "W2B-15",
+  "arm_id": "B2-unslop-only",
+  "task_id": "task-cantrip-instrument",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 88868,
+  "duration_seconds": 85.698636632,
+  "usage": {
+    "input_tokens": 13332,
+    "output_tokens": 14991,
+    "thinking_tokens": 3094,
+    "cache_read_tokens": 0,
+    "total_tokens": 28323
+  },
+  "bytes": 36801,
+  "prompt_words": 426,
+  "prompt_sha256": "9dc86e78cd17ce638e6072981b3a680e60bf4aa2d376eb7e2136bd09b7037300",
+  "artifact_sha256": "ddb9d1bfae5457d0288eb50ed14eae34dbbd52df56e64c1c79adeb63a3738006"
+}

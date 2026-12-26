@@ -1,0 +1,20 @@
+{
+  "id": "B0-baseline__task-pricing-matrix",
+  "blind_code": "W2B-04",
+  "arm_id": "B0-baseline",
+  "task_id": "task-pricing-matrix",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 85907,
+  "duration_seconds": 82.253228871,
+  "usage": {
+    "input_tokens": 12921,
+    "output_tokens": 15087,
+    "thinking_tokens": 1240,
+    "cache_read_tokens": 0,
+    "total_tokens": 28008
+  },
+  "bytes": 43034,
+  "prompt_words": 138,
+  "prompt_sha256": "1c59df27677991e920ad5bda993b87030c5f7ac9bb6a581ca999f0b1453513ac",
+  "artifact_sha256": "694dc3bdab5a97a8464456e37fe457a375d2c74e1adf626bebe6e35a9dac8a93"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "B3-marmalade-unslop__task-latency-telemetry",
+  "blind_code": "W2B-11",
+  "arm_id": "B3-marmalade-unslop",
+  "task_id": "task-latency-telemetry",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 106095,
+  "duration_seconds": 102.639299935,
+  "usage": {
+    "input_tokens": 13844,
+    "output_tokens": 18490,
+    "thinking_tokens": 1861,
+    "cache_read_tokens": 0,
+    "total_tokens": 32334
+  },
+  "bytes": 51982,
+  "prompt_words": 649,
+  "prompt_sha256": "f924493e4dcdd092d2bc0839a2c7341210c05a0a98f3fb6e169c32e1a50a0d35",
+  "artifact_sha256": "320fa4ed6708908e551b0942d27c11a07c9966b1c584b563a325a0c01d52ebc4"
+}

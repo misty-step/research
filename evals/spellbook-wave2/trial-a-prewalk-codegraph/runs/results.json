@@ -1,0 +1,1500 @@
+{
+  "schema": "misty-step.wave2-trial-a-results/v1",
+  "suite_id": "wave2-trial-a-prewalk-codegraph-v1",
+  "graded_at": "2026-12-26T10:17:51.278Z",
+  "verifier_note": "Rescored untouched clones after fixing two hidden-verifier key typos (listPayload vs experimentsIndex, RADAR_META.updatedAt vs updated); kept strict suppressionReason(env, url) check intact.",
+  "frontier_model": "claude-sonnet-5-5-low",
+  "fast_model": "gemini-helium-low",
+  "paid_spend_usd": 0,
+  "n_completed": 16,
+  "arms": [
+    {
+      "id": "A0-baseline",
+      "label": "A0 · Frontier Cold (Baseline)",
+      "complexity_rank": 0,
+      "n_tasks": 4,
+      "first_try_passes": 3,
+      "pass_rate_pct": 75,
+      "pass_ci_low": 30.06,
+      "pass_ci_high": 95.44,
+      "checks_passed": 20,
+      "checks_total": 22,
+      "check_rate_pct": 90.9,
+      "mean_turns": 1,
+      "mean_duration_sec": 53.34,
+      "mean_input_tokens": 26794,
+      "mean_cache_read_tokens": 182629,
+      "mean_output_tokens": 2654,
+      "mean_frontier_tokens": 212076,
+      "mean_fast_tokens": 0,
+      "mean_dollar_equiv_usd": 0.17497,
+      "mean_codegraph_ms": 0,
+      "cost_delta_vs_baseline_pct": 0,
+      "frontier_tok_delta_pct": 0,
+      "time_delta_vs_baseline_pct": 0
+    },
+    {
+      "id": "A1-cheap-llm-preindex",
+      "label": "A1 · Cheap-LLM Pre-Index (Cold Two-Reader)",
+      "complexity_rank": 1,
+      "n_tasks": 4,
+      "first_try_passes": 3,
+      "pass_rate_pct": 75,
+      "pass_ci_low": 30.06,
+      "pass_ci_high": 95.44,
+      "checks_passed": 21,
+      "checks_total": 22,
+      "check_rate_pct": 95.5,
+      "mean_turns": 2,
+      "mean_duration_sec": 43.48,
+      "mean_input_tokens": 43185,
+      "mean_cache_read_tokens": 146797,
+      "mean_output_tokens": 3810,
+      "mean_frontier_tokens": 129987,
+      "mean_fast_tokens": 63805,
+      "mean_dollar_equiv_usd": 0.12509,
+      "mean_codegraph_ms": 0,
+      "cost_delta_vs_baseline_pct": -28.5,
+      "frontier_tok_delta_pct": -38.7,
+      "time_delta_vs_baseline_pct": -18.5
+    },
+    {
+      "id": "A2-hybrid-codegraph",
+      "label": "A2 · Deterministic Hybrid CodeGraph (0 LLM tokens)",
+      "complexity_rank": 1,
+      "n_tasks": 4,
+      "first_try_passes": 3,
+      "pass_rate_pct": 75,
+      "pass_ci_low": 30.06,
+      "pass_ci_high": 95.44,
+      "checks_passed": 21,
+      "checks_total": 22,
+      "check_rate_pct": 95.5,
+      "mean_turns": 1,
+      "mean_duration_sec": 62.04,
+      "mean_input_tokens": 26451,
+      "mean_cache_read_tokens": 241981,
+      "mean_output_tokens": 3292,
+      "mean_frontier_tokens": 271724,
+      "mean_fast_tokens": 0,
+      "mean_dollar_equiv_usd": 0.20132,
+      "mean_codegraph_ms": 241.8,
+      "cost_delta_vs_baseline_pct": 15.1,
+      "frontier_tok_delta_pct": 28.1,
+      "time_delta_vs_baseline_pct": 16.3
+    },
+    {
+      "id": "A3-stencil-prewalk",
+      "label": "A3 · True Stencil Prewalk (Warm Frontier 1st-Edit -> Fast Executor)",
+      "complexity_rank": 2,
+      "n_tasks": 4,
+      "first_try_passes": 3,
+      "pass_rate_pct": 75,
+      "pass_ci_low": 30.06,
+      "pass_ci_high": 95.44,
+      "checks_passed": 21,
+      "checks_total": 22,
+      "check_rate_pct": 95.5,
+      "mean_turns": 2,
+      "mean_duration_sec": 63.69,
+      "mean_input_tokens": 47287,
+      "mean_cache_read_tokens": 174426,
+      "mean_output_tokens": 3926,
+      "mean_frontier_tokens": 89320,
+      "mean_fast_tokens": 136317,
+      "mean_dollar_equiv_usd": 0.09896,
+      "mean_codegraph_ms": 0,
+      "cost_delta_vs_baseline_pct": -43.4,
+      "frontier_tok_delta_pct": -57.9,
+      "time_delta_vs_baseline_pct": 19.4
+    }
+  ],
+  "trials": [
+    {
+      "id": "A0-baseline__task-api-summary-endpoint",
+      "arm_id": "A0-baseline",
+      "task_id": "task-api-summary-endpoint",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 1,
+      "total_duration_sec": 58.73,
+      "total_input_tokens": 25310,
+      "total_cache_read_tokens": 181915,
+      "total_output_tokens": 2512,
+      "frontier_all_tokens": 209737,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.16818,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs",
+        "src/templates/api.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 13 +++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 17 insertions(+), 2 deletions(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildApiSummary",
+            "passed": true,
+            "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "API summary"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "api_page_documented",
+            "passed": true,
+            "detail": "mentioned"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_cold",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 58.729025719,
+          "usage": {
+            "input_tokens": 25310,
+            "output_tokens": 2512,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 181915,
+            "total_tokens": 27822
+          },
+          "stderr": "",
+          "response_preview": "No `experimentsIndex` in api.mjs; search.\n`experimentsIndex()` doesn't exist in the repo. I'll derive the summary from `experiments` and `NOT_PUBLISHED`, which are the same sources `listPayload()` uses.\nI added `/api/summary.json`. `npm run"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A0-baseline__task-radar-ring-summary",
+      "arm_id": "A0-baseline",
+      "task_id": "task-radar-ring-summary",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 1,
+      "total_duration_sec": 67.37,
+      "total_input_tokens": 31731,
+      "total_cache_read_tokens": 214171,
+      "total_output_tokens": 2905,
+      "frontier_all_tokens": 248807,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.20302,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/radar.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs  |  5 +++--\n src/data/radar.mjs | 10 ++++++++++\n src/routes.mjs     |  3 ++-\n 3 files changed, 15 insertions(+), 3 deletions(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildRadarSummary",
+            "passed": true,
+            "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Radar summary counts and house defaults"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_cold",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 67.368014573,
+          "usage": {
+            "input_tokens": 31731,
+            "output_tokens": 2905,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 214171,
+            "total_tokens": 34636
+          },
+          "stderr": "",
+          "response_preview": "Items have `id`. `RADAR_META` has `updatedAt` (no `updated`), so I'll use `updatedAt`'s value.\nBuild works; the test grep exited 1, so I'll check the tests.\nLocal server needs the route too.\n`/api/radar-summary.json` is added. `npm run buil"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A0-baseline__task-worker-readiness",
+      "arm_id": "A0-baseline",
+      "task_id": "task-worker-readiness",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 1,
+      "total_duration_sec": 13.81,
+      "total_input_tokens": 18513,
+      "total_cache_read_tokens": 40249,
+      "total_output_tokens": 1311,
+      "frontier_all_tokens": 60073,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.08728,
+      "files_touched": [
+        "src/worker.mjs"
+      ],
+      "diff_stat": "src/worker.mjs | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)",
+      "hidden_check": {
+        "passed": false,
+        "checks_passed": 3,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "api_ready_contract",
+            "passed": false,
+            "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+          },
+          {
+            "name": "telemetry_status_prod_404_and_prev_200",
+            "passed": true,
+            "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+          },
+          {
+            "name": "route_registered",
+            "passed": false,
+            "detail": "undefined"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_cold",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 13.811378813,
+          "usage": {
+            "input_tokens": 18513,
+            "output_tokens": 1311,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 40249,
+            "total_tokens": 19824
+          },
+          "stderr": "",
+          "response_preview": "I added both routes and registered `/api/ready`. `node --test test/telemetry.test.mjs test/experiments.test.mjs` passes (20 of 20). I didn't write new tests for the two routes or call them directly.\n\n- **`GET /api/ready`:** it returns 200 w"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A0-baseline__task-llms-verdicts-api",
+      "arm_id": "A0-baseline",
+      "task_id": "task-llms-verdicts-api",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 1,
+      "total_duration_sec": 73.44,
+      "total_input_tokens": 31621,
+      "total_cache_read_tokens": 294180,
+      "total_output_tokens": 3886,
+      "frontier_all_tokens": 329687,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.24141,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 17 +++++++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 21 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildVerdictsMap",
+            "passed": true,
+            "detail": "count=16 expected=16"
+          },
+          {
+            "name": "llms_summary_line",
+            "passed": true,
+            "detail": "found"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Compact verdict lookup by experiment slug"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_cold",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 73.440923633,
+          "usage": {
+            "input_tokens": 31621,
+            "output_tokens": 3886,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 294180,
+            "total_tokens": 35507
+          },
+          "stderr": "",
+          "response_preview": "The function is named generateLlmsTxt, not buildLlmsTxt. No `experimentsIndex` seen yet.\nServer must map the route to the file; check how.\nI added `/api/verdicts.json` and the new summary line in `/llms.txt`. `npm run build` succeeds, and a"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A1-cheap-llm-preindex__task-api-summary-endpoint",
+      "arm_id": "A1-cheap-llm-preindex",
+      "task_id": "task-api-summary-endpoint",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 49.28,
+      "total_input_tokens": 50996,
+      "total_cache_read_tokens": 133071,
+      "total_output_tokens": 3650,
+      "frontier_all_tokens": 108130,
+      "fast_all_tokens": 79587,
+      "dollar_equiv_usd": 0.12036,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs",
+        "src/templates/api.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 15 +++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 19 insertions(+), 2 deletions(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildApiSummary",
+            "passed": true,
+            "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Aggregate counts: published, pending, verdicts, arms"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "api_page_documented",
+            "passed": true,
+            "detail": "mentioned"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "cheap_preindex",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 18.609744438,
+          "usage": {
+            "input_tokens": 30984,
+            "output_tokens": 1781,
+            "thinking_tokens": 296,
+            "cache_read_tokens": 46822,
+            "total_tokens": 32765
+          },
+          "stderr": "",
+          "response_preview": "### Pre-Edit Index: `/api/summary.json`\n\n#### 1) Files to Modify & Relevant Exports\n- [api.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-api-summary-endpoint/src/data/api.mjs)\n  - Exports: `ORIGIN`, `API_VERSION` (`1`), "
+        },
+        {
+          "phase": "frontier_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 30.668988163,
+          "usage": {
+            "input_tokens": 20012,
+            "output_tokens": 1869,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 86249,
+            "total_tokens": 21881
+          },
+          "stderr": "",
+          "response_preview": "Build works; tests output was filtered out. Re-run.\n`/api/summary.json` is added. `npm run build` succeeds and the full `npm test` run passes (60 of 60).\n\n- **`buildApiSummary()`:** it's in `src/data/api.mjs`. `experimentsIndex()` doesn't e"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A1-cheap-llm-preindex__task-radar-ring-summary",
+      "arm_id": "A1-cheap-llm-preindex",
+      "task_id": "task-radar-ring-summary",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 34.36,
+      "total_input_tokens": 33475,
+      "total_cache_read_tokens": 82210,
+      "total_output_tokens": 3057,
+      "frontier_all_tokens": 75149,
+      "fast_all_tokens": 43593,
+      "dollar_equiv_usd": 0.08389,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/radar.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs  |  3 ++-\n src/data/radar.mjs | 14 ++++++++++++++\n src/routes.mjs     |  1 +\n 3 files changed, 17 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildRadarSummary",
+            "passed": true,
+            "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Radar summary"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "cheap_preindex",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 13.142664635,
+          "usage": {
+            "input_tokens": 19729,
+            "output_tokens": 1702,
+            "thinking_tokens": 318,
+            "cache_read_tokens": 22162,
+            "total_tokens": 21431
+          },
+          "stderr": "",
+          "response_preview": "### 1. Files to Modify & Exports\n\n- **`src/data/radar.mjs`**\n  - Exports: `RADAR_DOMAINS` (L6), `RADAR_RINGS` (L39), `RADAR_META` (L69), `RADAR_ITEMS` (L796), `getRadarPayload()` (L809).\n  - Add export `buildRadarSummary()`.\n  - **Field not"
+        },
+        {
+          "phase": "frontier_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 21.214800924,
+          "usage": {
+            "input_tokens": 13746,
+            "output_tokens": 1355,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 60048,
+            "total_tokens": 15101
+          },
+          "stderr": "",
+          "response_preview": "The field is `updatedAt`, so I'll use that for `updated`.\nBuild works; the test grep printed nothing (exit 1), so I'll check the tests.\nI added the `/api/radar-summary.json` endpoint. `npm run build` succeeds, and the full suite passes (60 "
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A1-cheap-llm-preindex__task-worker-readiness",
+      "arm_id": "A1-cheap-llm-preindex",
+      "task_id": "task-worker-readiness",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 54.65,
+      "total_input_tokens": 44134,
+      "total_cache_read_tokens": 250442,
+      "total_output_tokens": 4832,
+      "frontier_all_tokens": 241160,
+      "fast_all_tokens": 58248,
+      "dollar_equiv_usd": 0.19071,
+      "files_touched": [
+        "scripts/serve.mjs",
+        "src/routes.mjs",
+        "src/worker.mjs"
+      ],
+      "diff_stat": "scripts/serve.mjs |  2 +-\n src/routes.mjs    |  1 +\n src/worker.mjs    | 19 +++++++++++++++++++\n 3 files changed, 21 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": false,
+        "checks_passed": 4,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "api_ready_contract",
+            "passed": false,
+            "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+          },
+          {
+            "name": "telemetry_status_prod_404_and_prev_200",
+            "passed": true,
+            "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Worker readiness"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "cheap_preindex",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 12.761288594,
+          "usage": {
+            "input_tokens": 21167,
+            "output_tokens": 1304,
+            "thinking_tokens": 154,
+            "cache_read_tokens": 35777,
+            "total_tokens": 22471
+          },
+          "stderr": "",
+          "response_preview": "### 1. Files to Modify & Relevant Exports\n\n- **[src/worker.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-worker-readiness/src/worker.mjs)**\n  - `buildHealthPayload(env = {})` (exported, lines 13–27): resolves `environmen"
+        },
+        {
+          "phase": "frontier_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 41.888129674,
+          "usage": {
+            "input_tokens": 22967,
+            "output_tokens": 3528,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 214665,
+            "total_tokens": 26495
+          },
+          "stderr": "",
+          "response_preview": "Files use CRLF; I'll use python to edit.\nExtend that condition to include `/api/ready` and `/api/t/status`.\n`GET /api/ready` and `GET /api/t/status` are added, and `/api/ready` is registered in `routes`. The full `npm test` run passes (60 t"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A1-cheap-llm-preindex__task-llms-verdicts-api",
+      "arm_id": "A1-cheap-llm-preindex",
+      "task_id": "task-llms-verdicts-api",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 35.63,
+      "total_input_tokens": 44136,
+      "total_cache_read_tokens": 121466,
+      "total_output_tokens": 3700,
+      "frontier_all_tokens": 95509,
+      "fast_all_tokens": 73793,
+      "dollar_equiv_usd": 0.10538,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 14 ++++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 18 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildVerdictsMap",
+            "passed": true,
+            "detail": "count=16 expected=16"
+          },
+          {
+            "name": "llms_summary_line",
+            "passed": true,
+            "detail": "found"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Compact verdict lookup by experiment slug"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "cheap_preindex",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 12.652668984,
+          "usage": {
+            "input_tokens": 28812,
+            "output_tokens": 1703,
+            "thinking_tokens": 387,
+            "cache_read_tokens": 43278,
+            "total_tokens": 30515
+          },
+          "stderr": "",
+          "response_preview": "### 1. Files to Modify & Relevant Exports\n\n* **[src/data/api.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-llms-verdicts-api/src/data/api.mjs)**\n  * Existing exports: `ORIGIN`, `API_VERSION`, `record(e)`, `documentRecord"
+        },
+        {
+          "phase": "frontier_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 22.977599938,
+          "usage": {
+            "input_tokens": 15324,
+            "output_tokens": 1997,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 78188,
+            "total_tokens": 17321
+          },
+          "stderr": "",
+          "response_preview": "`/api/verdicts.json` now exists and `/llms.txt` has the new summary line. `npm run build` succeeds, and the full `npm test` run passes (60 of 60).\n\n- **`buildVerdictsMap()`** in `src/data/api.mjs` returns `{ api_version, count, by_slug }`. "
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A2-hybrid-codegraph__task-api-summary-endpoint",
+      "arm_id": "A2-hybrid-codegraph",
+      "task_id": "task-api-summary-endpoint",
+      "completed": true,
+      "codegraph_ms": 231,
+      "codegraph_brief_bytes": 858,
+      "total_turns": 1,
+      "total_duration_sec": 51.45,
+      "total_input_tokens": 28002,
+      "total_cache_read_tokens": 213413,
+      "total_output_tokens": 2948,
+      "frontier_all_tokens": 244363,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.19225,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs",
+        "src/templates/api.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 17 +++++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 21 insertions(+), 2 deletions(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildApiSummary",
+            "passed": true,
+            "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Summary counts of published and pending experiments"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "api_page_documented",
+            "passed": true,
+            "detail": "mentioned"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_with_codegraph",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 51.446020756,
+          "usage": {
+            "input_tokens": 28002,
+            "output_tokens": 2948,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 213413,
+            "total_tokens": 30950
+          },
+          "stderr": "",
+          "response_preview": "No experimentsIndex in api.mjs by that name; check.\n`experimentsIndex()` doesn't exist in this repo, so I'll derive the summary from the same ledgers, `experiments` and `NOT_PUBLISHED`.\nBuild works; the test grep printed nothing, so I'll re"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A2-hybrid-codegraph__task-radar-ring-summary",
+      "arm_id": "A2-hybrid-codegraph",
+      "task_id": "task-radar-ring-summary",
+      "completed": true,
+      "codegraph_ms": 299,
+      "codegraph_brief_bytes": 730,
+      "total_turns": 1,
+      "total_duration_sec": 78.22,
+      "total_input_tokens": 24051,
+      "total_cache_read_tokens": 289730,
+      "total_output_tokens": 3566,
+      "frontier_all_tokens": 317347,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.21256,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/radar.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs  |  3 ++-\n src/data/radar.mjs | 16 ++++++++++++++++\n src/routes.mjs     |  1 +\n 3 files changed, 19 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildRadarSummary",
+            "passed": true,
+            "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Radar summary counts and house defaults"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_with_codegraph",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 78.223822333,
+          "usage": {
+            "input_tokens": 24051,
+            "output_tokens": 3566,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 289730,
+            "total_tokens": 27617
+          },
+          "stderr": "",
+          "response_preview": "The failures are a race: test files run in parallel and rebuild `dist` at the same time. Run alone, it passes. I'll confirm by running the files serially.\n`/api/radar-summary.json` is added. `npm run build` succeeds, and all 60 tests pass w"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A2-hybrid-codegraph__task-worker-readiness",
+      "arm_id": "A2-hybrid-codegraph",
+      "task_id": "task-worker-readiness",
+      "completed": true,
+      "codegraph_ms": 235,
+      "codegraph_brief_bytes": 606,
+      "total_turns": 1,
+      "total_duration_sec": 40.07,
+      "total_input_tokens": 23658,
+      "total_cache_read_tokens": 180048,
+      "total_output_tokens": 2648,
+      "frontier_all_tokens": 206354,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.16471,
+      "files_touched": [
+        "scripts/serve.mjs",
+        "src/routes.mjs",
+        "src/worker.mjs"
+      ],
+      "diff_stat": "scripts/serve.mjs |  8 ++++++++\n src/routes.mjs    |  3 ++-\n src/worker.mjs    | 18 ++++++++++++++++++\n 3 files changed, 28 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": false,
+        "checks_passed": 4,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "api_ready_contract",
+            "passed": false,
+            "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+          },
+          {
+            "name": "telemetry_status_prod_404_and_prev_200",
+            "passed": true,
+            "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Worker readiness"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_with_codegraph",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 40.071090143,
+          "usage": {
+            "input_tokens": 23658,
+            "output_tokens": 2648,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 180048,
+            "total_tokens": 26306
+          },
+          "stderr": "",
+          "response_preview": "Files use CRLF; I'll insert with python preserving that.\nRoute `/api/ready` through the worker in serve.mjs.\nSimplest: add a small dedicated branch before the health one.\n`GET /api/ready` and `GET /api/t/status` are now handled in `src/work"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A2-hybrid-codegraph__task-llms-verdicts-api",
+      "arm_id": "A2-hybrid-codegraph",
+      "task_id": "task-llms-verdicts-api",
+      "completed": true,
+      "codegraph_ms": 202,
+      "codegraph_brief_bytes": 858,
+      "total_turns": 1,
+      "total_duration_sec": 78.41,
+      "total_input_tokens": 30094,
+      "total_cache_read_tokens": 284733,
+      "total_output_tokens": 4004,
+      "frontier_all_tokens": 318831,
+      "fast_all_tokens": 0,
+      "dollar_equiv_usd": 0.23576,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 11 +++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 15 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildVerdictsMap",
+            "passed": true,
+            "detail": "count=16 expected=16"
+          },
+          {
+            "name": "llms_summary_line",
+            "passed": true,
+            "detail": "found"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Compact verdict lookup by experiment slug"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_with_codegraph",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 78.408912191,
+          "usage": {
+            "input_tokens": 30094,
+            "output_tokens": 4004,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 284733,
+            "total_tokens": 34098
+          },
+          "stderr": "",
+          "response_preview": "Function is generateLlmsTxt. Look more.\nBuild works, but llms.txt grep found nothing and the tests printed no summary. Checking.\nFiles are LF; fix my stray CRs and the missed llms edit.\nNeed baseline comparison.\n`/api/verdicts.json` now exi"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A3-stencil-prewalk__task-api-summary-endpoint",
+      "arm_id": "A3-stencil-prewalk",
+      "task_id": "task-api-summary-endpoint",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 40.66,
+      "total_input_tokens": 51934,
+      "total_cache_read_tokens": 157685,
+      "total_output_tokens": 3800,
+      "frontier_all_tokens": 83031,
+      "fast_all_tokens": 130388,
+      "dollar_equiv_usd": 0.10431,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs",
+        "src/templates/api.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 14 ++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 18 insertions(+), 2 deletions(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildApiSummary",
+            "passed": true,
+            "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Static summary counts"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "api_page_documented",
+            "passed": true,
+            "detail": "mentioned"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_first_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 13.872485973,
+          "usage": {
+            "input_tokens": 19471,
+            "output_tokens": 1294,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 62266,
+            "total_tokens": 20765
+          },
+          "stderr": "",
+          "response_preview": "I added `buildApiSummary()` to the end of [src/data/api.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-api-summary-endpoint/src/data/api.mjs) and edited no other file. I called it from node, and it returns these values: 16 p"
+        },
+        {
+          "phase": "fast_executor_finish",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 26.789406116,
+          "usage": {
+            "input_tokens": 32463,
+            "output_tokens": 2506,
+            "thinking_tokens": 488,
+            "cache_read_tokens": 95419,
+            "total_tokens": 34969
+          },
+          "stderr": "",
+          "response_preview": "Finished wiring up the static `/api/summary.json` endpoint on top of the architect's `buildApiSummary()` change in [api.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-api-summary-endpoint/src/data/api.mjs).\n\n### Changes made"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A3-stencil-prewalk__task-radar-ring-summary",
+      "arm_id": "A3-stencil-prewalk",
+      "task_id": "task-radar-ring-summary",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 40.89,
+      "total_input_tokens": 44479,
+      "total_cache_read_tokens": 188737,
+      "total_output_tokens": 4100,
+      "frontier_all_tokens": 108219,
+      "fast_all_tokens": 129097,
+      "dollar_equiv_usd": 0.10347,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/radar.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs  |  3 ++-\n src/data/radar.mjs | 16 ++++++++++++++++\n src/routes.mjs     |  1 +\n 3 files changed, 19 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 5,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildRadarSummary",
+            "passed": true,
+            "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Radar summary"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_first_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 19.489121358,
+          "usage": {
+            "input_tokens": 12761,
+            "output_tokens": 1979,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 93479,
+            "total_tokens": 14740
+          },
+          "stderr": "",
+          "response_preview": "Item id field: check quickly while appending (file uses CRLF; I'll append).\n`updated` is undefined: the real field is `updatedAt`. Fix.\nI added `buildRadarSummary()` to the end of [src/data/radar.mjs](file:///tmp/wave2-trial-a-clones/A3-ste"
+        },
+        {
+          "phase": "fast_executor_finish",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 21.400336586,
+          "usage": {
+            "input_tokens": 31718,
+            "output_tokens": 2121,
+            "thinking_tokens": 559,
+            "cache_read_tokens": 95258,
+            "total_tokens": 33839
+          },
+          "stderr": "",
+          "response_preview": "Finished the remaining handoff steps for `/api/radar-summary.json`:\n\n### Changes Made\n- [src/routes.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-radar-ring-summary/src/routes.mjs): Added `'/api/radar-summary.json': 'Radar "
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A3-stencil-prewalk__task-worker-readiness",
+      "arm_id": "A3-stencil-prewalk",
+      "task_id": "task-worker-readiness",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 131.18,
+      "total_input_tokens": 49702,
+      "total_cache_read_tokens": 174943,
+      "total_output_tokens": 4029,
+      "frontier_all_tokens": 56007,
+      "fast_all_tokens": 172667,
+      "dollar_equiv_usd": 0.08337,
+      "files_touched": [
+        "scripts/serve.mjs",
+        "src/routes.mjs",
+        "src/worker.mjs"
+      ],
+      "diff_stat": "scripts/serve.mjs | 16 ++++++++++++++++\n src/routes.mjs    |  1 +\n src/worker.mjs    | 18 ++++++++++++++++++\n 3 files changed, 35 insertions(+)",
+      "hidden_check": {
+        "passed": false,
+        "checks_passed": 4,
+        "checks_total": 5,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "api_ready_contract",
+            "passed": false,
+            "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+          },
+          {
+            "name": "telemetry_status_prod_404_and_prev_200",
+            "passed": true,
+            "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Worker readiness"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_first_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 11.172848684,
+          "usage": {
+            "input_tokens": 14258,
+            "output_tokens": 1299,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 40450,
+            "total_tokens": 15557
+          },
+          "stderr": "",
+          "response_preview": "Files use CRLF; I'll insert with a Python edit preserving that.\nI edited only `src/worker.mjs`. `node --check src/worker.mjs` passes, and I haven't run the tests yet.\n\nThe new routes sit just before the `/api/health` handler, and I kept the"
+        },
+        {
+          "phase": "fast_executor_finish",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 3,
+          "status": "ERROR",
+          "num_turns": 1,
+          "duration_seconds": 120.009652895,
+          "usage": {
+            "input_tokens": 35444,
+            "output_tokens": 2730,
+            "thinking_tokens": 624,
+            "cache_read_tokens": 134493,
+            "total_tokens": 38174
+          },
+          "stderr": "root agent idle; waiting up to 2m0s for 1 background task(s)\nterminating 1 background task(s) on exit\n[agy] print timeout after 2m0s with 1 background task(s) still running; terminating them\nerror: print timeout after 2m0s while the agent was waiting on 1 background task(s); the response may be incomplete; terminated a10c2268-4abd-4e0a-8a3f-706f3ae3540d/task-14 (PATH='/home/user/bin'\"${PATH:+:$PAT",
+          "response_preview": "Done. Completed the remaining steps and verified the build and tests:\n\n### Changes Made\n- [src/routes.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-worker-readiness/src/routes.mjs): Added `'/api/ready': 'Worker readiness',`"
+        }
+      ],
+      "rescored_verifier_fix": true
+    },
+    {
+      "id": "A3-stencil-prewalk__task-llms-verdicts-api",
+      "arm_id": "A3-stencil-prewalk",
+      "task_id": "task-llms-verdicts-api",
+      "completed": true,
+      "codegraph_ms": 0,
+      "codegraph_brief_bytes": 0,
+      "total_turns": 2,
+      "total_duration_sec": 42.01,
+      "total_input_tokens": 43031,
+      "total_cache_read_tokens": 176337,
+      "total_output_tokens": 3773,
+      "frontier_all_tokens": 110024,
+      "fast_all_tokens": 113117,
+      "dollar_equiv_usd": 0.10469,
+      "files_touched": [
+        "scripts/build.mjs",
+        "src/data/api.mjs",
+        "src/routes.mjs"
+      ],
+      "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 13 +++++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 17 insertions(+), 1 deletion(-)",
+      "hidden_check": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_total": 6,
+        "checks": [
+          {
+            "name": "npm_build",
+            "passed": true,
+            "detail": "dist built cleanly"
+          },
+          {
+            "name": "regression_tests",
+            "passed": true,
+            "detail": "api + experiments + telemetry tests passed"
+          },
+          {
+            "name": "export_buildVerdictsMap",
+            "passed": true,
+            "detail": "count=16 expected=16"
+          },
+          {
+            "name": "llms_summary_line",
+            "passed": true,
+            "detail": "found"
+          },
+          {
+            "name": "route_registered",
+            "passed": true,
+            "detail": "Compact verdict lookup map by experiment slug"
+          },
+          {
+            "name": "dist_emitted",
+            "passed": true,
+            "detail": "ok"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "phase": "frontier_first_edit",
+          "tier": "frontier",
+          "model": "claude-sonnet-5-5-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 18.124525403,
+          "usage": {
+            "input_tokens": 13846,
+            "output_tokens": 1874,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 94304,
+            "total_tokens": 15720
+          },
+          "stderr": "",
+          "response_preview": "experimentsIndex isn't in src; check where it lives.\nUse a shell edit instead.\nI added and exported `buildVerdictsMap()` in `src/data/api.mjs`, and I haven't touched any other file. A quick node check returns `count` 16, but I haven't run `"
+        },
+        {
+          "phase": "fast_executor_finish",
+          "tier": "fast",
+          "model": "gemini-helium-low",
+          "exit_code": 0,
+          "status": "SUCCESS",
+          "num_turns": 1,
+          "duration_seconds": 23.884380905,
+          "usage": {
+            "input_tokens": 29185,
+            "output_tokens": 1899,
+            "thinking_tokens": 537,
+            "cache_read_tokens": 82033,
+            "total_tokens": 31084
+          },
+          "stderr": "",
+          "response_preview": "Completed the remaining changes for `/api/verdicts.json` and `/llms.txt`:\n\n- **`src/routes.mjs`**\n  - Registered `'/api/verdicts.json': 'Compact verdict lookup map by experiment slug'` in `routes`.\n  - Added the live summary line in `genera"
+        }
+      ],
+      "rescored_verifier_fix": true
+    }
+  ]
+}

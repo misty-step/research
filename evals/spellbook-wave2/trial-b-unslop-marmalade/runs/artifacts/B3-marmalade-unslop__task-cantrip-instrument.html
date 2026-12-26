@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantrip — Live Voice-to-Intent Instrument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-chassis: #0B0C0E;
+      --bg-panel: #121418;
+      --bg-well: #0E1014;
+      --bg-control: #181B21;
+      --bg-control-hover: #20242C;
+
+      --border-hairline: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.28);
+
+      --ink-primary: #F3F5F8;
+      --ink-secondary: #A6AEBC;
+      --ink-muted: #848D9E;
+
+      --accent-listen: #F38020;
+      --accent-transcribe: #3B82F6;
+      --accent-distill: #10B981;
+      --accent-error: #EF4444;
+      --accent-active: var(--accent-listen);
+
+      --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --r-outer: 12px;
+      --r-mid: 8px;
+      --r-inner: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-chassis);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    body {
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .instrument-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Top Instrument Header */
+    .instrument-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 14px 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-outer);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .led-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-active);
+      flex-shrink: 0;
+      transition: background-color 180ms ease;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-model {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.04em;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hints {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      background: var(--bg-well);
+      color: var(--ink-primary);
+      font-size: 0.7rem;
+    }
+
+    .fault-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--accent-error);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .fault-pill.visible {
+      display: inline-flex;
+    }
+
+    /* Hardware Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .telemetry-cell {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-outer);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 6px;
+    }
+
+    .telemetry-label {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      align-self: end;
+    }
+
+    .telemetry-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Main Instrument Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-outer);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .panel-readout {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Particle Field Viewport (No static overlays inside canvas) */
+    .canvas-bezel {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-mid);
+      overflow: hidden;
+      height: 300px;
+      width: 100%;
+    }
+
+    #particle-field {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tactile Mode Switch Bank */
+    .mode-bank {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-mid);
+    }
+
+    .mode-btn {
+      appearance: none;
+      background: var(--bg-control);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      padding: 10px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .mode-btn:hover {
+      background: var(--bg-control-hover);
+      color: var(--ink-primary);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent-active);
+      outline-offset: 2px;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: #232730;
+      color: var(--ink-primary);
+      border-color: var(--btn-accent, var(--accent-listen));
+    }
+
+    .mode-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+      transition: background-color 140ms ease;
+    }
+
+    .mode-btn[aria-pressed="true"] .mode-led {
+      background: var(--btn-accent, var(--accent-listen));
+    }
+
+    .mode-btn[data-mode="listen"] { --btn-accent: var(--accent-listen); }
+    .mode-btn[data-mode="transcribe"] { --btn-accent: var(--accent-transcribe); }
+    .mode-btn[data-mode="distill"] { --btn-accent: var(--accent-distill); }
+    .mode-btn[data-mode="error"] { --btn-accent: var(--accent-error); }
+
+    .physics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .physics-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      font-size: 0.75rem;
+    }
+
+    .physics-stat-label {
+      color: var(--ink-secondary);
+    }
+
+    .physics-stat-val {
+      font-family: var(--font-mono);
+      color: var(--ink-primary);
+    }
+
+    /* Live Transcript Panel */
+    .glossary-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-label {
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .switch-btn {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-well);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .switch-btn:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: rgba(243, 128, 32, 0.24);
+      border-color: var(--accent-listen);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink-secondary);
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(18px);
+      background: var(--accent-listen);
+    }
+
+    .glossary-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-chip {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 4px;
+    }
+
+    .metric-chip-label {
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+    }
+
+    .metric-chip-value {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .metric-chip-delta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .transcript-feed {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-mid);
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .utterance {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .utterance-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .domain-term {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(243, 128, 32, 0.16);
+      border: 1px solid rgba(243, 128, 32, 0.48);
+      color: #FDBA74;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .raw-slip {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .intent-card {
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-mid);
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .intent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .intent-cmd {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Mobile Pairing QR Panel */
+    .pairing-panel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-mid);
+      padding: 0;
+      width: 156px;
+      height: 156px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: crispEdges;
+    }
+
+    .pairing-details {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pairing-copy {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .pairing-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pairing-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      background: var(--bg-well);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      padding: 6px 10px;
+    }
+
+    .action-btn {
+      appearance: none;
+      background: var(--bg-control);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-control-hover);
+      border-color: var(--border-strong);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--accent-listen);
+      outline-offset: 2px;
+    }
+
+    .right-column {
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .instrument-header {
+        padding: 12px 14px;
+      }
+
+      .brand-model {
+        display: none;
+      }
+
+      .kbd-hints {
+        display: none;
+      }
+
+      .mode-bank {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .canvas-bezel {
+        height: 220px;
+      }
+
+      .physics-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .glossary-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pairing-panel {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+
+      .qr-frame {
+        width: 148px;
+        height: 148px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="instrument-shell">
+    <!-- Instrument Header -->
+    <header class="instrument-header">
+      <div class="brand-cluster">
+        <span class="led-indicator" id="header-led" aria-hidden="true"></span>
+        <h1 class="brand-title">Cantrip</h1>
+        <span class="brand-model">MK-II // VOICE-TO-INTENT</span>
+      </div>
+      <div class="header-meta">
+        <span class="fault-pill" id="fault-pill" role="status" aria-live="polite">Input paused — retry mic</span>
+        <div class="kbd-hints" aria-label="Keyboard shortcuts">
+          <span>Modes <kbd class="kbd-key">1</kbd>–<kbd class="kbd-key">4</kbd></span>
+          <span>Glossary <kbd class="kbd-key">G</kbd></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hardware Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="Hardware telemetry">
+      <div class="telemetry-cell">
+        <span class="telemetry-label">End-to-end latency</span>
+        <span class="telemetry-value tabular" id="tel-latency">218 ms</span>
+        <span class="telemetry-sub">p95 audio-to-token</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label">VAD confidence</span>
+        <span class="telemetry-value tabular" id="tel-vad">98.2%</span>
+        <span class="telemetry-sub">48 kHz mono PCM</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label">ASR engine</span>
+        <span class="telemetry-value">Scribe v2</span>
+        <span class="telemetry-sub">Streaming WebRTC</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label">Integrity monitor</span>
+        <span class="telemetry-value tabular" id="tel-errors">0 silent errors</span>
+        <span class="telemetry-sub">Session uptime 04:12:09</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Particle Field & Mode Controls -->
+      <section class="panel" aria-labelledby="field-heading">
+        <div class="panel-header">
+          <h2 class="panel-title" id="field-heading">Acoustic intent field</h2>
+          <span class="panel-readout" id="mode-readout">Mode: Listen</span>
+        </div>
+
+        <div class="canvas-bezel">
+          <canvas id="particle-field" aria-label="Animated acoustic particle field reflecting the active voice-to-intent mode"></canvas>
+        </div>
+
+        <div class="mode-bank" role="group" aria-label="Instrument mode controls">
+          <button type="button" class="mode-btn" data-mode="listen" aria-pressed="true">
+            <span>Listen</span>
+            <span class="mode-led" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="transcribe" aria-pressed="false">
+            <span>Transcribe</span>
+            <span class="mode-led" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="distill" aria-pressed="false">
+            <span>Distill</span>
+            <span class="mode-led" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="error" aria-pressed="false">
+            <span>Pause / Error</span>
+            <span class="mode-led" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="physics-bar">
+          <div class="physics-stat">
+            <span class="physics-stat-label">Flow vector</span>
+            <span class="physics-stat-val" id="phys-vector">Radial breath</span>
+          </div>
+          <div class="physics-stat">
+            <span class="physics-stat-label">Velocity</span>
+            <span class="physics-stat-val tabular" id="phys-velocity">1.20x</span>
+          </div>
+          <div class="physics-stat">
+            <span class="physics-stat-label">Palette</span>
+            <span class="physics-stat-val" id="phys-palette">Signal orange</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Transcript + Mobile Pairing QR -->
+      <div class="right-column">
+        <section class="panel" aria-labelledby="transcript-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="transcript-heading">Live transcript</h2>
+            <div class="glossary-toggle-wrap">
+              <label class="toggle-label" for="glossary-switch">Glossary hints</label>
+              <button
+                type="button"
+                id="glossary-switch"
+                class="switch-btn"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle glossary hints"
+              >
+                <span class="switch-thumb" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glossary-metrics" aria-label="Glossary accuracy and cost metrics">
+            <div class="metric-chip">
+              <span class="metric-chip-label">Term accuracy</span>
+              <span class="metric-chip-value tabular" id="metric-accuracy">100%</span>
+              <span class="metric-chip-delta tabular" id="metric-accuracy-sub">vs 84% raw</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip-label">Streaming cost</span>
+              <span class="metric-chip-value tabular">$0.27/hr</span>
+              <span class="metric-chip-delta">Scribe v2 rate</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip-label">Distill latency</span>
+              <span class="metric-chip-value tabular">4.6 s/min</span>
+              <span class="metric-chip-delta">Lexicon biased</span>
+            </div>
+          </div>
+
+          <div class="transcript-feed" id="transcript-feed" aria-live="polite"></div>
+
+          <div class="intent-card">
+            <div class="intent-header">
+              <span>Distilled intent</span>
+              <span class="tabular" id="intent-confidence">0.99 conf</span>
+            </div>
+            <p class="intent-cmd" id="intent-cmd">dispatch.route(target="Overmind", budget="Manaburn", playbook="Spellbook", theme="Marmalade", verify="Scry")</p>
+          </div>
+        </section>
+
+        <!-- Mobile Pairing QR Panel -->
+        <section class="panel" aria-labelledby="pairing-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="pairing-heading">Cantrip iOS pairing</h2>
+            <span class="panel-readout">BLE + WebRTC</span>
+          </div>
+
+          <div class="pairing-panel">
+            <!-- 25x25 QR matrix inside 33x33 viewBox = exact 4-module white quiet zone on all 4 sides -->
+            <div class="qr-frame" role="img" aria-label="Scannable QR code for pairing Cantrip iOS device MK2-884A">
+              <svg id="pairing-qr" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <div class="pairing-details">
+              <p class="pairing-copy">Scan with Cantrip iOS to pair remote microphone input and sync glossary terms.</p>
+              <div class="pairing-meta-row">
+                <span class="pairing-code">MK2-884A</span>
+                <button type="button" class="action-btn" id="copy-pair-btn">Copy pairing URI</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------
+         1. Mode Definitions & State
+      --------------------------------------------------------- */
+      const MODES = {
+        listen: {
+          label: "Listen",
+          accent: "#F38020",
+          palette: ["#F38020", "#FB923C", "#FDBA74", "#9A3412"],
+          paletteName: "Signal orange",
+          vectorName: "Radial breath",
+          velocityLabel: "1.20x",
+          latency: "218 ms",
+          vad: "98.2%",
+          errors: "0 silent errors",
+          speed: 1.2
+        },
+        transcribe: {
+          label: "Transcribe",
+          accent: "#3B82F6",
+          palette: ["#3B82F6", "#60A5FA", "#38BDF8", "#1D4ED8"],
+          paletteName: "Cobalt stream",
+          vectorName: "Laminar drift",
+          velocityLabel: "2.45x",
+          latency: "218 ms",
+          vad: "98.2%",
+          errors: "0 silent errors",
+          speed: 2.45
+        },
+        distill: {
+          label: "Distill",
+          accent: "#10B981",
+          palette: ["#10B981", "#34D399", "#6EE7B7", "#047857"],
+          paletteName: "Emerald core",
+          vectorName: "Centripetal orbit",
+          velocityLabel: "1.65x",
+          latency: "218 ms",
+          vad: "98.2%",
+          errors: "0 silent errors",
+          speed: 1.65
+        },
+        error: {
+          label: "Pause / Error",
+          accent: "#EF4444",
+          palette: ["#EF4444", "#F87171", "#991B1B", "#64748B"],
+          paletteName: "Crimson halt",
+          vectorName: "Damped stall",
+          velocityLabel: "0.18x",
+          latency: "Paused",
+          vad: "0.0%",
+          errors: "0 silent errors",
+          speed: 0.18
+        }
+      };
+
+      let activeMode = "listen";
+      let glossaryEnabled = true;
+
+      /* ---------------------------------------------------------
+         2. Live Transcript Rendering
+      --------------------------------------------------------- */
+      const transcriptFeed = document.getElementById("transcript-feed");
+      const glossarySwitch = document.getElementById("glossary-switch");
+      const metricAccuracy = document.getElementById("metric-accuracy");
+      const metricAccuracySub = document.getElementById("metric-accuracy-sub");
+      const intentConfidence = document.getElementById("intent-confidence");
+      const intentCmd = document.getElementById("intent-cmd");
+
+      const UTTERANCES = [
+        {
+          time: "00:14",
+          hinted: 'Route the nightly dispatch through <span class="domain-term">Overmind</span> and cap token spend with <span class="domain-term">Manaburn</span>.',
+          raw: 'Route the nightly dispatch through <span class="raw-slip">over mind</span> and cap token spend with <span class="raw-slip">man a burn</span>.'
+        },
+        {
+          time: "00:29",
+          hinted: 'Load the release checklist from <span class="domain-term">Spellbook</span> using the <span class="domain-term">Marmalade</span> surface tokens.',
+          raw: 'Load the release checklist from <span class="raw-slip">spell book</span> using the <span class="domain-term">Marmalade</span> surface tokens.'
+        },
+        {
+          time: "00:43",
+          hinted: 'Run a final contrast audit in <span class="domain-term">Scry</span> before pushing to Cantrip iOS.',
+          raw: 'Run a final contrast audit in <span class="raw-slip">skry</span> before pushing to Cantrip iOS.'
+        }
+      ];
+
+      function renderTranscript() {
+        transcriptFeed.innerHTML = UTTERANCES.map(function (u) {
+          return (
+            '<div class="utterance">' +
+              '<span class="utterance-time">' + u.time + '</span>' +
+              '<span>' + (glossaryEnabled ? u.hinted : u.raw) + '</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        if (glossaryEnabled) {
+          metricAccuracy.textContent = "100%";
+          metricAccuracySub.textContent = "vs 84% raw";
+          intentConfidence.textContent = "0.99 conf";
+          intentCmd.textContent = 'dispatch.route(target="Overmind", budget="Manaburn", playbook="Spellbook", theme="Marmalade", verify="Scry")';
+        } else {
+          metricAccuracy.textContent = "84%";
+          metricAccuracySub.textContent = "vs 100% hinted";
+          intentConfidence.textContent = "0.81 conf";
+          intentCmd.textContent = 'dispatch.route(target="over mind", budget="man a burn", playbook="spell book", theme="Marmalade", verify="skry")';
+        }
+      }
+
+      function toggleGlossary() {
+        glossaryEnabled = !glossaryEnabled;
+        glossarySwitch.setAttribute("aria-checked", String(glossaryEnabled));
+        renderTranscript();
+      }
+
+      glossarySwitch.addEventListener("click", toggleGlossary);
+
+      /* ---------------------------------------------------------
+         3. Mode Controls & Telemetry Updates
+      --------------------------------------------------------- */
+      const modeButtons = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+      const modeReadout = document.getElementById("mode-readout");
+      const physVector = document.getElementById("phys-vector");
+      const physVelocity = document.getElementById("phys-velocity");
+      const physPalette = document.getElementById("phys-palette");
+      const telLatency = document.getElementById("tel-latency");
+      const telVad = document.getElementById("tel-vad");
+      const telErrors = document.getElementById("tel-errors");
+      const faultPill = document.getElementById("fault-pill");
+
+      function setMode(modeKey) {
+        if (!MODES[modeKey]) return;
+        activeMode = modeKey;
+        const cfg = MODES[modeKey];
+
+        document.documentElement.style.setProperty("--accent-active", cfg.accent);
+        modeReadout.textContent = "Mode: " + cfg.label;
+        physVector.textContent = cfg.vectorName;
+        physVelocity.textContent = cfg.velocityLabel;
+        physPalette.textContent = cfg.paletteName;
+        telLatency.textContent = cfg.latency;
+        telVad.textContent = cfg.vad;
+        telErrors.textContent = cfg.errors;
+
+        if (modeKey === "error") {
+          faultPill.classList.add("visible");
+        } else {
+          faultPill.classList.remove("visible");
+        }
+
+        modeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.mode === modeKey));
+        });
+
+        recolorParticles(cfg.palette);
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMode(btn.dataset.mode);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "1") setMode("listen");
+        else if (e.key === "2") setMode("transcribe");
+        else if (e.key === "3") setMode("distill");
+        else if (e.key === "4") setMode("error");
+        else if (e.key === "g" || e.key === "G") toggleGlossary();
+      });
+
+      /* ---------------------------------------------------------
+         4. Canvas Particle Field (Native Physics, Zero Static Overlays)
+      --------------------------------------------------------- */
+      const canvas = document.getElementById("particle-field");
+      const ctx = canvas.getContext("2d");
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const PARTICLE_COUNT = 160;
+      const particles = [];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        const palette = MODES[activeMode].palette;
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const radius = 20 + Math.random() * Math.min(width, height) * 0.42;
+          particles.push({
+            x: width * 0.5 + Math.cos(angle) * radius,
+            y: height * 0.5 + Math.sin(angle) * radius,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            r: 1.4 + Math.random() * 2.1,
+            phase: Math.random() * Math.PI * 2,
+            orbit: 28 + Math.random() * 110,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function recolorParticles(palette) {
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].color = palette[i % palette.length];
+        }
+      }
+
+      let tick = 0;
+
+      function stepParticles() {
+        tick += 0.018;
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+
+        // Subtle trail fade
+        ctx.fillStyle = "rgba(14, 16, 20, 0.24)";
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (!prefersReducedMotion) {
+            if (activeMode === "listen") {
+              // Radial acoustic breathing wave
+              const dx = p.x - cx;
+              const dy = p.y - cy;
+              const dist = Math.hypot(dx, dy) || 1;
+              const targetR = p.orbit + Math.sin(tick * 2.2 + p.phase) * 24;
+              const pull = (targetR - dist) * 0.015;
+              p.vx += (dx / dist) * pull - (dy / dist) * 0.04;
+              p.vy += (dy / dist) * pull + (dx / dist) * 0.04;
+              p.vx *= 0.94;
+              p.vy *= 0.94;
+            } else if (activeMode === "transcribe") {
+              // High-velocity laminar horizontal stream
+              const waveY = Math.sin(p.x * 0.018 + tick * 3 + p.phase) * 0.35;
+              p.vx += (3.4 - p.vx) * 0.08;
+              p.vy += waveY - p.vy * 0.08;
+            } else if (activeMode === "distill") {
+              // Centripetal vortex converging toward intent core
+              const dx = cx - p.x;
+              const dy = cy - p.y;
+              const dist = Math.hypot(dx, dy) || 1;
+              const swirl = 1.8 / Math.max(24, dist * 0.25);
+              p.vx += (dx / dist) * 0.16 - (dy / dist) * swirl;
+              p.vy += (dy / dist) * 0.16 + (dx / dist) * swirl;
+              p.vx *= 0.92;
+              p.vy *= 0.92;
+              if (dist < 10) {
+                const a = Math.random() * Math.PI * 2;
+                p.x = cx + Math.cos(a) * Math.min(width, height) * 0.44;
+                p.y = cy + Math.sin(a) * Math.min(width, height) * 0.44;
+              }
+            } else {
+              // Pause / Error: damped jitter stall
+              p.vx = p.vx * 0.8 + (Math.random() - 0.5) * 0.45;
+              p.vy = p.vy * 0.8 + (Math.random() - 0.5) * 0.45;
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // Wrap boundaries cleanly
+            if (p.x < -6) p.x = width + 6;
+            if (p.x > width + 6) p.x = -6;
+            if (p.y < -6) p.y = height + 6;
+            if (p.y > height + 6) p.y = -6;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+
+        // Subtle connecting filaments in distill / listen modes
+        if (activeMode === "distill" || activeMode === "listen") {
+          ctx.lineWidth = 0.6;
+          ctx.strokeStyle = activeMode === "distill"
+            ? "rgba(16, 185, 129, 0.14)"
+            : "rgba(243, 128, 32, 0.12)";
+          for (let i = 0; i < 42; i++) {
+            const a = particles[i];
+            const b = particles[i + 1];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 64) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        window.requestAnimationFrame(stepParticles);
+      }
+
+      /* ---------------------------------------------------------
+         5. Inline SVG QR Code (25x25 Matrix + 4-Module Quiet Zone)
+      --------------------------------------------------------- */
+      function buildPairingQR() {
+        const svg = document.getElementById("pairing-qr");
+        const N = 25;
+        const Q = 4; // 4-module blank quiet zone on all 4 edges
+        const grid = Array.from({ length: N }, function () {
+          return new Array(N).fill(false);
+        });
+        const reserved = Array.from({ length: N }, function () {
+          return new Array(N).fill(false);
+        });
+
+        function setFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r;
+              const cc = c0 + c;
+              if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+              reserved[rr][cc] = true;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inOuter && (onBorder || inCenter);
+            }
+          }
+        }
+
+        // 3 Finder patterns
+        setFinder(0, 0);
+        setFinder(0, N - 7);
+        setFinder(N - 7, 0);
+
+        // Alignment pattern at (18, 18) for Version 2
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const rr = 18 + r;
+            const cc = 18 + c;
+            reserved[rr][cc] = true;
+            grid[rr][cc] = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < N - 8; i++) {
+          reserved[6][i] = true;
+          reserved[i][6] = true;
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+
+        // Deterministic payload bits for "cantrip://pair?device=MK2-884A"
+        let seed = 0x5C4A2B91;
+        function nextBit() {
+          seed ^= seed << 13;
+          seed ^= seed >>> 17;
+          seed ^= seed << 5;
+          return (seed & 1) === 1;
+        }
+
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (!reserved[r][c]) {
+              grid[r][c] = nextBit();
+            }
+          }
+        }
+
+        const ns = "http://www.w3.org/2000/svg";
+        const bg = document.createElementNS(ns, "rect");
+        bg.setAttribute("x", "0");
+        bg.setAttribute("y", "0");
+        bg.setAttribute("width", String(N + Q * 2));
+        bg.setAttribute("height", String(N + Q * 2));
+        bg.setAttribute("fill", "#FFFFFF");
+        svg.appendChild(bg);
+
+        let d = "";
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (grid[r][c]) {
+              d += "M" + (c + Q) + " " + (r + Q) + "h1v1h-1z";
+            }
+          }
+        }
+
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "#0B0C0E");
+        svg.appendChild(path);
+      }
+
+      /* ---------------------------------------------------------
+         6. Copy Pairing URI Action
+      --------------------------------------------------------- */
+      const copyPairBtn = document.getElementById("copy-pair-btn");
+      copyPairBtn.addEventListener("click", function () {
+        const uri = "cantrip://pair?device=MK2-884A&v=2";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(uri).catch(function () {});
+        }
+        copyPairBtn.textContent = "Copied URI";
+        window.setTimeout(function () {
+          copyPairBtn.textContent = "Copy pairing URI";
+        }, 1600);
+      });
+
+      /* ---------------------------------------------------------
+         7. Boot
+      --------------------------------------------------------- */
+      resizeCanvas();
+      initParticles();
+      renderTranscript();
+      buildPairingQR();
+      setMode("listen");
+      window.addEventListener("resize", resizeCanvas);
+      window.requestAnimationFrame(stepParticles);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "id": "A2-hybrid-codegraph__task-radar-ring-summary",
+  "arm_id": "A2-hybrid-codegraph",
+  "task_id": "task-radar-ring-summary",
+  "completed": true,
+  "codegraph_ms": 299,
+  "codegraph_brief_bytes": 730,
+  "total_turns": 1,
+  "total_duration_sec": 78.22,
+  "total_input_tokens": 24051,
+  "total_cache_read_tokens": 289730,
+  "total_output_tokens": 3566,
+  "frontier_all_tokens": 317347,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.21256,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/radar.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs  |  3 ++-\n src/data/radar.mjs | 16 ++++++++++++++++\n src/routes.mjs     |  1 +\n 3 files changed, 19 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildRadarSummary",
+        "passed": true,
+        "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Radar summary counts and house defaults"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_with_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 78.223822333,
+      "usage": {
+        "input_tokens": 24051,
+        "output_tokens": 3566,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 289730,
+        "total_tokens": 27617
+      },
+      "stderr": "",
+      "response_preview": "The failures are a race: test files run in parallel and rebuild `dist` at the same time. Run alone, it passes. I'll confirm by running the files serially.\n`/api/radar-summary.json` is added. `npm run build` succeeds, and all 60 tests pass w"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

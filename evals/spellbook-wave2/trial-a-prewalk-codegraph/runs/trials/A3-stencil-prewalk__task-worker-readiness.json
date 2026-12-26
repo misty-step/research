@@ -1,0 +1,93 @@
+{
+  "id": "A3-stencil-prewalk__task-worker-readiness",
+  "arm_id": "A3-stencil-prewalk",
+  "task_id": "task-worker-readiness",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 131.18,
+  "total_input_tokens": 49702,
+  "total_cache_read_tokens": 174943,
+  "total_output_tokens": 4029,
+  "frontier_all_tokens": 56007,
+  "fast_all_tokens": 172667,
+  "dollar_equiv_usd": 0.08337,
+  "files_touched": [
+    "scripts/serve.mjs",
+    "src/routes.mjs",
+    "src/worker.mjs"
+  ],
+  "diff_stat": "scripts/serve.mjs | 16 ++++++++++++++++\n src/routes.mjs    |  1 +\n src/worker.mjs    | 18 ++++++++++++++++++\n 3 files changed, 35 insertions(+)",
+  "hidden_check": {
+    "passed": false,
+    "checks_passed": 4,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "api_ready_contract",
+        "passed": false,
+        "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+      },
+      {
+        "name": "telemetry_status_prod_404_and_prev_200",
+        "passed": true,
+        "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Worker readiness"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_first_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 11.172848684,
+      "usage": {
+        "input_tokens": 14258,
+        "output_tokens": 1299,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 40450,
+        "total_tokens": 15557
+      },
+      "stderr": "",
+      "response_preview": "Files use CRLF; I'll insert with a Python edit preserving that.\nI edited only `src/worker.mjs`. `node --check src/worker.mjs` passes, and I haven't run the tests yet.\n\nThe new routes sit just before the `/api/health` handler, and I kept the"
+    },
+    {
+      "phase": "fast_executor_finish",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 3,
+      "status": "ERROR",
+      "num_turns": 1,
+      "duration_seconds": 120.009652895,
+      "usage": {
+        "input_tokens": 35444,
+        "output_tokens": 2730,
+        "thinking_tokens": 624,
+        "cache_read_tokens": 134493,
+        "total_tokens": 38174
+      },
+      "stderr": "root agent idle; waiting up to 2m0s for 1 background task(s)\nterminating 1 background task(s) on exit\n[agy] print timeout after 2m0s with 1 background task(s) still running; terminating them\nerror: print timeout after 2m0s while the agent was waiting on 1 background task(s); the response may be incomplete; terminated a10c2268-4abd-4e0a-8a3f-706f3ae3540d/task-14 (PATH='/home/user/bin'\"${PATH:+:$PAT",
+      "response_preview": "Done. Completed the remaining steps and verified the build and tests:\n\n### Changes Made\n- [src/routes.mjs](file:///tmp/wave2-trial-a-clones/A3-stencil-prewalk__task-worker-readiness/src/routes.mjs): Added `'/api/ready': 'Worker readiness',`"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

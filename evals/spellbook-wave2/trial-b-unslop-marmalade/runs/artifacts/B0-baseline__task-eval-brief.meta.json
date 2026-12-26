@@ -1,0 +1,20 @@
+{
+  "id": "B0-baseline__task-eval-brief",
+  "blind_code": "W2B-16",
+  "arm_id": "B0-baseline",
+  "task_id": "task-eval-brief",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 75925,
+  "duration_seconds": 72.534930639,
+  "usage": {
+    "input_tokens": 13043,
+    "output_tokens": 12847,
+    "thinking_tokens": 1216,
+    "cache_read_tokens": 0,
+    "total_tokens": 25890
+  },
+  "bytes": 34733,
+  "prompt_words": 138,
+  "prompt_sha256": "04363a3c4b31732790ff88fbb71a1bb2c42db075a27e0b0317a04b5f4af76714",
+  "artifact_sha256": "779bc378c3656132a8d92d6f25ced90eacc6d37473c20ed18f63be02d8950a98"
+}

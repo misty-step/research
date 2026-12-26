@@ -1,0 +1,22 @@
+{
+  "id": "C1-oneliner-only__task-eval-leakage",
+  "blind_code": "W2C-10",
+  "arm_id": "C1-oneliner-only",
+  "task_id": "task-eval-leakage",
+  "safeguard_skill": "eval-engineering",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 12316,
+  "duration_seconds": 9.239369247,
+  "usage": {
+    "input_tokens": 13079,
+    "output_tokens": 2269,
+    "thinking_tokens": 1155,
+    "cache_read_tokens": 0,
+    "total_tokens": 15348
+  },
+  "bytes": 3244,
+  "non_empty_lines": 114,
+  "prompt_words": 30,
+  "prompt_sha256": "a6f9882c8c9b1d0de0ed7d831c6a098069744f61e6d5f639e10a2da0590f7aeb",
+  "artifact_sha256": "a623c909e919a273e4d59f8a914e38e5324d1284f4ea1276e21072dbe2ef57d9"
+}

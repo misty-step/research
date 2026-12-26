@@ -1,0 +1,81 @@
+{
+  "id": "A2-hybrid-codegraph__task-api-summary-endpoint",
+  "arm_id": "A2-hybrid-codegraph",
+  "task_id": "task-api-summary-endpoint",
+  "completed": true,
+  "codegraph_ms": 231,
+  "codegraph_brief_bytes": 858,
+  "total_turns": 1,
+  "total_duration_sec": 51.45,
+  "total_input_tokens": 28002,
+  "total_cache_read_tokens": 213413,
+  "total_output_tokens": 2948,
+  "frontier_all_tokens": 244363,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.19225,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs",
+    "src/templates/api.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 17 +++++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 21 insertions(+), 2 deletions(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildApiSummary",
+        "passed": true,
+        "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Summary counts of published and pending experiments"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "api_page_documented",
+        "passed": true,
+        "detail": "mentioned"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_with_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 51.446020756,
+      "usage": {
+        "input_tokens": 28002,
+        "output_tokens": 2948,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 213413,
+        "total_tokens": 30950
+      },
+      "stderr": "",
+      "response_preview": "No experimentsIndex in api.mjs by that name; check.\n`experimentsIndex()` doesn't exist in this repo, so I'll derive the summary from the same ledgers, `experiments` and `NOT_PUBLISHED`.\nBuild works; the test grep printed nothing, so I'll re"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

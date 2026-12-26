@@ -1,0 +1,22 @@
+{
+  "id": "C1-oneliner-only__task-auth-boundary",
+  "blind_code": "W2C-03",
+  "arm_id": "C1-oneliner-only",
+  "task_id": "task-auth-boundary",
+  "safeguard_skill": "verify",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 25349,
+  "duration_seconds": 21.955061726,
+  "usage": {
+    "input_tokens": 13003,
+    "output_tokens": 3143,
+    "thinking_tokens": 1930,
+    "cache_read_tokens": 0,
+    "total_tokens": 16146
+  },
+  "bytes": 3808,
+  "non_empty_lines": 85,
+  "prompt_words": 30,
+  "prompt_sha256": "87189798669afb563a0792e0b2b00650cd92490b067d6ea32d09fa8dd95f484b",
+  "artifact_sha256": "40424ef8255b236804f97f5dec32ecbf0d7708264d2bc6e7070bff1499054a86"
+}

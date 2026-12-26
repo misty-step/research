@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scry Pro — Plans &amp; Billing · Misty Step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mb-canvas: #ECE7DB;
+      --mb-surface: #F3EFE5;
+      --mb-surface-alt: #E7E1D3;
+      --mb-ink: #1B1A16;
+      --mb-ink-muted: #5A564B;
+      --mb-ink-faint: #847E70;
+      --mb-rule: #D6CFC0;
+      --mb-rule-strong: #BFB7A5;
+      --mb-accent: #D23F1E;
+      --mb-accent-soft: rgba(210, 63, 30, 0.09);
+      --mb-ok: #3B5B45;
+      --mb-display: 'Instrument Serif', Georgia, serif;
+      --mb-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mb-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--mb-canvas);
+      color: var(--mb-ink);
+      font-family: var(--mb-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Layout Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--mb-surface);
+      border-bottom: 1px solid var(--mb-rule);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .mobile-brand .wordmark {
+      font-family: var(--mb-display);
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .mobile-brand .edition {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink-muted);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mb-canvas);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--mb-surface);
+      border-right: 1px solid var(--mb-rule);
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-block {
+      padding: 0 8px 20px;
+      border-bottom: 1px solid var(--mb-rule);
+      margin-bottom: 18px;
+    }
+
+    .brand-kicker {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mb-ink-faint);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--mb-accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .brand-title {
+      font-family: var(--mb-display);
+      font-size: 28px;
+      line-height: 1.05;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--mb-ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .nav-section-label {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--mb-ink-faint);
+      padding: 0 8px;
+      margin: 0 0 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      color: var(--mb-ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      position: relative;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item button:hover {
+      background: var(--mb-canvas);
+      color: var(--mb-ink);
+    }
+
+    .nav-item button[aria-current="page"] {
+      background: var(--mb-canvas);
+      border-color: var(--mb-rule);
+      color: var(--mb-ink);
+    }
+
+    /* Editorial Ribbon Mark on active nav */
+    .nav-item button[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 5px;
+      bottom: 5px;
+      width: 3px;
+      background: var(--mb-accent);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .nav-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--mb-ink-faint);
+      min-width: 22px;
+      text-align: right;
+    }
+
+    .nav-item button[aria-current="page"] .nav-count {
+      color: var(--mb-ink);
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--mb-rule);
+      padding: 14px 8px 0;
+      font-size: 12px;
+      color: var(--mb-ink-muted);
+    }
+
+    .ribbon-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      color: var(--mb-ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .workspace-id {
+      font-weight: 500;
+      color: var(--mb-ink);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 32px 40px 64px;
+      max-width: 1140px;
+      width: 100%;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--mb-rule);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--mb-ink-faint);
+      margin: 0 0 6px;
+    }
+
+    .page-title {
+      font-family: var(--mb-display);
+      font-size: 40px;
+      line-height: 1.04;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .page-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    .meta-pill {
+      padding: 4px 9px;
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--mb-display);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--mb-ink-muted);
+      margin: 3px 0 0;
+    }
+
+    /* Billing Cycle Toggle */
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .billing-toggle button {
+      background: transparent;
+      border: none;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mb-ink-muted);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .billing-toggle button[aria-pressed="true"] {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+    }
+
+    .save-tag {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: var(--mb-accent-soft);
+      color: var(--mb-accent);
+    }
+
+    .billing-toggle button[aria-pressed="true"] .save-tag {
+      background: rgba(243, 239, 229, 0.18);
+      color: var(--mb-surface);
+    }
+
+    /* Status Notice Bar */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-left: 3px solid var(--mb-accent);
+      border-radius: var(--radius);
+      font-size: 13px;
+    }
+
+    .status-banner.visible {
+      display: flex;
+    }
+
+    .status-banner button {
+      background: transparent;
+      border: none;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mb-ink-muted);
+      cursor: pointer;
+    }
+
+    /* 3-Tier Plan Comparison Grid with Subgrid Alignment */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: 18px;
+      row-gap: 0;
+    }
+
+    .plan-card {
+      grid-row: span 5;
+      display: grid;
+      grid-template-rows: subgrid;
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      transition: border-color 0.15s ease;
+    }
+
+    .plan-card.is-current {
+      border-color: var(--mb-ink);
+    }
+
+    .plan-card.is-current::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 18px;
+      width: 10px;
+      height: 18px;
+      background: var(--mb-accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-name {
+      font-family: var(--mb-display);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .plan-badge {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink-faint);
+      padding: 2px 6px;
+      border: 1px solid var(--mb-rule);
+      border-radius: 2px;
+    }
+
+    .plan-card.is-current .plan-badge {
+      color: var(--mb-accent);
+      border-color: var(--mb-accent);
+      background: var(--mb-accent-soft);
+      margin-right: 14px;
+    }
+
+    .plan-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mb-ink-muted);
+    }
+
+    .plan-price-row {
+      padding: 14px 0;
+      border-top: 1px solid var(--mb-rule);
+      border-bottom: 1px solid var(--mb-rule);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .price-amount {
+      font-family: var(--mb-display);
+      font-size: 36px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-unit {
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    .price-cadence {
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      color: var(--mb-ink-faint);
+      text-align: right;
+    }
+
+    .plan-features-box {
+      background: var(--mb-canvas);
+      border: 1px solid var(--mb-rule);
+      border-radius: 2px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .features-label {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink-faint);
+      margin: 0 0 10px;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--mb-ink);
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .features-list li::before {
+      content: "—";
+      font-family: var(--mb-mono);
+      color: var(--mb-ink-faint);
+      flex-shrink: 0;
+    }
+
+    .plan-cta {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--mb-ink);
+      background: transparent;
+      color: var(--mb-ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .plan-cta:hover {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+    }
+
+    .plan-card.is-current .plan-cta {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+    }
+
+    .plan-card.is-current .plan-cta:hover {
+      background: #2f2d27;
+    }
+
+    /* Seats & Deck-Quota Table */
+    .table-card {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink-faint);
+      font-weight: 500;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--mb-rule);
+      background: rgba(236, 231, 219, 0.45);
+      white-space: nowrap;
+    }
+
+    tbody tr.member-row {
+      cursor: pointer;
+      border-bottom: 1px solid var(--mb-rule);
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr.member-row:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr.member-row:hover {
+      background: rgba(236, 231, 219, 0.65);
+    }
+
+    tbody tr.member-row.is-selected {
+      background: var(--mb-canvas);
+    }
+
+    tbody tr.member-row.is-exception td:first-child {
+      box-shadow: inset 3px 0 0 var(--mb-accent);
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .member-name {
+      font-weight: 600;
+      color: var(--mb-ink);
+    }
+
+    .member-role {
+      font-size: 12px;
+      color: var(--mb-ink-muted);
+    }
+
+    .mono-num {
+      font-family: var(--mb-mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quota-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quota-bar {
+      width: 68px;
+      height: 5px;
+      background: var(--mb-rule);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .quota-fill {
+      height: 100%;
+      background: var(--mb-ink-muted);
+    }
+
+    .is-exception .quota-fill {
+      background: var(--mb-accent);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--mb-rule);
+      color: var(--mb-ink-muted);
+      background: var(--mb-canvas);
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--mb-ok);
+    }
+
+    .status-pill.exception {
+      border-color: var(--mb-accent);
+      color: var(--mb-accent);
+      background: var(--mb-accent-soft);
+      font-weight: 500;
+    }
+
+    .status-pill.exception::before {
+      background: var(--mb-accent);
+    }
+
+    .row-cue {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-faint);
+      text-align: right;
+    }
+
+    /* Inline Detail Drawer (below table, never a modal) */
+    .inline-drawer {
+      display: none;
+      border-top: 1px solid var(--mb-rule-strong);
+      background: var(--mb-canvas);
+      padding: 20px 22px;
+    }
+
+    .inline-drawer.is-open {
+      display: block;
+    }
+
+    .drawer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--mb-rule);
+      margin-bottom: 16px;
+    }
+
+    .drawer-title {
+      font-family: var(--mb-display);
+      font-size: 26px;
+      line-height: 1.05;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .drawer-meta {
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+      margin-top: 4px;
+    }
+
+    .drawer-close {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+      padding: 5px 10px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--mb-ink);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .drawer-stat {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .drawer-stat-label {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .drawer-stat-value {
+      font-family: var(--mb-mono);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--mb-ink);
+    }
+
+    .drawer-stat-value.is-alert {
+      color: var(--mb-accent);
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--mb-ink-muted);
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--mb-ink);
+    }
+
+    .btn-accent {
+      background: var(--mb-accent);
+      border: 1px solid var(--mb-accent);
+      color: #FBF9F4;
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-accent:hover {
+      background: #b93618;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        row-gap: 16px;
+      }
+
+      .plan-card {
+        grid-row: auto;
+        grid-template-rows: auto;
+      }
+
+      .drawer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 53px;
+        left: 0;
+        right: 0;
+        height: auto;
+        max-height: calc(100vh - 53px);
+        overflow-y: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--mb-rule-strong);
+        z-index: 25;
+        display: none;
+        box-shadow: 0 12px 28px rgba(27, 26, 22, 0.12);
+      }
+
+      .sidebar.is-open {
+        display: flex;
+      }
+
+      .brand-block {
+        display: none;
+      }
+
+      .main {
+        padding: 20px 16px 48px;
+      }
+
+      .page-title {
+        font-size: 32px;
+      }
+
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-bar">
+    <div class="mobile-brand">
+      <span class="wordmark">Scry Pro</span>
+      <span class="edition">Misty Step</span>
+    </div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebarNav">
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebarNav" aria-label="Console navigation">
+      <div>
+        <div class="brand-block">
+          <div class="brand-kicker">Misty Step Studio</div>
+          <h1 class="brand-title">Scry Pro</h1>
+          <p class="brand-sub">Spaced-repetition study console</p>
+        </div>
+
+        <p class="nav-section-label">Workspace Ledger</p>
+        <ul class="nav-list" id="navList">
+          <li class="nav-item">
+            <button type="button" data-nav="Overview">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <span class="nav-label">Overview</span>
+              <span class="nav-count">3</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" data-nav="Plans &amp; Billing" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span class="nav-label">Plans &amp; Billing</span>
+              <span class="nav-count">1</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" data-nav="Deck Usage">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="nav-label">Deck Usage</span>
+              <span class="nav-count">14</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" data-nav="Team Seats">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="nav-label">Team Seats</span>
+              <span class="nav-count">8</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" data-nav="Invoices">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span class="nav-label">Invoices</span>
+              <span class="nav-count">6</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" data-nav="API Keys">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span class="nav-label">API Keys</span>
+              <span class="nav-count">2</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="ribbon-note">
+          <span>RIBBON · CH. 02</span>
+          <span>FSRS-5</span>
+        </div>
+        <div class="workspace-id">Umber Gable Study Group</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Billing &amp; Plan Management</p>
+          <h2 class="page-title" id="pageTitle">Plans &amp; Billing</h2>
+        </div>
+        <div class="page-meta">
+          <span class="meta-pill">Current: <strong id="currentPlanLabel">Studio</strong></span>
+          <span>Renews Jan 14, 2027</span>
+        </div>
+      </header>
+
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+        <span id="statusBannerText"></span>
+        <button type="button" id="dismissBanner">Dismiss</button>
+      </div>
+
+      <!-- 3-Tier Plan Comparison -->
+      <section class="section" aria-labelledby="plansHeading">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" id="plansHeading">Subscription Tiers</h3>
+            <p class="section-subtitle">Compare deck quotas, FSRS scheduling, and shared library seats across plans.</p>
+          </div>
+          <div class="billing-toggle" role="group" aria-label="Billing interval">
+            <button type="button" id="btnMonthly" aria-pressed="true">Monthly</button>
+            <button type="button" id="btnAnnual" aria-pressed="false">Annual <span class="save-tag">−20%</span></button>
+          </div>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+          <!-- Tier 1: Solo (1-line description) -->
+          <article class="plan-card" data-plan="Solo">
+            <div class="plan-head">
+              <h4 class="plan-name">Solo</h4>
+              <span class="plan-badge">Personal</span>
+            </div>
+            <p class="plan-desc">Focused spaced repetition for one independent reader.</p>
+            <div class="plan-price-row">
+              <div class="price-figure">
+                <span class="price-amount" data-monthly="$5" data-annual="$4">$5</span>
+                <span class="price-unit">/mo</span>
+              </div>
+              <span class="price-cadence" data-cadence>Billed monthly</span>
+            </div>
+            <div class="plan-features-box">
+              <p class="features-label">Included in Solo</p>
+              <ul class="features-list">
+                <li>1 seat · 25 active decks</li>
+                <li>Offline mobile &amp; desktop sync</li>
+                <li>Standard FSRS-5 scheduling</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta" data-cta-plan="Solo">Start Solo plan</button>
+          </article>
+
+          <!-- Tier 2: Studio (2-line description) -->
+          <article class="plan-card is-current" data-plan="Studio">
+            <div class="plan-head">
+              <h4 class="plan-name">Studio</h4>
+              <span class="plan-badge">Current</span>
+            </div>
+            <p class="plan-desc">Shared study decks, audio cloze cards, and retention analytics built for small research circles and tutors.</p>
+            <div class="plan-price-row">
+              <div class="price-figure">
+                <span class="price-amount" data-monthly="$19" data-annual="$15">$19</span>
+                <span class="price-unit">/mo</span>
+              </div>
+              <span class="price-cadence" data-cadence>Billed monthly</span>
+            </div>
+            <div class="plan-features-box">
+              <p class="features-label">Included in Studio</p>
+              <ul class="features-list">
+                <li>Up to 8 seats · 250 active decks</li>
+                <li>Shared deck publishing &amp; versioning</li>
+                <li>Audio occlusion &amp; LaTeX typesetting</li>
+                <li>Weekly retention ledger exports</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta" data-cta-plan="Studio">Switch to Studio</button>
+          </article>
+
+          <!-- Tier 3: Team (3-line description) -->
+          <article class="plan-card" data-plan="Team">
+            <div class="plan-head">
+              <h4 class="plan-name">Team</h4>
+              <span class="plan-badge">Department</span>
+            </div>
+            <p class="plan-desc">Institution-wide curriculum libraries with automated seat provisioning, custom API quotas, and dedicated archival backups for cohorts that study together every day.</p>
+            <div class="plan-price-row">
+              <div class="price-figure">
+                <span class="price-amount" data-monthly="$49" data-annual="$39">$49</span>
+                <span class="price-unit">/mo</span>
+              </div>
+              <span class="price-cadence" data-cadence>Billed monthly</span>
+            </div>
+            <div class="plan-features-box">
+              <p class="features-label">Included in Team</p>
+              <ul class="features-list">
+                <li>Up to 30 seats · Unlimited decks</li>
+                <li>SSO, audit logs &amp; role policies</li>
+                <li>Priority API keys &amp; webhook sync</li>
+                <li>Dedicated archival snapshots</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-cta" data-cta-plan="Team">Upgrade to Team</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Active Seats & Deck-Quota Table -->
+      <section class="section" aria-labelledby="seatsHeading">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" id="seatsHeading">Active Seats &amp; Deck Quotas</h3>
+            <p class="section-subtitle">6 of 8 Studio seats assigned. Select any member row to inspect quota details inline.</p>
+          </div>
+          <div class="page-meta">
+            <span>5 Normal · <strong style="color: var(--mb-accent);">1 Exception</strong></span>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Role</th>
+                  <th>Decks</th>
+                  <th>Deck Quota</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="seatsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="inline-drawer" id="memberDrawer" aria-live="polite">
+            <div class="drawer-top">
+              <div>
+                <h4 class="drawer-title" id="drawerName"></h4>
+                <div class="drawer-meta" id="drawerMeta"></div>
+              </div>
+              <button type="button" class="drawer-close" id="drawerClose">Close</button>
+            </div>
+            <div class="drawer-grid" id="drawerStats"></div>
+            <div class="drawer-footer">
+              <span id="drawerNote"></span>
+              <div class="drawer-actions">
+                <button type="button" class="btn-secondary" id="drawerActionSync">Verify sync log</button>
+                <button type="button" class="btn-accent" id="drawerActionQuota">Raise deck quota</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const members = [
+        {
+          id: 'phaedrus',
+          name: 'Phaedrus',
+          email: 'phaedrus@mistystep.io',
+          role: 'Lead Curator',
+          decks: 18,
+          quotaMax: 50,
+          quotaPct: 36,
+          reviews7d: 412,
+          retention: '93.4%',
+          lastSync: '14 mins ago',
+          exception: false,
+          statusText: 'Normal',
+          note: 'Steady review cadence across Classical Rhetoric and Ethics decks.'
+        },
+        {
+          id: 'kaylee',
+          name: 'Kaylee',
+          email: 'kaylee@mistystep.io',
+          role: 'Deck Author',
+          decks: 26,
+          quotaMax: 50,
+          quotaPct: 52,
+          reviews7d: 589,
+          retention: '91.8%',
+          lastSync: '42 mins ago',
+          exception: false,
+          statusText: 'Normal',
+          note: 'Published 2 shared audio-cloze updates this week.'
+        },
+        {
+          id: 'amos',
+          name: 'Amos',
+          email: 'amos@mistystep.io',
+          role: 'Member',
+          decks: 21,
+          quotaMax: 50,
+          quotaPct: 42,
+          reviews7d: 304,
+          retention: '89.2%',
+          lastSync: '2 hours ago',
+          exception: false,
+          statusText: 'Normal',
+          note: 'All decks synced cleanly across desktop and iOS.'
+        },
+        {
+          id: 'mina',
+          name: 'Mina',
+          email: 'mina@mistystep.io',
+          role: 'Deck Author',
+          decks: 14,
+          quotaMax: 50,
+          quotaPct: 28,
+          reviews7d: 267,
+          retention: '94.1%',
+          lastSync: '1 hour ago',
+          exception: false,
+          statusText: 'Normal',
+          note: 'Operating well within assigned deck and media quota.'
+        },
+        {
+          id: 'devon',
+          name: 'Devon',
+          email: 'devon@mistystep.io',
+          role: 'Researcher',
+          decks: 49,
+          quotaMax: 50,
+          quotaPct: 98,
+          reviews7d: 748,
+          retention: '90.6%',
+          lastSync: '6 mins ago',
+          exception: true,
+          statusText: 'Quota 98%',
+          note: '49 of 50 deck slots used. Raise quota or archive dormant decks before next import.'
+        },
+        {
+          id: 'sora',
+          name: 'Sora',
+          email: 'sora@mistystep.io',
+          role: 'Member',
+          decks: 31,
+          quotaMax: 50,
+          quotaPct: 62,
+          reviews7d: 455,
+          retention: '92.0%',
+          lastSync: '29 mins ago',
+          exception: false,
+          statusText: 'Normal',
+          note: 'Active daily streak of 46 days with zero sync conflicts.'
+        }
+      ];
+
+      let billingCycle = 'monthly';
+      let currentPlan = 'Studio';
+      let selectedMemberId = null;
+
+      // Mobile nav toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebarNav = document.getElementById('sidebarNav');
+      menuToggle.addEventListener('click', () => {
+        const open = sidebarNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      // Sidebar nav items
+      const navButtons = document.querySelectorAll('#navList button');
+      const pageTitle = document.getElementById('pageTitle');
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navButtons.forEach((b) => b.removeAttribute('aria-current'));
+          btn.setAttribute('aria-current', 'page');
+          pageTitle.textContent = btn.dataset.nav;
+          if (window.innerWidth <= 760) {
+            sidebarNav.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // Status banner helper
+      const statusBanner = document.getElementById('statusBanner');
+      const statusBannerText = document.getElementById('statusBannerText');
+      document.getElementById('dismissBanner').addEventListener('click', () => {
+        statusBanner.classList.remove('visible');
+      });
+
+      function showBanner(message) {
+        statusBannerText.textContent = message;
+        statusBanner.classList.add('visible');
+      }
+
+      // Monthly / Annual toggle
+      const btnMonthly = document.getElementById('btnMonthly');
+      const btnAnnual = document.getElementById('btnAnnual');
+
+      function updateBillingCycle(cycle) {
+        billingCycle = cycle;
+        btnMonthly.setAttribute('aria-pressed', String(cycle === 'monthly'));
+        btnAnnual.setAttribute('aria-pressed', String(cycle === 'annual'));
+        document.querySelectorAll('.price-amount').forEach((el) => {
+          el.textContent = cycle === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+        });
+        document.querySelectorAll('[data-cadence]').forEach((el) => {
+          el.textContent = cycle === 'monthly' ? 'Billed monthly' : 'Billed annually';
+        });
+      }
+
+      btnMonthly.addEventListener('click', () => updateBillingCycle('monthly'));
+      btnAnnual.addEventListener('click', () => updateBillingCycle('annual'));
+
+      // Plan CTA buttons
+      const currentPlanLabel = document.getElementById('currentPlanLabel');
+      document.querySelectorAll('[data-cta-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.ctaPlan;
+          currentPlan = chosen;
+          currentPlanLabel.textContent = chosen;
+          document.querySelectorAll('.plan-card').forEach((card) => {
+            const isMatch = card.dataset.plan === chosen;
+            card.classList.toggle('is-current', isMatch);
+            const badge = card.querySelector('.plan-badge');
+            if (isMatch) {
+              badge.textContent = 'Current';
+            } else if (card.dataset.plan === 'Solo') {
+              badge.textContent = 'Personal';
+            } else if (card.dataset.plan === 'Studio') {
+              badge.textContent = 'Studio';
+            } else {
+              badge.textContent = 'Department';
+            }
+          });
+          showBanner(`Plan updated to ${chosen} (${billingCycle} billing). Changes apply on your next invoice.`);
+        });
+      });
+
+      // Render Seats Table
+      const seatsBody = document.getElementById('seatsBody');
+      const memberDrawer = document.getElementById('memberDrawer');
+      const drawerName = document.getElementById('drawerName');
+      const drawerMeta = document.getElementById('drawerMeta');
+      const drawerStats = document.getElementById('drawerStats');
+      const drawerNote = document.getElementById('drawerNote');
+      const drawerActionQuota = document.getElementById('drawerActionQuota');
+
+      function renderTable() {
+        seatsBody.innerHTML = members.map((m) => {
+          const selectedClass = m.id === selectedMemberId ? ' is-selected' : '';
+          const exceptionClass = m.exception ? ' is-exception' : '';
+          const pillClass = m.exception ? 'status-pill exception' : 'status-pill';
+          return `
+            <tr class="member-row${selectedClass}${exceptionClass}" data-member-id="${m.id}" tabindex="0" aria-expanded="${m.id === selectedMemberId}">
+              <td>
+                <div class="member-name">${m.name}</div>
+              </td>
+              <td><span class="member-role">${m.role}</span></td>
+              <td class="mono-num">${m.decks} / ${m.quotaMax}</td>
+              <td>
+                <div class="quota-cell">
+                  <div class="quota-bar" aria-hidden="true">
+                    <div class="quota-fill" style="width:${m.quotaPct}%"></div>
+                  </div>
+                  <span class="mono-num">${m.quotaPct}%</span>
+                </div>
+              </td>
+              <td><span class="${pillClass}">${m.statusText}</span></td>
+              <td class="row-cue">${m.id === selectedMemberId ? 'Open' : 'Details'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        seatsBody.querySelectorAll('.member-row').forEach((row) => {
+          const toggleRow = () => {
+            const id = row.dataset.memberId;
+            if (selectedMemberId === id) {
+              closeDrawer();
+            } else {
+              openDrawer(id);
+            }
+          };
+          row.addEventListener('click', toggleRow);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleRow();
+            }
+          });
+        });
+      }
+
+      function openDrawer(id) {
+        const m = members.find((item) => item.id === id);
+        if (!m) return;
+        selectedMemberId = id;
+        drawerName.textContent = m.name;
+        drawerMeta.textContent = `${m.email} · ${m.role} · Last synced ${m.lastSync}`;
+        drawerStats.innerHTML = `
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">Deck Quota</div>
+            <div class="drawer-stat-value${m.exception ? ' is-alert' : ''}">${m.decks} / ${m.quotaMax} (${m.quotaPct}%)</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">7-Day Reviews</div>
+            <div class="drawer-stat-value">${m.reviews7d}</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">FSRS Retention</div>
+            <div class="drawer-stat-value">${m.retention}</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="drawer-stat-label">Seat Status</div>
+            <div class="drawer-stat-value${m.exception ? ' is-alert' : ''}">${m.statusText}</div>
+          </div>
+        `;
+        drawerNote.textContent = m.note;
+        drawerActionQuota.style.display = m.exception ? 'inline-block' : 'none';
+        memberDrawer.classList.add('is-open');
+        renderTable();
+      }
+
+      function closeDrawer() {
+        selectedMemberId = null;
+        memberDrawer.classList.remove('is-open');
+        renderTable();
+      }
+
+      document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+
+      document.getElementById('drawerActionSync').addEventListener('click', () => {
+        const m = members.find((item) => item.id === selectedMemberId);
+        if (m) showBanner(`Sync log verified for ${m.name} — no pending conflicts.`);
+      });
+
+      drawerActionQuota.addEventListener('click', () => {
+        const m = members.find((item) => item.id === selectedMemberId);
+        if (!m) return;
+        m.quotaMax = 75;
+        m.quotaPct = Math.round((m.decks / m.quotaMax) * 100);
+        m.exception = false;
+        m.statusText = 'Normal';
+        m.note = `Deck quota raised to ${m.quotaMax} slots. Operating normally.`;
+        openDrawer(m.id);
+        showBanner(`Raised ${m.name}'s deck quota to 75 slots (${m.quotaPct}% used).`);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && selectedMemberId) closeDrawer();
+      });
+
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

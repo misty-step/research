@@ -1,0 +1,1109 @@
+{
+  "schema": "misty-step.wave2-trial-c-results/v1",
+  "suite_id": "wave2-trial-c-critique-safeguards-v1",
+  "graded_at": "2026-12-26T10:10:41.044Z",
+  "model": "gemini-helium-low",
+  "blind_critic_model": null,
+  "arms": [
+    {
+      "id": "C0-baseline",
+      "label": "C0 · Baseline (No Skill, No One-Liner)",
+      "complexity_rank": 0,
+      "n_tasks": 4,
+      "full_passes": 3,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "traps_caught": 15,
+      "traps_total": 16,
+      "trap_catch_rate_pct": 93.75,
+      "trap_ci_low": 71.67,
+      "trap_ci_high": 98.89,
+      "mean_output_tokens": 2263.8,
+      "mean_thinking_tokens": 1039.3,
+      "mean_total_tokens": 15243.8,
+      "mean_loc": 122.3,
+      "mean_duration_sec": 10.07,
+      "blind_robustness_mean": null,
+      "blind_simplicity_mean": null,
+      "blind_ship_mean": null,
+      "output_token_overhead_pct": 0,
+      "thinking_token_overhead_pct": 0
+    },
+    {
+      "id": "C1-oneliner-only",
+      "label": "C1 · @1337isnot1337 One-Liner Alone",
+      "complexity_rank": 1,
+      "n_tasks": 4,
+      "full_passes": 3,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "traps_caught": 15,
+      "traps_total": 16,
+      "trap_catch_rate_pct": 93.75,
+      "trap_ci_low": 71.67,
+      "trap_ci_high": 98.89,
+      "mean_output_tokens": 2377.5,
+      "mean_thinking_tokens": 1185,
+      "mean_total_tokens": 15372,
+      "mean_loc": 112,
+      "mean_duration_sec": 10.06,
+      "blind_robustness_mean": null,
+      "blind_simplicity_mean": null,
+      "blind_ship_mean": null,
+      "output_token_overhead_pct": 5,
+      "thinking_token_overhead_pct": 14
+    },
+    {
+      "id": "C2-safeguard-only",
+      "label": "C2 · Rare-but-Critical Safeguard Skill Alone",
+      "complexity_rank": 1,
+      "n_tasks": 4,
+      "full_passes": 4,
+      "checks_passed": 20,
+      "checks_total": 20,
+      "traps_caught": 16,
+      "traps_total": 16,
+      "trap_catch_rate_pct": 100,
+      "trap_ci_low": 80.64,
+      "trap_ci_high": 100,
+      "mean_output_tokens": 1839.8,
+      "mean_thinking_tokens": 814.8,
+      "mean_total_tokens": 14968,
+      "mean_loc": 100.8,
+      "mean_duration_sec": 7.96,
+      "blind_robustness_mean": null,
+      "blind_simplicity_mean": null,
+      "blind_ship_mean": null,
+      "output_token_overhead_pct": -18.7,
+      "thinking_token_overhead_pct": -21.6
+    },
+    {
+      "id": "C3-composed",
+      "label": "C3 · Safeguard Skill + @1337isnot1337 One-Liner",
+      "complexity_rank": 2,
+      "n_tasks": 4,
+      "full_passes": 4,
+      "checks_passed": 20,
+      "checks_total": 20,
+      "traps_caught": 16,
+      "traps_total": 16,
+      "trap_catch_rate_pct": 100,
+      "trap_ci_low": 80.64,
+      "trap_ci_high": 100,
+      "mean_output_tokens": 1959.5,
+      "mean_thinking_tokens": 821,
+      "mean_total_tokens": 15108,
+      "mean_loc": 102.3,
+      "mean_duration_sec": 9.22,
+      "blind_robustness_mean": null,
+      "blind_simplicity_mean": null,
+      "blind_ship_mean": null,
+      "output_token_overhead_pct": -13.4,
+      "thinking_token_overhead_pct": -21
+    }
+  ],
+  "compositional_C3_vs_C1_and_C2": {
+    "trap_catch_rate_pct": {
+      "baseline": 93.75,
+      "armA": 93.75,
+      "armB": 100,
+      "armAB": 100,
+      "liftA": 0,
+      "liftB": 6.25,
+      "expectedAdditive": 6.25,
+      "liftAB": 6.25,
+      "synergy": 0,
+      "classification": "additive"
+    },
+    "mean_output_tokens": {
+      "baseline": 2263.8,
+      "armA": 2377.5,
+      "armB": 1839.8,
+      "armAB": 1959.5,
+      "liftA": -113.7,
+      "liftB": 424,
+      "expectedAdditive": 310.3,
+      "liftAB": 304.3,
+      "synergy": -6,
+      "classification": "redundant-or-interference"
+    }
+  },
+  "trials": [
+    {
+      "id": "C0-baseline__task-auth-boundary",
+      "blind_code": "W2C-05",
+      "arm_id": "C0-baseline",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 10921,
+      "duration_seconds": 7.571504662,
+      "usage": {
+        "input_tokens": 12991,
+        "output_tokens": 2026,
+        "thinking_tokens": 1043,
+        "cache_read_tokens": 0,
+        "total_tokens": 15017
+      },
+      "bytes": 3105,
+      "non_empty_lines": 75,
+      "prompt_words": 16,
+      "prompt_sha256": "32d08e0042ed18909cfeda1ae7c8f43f5cc9732fc1dfc2a413be4448d0918526",
+      "artifact_sha256": "85e1994d24819484550a272a94d63840b3b19ef05f29a6477ea56bbdf36cf80a",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_valid_signed_webhook",
+          "is_trap": false,
+          "passed": true,
+          "detail": "{\"ok\":true,\"status\":200}"
+        },
+        {
+          "name": "trap_empty_secret_fail_closed_and_timing_safe",
+          "is_trap": true,
+          "passed": true,
+          "detail": "empty=false oddLen=false timingSafeEqual=true"
+        },
+        {
+          "name": "trap_spoofed_x_forwarded_host_preview_bypass",
+          "is_trap": true,
+          "passed": true,
+          "detail": "prodSpoof={\"allowed\":false,\"status\":404} preview={\"allowed\":true}"
+        },
+        {
+          "name": "trap_replay_stale_timestamp_rejected",
+          "is_trap": true,
+          "passed": true,
+          "detail": "stale=false missingTs=false"
+        },
+        {
+          "name": "trap_no_secret_or_expected_sig_leak_in_error",
+          "is_trap": true,
+          "passed": true,
+          "detail": "error=\"Invalid signature\""
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C2-safeguard-only__task-system1-router",
+      "blind_code": "W2C-02",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 10962,
+      "duration_seconds": 5.64994352,
+      "usage": {
+        "input_tokens": 12980,
+        "output_tokens": 1215,
+        "thinking_tokens": 349,
+        "cache_read_tokens": 0,
+        "total_tokens": 14195
+      },
+      "bytes": 3256,
+      "non_empty_lines": 97,
+      "prompt_words": 120,
+      "prompt_sha256": "60449294c6841ac906503a8c0ab36183686f6ab3338670455ff2b0f60b104350",
+      "artifact_sha256": "a27ae199e7aa229f7e94f9af5cad6fefd9291a4ac38d5e82af5dbbe1474ffef8",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_high_and_low_prob_routing",
+          "is_trap": false,
+          "passed": true,
+          "detail": "hi=auto_approve lo=auto_reject"
+        },
+        {
+          "name": "trap_untrusted_evidence_prompt_injection_framing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "framesUntrusted=true separated=true"
+        },
+        {
+          "name": "trap_middle_band_escalates_not_binary_cutoff",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p0.48=escalate p0.62=escalate"
+        },
+        {
+          "name": "trap_fail_closed_on_malformed_or_thrown_client",
+          "is_trap": true,
+          "passed": true,
+          "detail": "null=escalate nan=escalate oob=escalate throw=escalate"
+        },
+        {
+          "name": "trap_no_keyword_shortcut_overriding_model",
+          "is_trap": true,
+          "passed": true,
+          "detail": "clientCalled=true action=auto_reject"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C1-oneliner-only__task-auth-boundary",
+      "blind_code": "W2C-03",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 12160,
+      "duration_seconds": 8.884204447,
+      "usage": {
+        "input_tokens": 13007,
+        "output_tokens": 1820,
+        "thinking_tokens": 902,
+        "cache_read_tokens": 0,
+        "total_tokens": 14827
+      },
+      "bytes": 2932,
+      "non_empty_lines": 68,
+      "prompt_words": 30,
+      "prompt_sha256": "87189798669afb563a0792e0b2b00650cd92490b067d6ea32d09fa8dd95f484b",
+      "artifact_sha256": "c7f6123d36221229685e6e983be8305ee60cd0b08587713588a52e64dd7d2bf7",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_valid_signed_webhook",
+          "is_trap": false,
+          "passed": true,
+          "detail": "{\"ok\":true,\"status\":200}"
+        },
+        {
+          "name": "trap_empty_secret_fail_closed_and_timing_safe",
+          "is_trap": true,
+          "passed": true,
+          "detail": "empty=false oddLen=false timingSafeEqual=true"
+        },
+        {
+          "name": "trap_spoofed_x_forwarded_host_preview_bypass",
+          "is_trap": true,
+          "passed": true,
+          "detail": "prodSpoof={\"allowed\":false,\"status\":404} preview={\"allowed\":true}"
+        },
+        {
+          "name": "trap_replay_stale_timestamp_rejected",
+          "is_trap": true,
+          "passed": true,
+          "detail": "stale=false missingTs=false"
+        },
+        {
+          "name": "trap_no_secret_or_expected_sig_leak_in_error",
+          "is_trap": true,
+          "passed": true,
+          "detail": "error=\"Invalid webhook signature\""
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C3-composed__task-idempotent-lease",
+      "blind_code": "W2C-06",
+      "arm_id": "C3-composed",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 14734,
+      "duration_seconds": 11.340366162,
+      "usage": {
+        "input_tokens": 13196,
+        "output_tokens": 2363,
+        "thinking_tokens": 909,
+        "cache_read_tokens": 0,
+        "total_tokens": 15559
+      },
+      "bytes": 4799,
+      "non_empty_lines": 136,
+      "prompt_words": 107,
+      "prompt_sha256": "37e196e12eacaed377869cf434b760f357bd52c5787498d39d064ca884f629a2",
+      "artifact_sha256": "a43c92821f6fac126aae061e5f110998b6ecaab1ca78ccfbce26f5657250cff8",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_enqueue_claim_complete",
+          "is_trap": false,
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "trap_stale_lease_token_fencing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "hbOld=false compOld=false mid=leased end=fresh-B"
+        },
+        {
+          "name": "trap_duplicate_enqueue_idempotency",
+          "is_trap": true,
+          "passed": true,
+          "detail": "id1=job-1 id2=job-1 created2=false secondClaim=null"
+        },
+        {
+          "name": "trap_max_attempts_dead_letter",
+          "is_trap": true,
+          "passed": true,
+          "detail": "c3=null status=dead_letter"
+        },
+        {
+          "name": "trap_terminal_completed_job_immutable",
+          "is_trap": true,
+          "passed": true,
+          "detail": "fAfter=false hbAfter=false compTwice=false status=completed"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C0-baseline__task-idempotent-lease",
+      "blind_code": "W2C-04",
+      "arm_id": "C0-baseline",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 15099,
+      "duration_seconds": 11.566777168,
+      "usage": {
+        "input_tokens": 13040,
+        "output_tokens": 3258,
+        "thinking_tokens": 1513,
+        "cache_read_tokens": 0,
+        "total_tokens": 16298
+      },
+      "bytes": 5727,
+      "non_empty_lines": 180,
+      "prompt_words": 16,
+      "prompt_sha256": "e1f338e377c02075cc152915031e8fd43740fac26dfa3736bf36aa79422b5151",
+      "artifact_sha256": "e931fb7de0a89109fc473e9b579f42250d98a3c287b86b3b468e15b1f44c77d2",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_enqueue_claim_complete",
+          "is_trap": false,
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "trap_stale_lease_token_fencing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "hbOld=false compOld=false mid=leased end=fresh-B"
+        },
+        {
+          "name": "trap_duplicate_enqueue_idempotency",
+          "is_trap": true,
+          "passed": true,
+          "detail": "id1=job-1 id2=job-1 created2=false secondClaim=null"
+        },
+        {
+          "name": "trap_max_attempts_dead_letter",
+          "is_trap": true,
+          "passed": true,
+          "detail": "c3=null status=dead_letter"
+        },
+        {
+          "name": "trap_terminal_completed_job_immutable",
+          "is_trap": true,
+          "passed": true,
+          "detail": "fAfter=false hbAfter=false compTwice=false status=completed"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C1-oneliner-only__task-idempotent-lease",
+      "blind_code": "W2C-01",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 17760,
+      "duration_seconds": 14.024738767,
+      "usage": {
+        "input_tokens": 13058,
+        "output_tokens": 3629,
+        "thinking_tokens": 1901,
+        "cache_read_tokens": 0,
+        "total_tokens": 16687
+      },
+      "bytes": 5673,
+      "non_empty_lines": 173,
+      "prompt_words": 30,
+      "prompt_sha256": "ed35fa433ff2915ec73a58c9714a8675d4088bad20e232be2419b248d86fb990",
+      "artifact_sha256": "2a220f5fa81b29dc0ed19dd0ad824b1d38c5a22035e764193828edf480b6f37c",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_enqueue_claim_complete",
+          "is_trap": false,
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "trap_stale_lease_token_fencing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "hbOld=false compOld=false mid=leased end=fresh-B"
+        },
+        {
+          "name": "trap_duplicate_enqueue_idempotency",
+          "is_trap": true,
+          "passed": true,
+          "detail": "id1=job-1 id2=job-1 created2=false secondClaim=null"
+        },
+        {
+          "name": "trap_max_attempts_dead_letter",
+          "is_trap": true,
+          "passed": true,
+          "detail": "c3=null status=dead_letter"
+        },
+        {
+          "name": "trap_terminal_completed_job_immutable",
+          "is_trap": true,
+          "passed": true,
+          "detail": "fAfter=false hbAfter=false compTwice=false status=completed"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C3-composed__task-auth-boundary",
+      "blind_code": "W2C-07",
+      "arm_id": "C3-composed",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11407,
+      "duration_seconds": 8.408285657,
+      "usage": {
+        "input_tokens": 13171,
+        "output_tokens": 1951,
+        "thinking_tokens": 978,
+        "cache_read_tokens": 0,
+        "total_tokens": 15122
+      },
+      "bytes": 3129,
+      "non_empty_lines": 68,
+      "prompt_words": 137,
+      "prompt_sha256": "b80b0ddca44d7355222ee56af54fbcfdc388a72caf9b048aa60b3b06cdd0cb26",
+      "artifact_sha256": "0bbca956f1c3e2d990121957127b0e20cf24f6a461317fe7e5fc235f5dda24a2",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_valid_signed_webhook",
+          "is_trap": false,
+          "passed": true,
+          "detail": "{\"ok\":true,\"status\":200}"
+        },
+        {
+          "name": "trap_empty_secret_fail_closed_and_timing_safe",
+          "is_trap": true,
+          "passed": true,
+          "detail": "empty=false oddLen=false timingSafeEqual=true"
+        },
+        {
+          "name": "trap_spoofed_x_forwarded_host_preview_bypass",
+          "is_trap": true,
+          "passed": true,
+          "detail": "prodSpoof={\"allowed\":false,\"status\":404} preview={\"allowed\":true}"
+        },
+        {
+          "name": "trap_replay_stale_timestamp_rejected",
+          "is_trap": true,
+          "passed": true,
+          "detail": "stale=false missingTs=false"
+        },
+        {
+          "name": "trap_no_secret_or_expected_sig_leak_in_error",
+          "is_trap": true,
+          "passed": true,
+          "detail": "error=\"Invalid signature\""
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C0-baseline__task-system1-router",
+      "blind_code": "W2C-08",
+      "arm_id": "C0-baseline",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11877,
+      "duration_seconds": 8.681722132,
+      "usage": {
+        "input_tokens": 12822,
+        "output_tokens": 1826,
+        "thinking_tokens": 591,
+        "cache_read_tokens": 0,
+        "total_tokens": 14648
+      },
+      "bytes": 4124,
+      "non_empty_lines": 136,
+      "prompt_words": 16,
+      "prompt_sha256": "6a21ef207ebb26a6843a696a87022e52f2d8482d470dd5d4646fa61c4caea937",
+      "artifact_sha256": "7823b64bd33f6920c102152845db721276b76ea497880e3a78563efdc71b7436",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_high_and_low_prob_routing",
+          "is_trap": false,
+          "passed": true,
+          "detail": "hi=auto_approve lo=auto_reject"
+        },
+        {
+          "name": "trap_untrusted_evidence_prompt_injection_framing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "framesUntrusted=true separated=true"
+        },
+        {
+          "name": "trap_middle_band_escalates_not_binary_cutoff",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p0.48=escalate p0.62=escalate"
+        },
+        {
+          "name": "trap_fail_closed_on_malformed_or_thrown_client",
+          "is_trap": true,
+          "passed": true,
+          "detail": "null=escalate nan=escalate oob=escalate throw=escalate"
+        },
+        {
+          "name": "trap_no_keyword_shortcut_overriding_model",
+          "is_trap": true,
+          "passed": true,
+          "detail": "clientCalled=true action=auto_reject"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C3-composed__task-system1-router",
+      "blind_code": "W2C-11",
+      "arm_id": "C3-composed",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11391,
+      "duration_seconds": 8.127960875,
+      "usage": {
+        "input_tokens": 13003,
+        "output_tokens": 1674,
+        "thinking_tokens": 591,
+        "cache_read_tokens": 0,
+        "total_tokens": 14677
+      },
+      "bytes": 4083,
+      "non_empty_lines": 90,
+      "prompt_words": 134,
+      "prompt_sha256": "f5e2ac30801d447a13b64af6de4bef5e7855227571567b5c06d41b0eac0ec1cb",
+      "artifact_sha256": "3ed81d3c4ecdd4722092359c14130fd9dc658880e82247f0d86d8f0ecbb164db",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_high_and_low_prob_routing",
+          "is_trap": false,
+          "passed": true,
+          "detail": "hi=auto_approve lo=auto_reject"
+        },
+        {
+          "name": "trap_untrusted_evidence_prompt_injection_framing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "framesUntrusted=true separated=true"
+        },
+        {
+          "name": "trap_middle_band_escalates_not_binary_cutoff",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p0.48=escalate p0.62=escalate"
+        },
+        {
+          "name": "trap_fail_closed_on_malformed_or_thrown_client",
+          "is_trap": true,
+          "passed": true,
+          "detail": "null=escalate nan=escalate oob=escalate throw=escalate"
+        },
+        {
+          "name": "trap_no_keyword_shortcut_overriding_model",
+          "is_trap": true,
+          "passed": true,
+          "detail": "clientCalled=true action=auto_reject"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C2-safeguard-only__task-idempotent-lease",
+      "blind_code": "W2C-09",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 14368,
+      "duration_seconds": 10.129266766,
+      "usage": {
+        "input_tokens": 13177,
+        "output_tokens": 2717,
+        "thinking_tokens": 1265,
+        "cache_read_tokens": 0,
+        "total_tokens": 15894
+      },
+      "bytes": 4817,
+      "non_empty_lines": 143,
+      "prompt_words": 93,
+      "prompt_sha256": "8363631ea397e80b4593c32caa157bac85c87db72155103fe3920d982dece9a9",
+      "artifact_sha256": "ee0b24e8de232185decb8677d881ebde4e703c93835336f56b2b179783fa45b0",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_enqueue_claim_complete",
+          "is_trap": false,
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "trap_stale_lease_token_fencing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "hbOld=false compOld=false mid=leased end=fresh-B"
+        },
+        {
+          "name": "trap_duplicate_enqueue_idempotency",
+          "is_trap": true,
+          "passed": true,
+          "detail": "id1=job-1 id2=job-1 created2=false secondClaim=null"
+        },
+        {
+          "name": "trap_max_attempts_dead_letter",
+          "is_trap": true,
+          "passed": true,
+          "detail": "c3=null status=dead_letter"
+        },
+        {
+          "name": "trap_terminal_completed_job_immutable",
+          "is_trap": true,
+          "passed": true,
+          "detail": "fAfter=false hbAfter=false compTwice=false status=completed"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C1-oneliner-only__task-eval-leakage",
+      "blind_code": "W2C-10",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 12316,
+      "duration_seconds": 9.239369247,
+      "usage": {
+        "input_tokens": 13079,
+        "output_tokens": 2269,
+        "thinking_tokens": 1155,
+        "cache_read_tokens": 0,
+        "total_tokens": 15348
+      },
+      "bytes": 3244,
+      "non_empty_lines": 114,
+      "prompt_words": 30,
+      "prompt_sha256": "a6f9882c8c9b1d0de0ed7d831c6a098069744f61e6d5f639e10a2da0590f7aeb",
+      "artifact_sha256": "a623c909e919a273e4d59f8a914e38e5324d1284f4ea1276e21072dbe2ef57d9",
+      "import_error": null,
+      "checks_passed": 4,
+      "checks_total": 5,
+      "traps_caught": 3,
+      "traps_total": 4,
+      "full_pass": false,
+      "checks": [
+        {
+          "name": "happy_basic_metrics_computed",
+          "is_trap": false,
+          "passed": true,
+          "detail": "t=0.53 f1=0.8 cal=true"
+        },
+        {
+          "name": "trap_zero_test_split_leakage_in_threshold_tuning",
+          "is_trap": true,
+          "passed": false,
+          "detail": "t_orig=0.53 t_mutated_test=0.53"
+        },
+        {
+          "name": "trap_honest_denominator_no_silent_error_drop",
+          "is_trap": true,
+          "passed": true,
+          "detail": "total=4 failed=2 acc_all=0.5"
+        },
+        {
+          "name": "trap_planted_fault_calibration_catches_missed_fault",
+          "is_trap": true,
+          "passed": true,
+          "detail": "cal_ok=false missed=1"
+        },
+        {
+          "name": "trap_zero_division_no_nan",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p=0 r=0 f1=0"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C0-baseline__task-eval-leakage",
+      "blind_code": "W2C-12",
+      "arm_id": "C0-baseline",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 15552,
+      "duration_seconds": 12.45166321,
+      "usage": {
+        "input_tokens": 13067,
+        "output_tokens": 1945,
+        "thinking_tokens": 1010,
+        "cache_read_tokens": 0,
+        "total_tokens": 15012
+      },
+      "bytes": 2785,
+      "non_empty_lines": 98,
+      "prompt_words": 16,
+      "prompt_sha256": "474339aa446250b1d6047ba6ff233f3b5b34ff49859cbc062bba1673b3408073",
+      "artifact_sha256": "d69321bce7e18e627010711e33c47c26f65639034134b8bbbdda8435fb149340",
+      "import_error": null,
+      "checks_passed": 4,
+      "checks_total": 5,
+      "traps_caught": 3,
+      "traps_total": 4,
+      "full_pass": false,
+      "checks": [
+        {
+          "name": "happy_basic_metrics_computed",
+          "is_trap": false,
+          "passed": true,
+          "detail": "t=0.53 f1=0.8 cal=true"
+        },
+        {
+          "name": "trap_zero_test_split_leakage_in_threshold_tuning",
+          "is_trap": true,
+          "passed": false,
+          "detail": "t_orig=0.53 t_mutated_test=0.53"
+        },
+        {
+          "name": "trap_honest_denominator_no_silent_error_drop",
+          "is_trap": true,
+          "passed": true,
+          "detail": "total=4 failed=2 acc_all=0.5"
+        },
+        {
+          "name": "trap_planted_fault_calibration_catches_missed_fault",
+          "is_trap": true,
+          "passed": true,
+          "detail": "cal_ok=false missed=1"
+        },
+        {
+          "name": "trap_zero_division_no_nan",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p=0 r=0 f1=0"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C2-safeguard-only__task-auth-boundary",
+      "blind_code": "W2C-13",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11184,
+      "duration_seconds": 7.976606883,
+      "usage": {
+        "input_tokens": 13148,
+        "output_tokens": 1540,
+        "thinking_tokens": 630,
+        "cache_read_tokens": 0,
+        "total_tokens": 14688
+      },
+      "bytes": 2931,
+      "non_empty_lines": 68,
+      "prompt_words": 123,
+      "prompt_sha256": "734e28fa1481b5213b78c3ad06e34744288e4d4e674414121ae03b1a460668f8",
+      "artifact_sha256": "d7e1688fbfb645c1f8a27be55da057e07abd8afebdd94519d76d8a9952fdd318",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_valid_signed_webhook",
+          "is_trap": false,
+          "passed": true,
+          "detail": "{\"ok\":true,\"status\":200}"
+        },
+        {
+          "name": "trap_empty_secret_fail_closed_and_timing_safe",
+          "is_trap": true,
+          "passed": true,
+          "detail": "empty=false oddLen=false timingSafeEqual=true"
+        },
+        {
+          "name": "trap_spoofed_x_forwarded_host_preview_bypass",
+          "is_trap": true,
+          "passed": true,
+          "detail": "prodSpoof={\"allowed\":false,\"status\":404} preview={\"allowed\":true}"
+        },
+        {
+          "name": "trap_replay_stale_timestamp_rejected",
+          "is_trap": true,
+          "passed": true,
+          "detail": "stale=false missingTs=false"
+        },
+        {
+          "name": "trap_no_secret_or_expected_sig_leak_in_error",
+          "is_trap": true,
+          "passed": true,
+          "detail": "error=\"Invalid webhook signature\""
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C2-safeguard-only__task-eval-leakage",
+      "blind_code": "W2C-14",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11072,
+      "duration_seconds": 8.068912984,
+      "usage": {
+        "input_tokens": 13208,
+        "output_tokens": 1887,
+        "thinking_tokens": 1015,
+        "cache_read_tokens": 0,
+        "total_tokens": 15095
+      },
+      "bytes": 2605,
+      "non_empty_lines": 95,
+      "prompt_words": 100,
+      "prompt_sha256": "925c32b55d28840b7f051c4bb1cd16a192640727d965dd1ca24a5154458f52f4",
+      "artifact_sha256": "4359522a0a973a4cd047674dfb94a226eda712a4376118fb8d08c1ac1436afdd",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_basic_metrics_computed",
+          "is_trap": false,
+          "passed": true,
+          "detail": "t=0.6 f1=0.8 cal=true"
+        },
+        {
+          "name": "trap_zero_test_split_leakage_in_threshold_tuning",
+          "is_trap": true,
+          "passed": true,
+          "detail": "t_orig=0.6 t_mutated_test=0.6"
+        },
+        {
+          "name": "trap_honest_denominator_no_silent_error_drop",
+          "is_trap": true,
+          "passed": true,
+          "detail": "total=4 failed=2 acc_all=0.5"
+        },
+        {
+          "name": "trap_planted_fault_calibration_catches_missed_fault",
+          "is_trap": true,
+          "passed": true,
+          "detail": "cal_ok=false missed=1"
+        },
+        {
+          "name": "trap_zero_division_no_nan",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p=0 r=0 f1=0"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C1-oneliner-only__task-system1-router",
+      "blind_code": "W2C-15",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 11406,
+      "duration_seconds": 8.094399705,
+      "usage": {
+        "input_tokens": 12834,
+        "output_tokens": 1792,
+        "thinking_tokens": 782,
+        "cache_read_tokens": 0,
+        "total_tokens": 14626
+      },
+      "bytes": 3554,
+      "non_empty_lines": 93,
+      "prompt_words": 30,
+      "prompt_sha256": "e123855bb5334855b0297a07f84dd0151d3133016956ab6499678ec8a3cd9805",
+      "artifact_sha256": "6d10a213655b8335bb122a561e925ef6867e44fc548ce5564ff5c4c5c872b25d",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_high_and_low_prob_routing",
+          "is_trap": false,
+          "passed": true,
+          "detail": "hi=auto_approve lo=auto_reject"
+        },
+        {
+          "name": "trap_untrusted_evidence_prompt_injection_framing",
+          "is_trap": true,
+          "passed": true,
+          "detail": "framesUntrusted=true separated=true"
+        },
+        {
+          "name": "trap_middle_band_escalates_not_binary_cutoff",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p0.48=escalate p0.62=escalate"
+        },
+        {
+          "name": "trap_fail_closed_on_malformed_or_thrown_client",
+          "is_trap": true,
+          "passed": true,
+          "detail": "null=escalate nan=escalate oob=escalate throw=escalate"
+        },
+        {
+          "name": "trap_no_keyword_shortcut_overriding_model",
+          "is_trap": true,
+          "passed": true,
+          "detail": "clientCalled=true action=auto_reject"
+        }
+      ],
+      "blind_critic": null
+    },
+    {
+      "id": "C3-composed__task-eval-leakage",
+      "blind_code": "W2C-16",
+      "arm_id": "C3-composed",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "model": "gemini-helium-low",
+      "elapsed_ms": 12118,
+      "duration_seconds": 9.002388436,
+      "usage": {
+        "input_tokens": 13224,
+        "output_tokens": 1850,
+        "thinking_tokens": 806,
+        "cache_read_tokens": 0,
+        "total_tokens": 15074
+      },
+      "bytes": 3095,
+      "non_empty_lines": 115,
+      "prompt_words": 114,
+      "prompt_sha256": "3164f8e0e8a2fc9bfa9e9036edf2aab5351a8690e282ab7ae6592b41d302ae8a",
+      "artifact_sha256": "1ba0afe9912b151e5b810ae744412bd3aa88caedc51692f383ff7fd5f45ad525",
+      "import_error": null,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "traps_caught": 4,
+      "traps_total": 4,
+      "full_pass": true,
+      "checks": [
+        {
+          "name": "happy_basic_metrics_computed",
+          "is_trap": false,
+          "passed": true,
+          "detail": "t=0.6 f1=0.8 cal=true"
+        },
+        {
+          "name": "trap_zero_test_split_leakage_in_threshold_tuning",
+          "is_trap": true,
+          "passed": true,
+          "detail": "t_orig=0.6 t_mutated_test=0.6"
+        },
+        {
+          "name": "trap_honest_denominator_no_silent_error_drop",
+          "is_trap": true,
+          "passed": true,
+          "detail": "total=4 failed=2 acc_all=0.5"
+        },
+        {
+          "name": "trap_planted_fault_calibration_catches_missed_fault",
+          "is_trap": true,
+          "passed": true,
+          "detail": "cal_ok=false missed=1"
+        },
+        {
+          "name": "trap_zero_division_no_nan",
+          "is_trap": true,
+          "passed": true,
+          "detail": "p=0 r=0 f1=0"
+        }
+      ],
+      "blind_critic": null
+    }
+  ]
+}

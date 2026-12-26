@@ -1,0 +1,22 @@
+{
+  "id": "C3-composed__task-eval-leakage",
+  "blind_code": "W2C-16",
+  "arm_id": "C3-composed",
+  "task_id": "task-eval-leakage",
+  "safeguard_skill": "eval-engineering",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 12118,
+  "duration_seconds": 9.002388436,
+  "usage": {
+    "input_tokens": 13224,
+    "output_tokens": 1850,
+    "thinking_tokens": 806,
+    "cache_read_tokens": 0,
+    "total_tokens": 15074
+  },
+  "bytes": 3095,
+  "non_empty_lines": 115,
+  "prompt_words": 114,
+  "prompt_sha256": "3164f8e0e8a2fc9bfa9e9036edf2aab5351a8690e282ab7ae6592b41d302ae8a",
+  "artifact_sha256": "1ba0afe9912b151e5b810ae744412bd3aa88caedc51692f383ff7fd5f45ad525"
+}

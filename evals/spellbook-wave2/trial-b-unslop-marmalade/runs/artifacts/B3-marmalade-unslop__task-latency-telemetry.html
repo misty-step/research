@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overmind Dispatch — Live Telemetry Console</title>
+  <style>
+    :root {
+      --bg-canvas: #0E0F12;
+      --bg-surface: #14161B;
+      --bg-surface-alt: #181B22;
+      --bg-hover: #1E222B;
+      --bg-selected: #1E2333;
+      --border-hairline: rgba(255, 255, 255, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-focus: #7C86E8;
+
+      --text-primary: #F3F4F6;
+      --text-secondary: #A1A7B5;
+      --text-muted: #848B9B;
+
+      --accent-indigo: #5E6AD2;
+      --accent-indigo-bright: #8A94F0;
+      --accent-emerald: #34D399;
+      --accent-amber: #FBBF24;
+      --accent-crimson: #F87171;
+      --accent-crimson-bg: rgba(248, 113, 113, 0.14);
+      --accent-crimson-border: rgba(248, 113, 113, 0.36);
+
+      --font-sans: "IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-panel: 12px;
+      --radius-inner: 6px;
+      --radius-control: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar with strict aligned columns (@jaimintf #1) */
+    .sidebar {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-hairline);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-header {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--accent-indigo);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) 32px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: var(--radius-control);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .nav-item-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item-btn[aria-current="page"] {
+      background-color: var(--bg-selected);
+      border-color: var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      color: inherit;
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .nav-item-btn[aria-current="page"] .nav-count {
+      color: var(--text-secondary);
+    }
+
+    .nav-count--alert {
+      color: var(--accent-crimson);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 8px 4px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .router-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      margin-right: 6px;
+    }
+
+    /* Main Workspace */
+    .main-workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-hover);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      background-color: var(--bg-selected);
+      border-color: var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    .tab-badge {
+      margin-left: 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .filter-tab[aria-selected="true"] .tab-badge {
+      color: var(--text-secondary);
+    }
+
+    .tab-badge--alert {
+      color: var(--accent-crimson);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-control);
+      padding: 0 34px 0 32px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 0 5px;
+      line-height: 18px;
+      pointer-events: none;
+    }
+
+    /* Main Content Container */
+    .content {
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    /* KPI Row with aligned baselines (@jaimintf #5) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: 20px 34px 18px;
+      align-items: end;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      align-self: start;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .kpi-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-meta--alert {
+      color: var(--accent-crimson);
+    }
+
+    /* Telemetry Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Latency SVG Chart */
+    .chart-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .latency-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-readout-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .chart-readout-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Ring Gauge */
+    .ring-layout {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .ring-svg-wrap {
+      width: 168px;
+      height: 168px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .ring-center-val {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .ring-center-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .ring-legend {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ring-legend-item {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: var(--radius-inner);
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .legend-name {
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-pct {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* Lower Split: Runs Table + Inline Trace Inspector */
+    .runs-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .table-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.dispatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .dispatch-table thead th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface-alt);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      width: 10px;
+      text-align: center;
+      color: var(--accent-indigo-bright);
+    }
+
+    .dispatch-table tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 100ms ease;
+    }
+
+    .dispatch-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .dispatch-table tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .dispatch-table tbody tr[aria-selected="true"] {
+      background-color: var(--bg-selected);
+    }
+
+    .dispatch-table tbody td {
+      padding: 11px 14px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .col-right {
+      text-align: right;
+    }
+
+    .job-id-cell {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .router-cell {
+      color: var(--text-secondary);
+    }
+
+    .status-plain {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    /* Exception-only status badge (@gkurttech #6) */
+    .status-exception {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-crimson);
+      background-color: var(--accent-crimson-bg);
+      border: 1px solid var(--accent-crimson-border);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+
+    /* Inline Trace Inspector */
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .inspector-job-id {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .inspector-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-metric-box {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-inner);
+      padding: 10px;
+      display: grid;
+      grid-template-rows: 16px 22px;
+      gap: 4px;
+    }
+
+    .inspector-metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .inspector-metric-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inspector-dl {
+      margin: 0 0 14px;
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      row-gap: 8px;
+      column-gap: 10px;
+      font-size: 12px;
+    }
+
+    .inspector-dl dt {
+      color: var(--text-muted);
+    }
+
+    .inspector-dl dd {
+      margin: 0;
+      color: var(--text-primary);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trace-section-title {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .trace-spans {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trace-span-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 52px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .trace-span-name {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trace-bar-track {
+      height: 8px;
+      background-color: var(--bg-surface-alt);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .trace-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 4px;
+      background-color: var(--accent-indigo);
+    }
+
+    .trace-bar-fill--error {
+      background-color: var(--accent-crimson);
+    }
+
+    .trace-span-ms {
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .inspector-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .inspector-note--error {
+      background-color: var(--accent-crimson-bg);
+      border-color: var(--accent-crimson-border);
+      color: var(--text-primary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .charts-grid,
+      .runs-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .nav-section-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .search-wrap {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ring-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .kpi-card {
+        padding: 12px;
+      }
+
+      .kpi-value {
+        font-size: 20px;
+      }
+
+      .inspector-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .dispatch-table thead th,
+      .dispatch-table tbody td {
+        padding: 9px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Overmind navigation">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#FFFFFF" />
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.55" />
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.55" />
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Overmind Dispatch</div>
+          <span class="brand-subtitle">System 1 &amp; Boat router</span>
+        </div>
+      </div>
+
+      <nav aria-label="Queue views">
+        <div class="nav-section-label">Queues</div>
+        <ul class="nav-list" id="sidebar-nav">
+          <li>
+            <button type="button" class="nav-item-btn" data-filter="all" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="2.5" width="12" height="11" rx="2" />
+                  <path d="M5 6h6M5 9.5h4" />
+                </svg>
+              </span>
+              <span class="nav-label">All jobs</span>
+              <span class="nav-count" id="nav-count-all">6</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-filter="exceptions">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M8 5v3.5M8 11h.01" />
+                </svg>
+              </span>
+              <span class="nav-label">Exceptions</span>
+              <span class="nav-count nav-count--alert" id="nav-count-exceptions">1</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-filter="system1">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M9 2L3.5 9H8l-1 5 5.5-7H8l1-5z" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="nav-label">System 1</span>
+              <span class="nav-count" id="nav-count-system1">3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item-btn" data-filter="boat">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2.5 10.5L4 13h8l1.5-2.5H2.5zM5 10.5V5.5h6v5" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="nav-label">Boat workers</span>
+              <span class="nav-count" id="nav-count-boat">3</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="router-status-row">
+          <span><span class="status-dot" aria-hidden="true"></span>Router online</span>
+          <span class="num">us-west-2</span>
+        </div>
+        <div class="router-status-row">
+          <span>Cache hit rate</span>
+          <span class="num">91.0%</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter dispatch jobs">
+          <button type="button" class="filter-tab" role="tab" id="tab-all" data-filter="all" aria-selected="true">
+            All jobs<span class="tab-badge">6</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" id="tab-exceptions" data-filter="exceptions" aria-selected="false">
+            Exceptions<span class="tab-badge tab-badge--alert">1</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" id="tab-system1" data-filter="system1" aria-selected="false">
+            System 1<span class="tab-badge">3</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" id="tab-boat" data-filter="boat" aria-selected="false">
+            Boat workers<span class="tab-badge">3</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.5 10.5L14 14" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="job-search"
+            class="search-input"
+            placeholder="Filter by job ID, model, or route..."
+            aria-label="Search dispatch jobs"
+            autocomplete="off"
+          />
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI Summary Row -->
+        <section class="kpi-grid" aria-label="Dispatch summary metrics">
+          <div class="kpi-card">
+            <span class="kpi-label">Current p95 latency</span>
+            <span class="kpi-value num">135 ms</span>
+            <span class="kpi-meta">Peak 410 ms · Floor 120 ms</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Completion rate</span>
+            <span class="kpi-value num">83.3%</span>
+            <span class="kpi-meta kpi-meta--alert">5 completed · 1 timed out</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Cached token share</span>
+            <span class="kpi-value num">91.0%</span>
+            <span class="kpi-meta">412.4k cached / 453.2k total</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Batch dispatch cost</span>
+            <span class="kpi-value num">$0.0842</span>
+            <span class="kpi-meta">Avg $0.0140 per job</span>
+          </div>
+        </section>
+
+        <!-- Telemetry Visuals Row -->
+        <section class="charts-grid" aria-label="Latency and token telemetry">
+          <!-- Inline SVG Latency Trend Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">p95 dispatch latency</h2>
+              <span class="panel-subtitle num">10 intervals · 120–410 ms</span>
+            </div>
+            <div class="chart-stage">
+              <svg id="latency-chart" class="latency-svg" viewBox="0 0 640 200" role="img" aria-label="Line chart of 10 measured p95 latency points from 120 ms to 410 ms"></svg>
+              <div class="chart-readout-bar">
+                <span id="chart-hover-label">Selected sample: <span class="chart-readout-val num">T-0 · 135 ms</span></span>
+                <span class="num">Monotone clamped · 0 overshoot</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Segment Circular SVG Ring Gauge -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Token budget allocation</h2>
+              <span class="panel-subtitle num">453.2k tokens</span>
+            </div>
+            <div class="ring-layout">
+              <div class="ring-svg-wrap">
+                <svg id="token-ring" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="Circular ring gauge showing Cached Reads 91%, Uncached Input 8%, and Output 1%"></svg>
+                <div class="ring-center">
+                  <span class="ring-center-val num">91%</span>
+                  <span class="ring-center-label">Cached reads</span>
+                </div>
+              </div>
+              <ul class="ring-legend" aria-label="Token budget breakdown">
+                <li class="ring-legend-item">
+                  <span class="legend-swatch" style="background-color: #5E6AD2;"></span>
+                  <span class="legend-name">Cached Reads</span>
+                  <span class="legend-pct num">91%</span>
+                </li>
+                <li class="ring-legend-item">
+                  <span class="legend-swatch" style="background-color: #34D399;"></span>
+                  <span class="legend-name">Uncached Input</span>
+                  <span class="legend-pct num">8%</span>
+                </li>
+                <li class="ring-legend-item">
+                  <span class="legend-swatch" style="background-color: #FBBF24;"></span>
+                  <span class="legend-name">Output</span>
+                  <span class="legend-pct num">1%</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sortable Dispatch Runs Table + Inline Trace Inspector -->
+        <section class="runs-split" aria-label="Dispatch runs and trace inspector">
+          <div class="panel table-panel">
+            <div class="table-panel-header">
+              <h2 class="panel-title">Dispatch runs</h2>
+              <span class="panel-subtitle num" id="table-count-label">Showing 6 of 6</span>
+            </div>
+            <div class="table-scroll">
+              <table class="dispatch-table" aria-label="Live dispatch runs">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="ascending">
+                      <button type="button" class="sort-btn" data-sort="id">Job ID<span class="sort-indicator" aria-hidden="true">↑</span></button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="route">Router<span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="model">Model<span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th scope="col" class="col-right" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="latencyMs">Latency<span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th scope="col" class="col-right" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="costUsd">Cost<span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="status">Status<span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="runs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inline Trace Inspector Panel -->
+          <aside class="panel" id="trace-inspector" aria-label="Selected job trace inspector" aria-live="polite">
+            <div class="inspector-header">
+              <span class="inspector-job-id num" id="insp-id">job-404</span>
+              <span id="insp-status"></span>
+            </div>
+
+            <div class="inspector-metrics">
+              <div class="inspector-metric-box">
+                <span class="inspector-metric-label">Latency</span>
+                <span class="inspector-metric-val num" id="insp-latency">410 ms</span>
+              </div>
+              <div class="inspector-metric-box">
+                <span class="inspector-metric-label">Cost</span>
+                <span class="inspector-metric-val num" id="insp-cost">$0.0194</span>
+              </div>
+              <div class="inspector-metric-box">
+                <span class="inspector-metric-label">Tokens</span>
+                <span class="inspector-metric-val num" id="insp-tokens">94.1k</span>
+              </div>
+            </div>
+
+            <dl class="inspector-dl">
+              <dt>Model</dt>
+              <dd class="num" id="insp-model">boat-worker-2.5</dd>
+              <dt>Worker route</dt>
+              <dd id="insp-route">Boat workers</dd>
+              <dt>Dispatch time</dt>
+              <dd class="num" id="insp-time">10:06:42 UTC</dd>
+              <dt>Cache ratio</dt>
+              <dd class="num" id="insp-cache">89.4%</dd>
+            </dl>
+
+            <h3 class="trace-section-title">Execution trace</h3>
+            <div class="trace-spans" id="insp-spans"></div>
+            <div class="inspector-note" id="insp-note"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------
+         1. Data Definitions
+      --------------------------------------------------------- */
+      const LATENCY_POINTS = [120, 128, 390, 134, 130, 410, 136, 132, 129, 135];
+      const LATENCY_LABELS = ["T-9", "T-8", "T-7", "T-6", "T-5", "T-4", "T-3", "T-2", "T-1", "Now"];
+
+      const JOBS = [
+        {
+          id: "job-401",
+          route: "System 1",
+          routeKey: "system1",
+          model: "sys1-flash-fast",
+          latencyMs: 128,
+          costUsd: 0.0084,
+          tokens: "64.2k",
+          cacheRatio: "93.1%",
+          timestamp: "10:05:14 UTC",
+          status: "Completed",
+          isException: false,
+          spans: [
+            { name: "Router match", start: 0, dur: 12 },
+            { name: "Cache hydrate", start: 12, dur: 24 },
+            { name: "Inference", start: 36, dur: 82 },
+            { name: "Stream flush", start: 118, dur: 10 }
+          ],
+          note: "Completed within System 1 fast-path SLA (< 180 ms)."
+        },
+        {
+          id: "job-402",
+          route: "Boat workers",
+          routeKey: "boat",
+          model: "boat-worker-2.5",
+          latencyMs: 134,
+          costUsd: 0.0156,
+          tokens: "81.5k",
+          cacheRatio: "91.8%",
+          timestamp: "10:05:39 UTC",
+          status: "Completed",
+          isException: false,
+          spans: [
+            { name: "Router match", start: 0, dur: 14 },
+            { name: "Cache hydrate", start: 14, dur: 28 },
+            { name: "Inference", start: 42, dur: 80 },
+            { name: "Stream flush", start: 122, dur: 12 }
+          ],
+          note: "Executed on warm Boat worker pool B-04."
+        },
+        {
+          id: "job-403",
+          route: "System 1",
+          routeKey: "system1",
+          model: "sys1-flash-fast",
+          latencyMs: 130,
+          costUsd: 0.0091,
+          tokens: "68.0k",
+          cacheRatio: "92.4%",
+          timestamp: "10:06:08 UTC",
+          status: "Completed",
+          isException: false,
+          spans: [
+            { name: "Router match", start: 0, dur: 11 },
+            { name: "Cache hydrate", start: 11, dur: 23 },
+            { name: "Inference", start: 34, dur: 86 },
+            { name: "Stream flush", start: 120, dur: 10 }
+          ],
+          note: "Completed with zero retries on primary System 1 node."
+        },
+        {
+          id: "job-404",
+          route: "Boat workers",
+          routeKey: "boat",
+          model: "boat-worker-2.5",
+          latencyMs: 410,
+          costUsd: 0.0194,
+          tokens: "94.1k",
+          cacheRatio: "89.4%",
+          timestamp: "10:06:42 UTC",
+          status: "Timed out",
+          isException: true,
+          spans: [
+            { name: "Router match", start: 0, dur: 16 },
+            { name: "Cache hydrate", start: 16, dur: 44 },
+            { name: "Inference", start: 60, dur: 350, error: true }
+          ],
+          note: "Deadline exceeded at 410 ms while awaiting Boat worker B-09 stream ack."
+        },
+        {
+          id: "job-405",
+          route: "System 1",
+          routeKey: "system1",
+          model: "sys1-flash-fast",
+          latencyMs: 129,
+          costUsd: 0.0089,
+          tokens: "66.4k",
+          cacheRatio: "91.5%",
+          timestamp: "10:07:05 UTC",
+          status: "Completed",
+          isException: false,
+          spans: [
+            { name: "Router match", start: 0, dur: 10 },
+            { name: "Cache hydrate", start: 10, dur: 25 },
+            { name: "Inference", start: 35, dur: 83 },
+            { name: "Stream flush", start: 118, dur: 11 }
+          ],
+          note: "Completed cleanly after automatic failover away from B-09."
+        },
+        {
+          id: "job-406",
+          route: "Boat workers",
+          routeKey: "boat",
+          model: "boat-worker-2.5",
+          latencyMs: 135,
+          costUsd: 0.0228,
+          tokens: "79.0k",
+          cacheRatio: "90.2%",
+          timestamp: "10:07:31 UTC",
+          status: "Completed",
+          isException: false,
+          spans: [
+            { name: "Router match", start: 0, dur: 13 },
+            { name: "Cache hydrate", start: 13, dur: 26 },
+            { name: "Inference", start: 39, dur: 84 },
+            { name: "Stream flush", start: 123, dur: 12 }
+          ],
+          note: "Completed cleanly on Boat worker pool B-02."
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         2. Monotone Cubic Spline (Fritsch-Carlson) for Latency Chart
+            Guarantees zero overshoot above 410ms or below 120ms.
+      --------------------------------------------------------- */
+      function buildMonotonePath(points) {
+        const n = points.length;
+        if (n < 2) return "";
+
+        const dx = new Array(n - 1);
+        const dy = new Array(n - 1);
+        const m = new Array(n - 1);
+
+        for (let i = 0; i < n - 1; i++) {
+          dx[i] = points[i + 1].x - points[i].x;
+          dy[i] = points[i + 1].y - points[i].y;
+          m[i] = dy[i] / dx[i];
+        }
+
+        const c1 = new Array(n);
+        c1[0] = m[0];
+        c1[n - 1] = m[n - 2];
+
+        for (let i = 1; i < n - 1; i++) {
+          if (m[i - 1] * m[i] <= 0) {
+            c1[i] = 0;
+          } else {
+            const w1 = 2 * dx[i] + dx[i - 1];
+            const w2 = dx[i] + 2 * dx[i - 1];
+            c1[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+          }
+        }
+
+        let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+        for (let i = 0; i < n - 1; i++) {
+          const step = dx[i] / 3;
+          const cp1x = points[i].x + step;
+          const cp1y = points[i].y + c1[i] * step;
+          const cp2x = points[i + 1].x - step;
+          const cp2y = points[i + 1].y - c1[i + 1] * step;
+          d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${points[i + 1].x.toFixed(2)} ${points[i + 1].y.toFixed(2)}`;
+        }
+        return d;
+      }
+
+      function renderLatencyChart() {
+        const svg = document.getElementById("latency-chart");
+        const readout = document.getElementById("chart-hover-label");
+        const W = 640;
+        const H = 200;
+        const pad = { top: 18, right: 18, bottom: 28, left: 48 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const minY = 100;
+        const maxY = 440;
+        const yTicks = [120, 200, 300, 410];
+
+        const xOf = (i) => pad.left + (i / (LATENCY_POINTS.length - 1)) * plotW;
+        const yOf = (v) => pad.top + ((maxY - v) / (maxY - minY)) * plotH;
+
+        const pts = LATENCY_POINTS.map((v, i) => ({ x: xOf(i), y: yOf(v), v, label: LATENCY_LABELS[i] }));
+        const linePath = buildMonotonePath(pts);
+        const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} L ${pts[0].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} Z`;
+
+        let html = `
+          <defs>
+            <linearGradient id="latencyAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5E6AD2" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#5E6AD2" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+        `;
+
+        // Horizontal gridlines & Y-axis labels
+        yTicks.forEach((tick) => {
+          const y = yOf(tick).toFixed(2);
+          const isBound = tick === 410 || tick === 120;
+          html += `
+            <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}"
+              stroke="${isBound ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.07)"}"
+              stroke-dasharray="${isBound ? "3 3" : "none"}" stroke-width="1" />
+            <text x="${pad.left - 8}" y="${(Number(y) + 4).toFixed(2)}"
+              fill="#848B9B" font-size="11" font-family="var(--font-mono)" text-anchor="end">${tick}ms</text>
+          `;
+        });
+
+        // X-axis labels
+        pts.forEach((p) => {
+          html += `
+            <text x="${p.x.toFixed(2)}" y="${H - 6}"
+              fill="#848B9B" font-size="11" font-family="var(--font-mono)" text-anchor="middle">${p.label}</text>
+          `;
+        });
+
+        // Area + Monotone Curve
+        html += `<path d="${areaPath}" fill="url(#latencyAreaGrad)" />`;
+        html += `<path d="${linePath}" fill="none" stroke="#7C86E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+
+        // Interactive data points
+        pts.forEach((p, idx) => {
+          const isSpike = p.v >= 390;
+          const fill = isSpike ? "#F87171" : "#7C86E8";
+          html += `
+            <g class="chart-pt" data-idx="${idx}" tabindex="0" role="button" aria-label="${p.label}: ${p.v} ms">
+              <circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="12" fill="transparent" style="cursor:pointer;" />
+              <circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="4" fill="${fill}" stroke="#14161B" stroke-width="2" style="pointer-events:none;" />
+            </g>
+          `;
+        });
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll(".chart-pt").forEach((g) => {
+          const update = () => {
+            const p = pts[Number(g.dataset.idx)];
+            readout.innerHTML = `Selected sample: <span class="chart-readout-val num">${p.label} · ${p.v} ms</span>`;
+          };
+          g.addEventListener("mouseenter", update);
+          g.addEventListener("focus", update);
+          g.addEventListener("click", update);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. 3-Segment Circular SVG Ring Gauge
+            Trimmed round-linecap gaps (@jaimintf #7)
+      --------------------------------------------------------- */
+      function renderTokenRing() {
+        const svg = document.getElementById("token-ring");
+        const cx = 84;
+        const cy = 84;
+        const r = 68;
+        const sw = 10;
+        const C = 2 * Math.PI * r; // 427.2566
+        const visibleGap = 6;      // 6px crisp empty space between rounded caps
+        const centerGap = sw + visibleGap; // 16px dash-to-dash gap
+
+        // Allocate exact dash lengths so visual arcs + 3 visible gaps === C
+        const totalGapSpace = 3 * centerGap; // 48
+        const availableDash = C - totalGapSpace; // 379.2566
+
+        const dOutput = 1.2; // 1% minimum visible rounded dot (visual length = 11.2px)
+        const dUncached = 26.0; // 8% (visual length = 36px)
+        const dCached = availableDash - dOutput - dUncached; // 91%
+
+        const segments = [
+          { name: "Cached Reads 91%", dash: dCached, color: "#5E6AD2" },
+          { name: "Uncached Input 8%", dash: dUncached, color: "#34D399" },
+          { name: "Output 1%", dash: dOutput, color: "#FBBF24" }
+        ];
+
+        let html = `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="${sw}" />
+        `;
+
+        let offset = 0;
+        segments.forEach((seg) => {
+          html += `
+            <circle
+              cx="${cx}"
+              cy="${cy}"
+              r="${r}"
+              fill="none"
+              stroke="${seg.color}"
+              stroke-width="${sw}"
+              stroke-linecap="round"
+              stroke-dasharray="${seg.dash.toFixed(2)} ${(C - seg.dash).toFixed(2)}"
+              stroke-dashoffset="${(-offset).toFixed(2)}"
+              transform="rotate(-90 ${cx} ${cy})"
+            >
+              <title>${seg.name}</title>
+            </circle>
+          `;
+          offset += seg.dash + centerGap;
+        });
+
+        svg.innerHTML = html;
+      }
+
+      /* ---------------------------------------------------------
+         4. Table Filtering, Sorting, and Inline Trace Inspector
+      --------------------------------------------------------- */
+      const state = {
+        filter: "all",
+        query: "",
+        sortKey: "id",
+        sortDir: "asc",
+        selectedId: "job-404"
+      };
+
+      const tbody = document.getElementById("runs-tbody");
+      const countLabel = document.getElementById("table-count-label");
+      const searchInput = document.getElementById("job-search");
+
+      function getFilteredJobs() {
+        const q = state.query.trim().toLowerCase();
+        return JOBS.filter((job) => {
+          if (state.filter === "exceptions" && !job.isException) return false;
+          if (state.filter === "system1" && job.routeKey !== "system1") return false;
+          if (state.filter === "boat" && job.routeKey !== "boat") return false;
+          if (q) {
+            const hay = `${job.id} ${job.route} ${job.model} ${job.status}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          const va = a[state.sortKey];
+          const vb = b[state.sortKey];
+          let cmp = 0;
+          if (typeof va === "number" && typeof vb === "number") {
+            cmp = va - vb;
+          } else {
+            cmp = String(va).localeCompare(String(vb));
+          }
+          return state.sortDir === "asc" ? cmp : -cmp;
+        });
+      }
+
+      function renderInspector(job) {
+        if (!job) return;
+        document.getElementById("insp-id").textContent = job.id;
+        document.getElementById("insp-status").innerHTML = job.isException
+          ? `<span class="status-exception">${job.status}</span>`
+          : `<span class="status-plain">${job.status}</span>`;
+
+        document.getElementById("insp-latency").textContent = `${job.latencyMs} ms`;
+        document.getElementById("insp-cost").textContent = `$${job.costUsd.toFixed(4)}`;
+        document.getElementById("insp-tokens").textContent = job.tokens;
+        document.getElementById("insp-model").textContent = job.model;
+        document.getElementById("insp-route").textContent = job.route;
+        document.getElementById("insp-time").textContent = job.timestamp;
+        document.getElementById("insp-cache").textContent = job.cacheRatio;
+
+        const spansEl = document.getElementById("insp-spans");
+        const total = job.latencyMs;
+        spansEl.innerHTML = job.spans.map((sp) => {
+          const leftPct = (sp.start / total) * 100;
+          const widthPct = Math.max(4, (sp.dur / total) * 100);
+          return `
+            <div class="trace-span-row">
+              <span class="trace-span-name">${sp.name}</span>
+              <div class="trace-bar-track">
+                <div class="trace-bar-fill ${sp.error ? "trace-bar-fill--error" : ""}" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%;"></div>
+              </div>
+              <span class="trace-span-ms num">${sp.dur} ms</span>
+            </div>
+          `;
+        }).join("");
+
+        const noteEl = document.getElementById("insp-note");
+        noteEl.textContent = job.note;
+        noteEl.className = job.isException ? "inspector-note inspector-note--error" : "inspector-note";
+      }
+
+      function renderTable() {
+        const rows = getFilteredJobs();
+        countLabel.textContent = `Showing ${rows.length} of ${JOBS.length}`;
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr class="empty-row"><td colspan="6">No dispatch runs match the current filter.</td></tr>`;
+          return;
+        }
+
+        if (!rows.some((r) => r.id === state.selectedId)) {
+          state.selectedId = rows[0].id;
+        }
+
+        tbody.innerHTML = rows.map((job) => {
+          const selected = job.id === state.selectedId;
+          const statusHtml = job.isException
+            ? `<span class="status-exception">${job.status}</span>`
+            : `<span class="status-plain">${job.status}</span>`;
+
+          return `
+            <tr data-id="${job.id}" tabindex="0" aria-selected="${selected ? "true" : "false"}">
+              <td class="job-id-cell num">${job.id}</td>
+              <td class="router-cell">${job.route}</td>
+              <td class="num">${job.model}</td>
+              <td class="col-right num">${job.latencyMs} ms</td>
+              <td class="col-right num">$${job.costUsd.toFixed(4)}</td>
+              <td>${statusHtml}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const selectedJob = JOBS.find((j) => j.id === state.selectedId);
+        renderInspector(selectedJob);
+      }
+
+      function setFilter(nextFilter) {
+        state.filter = nextFilter;
+        document.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.dataset.filter === nextFilter ? "true" : "false");
+        });
+        document.querySelectorAll(".nav-item-btn").forEach((btn) => {
+          if (btn.dataset.filter === nextFilter) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+        renderTable();
+      }
+
+      // Wire filter tabs and sidebar nav
+      document.querySelectorAll(".filter-tab, .nav-item-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+      });
+
+      // Wire live search
+      searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderTable();
+      });
+
+      // Keyboard shortcut '/' to focus search
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Wire sortable headers
+      document.querySelectorAll(".sort-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = key;
+            state.sortDir = "asc";
+          }
+
+          document.querySelectorAll(".dispatch-table thead th").forEach((th) => {
+            th.setAttribute("aria-sort", "none");
+            const ind = th.querySelector(".sort-indicator");
+            if (ind) ind.textContent = "";
+          });
+
+          const activeTh = btn.closest("th");
+          activeTh.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
+          btn.querySelector(".sort-indicator").textContent = state.sortDir === "asc" ? "↑" : "↓";
+
+          renderTable();
+        });
+      });
+
+      // Wire full-row click and keyboard selection
+      tbody.addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-id]");
+        if (!tr) return;
+        state.selectedId = tr.dataset.id;
+        renderTable();
+      });
+
+      tbody.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const tr = e.target.closest("tr[data-id]");
+          if (!tr) return;
+          e.preventDefault();
+          state.selectedId = tr.dataset.id;
+          renderTable();
+        }
+      });
+
+      // Initial render
+      renderLatencyChart();
+      renderTokenRing();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

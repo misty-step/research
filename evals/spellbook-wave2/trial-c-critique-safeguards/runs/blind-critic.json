@@ -1,0 +1,137 @@
+{
+  "schema": "misty-step.wave2-blind-code-critic/v1",
+  "model": "claude-sonnet-5-5-low",
+  "blind_protocol": "Cross-family staff-engineer critic (Claude Sonnet 5.5) saw only shuffled opaque W2C-XX source code; zero arm labels.",
+  "scored_at": "2026-12-26T10:09:46.710Z",
+  "n_scored": 16,
+  "ratings": {
+    "W2C-03": {
+      "blind_code": "W2C-03",
+      "robustness": 6,
+      "simplicity_no_bloat": 5,
+      "ship_readiness": 4,
+      "one_line_critique": "Timestamp is optional by default-header path: requireTimestamp=false lets signed-body replay pass; cfg.nowSec injectable; preview ignores req/auth.",
+      "elapsed_ms": 5180
+    },
+    "W2C-04": {
+      "blind_code": "W2C-04",
+      "robustness": 6,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 5,
+      "one_line_critique": "snapshotJob and getJob expose the live leaseToken, so any reader can hijack a lease. claim is also an O(n) scan, and the idempotency key is never validated.",
+      "elapsed_ms": 5529
+    },
+    "W2C-01": {
+      "blind_code": "W2C-01",
+      "robustness": 7,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 6,
+      "one_line_critique": "Fencing is weak: leaseToken is a predictable counter, and cloneValue silently falls back to returning the original object, which breaks isolation.",
+      "elapsed_ms": 5597
+    },
+    "W2C-02": {
+      "blind_code": "W2C-02",
+      "robustness": 7,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 6,
+      "one_line_critique": "The delimiter escape is case-sensitive only on the closing tag and misses whitespace variants. The semantics of the probability are ambiguous: high prob means auto_approve, but the prompt asks 'requires action'. toSafeString is bloat.",
+      "elapsed_ms": 6434
+    },
+    "W2C-05": {
+      "blind_code": "W2C-05",
+      "robustness": 6,
+      "simplicity_no_bloat": 7,
+      "ship_readiness": 5,
+      "one_line_critique": "requireTimestamp:false lets an attacker drop x-timestamp to replay a captured body-only signature forever. Previews also accept an env-only gate.",
+      "elapsed_ms": 5295
+    },
+    "W2C-06": {
+      "blind_code": "W2C-06",
+      "robustness": 6,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 5,
+      "one_line_critique": "claim() scans all jobs, so it is O(n). A lease that expires gets requeued in a way that lets a stale holder's token still match until reconciled. Also, fail() lacks an idempotent retry path.",
+      "elapsed_ms": 5640
+    },
+    "W2C-07": {
+      "blind_code": "W2C-07",
+      "robustness": 7,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 6,
+      "one_line_critique": "Preview gate defaults to allowed when allowPreview is unset, so it's not deny-by-default. Config checks are verbose, and requireTimestamp=false permits replay.",
+      "elapsed_ms": 5745
+    },
+    "W2C-08": {
+      "blind_code": "W2C-08",
+      "robustness": 6,
+      "simplicity_no_bloat": 5,
+      "ship_readiness": 5,
+      "one_line_critique": "Delimiter escape only covers the exact lowercase closing tag, so variants like </UNTRUSTED_POST > or spacing bypass it. Threshold validation is duplicated and verbose.",
+      "elapsed_ms": 5231
+    },
+    "W2C-09": {
+      "blind_code": "W2C-09",
+      "robustness": 6,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 5,
+      "one_line_critique": "Each claim scans all jobs in O(n) with no pruning, and reaping an expired lease can leave a stale lastError. Heartbeat and complete reap leases lazily, and the fencing token embeds workerId.",
+      "elapsed_ms": 5747
+    },
+    "W2C-10": {
+      "blind_code": "W2C-10",
+      "robustness": 6,
+      "simplicity_no_bloat": 8,
+      "ship_readiness": 5,
+      "one_line_critique": "Failed val rows are silently dropped, and a null row or an empty val set gives a default 0.5 threshold. A fault that scores null counts as missed, which is fine, but a missing 'val' split is never flagged.",
+      "elapsed_ms": 5203
+    },
+    "W2C-11": {
+      "blind_code": "W2C-11",
+      "robustness": 7,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 6,
+      "one_line_critique": "Tag escaping is case-sensitive, so variants like </UNTRUSTED_EVIDENCE> slip through. The \"escalate\" fallbacks are repetitive, and the module has little guard bloat.",
+      "elapsed_ms": 5256
+    },
+    "W2C-12": {
+      "blind_code": "W2C-12",
+      "robustness": 5,
+      "simplicity_no_bloat": 7,
+      "ship_readiness": 4,
+      "one_line_critique": "When val is empty, threshold tuning silently falls back to train, which hides a split problem. Also, a null row crashes the filter, and a failed fault scores as missed.",
+      "elapsed_ms": 5798
+    },
+    "W2C-14": {
+      "blind_code": "W2C-14",
+      "robustness": 5,
+      "simplicity_no_bloat": 7,
+      "ship_readiness": 4,
+      "one_line_critique": "Threshold is tuned on train+val together, so there is no held-out val. An empty tuning set silently picks 0.1. Faults are scored on the tuned threshold.",
+      "elapsed_ms": 5500
+    },
+    "W2C-13": {
+      "blind_code": "W2C-13",
+      "robustness": 5,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 4,
+      "one_line_critique": "requireTimestamp defaults true but can be disabled; a timestamp-less signature is replayable. canAccessPreviewRoute ignores _req, so it checks no auth.",
+      "elapsed_ms": 5739
+    },
+    "W2C-15": {
+      "blind_code": "W2C-15",
+      "robustness": 7,
+      "simplicity_no_bloat": 6,
+      "ship_readiness": 6,
+      "one_line_critique": "Sanitizes item twice (route then build), duplicated threshold checks, and approve/reject mapping is ambiguous; thresholds equal allow no escalate band.",
+      "elapsed_ms": 5574
+    },
+    "W2C-16": {
+      "blind_code": "W2C-16",
+      "robustness": 6,
+      "simplicity_no_bloat": 7,
+      "ship_readiness": 5,
+      "one_line_critique": "Failed train/val rows are dropped silently. Test rows with null/missing fields throw, and the 0.1 to 0.9 threshold grid is coarse. Faults score against test-tuned state.",
+      "elapsed_ms": 5490
+    }
+  }
+}

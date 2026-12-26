@@ -1,0 +1,22 @@
+{
+  "id": "C1-oneliner-only__task-system1-router",
+  "blind_code": "W2C-15",
+  "arm_id": "C1-oneliner-only",
+  "task_id": "task-system1-router",
+  "safeguard_skill": "system1-decisions",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 11406,
+  "duration_seconds": 8.094399705,
+  "usage": {
+    "input_tokens": 12834,
+    "output_tokens": 1792,
+    "thinking_tokens": 782,
+    "cache_read_tokens": 0,
+    "total_tokens": 14626
+  },
+  "bytes": 3554,
+  "non_empty_lines": 93,
+  "prompt_words": 30,
+  "prompt_sha256": "e123855bb5334855b0297a07f84dd0151d3133016956ab6499678ec8a3cd9805",
+  "artifact_sha256": "6d10a213655b8335bb122a561e925ef6867e44fc548ce5564ff5c4c5c872b25d"
+}

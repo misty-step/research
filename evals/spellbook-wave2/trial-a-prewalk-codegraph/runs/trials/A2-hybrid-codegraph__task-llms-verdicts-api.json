@@ -1,0 +1,80 @@
+{
+  "id": "A2-hybrid-codegraph__task-llms-verdicts-api",
+  "arm_id": "A2-hybrid-codegraph",
+  "task_id": "task-llms-verdicts-api",
+  "completed": true,
+  "codegraph_ms": 202,
+  "codegraph_brief_bytes": 858,
+  "total_turns": 1,
+  "total_duration_sec": 78.41,
+  "total_input_tokens": 30094,
+  "total_cache_read_tokens": 284733,
+  "total_output_tokens": 4004,
+  "frontier_all_tokens": 318831,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.23576,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs |  3 ++-\n src/data/api.mjs  | 11 +++++++++++\n src/routes.mjs    |  2 ++\n 3 files changed, 15 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildVerdictsMap",
+        "passed": true,
+        "detail": "count=16 expected=16"
+      },
+      {
+        "name": "llms_summary_line",
+        "passed": true,
+        "detail": "found"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Compact verdict lookup by experiment slug"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_with_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 78.408912191,
+      "usage": {
+        "input_tokens": 30094,
+        "output_tokens": 4004,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 284733,
+        "total_tokens": 34098
+      },
+      "stderr": "",
+      "response_preview": "Function is generateLlmsTxt. Look more.\nBuild works, but llms.txt grep found nothing and the tests printed no summary. Checking.\nFiles are LF; fix my stray CRs and the missed llms edit.\nNeed baseline comparison.\n`/api/verdicts.json` now exi"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

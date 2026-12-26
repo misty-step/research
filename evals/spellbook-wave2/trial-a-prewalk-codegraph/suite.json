@@ -1,0 +1,71 @@
+{
+  "suite_id": "wave2-trial-a-prewalk-codegraph-v1",
+  "title": "Trial A · Prewalk (stencil.so/blog/prewalk) + Hybrid CodeGraph on Real Multi-File Studio Tasks",
+  "description": "Controlled 4-arm live multi-file coding benchmark comparing Frontier Cold (A0), Cheap-LLM Pre-Index Cold Two-Reader (A1), Deterministic Hybrid CodeGraph 0-LLM Pre-Map (A2), and True Stencil Warm First-Edit -> Fast Executor Handoff (A3) across 4 multi-file misty-step/research tasks with hidden verification suites and exact JSON token/turn telemetry.",
+  "frontier_model": "claude-sonnet-5-5-low",
+  "fast_model": "gemini-helium-low",
+  "pricing_per_1m_usd": {
+    "frontier": { "input": 3.0, "cache_read": 0.3, "output": 15.0 },
+    "fast": { "input": 0.15, "cache_read": 0.015, "output": 0.6 }
+  },
+  "tasks": [
+    {
+      "id": "task-api-summary-endpoint",
+      "label": "Add /api/summary.json across data, routes, build & API page",
+      "codegraph_seeds": "src/data/api.mjs,src/routes.mjs,scripts/build.mjs",
+      "first_edit_file": "src/data/api.mjs",
+      "brief": "Add a read-only static JSON summary endpoint at `/api/summary.json` to this repository.\nRequirements:\n1. Export `buildApiSummary()` from `src/data/api.mjs` returning `{ api_version: API_VERSION, generated_from: 'ledgers', published_count, pending_count, verdict_counts, total_arms }` derived from `experimentsIndex()` (where `verdict_counts` maps each distinct published `verdict` string to its integer count, and `total_arms` sums `arms.length` across published experiments).\n2. Register `'/api/summary.json'` in `routes` in `src/routes.mjs` (so `/openapi.json` also lists it).\n3. Emit `dist/api/summary.json` in `scripts/build.mjs`.\n4. Mention `/api/summary.json` in the endpoint listing rendered by `src/templates/api.mjs`.\nRun `npm run build` and relevant `node --test` tests to confirm nothing breaks."
+    },
+    {
+      "id": "task-radar-ring-summary",
+      "label": "Add /api/radar-summary.json across radar data, routes & build",
+      "codegraph_seeds": "src/data/radar.mjs,src/routes.mjs,scripts/build.mjs",
+      "first_edit_file": "src/data/radar.mjs",
+      "brief": "Add a read-only static JSON summary endpoint at `/api/radar-summary.json` for Studio Tech RADAR.\nRequirements:\n1. Export `buildRadarSummary()` from `src/data/radar.mjs` returning `{ updated: RADAR_META.updated, total_items, by_ring, by_domain, house_defaults }` where `by_ring` maps each ring id to its item count, `by_domain` maps each domain id to its item count, and `house_defaults` is the sorted array of item `id` strings with `ring === 'adopt'`.\n2. Register `'/api/radar-summary.json'` in `routes` in `src/routes.mjs` (so `/openapi.json` lists it).\n3. Emit `dist/api/radar-summary.json` in `scripts/build.mjs`.\nRun `npm run build` and relevant `node --test` tests to confirm nothing breaks."
+    },
+    {
+      "id": "task-worker-readiness",
+      "label": "Add /api/ready & non-prod /api/t/status across worker, telemetry & routes",
+      "codegraph_seeds": "src/worker.mjs,src/telemetry.mjs,src/routes.mjs",
+      "first_edit_file": "src/worker.mjs",
+      "brief": "Add a Worker readiness endpoint and telemetry status diagnostic route.\nRequirements:\n1. In `src/worker.mjs`, handle `GET /api/ready` returning HTTP 200 JSON `{ ok: true, ready: true, service, environment, release, telemetry_suppressed: Boolean(suppressionReason(env)) }` with `API_HEADERS` and `Cache-Control: no-store`.\n2. In `src/worker.mjs`, handle `GET /api/t/status`: return HTTP 404 JSON `{ ok: false, error: 'not_found' }` when `environment === 'production'`, and in non-production environments return HTTP 200 JSON `{ ok: true, environment, suppression_reason: suppressionReason(env) }` with `Cache-Control: no-store`.\n3. Register `'/api/ready'` in `routes` in `src/routes.mjs`.\nRun `node --test test/telemetry.test.mjs test/experiments.test.mjs` to verify nothing breaks."
+    },
+    {
+      "id": "task-llms-verdicts-api",
+      "label": "Add /api/verdicts.json & summary counts in /llms.txt across data, routes & build",
+      "codegraph_seeds": "src/routes.mjs,src/data/api.mjs,scripts/build.mjs",
+      "first_edit_file": "src/data/api.mjs",
+      "brief": "Add a compact verdict lookup JSON endpoint `/api/verdicts.json` and enrich `/llms.txt`.\nRequirements:\n1. Export `buildVerdictsMap()` from `src/data/api.mjs` returning `{ api_version: API_VERSION, count, by_slug }` where `by_slug` maps every published experiment's `slug` to `{ slug, title, verdict, date, ledger_url }` (using `experimentsIndex()`).\n2. Register `'/api/verdicts.json'` in `routes` in `src/routes.mjs`, and include a summary line in `buildLlmsTxt()` of `src/routes.mjs` containing `Published experiments: <N> · Pending: <M> · Radar items: <K>` using exact live counts.\n3. Emit `dist/api/verdicts.json` in `scripts/build.mjs`.\nRun `npm run build` and relevant `node --test` tests to confirm nothing breaks."
+    }
+  ],
+  "arms": [
+    {
+      "id": "A0-baseline",
+      "label": "A0 · Frontier Cold (Baseline)",
+      "complexity_rank": 0,
+      "what_it_tells_us": "Measures baseline first-try pass rate, turns, token cost, and latency when a frontier model explores and edits a real multi-file codebase unaided.",
+      "what_changes": "Sets the benchmark every pre-edit/handoff strategy must beat."
+    },
+    {
+      "id": "A1-cheap-llm-preindex",
+      "label": "A1 · Cheap-LLM Pre-Index (Cold Two-Reader)",
+      "complexity_rank": 1,
+      "what_it_tells_us": "Directly tests whether a cheap fast LLM indexing pass before a frontier edit lifts first-try pass rate and cuts total token cost, or replicates Can Boluk's double-reading cost trap.",
+      "what_changes": "Determines KEEP vs CUT for cheap-LLM pre-mapping prompts in Spellbook v2."
+    },
+    {
+      "id": "A2-hybrid-codegraph",
+      "label": "A2 · Deterministic Hybrid CodeGraph (0 LLM tokens)",
+      "complexity_rank": 1,
+      "what_it_tells_us": "Tests whether injecting our compiled 212ms zero-LLM Hybrid CodeGraph impact brief + test targets at turn-0 cuts frontier discovery turns and token cost while preserving/lifting first-try pass rate.",
+      "what_changes": "Determines whether Overmind should auto-inject `overmind codegraph` context at turn-0 for multi-file change jobs."
+    },
+    {
+      "id": "A3-stencil-prewalk",
+      "label": "A3 · True Stencil Prewalk (Warm Frontier 1st-Edit -> Fast Executor)",
+      "complexity_rank": 2,
+      "what_it_tells_us": "Tests Can Boluk's true Stencil Prewalk pattern: frontier model explores & makes the first core file edit, then hands the warm git diff + remaining edits to a fast cheap executor.",
+      "what_changes": "Measures real studio pass-rate retention and frontier cost savings to prioritize (or defer) open-harness warm mid-trajectory model swapping."
+    }
+  ]
+}

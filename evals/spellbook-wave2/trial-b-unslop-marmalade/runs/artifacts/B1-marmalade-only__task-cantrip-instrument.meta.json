@@ -1,0 +1,20 @@
+{
+  "id": "B1-marmalade-only__task-cantrip-instrument",
+  "blind_code": "W2B-08",
+  "arm_id": "B1-marmalade-only",
+  "task_id": "task-cantrip-instrument",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 87577,
+  "duration_seconds": 84.347788476,
+  "usage": {
+    "input_tokens": 13150,
+    "output_tokens": 14891,
+    "thinking_tokens": 1363,
+    "cache_read_tokens": 0,
+    "total_tokens": 28041
+  },
+  "bytes": 41216,
+  "prompt_words": 311,
+  "prompt_sha256": "c30fe586fa92d32096e0e71a6e081fb185910cf57de7cb4afcfa61b0c3639457",
+  "artifact_sha256": "16fa23eb35e2c9bdedaf3735888a80379a64ddfd5f6251a856c41ed19a3c4202"
+}

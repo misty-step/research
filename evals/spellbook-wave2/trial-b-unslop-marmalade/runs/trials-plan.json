@@ -1,0 +1,138 @@
+{
+  "suite_id": "wave2-trial-b-unslop-marmalade-v1",
+  "seed": "misty-step-wave2-trial-b-2026-12-26",
+  "model": "gemini-4-neon-low",
+  "n_arms": 4,
+  "n_tasks": 4,
+  "n_trials": 16,
+  "blind_order": [
+    {
+      "blind_code": "W2B-01",
+      "id": "B0-baseline__task-cantrip-instrument",
+      "arm_id": "B0-baseline",
+      "task_id": "task-cantrip-instrument",
+      "prompt_words": 138,
+      "prompt_sha256": "dd0245fb700f4b22d2963ca3198fcf736e50219c5c0dc5120da3ac38cb14fe39"
+    },
+    {
+      "blind_code": "W2B-02",
+      "id": "B2-unslop-only__task-latency-telemetry",
+      "arm_id": "B2-unslop-only",
+      "task_id": "task-latency-telemetry",
+      "prompt_words": 426,
+      "prompt_sha256": "24282050344c38e62c68a90f6555b3c47159c854845aa65f35734dc8e05f858d"
+    },
+    {
+      "blind_code": "W2B-03",
+      "id": "B1-marmalade-only__task-pricing-matrix",
+      "arm_id": "B1-marmalade-only",
+      "task_id": "task-pricing-matrix",
+      "prompt_words": 311,
+      "prompt_sha256": "d3d57c64f9c601038e9591b0a8153bc5391508e3d5f58977faa26b9a719566e6"
+    },
+    {
+      "blind_code": "W2B-04",
+      "id": "B0-baseline__task-pricing-matrix",
+      "arm_id": "B0-baseline",
+      "task_id": "task-pricing-matrix",
+      "prompt_words": 138,
+      "prompt_sha256": "1c59df27677991e920ad5bda993b87030c5f7ac9bb6a581ca999f0b1453513ac"
+    },
+    {
+      "blind_code": "W2B-05",
+      "id": "B3-marmalade-unslop__task-eval-brief",
+      "arm_id": "B3-marmalade-unslop",
+      "task_id": "task-eval-brief",
+      "prompt_words": 649,
+      "prompt_sha256": "0139d09ce9ec45fc4a562d297bc62a01dfc7132dfd3065299311ca2fb5528b28"
+    },
+    {
+      "blind_code": "W2B-06",
+      "id": "B3-marmalade-unslop__task-cantrip-instrument",
+      "arm_id": "B3-marmalade-unslop",
+      "task_id": "task-cantrip-instrument",
+      "prompt_words": 649,
+      "prompt_sha256": "6290d9ebf05ce75fa94e4247b35d18558e58be42753dc0cdc4728ab182961448"
+    },
+    {
+      "blind_code": "W2B-07",
+      "id": "B1-marmalade-only__task-latency-telemetry",
+      "arm_id": "B1-marmalade-only",
+      "task_id": "task-latency-telemetry",
+      "prompt_words": 311,
+      "prompt_sha256": "0771b09d79453f98a8e386209c164b02443f7d854dfea6e1ddd8439f5872775d"
+    },
+    {
+      "blind_code": "W2B-08",
+      "id": "B1-marmalade-only__task-cantrip-instrument",
+      "arm_id": "B1-marmalade-only",
+      "task_id": "task-cantrip-instrument",
+      "prompt_words": 311,
+      "prompt_sha256": "c30fe586fa92d32096e0e71a6e081fb185910cf57de7cb4afcfa61b0c3639457"
+    },
+    {
+      "blind_code": "W2B-09",
+      "id": "B2-unslop-only__task-eval-brief",
+      "arm_id": "B2-unslop-only",
+      "task_id": "task-eval-brief",
+      "prompt_words": 426,
+      "prompt_sha256": "451d1777e2392aba75b840d7a7b9db5eb5b703a65b1200ee990e7e346a8f9bff"
+    },
+    {
+      "blind_code": "W2B-10",
+      "id": "B3-marmalade-unslop__task-pricing-matrix",
+      "arm_id": "B3-marmalade-unslop",
+      "task_id": "task-pricing-matrix",
+      "prompt_words": 649,
+      "prompt_sha256": "9ba48cf23c0b76c556a0c212901cf6d4ed14476775d2eb407d5656e29eb2a502"
+    },
+    {
+      "blind_code": "W2B-11",
+      "id": "B3-marmalade-unslop__task-latency-telemetry",
+      "arm_id": "B3-marmalade-unslop",
+      "task_id": "task-latency-telemetry",
+      "prompt_words": 649,
+      "prompt_sha256": "f924493e4dcdd092d2bc0839a2c7341210c05a0a98f3fb6e169c32e1a50a0d35"
+    },
+    {
+      "blind_code": "W2B-12",
+      "id": "B0-baseline__task-latency-telemetry",
+      "arm_id": "B0-baseline",
+      "task_id": "task-latency-telemetry",
+      "prompt_words": 138,
+      "prompt_sha256": "206b0fff47558a7cbc20682bce3a00e1ff884e3677275a97a602259663eb6421"
+    },
+    {
+      "blind_code": "W2B-13",
+      "id": "B2-unslop-only__task-pricing-matrix",
+      "arm_id": "B2-unslop-only",
+      "task_id": "task-pricing-matrix",
+      "prompt_words": 426,
+      "prompt_sha256": "8a163a94a28f01bd27a387c61fb5d62d8e722fbc8d8b9f34f52fbcf8b49ba3df"
+    },
+    {
+      "blind_code": "W2B-14",
+      "id": "B1-marmalade-only__task-eval-brief",
+      "arm_id": "B1-marmalade-only",
+      "task_id": "task-eval-brief",
+      "prompt_words": 311,
+      "prompt_sha256": "33f71de1294b88c9845cbf5f150d92c3c1eed943092d1a4971287a89b83eca20"
+    },
+    {
+      "blind_code": "W2B-15",
+      "id": "B2-unslop-only__task-cantrip-instrument",
+      "arm_id": "B2-unslop-only",
+      "task_id": "task-cantrip-instrument",
+      "prompt_words": 426,
+      "prompt_sha256": "9dc86e78cd17ce638e6072981b3a680e60bf4aa2d376eb7e2136bd09b7037300"
+    },
+    {
+      "blind_code": "W2B-16",
+      "id": "B0-baseline__task-eval-brief",
+      "arm_id": "B0-baseline",
+      "task_id": "task-eval-brief",
+      "prompt_words": 138,
+      "prompt_sha256": "04363a3c4b31732790ff88fbb71a1bb2c42db075a27e0b0317a04b5f4af76714"
+    }
+  ]
+}

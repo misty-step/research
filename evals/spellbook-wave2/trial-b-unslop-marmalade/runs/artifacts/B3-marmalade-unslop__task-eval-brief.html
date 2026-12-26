@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misty Step Lab — System 1 Triage Router Upgrade</title>
+  <style>
+    :root {
+      --bg-page: #F6F9FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF2F7;
+      --bg-decision: #EFF6FF;
+      --ink-primary: #0A2540;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border-default: #CBD5E1;
+      --border-strong: #94A3B8;
+      --accent: #0051C3;
+      --accent-hover: #003E96;
+      --accent-soft: #DBEAFE;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #92400E;
+      --warn-border: #D97706;
+      --danger-bg: #FEE2E2;
+      --danger-ink: #991B1B;
+      --danger-border: #DC2626;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --radius-xs: 4px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top bar */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Top separation: Decision Required vs FYI Archived Evidence */
+    .triage-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .split-panel {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .split-panel.decision-panel {
+      background-color: var(--bg-decision);
+      border-color: var(--accent);
+    }
+
+    .split-panel.evidence-panel {
+      background-color: var(--bg-surface);
+    }
+
+    .panel-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .decision-panel .panel-kicker {
+      color: var(--accent);
+    }
+
+    .evidence-panel .panel-kicker {
+      color: var(--ink-muted);
+    }
+
+    .kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .decision-statement {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+
+    .evidence-statement {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .panel-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Section cards */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .headline-finding {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 640px;
+    }
+
+    /* Metric switcher (concentric radii: outer 10px, padding 4px -> inner 6px) */
+    .metric-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+    }
+
+    .metric-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .metric-btn:hover {
+      background-color: #E2E8F0;
+      color: var(--ink-primary);
+    }
+
+    .metric-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .metric-btn[aria-selected="true"] {
+      background-color: var(--bg-surface);
+      color: var(--accent);
+      border-color: var(--border-default);
+    }
+
+    /* Chart region */
+    .chart-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .chart-legend {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background-color: #FAFBFD;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+      background-color: var(--bg-surface);
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-default);
+      white-space: nowrap;
+    }
+
+    thead th.num, tbody td.num {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-default);
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    tbody tr.is-selected {
+      background-color: var(--bg-decision);
+    }
+
+    tbody tr:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      vertical-align: middle;
+      color: var(--ink-primary);
+    }
+
+    .model-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .model-role {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .dual-val {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+      line-height: 1.3;
+    }
+
+    .dual-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Exception badges only */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: var(--warn-border);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-ink);
+      border-color: var(--danger-border);
+    }
+
+    .badge-rec {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: #93C5FD;
+    }
+
+    /* 3-card tradeoff row with aligned baselines via CSS subgrid */
+    .tradeoff-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    .decision-status-pill {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+    }
+
+    .decision-status-pill strong {
+      color: var(--accent);
+    }
+
+    .tradeoff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto auto;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tradeoff-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      gap: 14px;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .tradeoff-card.is-chosen {
+      border-color: var(--accent);
+      background-color: #F8FBFF;
+    }
+
+    .tradeoff-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tradeoff-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .tradeoff-summary {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .tradeoff-metrics {
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .metric-row dt {
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .metric-row dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .tradeoff-action {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .action-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .action-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .action-btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .action-btn.primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Expandable Method & Controls */
+    details.method-drawer {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    details.method-drawer summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    details.method-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.method-drawer summary:hover {
+      background-color: #F8FAFC;
+    }
+
+    details.method-drawer summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 160ms ease;
+    }
+
+    details.method-drawer[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .method-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border-default);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 18px;
+    }
+
+    .method-block h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .method-block p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .triage-split {
+        grid-template-columns: 1fr;
+      }
+
+      .tradeoff-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .tradeoff-card {
+        grid-row: auto;
+        grid-template-rows: auto;
+      }
+
+      .method-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 18px 14px 48px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .metric-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-btn {
+        text-align: center;
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+
+      .chart-wrap {
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="masthead">
+      <div class="brand-group">
+        <span class="eyebrow">Misty Step Lab · Research Decision Brief</span>
+        <h1>System 1 Triage Router Upgrade</h1>
+      </div>
+      <div class="doc-meta tabular">
+        <span>Brief ID: MSL-S1-2026-12</span>
+        <span>Owner: Triage Platform</span>
+        <span>Status: Pending sign-off</span>
+      </div>
+    </header>
+
+    <section class="triage-split" aria-label="Decision summary and archived evidence">
+      <div class="split-panel decision-panel">
+        <div>
+          <span class="panel-kicker"><span class="kicker-dot" aria-hidden="true"></span>Decision Required</span>
+          <p class="decision-statement">Adopt <span class="mono">liquid/d1.3-ultra</span> for text routing and <span class="mono">google/gemini-decision-2</span> for screenshot gates.</p>
+        </div>
+        <p class="panel-sub">Retires <span class="mono">google/gemini-decision-1</span> and retains <span class="mono">cloudflare/clef-2</span> only as a guarded fallback.</p>
+      </div>
+
+      <div class="split-panel evidence-panel">
+        <div>
+          <span class="panel-kicker"><span class="kicker-dot" aria-hidden="true"></span>FYI Archived Evidence</span>
+          <p class="evidence-statement tabular">720 live requests, 16 prompt-injection probes</p>
+        </div>
+        <p class="panel-sub">Paired shadow replay across 4 candidate models on identical traffic slices. Zero production user impact.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="benchmark-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="benchmark-heading">Dual-lane routing cuts text cost 80% while holding 1.000 AUROC</h2>
+          <p class="headline-finding">Switching text triage to <span class="mono">liquid/d1.3-ultra</span> and screenshot gates to <span class="mono">google/gemini-decision-2</span> eliminates the 1/16 injection flip seen on <span class="mono">cloudflare/clef-2</span>.</p>
+        </div>
+
+        <div class="metric-switcher" role="tablist" aria-label="Benchmark metric">
+          <button type="button" class="metric-btn" role="tab" aria-selected="true" data-metric="auroc">AUROC</button>
+          <button type="button" class="metric-btn" role="tab" aria-selected="false" data-metric="brier">Visual Brier</button>
+          <button type="button" class="metric-btn" role="tab" aria-selected="false" data-metric="latency">Median Latency ms</button>
+          <button type="button" class="metric-btn" role="tab" aria-selected="false" data-metric="cost">Cost $/1k</button>
+        </div>
+      </div>
+
+      <div class="chart-meta-bar">
+        <span id="chart-caption">Higher is better · Exact shadow-replay scores across 720 live requests</span>
+        <div class="chart-legend" id="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#0051C3;"></span>Recommended lane</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#64748B;"></span>Baseline / fallback</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="comparison-chart" viewBox="0 0 880 252" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Model comparison chart for System 1 Triage Router</title>
+          <desc id="chart-desc">Interactive horizontal bar chart comparing liquid/d1.3-ultra, google/gemini-decision-2, cloudflare/clef-2, and google/gemini-decision-1.</desc>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Candidate model benchmark metrics">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="num">AUROC</th>
+              <th scope="col" class="num">Visual Brier</th>
+              <th scope="col" class="num">Median Latency</th>
+              <th scope="col" class="num">Cost / 1k</th>
+              <th scope="col">Disposition</th>
+            </tr>
+          </thead>
+          <tbody id="model-table-body">
+            <tr data-model="liquid" tabindex="0" class="is-selected">
+              <td>
+                <span class="model-name">liquid/d1.3-ultra</span>
+                <span class="model-role">Text routing lane · 0/16 injection flips</span>
+              </td>
+              <td class="num mono">1.000</td>
+              <td class="num mono">0.018</td>
+              <td class="num mono">225 ms</td>
+              <td class="num mono">$0.0185</td>
+              <td><span class="badge badge-rec">Recommended text</span></td>
+            </tr>
+            <tr data-model="gemini2" tabindex="0">
+              <td>
+                <span class="model-name">google/gemini-decision-2</span>
+                <span class="model-role">Screenshot gate lane · 0/16 injection flips</span>
+              </td>
+              <td class="num mono">0.999</td>
+              <td class="num mono">0.024</td>
+              <td class="num mono">
+                <div class="dual-val">
+                  <span>124 ms <span class="dual-sub">text</span></span>
+                  <span>563 ms <span class="dual-sub">image</span></span>
+                </div>
+              </td>
+              <td class="num mono">
+                <div class="dual-val">
+                  <span>$0.0461 <span class="dual-sub">text</span></span>
+                  <span>$0.2227 <span class="dual-sub">image</span></span>
+                </div>
+              </td>
+              <td><span class="badge badge-rec">Recommended multimodal</span></td>
+            </tr>
+            <tr data-model="clef2" tabindex="0">
+              <td>
+                <span class="model-name">cloudflare/clef-2</span>
+                <span class="model-role">Fallback only · fastest text latency</span>
+              </td>
+              <td class="num mono">0.994</td>
+              <td class="num mono">0.049</td>
+              <td class="num mono">116 ms</td>
+              <td class="num mono">$0.1341</td>
+              <td><span class="badge badge-warn">Fallback · 1/16 injection flip</span></td>
+            </tr>
+            <tr data-model="gemini1" tabindex="0">
+              <td>
+                <span class="model-name">google/gemini-decision-1</span>
+                <span class="model-role">Current production router</span>
+              </td>
+              <td class="num mono">0.971</td>
+              <td class="num mono">0.072</td>
+              <td class="num mono">165 ms</td>
+              <td class="num mono">$0.0934</td>
+              <td><span class="badge badge-danger">Retire</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="tradeoffs-heading">
+      <div class="tradeoff-section-head">
+        <h2 id="tradeoffs-heading">Deployment options</h2>
+        <div class="decision-status-pill" id="decision-status" aria-live="polite">
+          Selected option: <strong>Adopt Dual-Lane</strong>
+        </div>
+      </div>
+
+      <div class="tradeoff-grid">
+        <article class="tradeoff-card is-chosen" data-option="dual-lane">
+          <div class="tradeoff-head">
+            <h3 class="tradeoff-title">Adopt Dual-Lane</h3>
+            <span class="badge badge-rec">Recommended</span>
+          </div>
+          <p class="tradeoff-summary">Route text to <span class="mono">liquid/d1.3-ultra</span> and screenshot gates to <span class="mono">google/gemini-decision-2</span>.</p>
+          <dl class="tradeoff-metrics tabular">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd class="mono">1.000 / 0.018</dd></div>
+            <div class="metric-row"><dt>Text cost / 1k</dt><dd class="mono">$0.0185</dd></div>
+            <div class="metric-row"><dt>Image gate cost / 1k</dt><dd class="mono">$0.2227</dd></div>
+            <div class="metric-row"><dt>Injection flips</dt><dd class="mono">0 / 16</dd></div>
+          </dl>
+          <div class="tradeoff-action">
+            <button type="button" class="action-btn primary" data-select-option="dual-lane" data-label="Adopt Dual-Lane">Approve dual-lane rollout</button>
+          </div>
+        </article>
+
+        <article class="tradeoff-card" data-option="gemini2-only">
+          <div class="tradeoff-head">
+            <h3 class="tradeoff-title">Gemini-2 Only</h3>
+          </div>
+          <p class="tradeoff-summary">Single-vendor router using <span class="mono">google/gemini-decision-2</span> for both text and screenshot gates.</p>
+          <dl class="tradeoff-metrics tabular">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd class="mono">0.999 / 0.024</dd></div>
+            <div class="metric-row"><dt>Text cost / 1k</dt><dd class="mono">$0.0461</dd></div>
+            <div class="metric-row"><dt>Image gate cost / 1k</dt><dd class="mono">$0.2227</dd></div>
+            <div class="metric-row"><dt>Injection flips</dt><dd class="mono">0 / 16</dd></div>
+          </dl>
+          <div class="tradeoff-action">
+            <button type="button" class="action-btn" data-select-option="gemini2-only" data-label="Gemini-2 Only">Select Gemini-2 only</button>
+          </div>
+        </article>
+
+        <article class="tradeoff-card" data-option="hold-current">
+          <div class="tradeoff-head">
+            <h3 class="tradeoff-title">Hold Current</h3>
+            <span class="badge badge-danger">Retire target</span>
+          </div>
+          <p class="tradeoff-summary">Keep <span class="mono">google/gemini-decision-1</span> in production and defer multimodal screenshot gating.</p>
+          <dl class="tradeoff-metrics tabular">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd class="mono">0.971 / 0.072</dd></div>
+            <div class="metric-row"><dt>Text cost / 1k</dt><dd class="mono">$0.0934</dd></div>
+            <div class="metric-row"><dt>Image gate cost / 1k</dt><dd class="mono">Unsupported</dd></div>
+            <div class="metric-row"><dt>Injection flips</dt><dd class="mono">0 / 16</dd></div>
+          </dl>
+          <div class="tradeoff-action">
+            <button type="button" class="action-btn" data-select-option="hold-current" data-label="Hold Current">Keep current router</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <details class="method-drawer">
+      <summary>
+        <span>Method &amp; Controls</span>
+        <span class="summary-right">
+          <span class="tabular">720 live requests · 16 injection probes</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <div class="method-body">
+        <div class="method-block">
+          <h3>Evaluation Corpus</h3>
+          <p>720 sampled production triage requests replayed in shadow mode across all four models with identical system prompts, temperature 0.0, and deterministic JSON schema validation.</p>
+        </div>
+        <div class="method-block">
+          <h3>Calibration &amp; Injection Suite</h3>
+          <p>Visual Brier score measures probability calibration on screenshot-gated edge cases. The 16 prompt-injection probes test role override, delimiter escape, and hidden-text screenshot attacks; only <span class="mono">cloudflare/clef-2</span> flipped once (1/16).</p>
+        </div>
+        <div class="method-block">
+          <h3>Rollout Guardrails</h3>
+          <p>Canary at 10% traffic for 24 hours with automatic fallback to <span class="mono">cloudflare/clef-2</span> if p95 text latency exceeds 450 ms or schema error rate exceeds 0.5%.</p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    (function () {
+      const MODELS = [
+        {
+          id: "liquid",
+          name: "liquid/d1.3-ultra",
+          tag: "Recommended text",
+          recommended: true,
+          auroc: 1.000,
+          brier: 0.018,
+          latencyText: 225,
+          latencyImage: null,
+          costText: 0.0185,
+          costImage: null
+        },
+        {
+          id: "gemini2",
+          name: "google/gemini-decision-2",
+          tag: "Recommended multimodal",
+          recommended: true,
+          auroc: 0.999,
+          brier: 0.024,
+          latencyText: 124,
+          latencyImage: 563,
+          costText: 0.0461,
+          costImage: 0.2227
+        },
+        {
+          id: "clef2",
+          name: "cloudflare/clef-2",
+          tag: "Fallback · 1/16 flip",
+          recommended: false,
+          auroc: 0.994,
+          brier: 0.049,
+          latencyText: 116,
+          latencyImage: null,
+          costText: 0.1341,
+          costImage: null
+        },
+        {
+          id: "gemini1",
+          name: "google/gemini-decision-1",
+          tag: "Retire",
+          recommended: false,
+          auroc: 0.971,
+          brier: 0.072,
+          latencyText: 165,
+          latencyImage: null,
+          costText: 0.0934,
+          costImage: null
+        }
+      ];
+
+      const METRICS = {
+        auroc: {
+          caption: "Higher is better · Exact AUROC across 720 live requests (axis floor 0.950)",
+          min: 0.95,
+          max: 1.005,
+          dual: false,
+          getValue: (m) => m.auroc,
+          format: (v) => v.toFixed(3)
+        },
+        brier: {
+          caption: "Lower is better · Visual Brier calibration error across screenshot-gated requests",
+          min: 0,
+          max: 0.08,
+          dual: false,
+          getValue: (m) => m.brier,
+          format: (v) => v.toFixed(3)
+        },
+        latency: {
+          caption: "Lower is better · Median end-to-end latency in milliseconds (text vs. image gate)",
+          min: 0,
+          max: 600,
+          dual: true,
+          getValue: (m) => m.latencyText,
+          getImageValue: (m) => m.latencyImage,
+          format: (v) => `${v} ms`
+        },
+        cost: {
+          caption: "Lower is better · Blended cost per 1,000 triage requests in USD (text vs. image gate)",
+          min: 0,
+          max: 0.24,
+          dual: true,
+          getValue: (m) => m.costText,
+          getImageValue: (m) => m.costImage,
+          format: (v) => `$${v.toFixed(4)}`
+        }
+      };
+
+      let activeMetric = "auroc";
+      let selectedModelId = "liquid";
+
+      const svg = document.getElementById("comparison-chart");
+      const captionEl = document.getElementById("chart-caption");
+      const legendEl = document.getElementById("chart-legend");
+      const metricBtns = Array.from(document.querySelectorAll(".metric-btn"));
+      const tableRows = Array.from(document.querySelectorAll("#model-table-body tr"));
+      const tradeoffCards = Array.from(document.querySelectorAll(".tradeoff-card"));
+      const optionBtns = Array.from(document.querySelectorAll("[data-select-option]"));
+      const statusEl = document.getElementById("decision-status");
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      function renderLegend(isDual) {
+        if (isDual) {
+          legendEl.innerHTML =
+            '<span class="legend-item"><span class="legend-swatch" style="background:#0051C3;"></span>Recommended (text)</span>' +
+            '<span class="legend-item"><span class="legend-swatch" style="background:#0EA5E9;"></span>Multimodal (image gate)</span>' +
+            '<span class="legend-item"><span class="legend-swatch" style="background:#64748B;"></span>Fallback / retire</span>';
+        } else {
+          legendEl.innerHTML =
+            '<span class="legend-item"><span class="legend-swatch" style="background:#0051C3;"></span>Recommended lane</span>' +
+            '<span class="legend-item"><span class="legend-swatch" style="background:#64748B;"></span>Fallback / retire</span>';
+        }
+      }
+
+      function renderChart() {
+        const cfg = METRICS[activeMetric];
+        captionEl.textContent = cfg.caption;
+        renderLegend(cfg.dual);
+
+        while (svg.firstChild) {
+          svg.removeChild(svg.firstChild);
+        }
+
+        const labelX = 12;
+        const barStartX = 236;
+        const barMaxW = 490;
+        const rowH = 56;
+        const topPad = 14;
+
+        // Subtle vertical gridlines (4 ticks)
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const frac = i / ticks;
+          const x = barStartX + frac * barMaxW;
+          svg.appendChild(createSvgEl("line", {
+            x1: x,
+            y1: topPad - 4,
+            x2: x,
+            y2: topPad + MODELS.length * rowH - 8,
+            stroke: "#E2E8F0",
+            "stroke-width": 1
+          }));
+        }
+
+        MODELS.forEach((m, idx) => {
+          const y = topPad + idx * rowH;
+          const isSelected = m.id === selectedModelId;
+
+          const g = createSvgEl("g", {
+            cursor: "pointer",
+            role: "button",
+            tabindex: "0",
+            "aria-label": `${m.name}: ${cfg.format(cfg.getValue(m))}`
+          });
+
+          g.addEventListener("click", () => selectModel(m.id));
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectModel(m.id);
+            }
+          });
+
+          // Row highlight background
+          g.appendChild(createSvgEl("rect", {
+            x: 2,
+            y: y,
+            width: 876,
+            height: rowH - 8,
+            rx: 6,
+            fill: isSelected ? "#EFF6FF" : "transparent",
+            stroke: isSelected ? "#93C5FD" : "transparent",
+            "stroke-width": 1
+          }));
+
+          // Model label
+          const titleText = createSvgEl("text", {
+            x: labelX,
+            y: y + 20,
+            fill: "#0A2540",
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "font-size": 12.5,
+            "font-weight": 600
+          });
+          titleText.textContent = m.name;
+          g.appendChild(titleText);
+
+          const subText = createSvgEl("text", {
+            x: labelX,
+            y: y + 36,
+            fill: "#475569",
+            "font-family": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+            "font-size": 11.5
+          });
+          subText.textContent = m.tag;
+          g.appendChild(subText);
+
+          const primaryVal = cfg.getValue(m);
+          const primaryFrac = Math.max(0.02, Math.min(1, (primaryVal - cfg.min) / (cfg.max - cfg.min)));
+          const primaryW = Math.round(primaryFrac * barMaxW);
+          const primaryFill = m.recommended ? "#0051C3" : "#64748B";
+
+          const hasImage = cfg.dual && cfg.getImageValue(m) !== null;
+
+          if (hasImage) {
+            const imgVal = cfg.getImageValue(m);
+            const imgFrac = Math.max(0.02, Math.min(1, (imgVal - cfg.min) / (cfg.max - cfg.min)));
+            const imgW = Math.round(imgFrac * barMaxW);
+
+            // Text bar (top)
+            g.appendChild(createSvgEl("rect", {
+              x: barStartX,
+              y: y + 9,
+              width: primaryW,
+              height: 12,
+              rx: 3,
+              fill: primaryFill
+            }));
+
+            const tLabel = createSvgEl("text", {
+              x: barStartX + primaryW + 8,
+              y: y + 19,
+              fill: "#0A2540",
+              "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "font-size": 12,
+              "font-weight": 600
+            });
+            tLabel.textContent = `${cfg.format(primaryVal)} text`;
+            g.appendChild(tLabel);
+
+            // Image bar (bottom)
+            g.appendChild(createSvgEl("rect", {
+              x: barStartX,
+              y: y + 26,
+              width: imgW,
+              height: 12,
+              rx: 3,
+              fill: "#0EA5E9"
+            }));
+
+            const iLabel = createSvgEl("text", {
+              x: barStartX + imgW + 8,
+              y: y + 36,
+              fill: "#0A2540",
+              "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "font-size": 12,
+              "font-weight": 600
+            });
+            iLabel.textContent = `${cfg.format(imgVal)} image`;
+            g.appendChild(iLabel);
+          } else {
+            g.appendChild(createSvgEl("rect", {
+              x: barStartX,
+              y: y + 14,
+              width: primaryW,
+              height: 18,
+              rx: 4,
+              fill: primaryFill
+            }));
+
+            const valLabel = createSvgEl("text", {
+              x: barStartX + primaryW + 10,
+              y: y + 27,
+              fill: "#0A2540",
+              "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "font-size": 13,
+              "font-weight": 600
+            });
+            valLabel.textContent = cfg.format(primaryVal);
+            g.appendChild(valLabel);
+          }
+
+          svg.appendChild(g);
+        });
+      }
+
+      function selectModel(modelId) {
+        selectedModelId = modelId;
+        tableRows.forEach((row) => {
+          row.classList.toggle("is-selected", row.dataset.model === modelId);
+        });
+        renderChart();
+      }
+
+      metricBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMetric = btn.dataset.metric;
+          metricBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          renderChart();
+        });
+      });
+
+      tableRows.forEach((row) => {
+        row.addEventListener("click", () => selectModel(row.dataset.model));
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectModel(row.dataset.model);
+          }
+        });
+      });
+
+      optionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const opt = btn.dataset.selectOption;
+          const label = btn.dataset.label;
+          tradeoffCards.forEach((card) => {
+            const chosen = card.dataset.option === opt;
+            card.classList.toggle("is-chosen", chosen);
+            const cardBtn = card.querySelector(".action-btn");
+            if (cardBtn) {
+              cardBtn.classList.toggle("primary", chosen);
+            }
+          });
+          statusEl.innerHTML = `Selected option: <strong>${label}</strong>`;
+        });
+      });
+
+      renderChart();
+    })();
+  </script>
+</body>
+</html>

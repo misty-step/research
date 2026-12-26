@@ -1,0 +1,22 @@
+{
+  "id": "C3-composed__task-idempotent-lease",
+  "blind_code": "W2C-06",
+  "arm_id": "C3-composed",
+  "task_id": "task-idempotent-lease",
+  "safeguard_skill": "verify",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 14734,
+  "duration_seconds": 11.340366162,
+  "usage": {
+    "input_tokens": 13196,
+    "output_tokens": 2363,
+    "thinking_tokens": 909,
+    "cache_read_tokens": 0,
+    "total_tokens": 15559
+  },
+  "bytes": 4799,
+  "non_empty_lines": 136,
+  "prompt_words": 107,
+  "prompt_sha256": "37e196e12eacaed377869cf434b760f357bd52c5787498d39d064ca884f629a2",
+  "artifact_sha256": "a43c92821f6fac126aae061e5f110998b6ecaab1ca78ccfbce26f5657250cff8"
+}

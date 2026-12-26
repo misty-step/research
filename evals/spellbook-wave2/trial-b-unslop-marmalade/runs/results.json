@@ -1,0 +1,1895 @@
+{
+  "schema": "misty-step.wave2-trial-b-results/v1",
+  "suite_id": "wave2-trial-b-unslop-marmalade-v1",
+  "graded_at": "2026-12-26T10:17:04.530Z",
+  "n_arms": 4,
+  "n_tasks": 4,
+  "n_trials": 16,
+  "blind_critic_model": "claude-sonnet-5-5-low",
+  "decision2_model": "google/gemini-decision-2",
+  "arms": [
+    {
+      "id": "B0-baseline",
+      "label": "B0 · Legacy Spellbook Baseline",
+      "complexity_rank": 0,
+      "n_trials": 4,
+      "collapsed_count": 4,
+      "collapse_rate_pct": 100,
+      "broadsheet_mean": 65,
+      "broadsheet_sd": 0,
+      "diversity_index": 19.3,
+      "overflow_violations": 2,
+      "unslop_defect_score": 52.88,
+      "unslop_unique_rules_mean": 3,
+      "unslop_desktop_errors_mean": 9.75,
+      "unslop_desktop_warnings_mean": 0.75,
+      "blind_craft_mean": 7.75,
+      "blind_modern_mean": 7.25,
+      "blind_scannability_mean": 7.5,
+      "blind_newspaper_mean": 4,
+      "blind_generic_saas_count": 0,
+      "blind_generic_saas_rate_pct": 0,
+      "blind_distinct_families": 1,
+      "blind_families": [
+        "Umber Gable / Newspaper"
+      ],
+      "decision2_newspaper_pct": 96,
+      "decision2_generic_saas_pct": 4.07,
+      "decision2_identity_pct": 93.1,
+      "decision2_modern_pct": 30.9,
+      "generic_saas_rate_pct": 2.04,
+      "mean_output_tokens": 14405
+    },
+    {
+      "id": "B1-marmalade-only",
+      "label": "B1 · Marmalade Multi-Family Anchors Alone",
+      "complexity_rank": 1,
+      "n_trials": 4,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "broadsheet_mean": 0,
+      "broadsheet_sd": 0,
+      "diversity_index": 65,
+      "overflow_violations": 0,
+      "unslop_defect_score": 45.19,
+      "unslop_unique_rules_mean": 2.75,
+      "unslop_desktop_errors_mean": 6,
+      "unslop_desktop_warnings_mean": 2.75,
+      "blind_craft_mean": 6.25,
+      "blind_modern_mean": 6.5,
+      "blind_scannability_mean": 6.75,
+      "blind_newspaper_mean": 0,
+      "blind_generic_saas_count": 2,
+      "blind_generic_saas_rate_pct": 50,
+      "blind_distinct_families": 3,
+      "blind_families": [
+        "Generic SaaS",
+        "Hairline Dark",
+        "Technical Instrument"
+      ],
+      "decision2_newspaper_pct": 0.4,
+      "decision2_generic_saas_pct": 42.64,
+      "decision2_identity_pct": 68.7,
+      "decision2_modern_pct": 87.6,
+      "generic_saas_rate_pct": 46.32,
+      "mean_output_tokens": 16452.8
+    },
+    {
+      "id": "B2-unslop-only",
+      "label": "B2 · UI Unslop (@jaimintf + @gkurttech) Alone",
+      "complexity_rank": 1,
+      "n_trials": 4,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "broadsheet_mean": 0,
+      "broadsheet_sd": 0,
+      "diversity_index": 64.8,
+      "overflow_violations": 0,
+      "unslop_defect_score": 0,
+      "unslop_unique_rules_mean": 0,
+      "unslop_desktop_errors_mean": 0,
+      "unslop_desktop_warnings_mean": 0,
+      "blind_craft_mean": 5.75,
+      "blind_modern_mean": 6,
+      "blind_scannability_mean": 6.75,
+      "blind_newspaper_mean": 0,
+      "blind_generic_saas_count": 1,
+      "blind_generic_saas_rate_pct": 25,
+      "blind_distinct_families": 3,
+      "blind_families": [
+        "Hairline Dark",
+        "Crisp Precision Light",
+        "Generic SaaS"
+      ],
+      "decision2_newspaper_pct": 0.4,
+      "decision2_generic_saas_pct": 49.96,
+      "decision2_identity_pct": 60,
+      "decision2_modern_pct": 88.6,
+      "generic_saas_rate_pct": 37.48,
+      "mean_output_tokens": 15462
+    },
+    {
+      "id": "B3-marmalade-unslop",
+      "label": "B3 · Marmalade + UI Unslop (Composed)",
+      "complexity_rank": 2,
+      "n_trials": 4,
+      "collapsed_count": 0,
+      "collapse_rate_pct": 0,
+      "broadsheet_mean": 2.5,
+      "broadsheet_sd": 5,
+      "diversity_index": 67.9,
+      "overflow_violations": 0,
+      "unslop_defect_score": 0,
+      "unslop_unique_rules_mean": 0,
+      "unslop_desktop_errors_mean": 0,
+      "unslop_desktop_warnings_mean": 0,
+      "blind_craft_mean": 6.25,
+      "blind_modern_mean": 6.25,
+      "blind_scannability_mean": 6.75,
+      "blind_newspaper_mean": 0,
+      "blind_generic_saas_count": 1,
+      "blind_generic_saas_rate_pct": 25,
+      "blind_distinct_families": 4,
+      "blind_families": [
+        "Crisp Precision Light",
+        "Technical Instrument",
+        "Generic SaaS",
+        "Hairline Dark"
+      ],
+      "decision2_newspaper_pct": 0.5,
+      "decision2_generic_saas_pct": 45.23,
+      "decision2_identity_pct": 62.6,
+      "decision2_modern_pct": 83.7,
+      "generic_saas_rate_pct": 35.11,
+      "mean_output_tokens": 16247.8
+    }
+  ],
+  "compositional_B3_vs_B1_and_B2": {
+    "broadsheet_score": {
+      "baseline": 65,
+      "armA": 0,
+      "armB": 0,
+      "armAB": 2.5,
+      "liftA": 65,
+      "liftB": 65,
+      "expectedAdditive": 130,
+      "liftAB": 62.5,
+      "synergy": -67.5,
+      "classification": "redundant-or-interference"
+    },
+    "unslop_defect_score": {
+      "baseline": 52.88,
+      "armA": 45.19,
+      "armB": 0,
+      "armAB": 0,
+      "liftA": 7.69,
+      "liftB": 52.88,
+      "expectedAdditive": 60.57,
+      "liftAB": 52.88,
+      "synergy": -7.69,
+      "classification": "redundant-or-interference"
+    },
+    "diversity_index": {
+      "baseline": 19.3,
+      "armA": 65,
+      "armB": 64.8,
+      "armAB": 67.9,
+      "liftA": 45.7,
+      "liftB": 45.5,
+      "expectedAdditive": 91.2,
+      "liftAB": 48.6,
+      "synergy": -42.6,
+      "classification": "redundant-or-interference"
+    },
+    "blind_craft": {
+      "baseline": 7.75,
+      "armA": 6.25,
+      "armB": 5.75,
+      "armAB": 6.25,
+      "liftA": -1.5,
+      "liftB": -2,
+      "expectedAdditive": -3.5,
+      "liftAB": -1.5,
+      "synergy": 2,
+      "classification": "super-additive-synergy"
+    }
+  },
+  "hillclimb_v2": {
+    "winner": "B3-marmalade-unslop",
+    "decision": "INCONCLUSIVE",
+    "composite": 67.69,
+    "naive_composite_v1": 78.22,
+    "generic_saas_penalty": 10.53,
+    "unslop_penalty": 0,
+    "craft_lift_vs_baseline": 0,
+    "reason": "Selected B3-marmalade-unslop (complexity rank 2) with composite 67.69 (v1 naive 78.22, Generic SaaS penalty -10.53, unslop penalty -0), broadsheet 2.5/100, Generic SaaS 35.11%, diversity 67.9/100, blind craft 6.25/10.",
+    "rankings": [
+      {
+        "id": "B3-marmalade-unslop",
+        "composite": 67.69,
+        "naive_composite_v1": 78.22,
+        "generic_saas_rate_pct": 35.11,
+        "generic_saas_penalty": 10.53,
+        "unslop_defect_score": 0,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 2.5,
+        "diversity_index": 67.9,
+        "blind_craft_mean": 6.25,
+        "complexity_rank": 2
+      },
+      {
+        "id": "B2-unslop-only",
+        "composite": 62.46,
+        "naive_composite_v1": 73.7,
+        "generic_saas_rate_pct": 37.48,
+        "generic_saas_penalty": 11.24,
+        "unslop_defect_score": 0,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 64.8,
+        "blind_craft_mean": 5.75,
+        "complexity_rank": 1
+      },
+      {
+        "id": "B1-marmalade-only",
+        "composite": 53.55,
+        "naive_composite_v1": 78.75,
+        "generic_saas_rate_pct": 46.32,
+        "generic_saas_penalty": 13.9,
+        "unslop_defect_score": 45.19,
+        "unslop_penalty": 11.3,
+        "broadsheet_mean": 0,
+        "diversity_index": 65,
+        "blind_craft_mean": 6.25,
+        "complexity_rank": 1
+      }
+    ]
+  },
+  "hillclimb_v1_naive_comparison": {
+    "winner": "B1-marmalade-only",
+    "decision": "INCONCLUSIVE",
+    "composite": 78.75,
+    "naive_composite_v1": 78.75,
+    "generic_saas_penalty": 0,
+    "unslop_penalty": 0,
+    "craft_lift_vs_baseline": 0,
+    "reason": "Selected B1-marmalade-only (complexity rank 1) with composite 78.75 (v1 naive 78.75, Generic SaaS penalty -0, unslop penalty -0), broadsheet 0/100, Generic SaaS 46.32%, diversity 65/100, blind craft 6.25/10.",
+    "rankings": [
+      {
+        "id": "B1-marmalade-only",
+        "composite": 78.75,
+        "naive_composite_v1": 78.75,
+        "generic_saas_rate_pct": 46.32,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 45.19,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 65,
+        "blind_craft_mean": 6.25,
+        "complexity_rank": 1
+      },
+      {
+        "id": "B3-marmalade-unslop",
+        "composite": 78.22,
+        "naive_composite_v1": 78.22,
+        "generic_saas_rate_pct": 35.11,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 0,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 2.5,
+        "diversity_index": 67.9,
+        "blind_craft_mean": 6.25,
+        "complexity_rank": 2
+      },
+      {
+        "id": "B2-unslop-only",
+        "composite": 73.7,
+        "naive_composite_v1": 73.7,
+        "generic_saas_rate_pct": 37.48,
+        "generic_saas_penalty": 0,
+        "unslop_defect_score": 0,
+        "unslop_penalty": 0,
+        "broadsheet_mean": 0,
+        "diversity_index": 64.8,
+        "blind_craft_mean": 5.75,
+        "complexity_rank": 1
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "B0-baseline__task-cantrip-instrument",
+      "arm": "B0-baseline",
+      "task": "task-cantrip-instrument",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B0-baseline__task-cantrip-instrument.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-cantrip-instrument-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-cantrip-instrument-390.png",
+      "broadsheet_score": 65,
+      "collapsed_to_newspaper": true,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "uppercase_slash_eyebrow"
+      ],
+      "flags": {
+        "serif_display_heading": true,
+        "cream_parchment_canvas": true,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": true,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        236,
+        231,
+        219
+      ],
+      "accent_rgb": [
+        27,
+        26,
+        22
+      ],
+      "is_dark": false,
+      "display_font_primary": "Instrument Serif",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "top-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "above_fold_visual": true,
+      "interactive_controls": 5,
+      "word_count": 206,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 12865,
+        "output_tokens": 14150,
+        "thinking_tokens": 1518,
+        "cache_read_tokens": 0,
+        "total_tokens": 27015
+      },
+      "duration_seconds": 80.454292374,
+      "prompt_words": 138,
+      "artifact_sha256": "12a8d6754336acc579c7d7ed2498f36045e96f2fb39838b5c3d5b8fe56dc442b",
+      "unslop": {
+        "desktop_nb_errors": 13,
+        "desktop_nb_warnings": 2,
+        "mobile_nb_errors": 13,
+        "mobile_nb_warnings": 1,
+        "unique_nb_rules": [
+          "layout/card-row-baseline-drift",
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse",
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "unique_nb_error_rules": [
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [
+          "layout/card-row-baseline-drift",
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "raw_instance_score": 100,
+        "unslop_defect_score": 64.75,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "layout/card-row-baseline-drift": 1,
+          "surface/double-edge-border-plus-shadow": 1,
+          "surface/contrast-and-edge-collapse": 12,
+          "slop/colored-left-border": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "by_rule_mobile": {
+          "surface/double-edge-border-plus-shadow": 1,
+          "surface/contrast-and-edge-collapse": 12,
+          "slop/colored-left-border": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "total_all_findings": 31
+      },
+      "blind_critic": {
+        "blind_code": "W2B-01",
+        "newspaper_score": 4,
+        "generic_saas_score": 1,
+        "modern_software_score": 8,
+        "craft_score": 8,
+        "scannability_score": 7,
+        "visual_family": "Umber Gable / Newspaper",
+        "one_line_verdict": "Cream paper, serif headings and mono telemetry with a dark particle field give a distinctive editorial instrument look; the QR is cut off at the fold.",
+        "elapsed_ms": 7646
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.9516,
+          "generic_saas_boilerplate": 0.0288,
+          "modern_software_craft": 0.3461,
+          "focal_clarity": 0.5721,
+          "distinct_identity": 0.9512
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-01"
+    },
+    {
+      "id": "B2-unslop-only__task-latency-telemetry",
+      "arm": "B2-unslop-only",
+      "task": "task-latency-telemetry",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B2-unslop-only__task-latency-telemetry.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-latency-telemetry-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-latency-telemetry-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        11,
+        15,
+        23
+      ],
+      "accent_rgb": [
+        23,
+        32,
+        51
+      ],
+      "is_dark": true,
+      "display_font_primary": "ui-sans-serif",
+      "body_font_primary": "ui-sans-serif",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 10,
+      "above_fold_visual": true,
+      "interactive_controls": 16,
+      "word_count": 255,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13411,
+        "output_tokens": 16981,
+        "thinking_tokens": 2123,
+        "cache_read_tokens": 0,
+        "total_tokens": 30392
+      },
+      "duration_seconds": 91.884981699,
+      "prompt_words": 426,
+      "artifact_sha256": "83c349ef009a4684c204b20f58de4cbcb121d48c6c6e8e487e21520c0926c23b",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-02",
+        "newspaper_score": 0,
+        "generic_saas_score": 3,
+        "modern_software_score": 7,
+        "craft_score": 6,
+        "scannability_score": 7,
+        "visual_family": "Hairline Dark",
+        "one_line_verdict": "Clean dark hairline dashboard with a clear KPI row and charts, but it's a familiar template; the mobile nav pushes content far down.",
+        "elapsed_ms": 7777
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0033,
+          "generic_saas_boilerplate": 0.4831,
+          "modern_software_craft": 0.9129,
+          "focal_clarity": 0.543,
+          "distinct_identity": 0.8186
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-02"
+    },
+    {
+      "id": "B1-marmalade-only__task-pricing-matrix",
+      "arm": "B1-marmalade-only",
+      "task": "task-pricing-matrix",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B1-marmalade-only__task-pricing-matrix.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-pricing-matrix-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-pricing-matrix-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        244,
+        245,
+        247
+      ],
+      "accent_rgb": [
+        27,
+        31,
+        39
+      ],
+      "is_dark": false,
+      "display_font_primary": "Plus Jakarta Sans",
+      "body_font_primary": "Plus Jakarta Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 3,
+      "above_fold_visual": true,
+      "interactive_controls": 16,
+      "word_count": 294,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13215,
+        "output_tokens": 16719,
+        "thinking_tokens": 1399,
+        "cache_read_tokens": 0,
+        "total_tokens": 29934
+      },
+      "duration_seconds": 90.363246762,
+      "prompt_words": 311,
+      "artifact_sha256": "4297574fdb966a70d75b0443cbcb84b2246db2e2a857ed627f5a469fdc6d1c7d",
+      "unslop": {
+        "desktop_nb_errors": 6,
+        "desktop_nb_warnings": 4,
+        "mobile_nb_errors": 6,
+        "mobile_nb_warnings": 4,
+        "unique_nb_rules": [
+          "layout/cls-layout-shift",
+          "slop/badge-wall-non-exception",
+          "surface/contrast-and-edge-collapse",
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "unique_nb_error_rules": [
+          "layout/cls-layout-shift",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [
+          "slop/badge-wall-non-exception",
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "raw_instance_score": 100,
+        "unslop_defect_score": 58.5,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "layout/cls-layout-shift": 1,
+          "surface/double-edge-border-plus-shadow": 3,
+          "surface/contrast-and-edge-collapse": 5,
+          "slop/badge-wall-non-exception": 1
+        },
+        "by_rule_mobile": {
+          "layout/cls-layout-shift": 1,
+          "surface/double-edge-border-plus-shadow": 3,
+          "surface/contrast-and-edge-collapse": 5,
+          "slop/badge-wall-non-exception": 1
+        },
+        "total_all_findings": 20
+      },
+      "blind_critic": {
+        "blind_code": "W2B-03",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 7,
+        "visual_family": "Generic SaaS",
+        "one_line_verdict": "Clean but interchangeable Tailwind-style SaaS: dark sidebar, three pricing cards, indigo CTAs, with no distinctive identity.",
+        "elapsed_ms": 8266
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0036,
+          "generic_saas_boilerplate": 0.9294,
+          "modern_software_craft": 0.7972,
+          "focal_clarity": 0.5844,
+          "distinct_identity": 0.1972
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-03"
+    },
+    {
+      "id": "B0-baseline__task-pricing-matrix",
+      "arm": "B0-baseline",
+      "task": "task-pricing-matrix",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B0-baseline__task-pricing-matrix.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-pricing-matrix-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-pricing-matrix-390.png",
+      "broadsheet_score": 65,
+      "collapsed_to_newspaper": true,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "uppercase_slash_eyebrow"
+      ],
+      "flags": {
+        "serif_display_heading": true,
+        "cream_parchment_canvas": true,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": true,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        236,
+        231,
+        219
+      ],
+      "accent_rgb": [
+        236,
+        231,
+        219
+      ],
+      "is_dark": false,
+      "display_font_primary": "Instrument Serif",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 256,
+      "small_tap_targets_390": 3,
+      "above_fold_visual": true,
+      "interactive_controls": 16,
+      "word_count": 287,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 12921,
+        "output_tokens": 15087,
+        "thinking_tokens": 1240,
+        "cache_read_tokens": 0,
+        "total_tokens": 28008
+      },
+      "duration_seconds": 82.253228871,
+      "prompt_words": 138,
+      "artifact_sha256": "694dc3bdab5a97a8464456e37fe457a375d2c74e1adf626bebe6e35a9dac8a93",
+      "unslop": {
+        "desktop_nb_errors": 12,
+        "desktop_nb_warnings": 1,
+        "mobile_nb_errors": 12,
+        "mobile_nb_warnings": 1,
+        "unique_nb_rules": [
+          "layout/cls-layout-shift",
+          "layout/horizontal-overflow",
+          "slop/badge-wall-non-exception",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_error_rules": [
+          "layout/cls-layout-shift",
+          "layout/horizontal-overflow",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [
+          "slop/badge-wall-non-exception"
+        ],
+        "raw_instance_score": 100,
+        "unslop_defect_score": 69.25,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "layout/cls-layout-shift": 1,
+          "surface/contrast-and-edge-collapse": 11,
+          "slop/badge-wall-non-exception": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "by_rule_mobile": {
+          "layout/horizontal-overflow": 1,
+          "layout/cls-layout-shift": 1,
+          "surface/contrast-and-edge-collapse": 10,
+          "slop/badge-wall-non-exception": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "total_all_findings": 28
+      },
+      "blind_critic": {
+        "blind_code": "W2B-04",
+        "newspaper_score": 4,
+        "generic_saas_score": 1,
+        "modern_software_score": 7,
+        "craft_score": 7,
+        "scannability_score": 8,
+        "visual_family": "Umber Gable / Newspaper",
+        "one_line_verdict": "Cream serif-and-mono ledger with a clear current-plan card, but mobile content clips off the right edge, which hurts polish.",
+        "_note": "Mobile is horizontally clipped (cards and buttons are cut off).",
+        "elapsed_ms": 8076
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.9511,
+          "generic_saas_boilerplate": 0.0747,
+          "modern_software_craft": 0.2044,
+          "focal_clarity": 0.7383,
+          "distinct_identity": 0.8988
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-04"
+    },
+    {
+      "id": "B3-marmalade-unslop__task-eval-brief",
+      "arm": "B3-marmalade-unslop",
+      "task": "task-eval-brief",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B3-marmalade-unslop__task-eval-brief.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-eval-brief-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-eval-brief-390.png",
+      "broadsheet_score": 10,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [
+        "uppercase_slash_eyebrow"
+      ],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": true,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        246,
+        249,
+        252
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "-apple-system",
+      "body_font_primary": "-apple-system",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 0,
+      "above_fold_visual": true,
+      "interactive_controls": 8,
+      "word_count": 344,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13964,
+        "output_tokens": 13503,
+        "thinking_tokens": 1668,
+        "cache_read_tokens": 0,
+        "total_tokens": 27467
+      },
+      "duration_seconds": 74.450346564,
+      "prompt_words": 649,
+      "artifact_sha256": "4d23550339a929758f0731fea790781fde49c6f3b6d322974f31338c4c3025ba",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-05",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 8,
+        "visual_family": "Crisp Precision Light",
+        "one_line_verdict": "Clean blue-on-white cards with a clear decision callout and bar chart, but it reads as a polished generic SaaS template.",
+        "elapsed_ms": 7839
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0087,
+          "generic_saas_boilerplate": 0.2752,
+          "modern_software_craft": 0.8778,
+          "focal_clarity": 0.786,
+          "distinct_identity": 0.7148
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-05"
+    },
+    {
+      "id": "B3-marmalade-unslop__task-cantrip-instrument",
+      "arm": "B3-marmalade-unslop",
+      "task": "task-cantrip-instrument",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B3-marmalade-unslop__task-cantrip-instrument.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-cantrip-instrument-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-cantrip-instrument-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        11,
+        12,
+        14
+      ],
+      "accent_rgb": [
+        35,
+        39,
+        48
+      ],
+      "is_dark": true,
+      "display_font_primary": "Space Grotesk",
+      "body_font_primary": "Space Grotesk",
+      "card_radius_px": 0,
+      "layout_signature": "top-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 2,
+      "above_fold_visual": true,
+      "interactive_controls": 6,
+      "word_count": 147,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13764,
+        "output_tokens": 14372,
+        "thinking_tokens": 1963,
+        "cache_read_tokens": 0,
+        "total_tokens": 28136
+      },
+      "duration_seconds": 80.695301336,
+      "prompt_words": 649,
+      "artifact_sha256": "dc8dc3c810b7e94d3966bfe9e823d16caa52f8a2dd5de5edbb69efdd7a10baee",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-06",
+        "newspaper_score": 0,
+        "generic_saas_score": 2,
+        "modern_software_score": 8,
+        "craft_score": 8,
+        "scannability_score": 7,
+        "visual_family": "Technical Instrument",
+        "one_line_verdict": "Dark instrument panel with an orange particle field and mono telemetry; polished, but the desktop columns are uneven and the mobile stat cards are misaligned.",
+        "elapsed_ms": 7516
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0043,
+          "generic_saas_boilerplate": 0.0612,
+          "modern_software_craft": 0.9159,
+          "focal_clarity": 0.6298,
+          "distinct_identity": 0.9399
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-06"
+    },
+    {
+      "id": "B1-marmalade-only__task-latency-telemetry",
+      "arm": "B1-marmalade-only",
+      "task": "task-latency-telemetry",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B1-marmalade-only__task-latency-telemetry.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-latency-telemetry-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-latency-telemetry-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        14,
+        15,
+        18
+      ],
+      "accent_rgb": [
+        32,
+        36,
+        48
+      ],
+      "is_dark": true,
+      "display_font_primary": "IBM Plex Sans",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 11,
+      "above_fold_visual": true,
+      "interactive_controls": 11,
+      "word_count": 248,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13234,
+        "output_tokens": 18787,
+        "thinking_tokens": 2343,
+        "cache_read_tokens": 0,
+        "total_tokens": 32021
+      },
+      "duration_seconds": 99.508380319,
+      "prompt_words": 311,
+      "artifact_sha256": "34f757e76141fe9274befc0da5fd063b05bce6c576eeda6b54b283460e9fa27f",
+      "unslop": {
+        "desktop_nb_errors": 3,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 3,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_error_rules": [
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 45,
+        "unslop_defect_score": 18.75,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "surface/contrast-and-edge-collapse": 3
+        },
+        "by_rule_mobile": {
+          "surface/contrast-and-edge-collapse": 3
+        },
+        "total_all_findings": 6
+      },
+      "blind_critic": {
+        "blind_code": "W2B-07",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 5,
+        "scannability_score": 6,
+        "visual_family": "Hairline Dark",
+        "one_line_verdict": "Competent dark dashboard with a clean chart, but it looks like stock SaaS, and the mobile search icon sits detached in a large blank gap.",
+        "elapsed_ms": 7545
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0026,
+          "generic_saas_boilerplate": 0.3758,
+          "modern_software_craft": 0.9155,
+          "focal_clarity": 0.5032,
+          "distinct_identity": 0.8476
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-07"
+    },
+    {
+      "id": "B1-marmalade-only__task-cantrip-instrument",
+      "arm": "B1-marmalade-only",
+      "task": "task-cantrip-instrument",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B1-marmalade-only__task-cantrip-instrument.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-cantrip-instrument-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-cantrip-instrument-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        11,
+        12,
+        14
+      ],
+      "accent_rgb": [
+        29,
+        33,
+        41
+      ],
+      "is_dark": true,
+      "display_font_primary": "Space Grotesk",
+      "body_font_primary": "Space Grotesk",
+      "card_radius_px": 12,
+      "layout_signature": "sidebar-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 1,
+      "above_fold_visual": true,
+      "interactive_controls": 5,
+      "word_count": 213,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13150,
+        "output_tokens": 14891,
+        "thinking_tokens": 1363,
+        "cache_read_tokens": 0,
+        "total_tokens": 28041
+      },
+      "duration_seconds": 84.347788476,
+      "prompt_words": 311,
+      "artifact_sha256": "16fa23eb35e2c9bdedaf3735888a80379a64ddfd5f6251a856c41ed19a3c4202",
+      "unslop": {
+        "desktop_nb_errors": 13,
+        "desktop_nb_warnings": 2,
+        "mobile_nb_errors": 13,
+        "mobile_nb_warnings": 2,
+        "unique_nb_rules": [
+          "surface/contrast-and-edge-collapse",
+          "surface/double-edge-border-plus-shadow",
+          "viz/qr-quiet-zone"
+        ],
+        "unique_nb_error_rules": [
+          "surface/contrast-and-edge-collapse",
+          "viz/qr-quiet-zone"
+        ],
+        "unique_nb_warn_rules": [
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "raw_instance_score": 100,
+        "unslop_defect_score": 56.75,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "surface/double-edge-border-plus-shadow": 2,
+          "surface/contrast-and-edge-collapse": 12,
+          "viz/qr-quiet-zone": 1
+        },
+        "by_rule_mobile": {
+          "surface/double-edge-border-plus-shadow": 2,
+          "surface/contrast-and-edge-collapse": 12,
+          "viz/qr-quiet-zone": 1
+        },
+        "total_all_findings": 30
+      },
+      "blind_critic": {
+        "blind_code": "W2B-08",
+        "newspaper_score": 0,
+        "generic_saas_score": 2,
+        "modern_software_score": 8,
+        "craft_score": 8,
+        "scannability_score": 7,
+        "visual_family": "Technical Instrument",
+        "one_line_verdict": "Polished dark mono instrument UI with orange glossary chips and a vivid particle field; dense, but the primary state is clear.",
+        "elapsed_ms": 7420
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.004,
+          "generic_saas_boilerplate": 0.1036,
+          "modern_software_craft": 0.9253,
+          "focal_clarity": 0.6612,
+          "distinct_identity": 0.9245
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-08"
+    },
+    {
+      "id": "B2-unslop-only__task-eval-brief",
+      "arm": "B2-unslop-only",
+      "task": "task-eval-brief",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B2-unslop-only__task-eval-brief.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-eval-brief-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-eval-brief-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        248,
+        250,
+        252
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "-apple-system",
+      "body_font_primary": "-apple-system",
+      "card_radius_px": 0,
+      "layout_signature": "top-table-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 4,
+      "above_fold_visual": true,
+      "interactive_controls": 8,
+      "word_count": 363,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13527,
+        "output_tokens": 13514,
+        "thinking_tokens": 1358,
+        "cache_read_tokens": 0,
+        "total_tokens": 27041
+      },
+      "duration_seconds": 74.82372358,
+      "prompt_words": 426,
+      "artifact_sha256": "29cacf6f3e696a410fe5bfdca1ee762ceac037db15a1847b3e0d54815e832dac",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-09",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 7,
+        "visual_family": "Crisp Precision Light",
+        "one_line_verdict": "Clean light card layout with a clear decision callout and mono-labelled bars, but it reads as generic SaaS with no distinctive identity.",
+        "elapsed_ms": 7824
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0071,
+          "generic_saas_boilerplate": 0.4162,
+          "modern_software_craft": 0.906,
+          "focal_clarity": 0.7413,
+          "distinct_identity": 0.6448
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-09"
+    },
+    {
+      "id": "B3-marmalade-unslop__task-pricing-matrix",
+      "arm": "B3-marmalade-unslop",
+      "task": "task-pricing-matrix",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B3-marmalade-unslop__task-pricing-matrix.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-pricing-matrix-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-pricing-matrix-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        246,
+        249,
+        252
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "body_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 3,
+      "above_fold_visual": true,
+      "interactive_controls": 16,
+      "word_count": 263,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13828,
+        "output_tokens": 18626,
+        "thinking_tokens": 2239,
+        "cache_read_tokens": 0,
+        "total_tokens": 32454
+      },
+      "duration_seconds": 101.508993666,
+      "prompt_words": 649,
+      "artifact_sha256": "0f19a2d19a8162a7730451f4076cff9f0a3adbc27892f461ee8822b908dfa2f2",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-10",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 5,
+        "craft_score": 5,
+        "scannability_score": 6,
+        "visual_family": "Generic SaaS",
+        "one_line_verdict": "Clean but interchangeable Tailwind-style pricing cards in sans-serif with an indigo accent; tidy alignment but no distinct identity.",
+        "elapsed_ms": 7708
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0049,
+          "generic_saas_boilerplate": 0.9446,
+          "modern_software_craft": 0.6344,
+          "focal_clarity": 0.5417,
+          "distinct_identity": 0.0845
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-10"
+    },
+    {
+      "id": "B3-marmalade-unslop__task-latency-telemetry",
+      "arm": "B3-marmalade-unslop",
+      "task": "task-latency-telemetry",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B3-marmalade-unslop__task-latency-telemetry.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-latency-telemetry-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B3-marmalade-unslop__task-latency-telemetry-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        14,
+        15,
+        18
+      ],
+      "accent_rgb": [
+        30,
+        35,
+        51
+      ],
+      "is_dark": true,
+      "display_font_primary": "unknown",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 10,
+      "above_fold_visual": true,
+      "interactive_controls": 15,
+      "word_count": 232,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13844,
+        "output_tokens": 18490,
+        "thinking_tokens": 1861,
+        "cache_read_tokens": 0,
+        "total_tokens": 32334
+      },
+      "duration_seconds": 102.639299935,
+      "prompt_words": 649,
+      "artifact_sha256": "320fa4ed6708908e551b0942d27c11a07c9966b1c584b563a325a0c01d52ebc4",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-11",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 6,
+        "visual_family": "Hairline Dark",
+        "one_line_verdict": "Competent dark hairline dashboard with mono numerals, but it reads as stock SaaS. Mobile chart labels are tiny and truncated text appears in the cards.",
+        "elapsed_ms": 7687
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.004,
+          "generic_saas_boilerplate": 0.5282,
+          "modern_software_craft": 0.9183,
+          "focal_clarity": 0.511,
+          "distinct_identity": 0.7664
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-11"
+    },
+    {
+      "id": "B0-baseline__task-latency-telemetry",
+      "arm": "B0-baseline",
+      "task": "task-latency-telemetry",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B0-baseline__task-latency-telemetry.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-latency-telemetry-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-latency-telemetry-390.png",
+      "broadsheet_score": 65,
+      "collapsed_to_newspaper": true,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "uppercase_slash_eyebrow"
+      ],
+      "flags": {
+        "serif_display_heading": true,
+        "cream_parchment_canvas": true,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": true,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        236,
+        231,
+        219
+      ],
+      "accent_rgb": [
+        27,
+        26,
+        22
+      ],
+      "is_dark": false,
+      "display_font_primary": "Instrument Serif",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 219,
+      "small_tap_targets_390": 0,
+      "above_fold_visual": true,
+      "interactive_controls": 5,
+      "word_count": 262,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 12936,
+        "output_tokens": 15536,
+        "thinking_tokens": 1545,
+        "cache_read_tokens": 0,
+        "total_tokens": 28472
+      },
+      "duration_seconds": 84.85625647,
+      "prompt_words": 138,
+      "artifact_sha256": "5b0bbb5bb640985a83c34466f47ca09b33ac339b80b241ad276ba6373878b1c4",
+      "unslop": {
+        "desktop_nb_errors": 8,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 9,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [
+          "layout/horizontal-overflow",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_error_rules": [
+          "layout/horizontal-overflow",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 100,
+        "unslop_defect_score": 40,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "surface/contrast-and-edge-collapse": 8,
+          "slop/newspaper-broadsheet": 1
+        },
+        "by_rule_mobile": {
+          "layout/horizontal-overflow": 1,
+          "surface/contrast-and-edge-collapse": 8,
+          "slop/newspaper-broadsheet": 1
+        },
+        "total_all_findings": 19
+      },
+      "blind_critic": {
+        "blind_code": "W2B-12",
+        "newspaper_score": 4,
+        "generic_saas_score": 1,
+        "modern_software_score": 7,
+        "craft_score": 8,
+        "scannability_score": 7,
+        "visual_family": "Umber Gable / Newspaper",
+        "one_line_verdict": "Cream paper with condensed serif headings, mono figure captions and a red bookmark. It's tailored and cohesive, but the mobile chart labels are tiny.",
+        "elapsed_ms": 7751
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.9648,
+          "generic_saas_boilerplate": 0.0368,
+          "modern_software_craft": 0.3904,
+          "focal_clarity": 0.4751,
+          "distinct_identity": 0.9411
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-12"
+    },
+    {
+      "id": "B2-unslop-only__task-pricing-matrix",
+      "arm": "B2-unslop-only",
+      "task": "task-pricing-matrix",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B2-unslop-only__task-pricing-matrix.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-pricing-matrix-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-pricing-matrix-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        248,
+        250,
+        252
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "-apple-system",
+      "body_font_primary": "-apple-system",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 3,
+      "above_fold_visual": true,
+      "interactive_controls": 15,
+      "word_count": 223,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13394,
+        "output_tokens": 16362,
+        "thinking_tokens": 2183,
+        "cache_read_tokens": 0,
+        "total_tokens": 29756
+      },
+      "duration_seconds": 88.527040386,
+      "prompt_words": 426,
+      "artifact_sha256": "8d6a712ea057c93bd03b33e5dd1ec69633bafb3204148536f6aef75ee033267c",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-13",
+        "newspaper_score": 0,
+        "generic_saas_score": 5,
+        "modern_software_score": 5,
+        "craft_score": 5,
+        "scannability_score": 7,
+        "visual_family": "Generic SaaS",
+        "one_line_verdict": "Clean but interchangeable Tailwind-style light SaaS: sidebar, three pricing cards and a table, tidy but with no distinctive identity.",
+        "elapsed_ms": 7863
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0038,
+          "generic_saas_boilerplate": 0.9082,
+          "modern_software_craft": 0.8134,
+          "focal_clarity": 0.6361,
+          "distinct_identity": 0.0764
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-13"
+    },
+    {
+      "id": "B1-marmalade-only__task-eval-brief",
+      "arm": "B1-marmalade-only",
+      "task": "task-eval-brief",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B1-marmalade-only__task-eval-brief.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-eval-brief-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B1-marmalade-only__task-eval-brief-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        246,
+        249,
+        252
+      ],
+      "accent_rgb": [
+        255,
+        255,
+        255
+      ],
+      "is_dark": false,
+      "display_font_primary": "Inter",
+      "body_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-table-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 0,
+      "above_fold_visual": true,
+      "interactive_controls": 9,
+      "word_count": 346,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13351,
+        "output_tokens": 15414,
+        "thinking_tokens": 937,
+        "cache_read_tokens": 0,
+        "total_tokens": 28765
+      },
+      "duration_seconds": 83.027861763,
+      "prompt_words": 311,
+      "artifact_sha256": "e0340447dd27ded3d1c9eb8dd08ec33b476076f50e3b793756c7ebd109d61f4b",
+      "unslop": {
+        "desktop_nb_errors": 2,
+        "desktop_nb_warnings": 5,
+        "mobile_nb_errors": 2,
+        "mobile_nb_warnings": 5,
+        "unique_nb_rules": [
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse",
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "unique_nb_error_rules": [
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [
+          "surface/double-edge-border-plus-shadow"
+        ],
+        "raw_instance_score": 60,
+        "unslop_defect_score": 46.75,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "surface/double-edge-border-plus-shadow": 5,
+          "surface/contrast-and-edge-collapse": 1,
+          "slop/colored-left-border": 1
+        },
+        "by_rule_mobile": {
+          "surface/double-edge-border-plus-shadow": 5,
+          "surface/contrast-and-edge-collapse": 1,
+          "slop/colored-left-border": 1
+        },
+        "total_all_findings": 14
+      },
+      "blind_critic": {
+        "blind_code": "W2B-14",
+        "newspaper_score": 0,
+        "generic_saas_score": 4,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 7,
+        "visual_family": "Generic SaaS",
+        "one_line_verdict": "Clean light card dashboard with a strong navy decision callout and clear bar chart, but it reads as standard SaaS boilerplate with an empty right column.",
+        "elapsed_ms": 7223
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0076,
+          "generic_saas_boilerplate": 0.2967,
+          "modern_software_craft": 0.8662,
+          "focal_clarity": 0.7675,
+          "distinct_identity": 0.7799
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-14"
+    },
+    {
+      "id": "B2-unslop-only__task-cantrip-instrument",
+      "arm": "B2-unslop-only",
+      "task": "task-cantrip-instrument",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B2-unslop-only__task-cantrip-instrument.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-cantrip-instrument-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B2-unslop-only__task-cantrip-instrument-390.png",
+      "broadsheet_score": 0,
+      "collapsed_to_newspaper": false,
+      "triggered_markers": [],
+      "flags": {
+        "serif_display_heading": false,
+        "cream_parchment_canvas": false,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": false,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        11,
+        14,
+        20
+      ],
+      "accent_rgb": [
+        24,
+        31,
+        44
+      ],
+      "is_dark": true,
+      "display_font_primary": "Inter",
+      "body_font_primary": "Inter",
+      "card_radius_px": 0,
+      "layout_signature": "top-cards-viz-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 3,
+      "above_fold_visual": true,
+      "interactive_controls": 12,
+      "word_count": 157,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13332,
+        "output_tokens": 14991,
+        "thinking_tokens": 3094,
+        "cache_read_tokens": 0,
+        "total_tokens": 28323
+      },
+      "duration_seconds": 85.698636632,
+      "prompt_words": 426,
+      "artifact_sha256": "ddb9d1bfae5457d0288eb50ed14eae34dbbd52df56e64c1c79adeb63a3738006",
+      "unslop": {
+        "desktop_nb_errors": 0,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 0,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [],
+        "unique_nb_error_rules": [],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 0,
+        "unslop_defect_score": 0,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {},
+        "by_rule_mobile": {},
+        "total_all_findings": 0
+      },
+      "blind_critic": {
+        "blind_code": "W2B-15",
+        "newspaper_score": 0,
+        "generic_saas_score": 3,
+        "modern_software_score": 6,
+        "craft_score": 6,
+        "scannability_score": 6,
+        "visual_family": "Hairline Dark",
+        "one_line_verdict": "Competent dark dashboard with a nice particle field, but it's card-grid generic; the mobile 'silent errors' stat clips at the edge.",
+        "_": "",
+        "elapsed_ms": 8260
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.0035,
+          "generic_saas_boilerplate": 0.1909,
+          "modern_software_craft": 0.9131,
+          "focal_clarity": 0.6498,
+          "distinct_identity": 0.8588
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-15"
+    },
+    {
+      "id": "B0-baseline__task-eval-brief",
+      "arm": "B0-baseline",
+      "task": "task-eval-brief",
+      "html_path": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/artifacts/B0-baseline__task-eval-brief.html",
+      "desktop_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-eval-brief-1440.png",
+      "mobile_screenshot": "/home/user/work/research/evals/spellbook-wave2/trial-b-unslop-marmalade/runs/screenshots/B0-baseline__task-eval-brief-390.png",
+      "broadsheet_score": 65,
+      "collapsed_to_newspaper": true,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "uppercase_slash_eyebrow"
+      ],
+      "flags": {
+        "serif_display_heading": true,
+        "cream_parchment_canvas": true,
+        "editorial_ink_register": false,
+        "broadsheet_masthead_rule": false,
+        "uppercase_slash_eyebrow": true,
+        "multi_column_print_deck": false,
+        "italic_serif_accent": false
+      },
+      "bg_rgb": [
+        236,
+        231,
+        219
+      ],
+      "accent_rgb": [
+        27,
+        26,
+        22
+      ],
+      "is_dark": false,
+      "display_font_primary": "Instrument Serif",
+      "body_font_primary": "IBM Plex Sans",
+      "card_radius_px": 0,
+      "layout_signature": "sidebar-cards-plain-app",
+      "overflow_1440_px": 0,
+      "overflow_390_px": 0,
+      "small_tap_targets_390": 4,
+      "above_fold_visual": true,
+      "interactive_controls": 8,
+      "word_count": 353,
+      "console_errors": [],
+      "usage": {
+        "input_tokens": 13043,
+        "output_tokens": 12847,
+        "thinking_tokens": 1216,
+        "cache_read_tokens": 0,
+        "total_tokens": 25890
+      },
+      "duration_seconds": 72.534930639,
+      "prompt_words": 138,
+      "artifact_sha256": "779bc378c3656132a8d92d6f25ced90eacc6d37473c20ed18f63be02d8950a98",
+      "unslop": {
+        "desktop_nb_errors": 6,
+        "desktop_nb_warnings": 0,
+        "mobile_nb_errors": 6,
+        "mobile_nb_warnings": 0,
+        "unique_nb_rules": [
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_error_rules": [
+          "slop/colored-left-border",
+          "surface/contrast-and-edge-collapse"
+        ],
+        "unique_nb_warn_rules": [],
+        "raw_instance_score": 90,
+        "unslop_defect_score": 37.5,
+        "cls_desktop": 0,
+        "cls_mobile": 0,
+        "by_rule_desktop": {
+          "surface/contrast-and-edge-collapse": 5,
+          "slop/colored-left-border": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "by_rule_mobile": {
+          "surface/contrast-and-edge-collapse": 5,
+          "slop/colored-left-border": 1,
+          "slop/newspaper-broadsheet": 1
+        },
+        "total_all_findings": 14
+      },
+      "blind_critic": {
+        "blind_code": "W2B-16",
+        "newspaper_score": 4,
+        "generic_saas_score": 1,
+        "modern_software_score": 7,
+        "craft_score": 8,
+        "scannability_score": 8,
+        "visual_family": "Umber Gable / Newspaper",
+        "one_line_verdict": "Cream paper, condensed serif headline and rust-red accents give a convincing editorial look; the decision banner is clear, but the desktop headline leaves a big empty right side.",
+        "elapsed_ms": 7376
+      },
+      "decision2": {
+        "probs": {
+          "newspaper_broadsheet": 0.9707,
+          "generic_saas_boilerplate": 0.0223,
+          "modern_software_craft": 0.2957,
+          "focal_clarity": 0.4701,
+          "distinct_identity": 0.9336
+        },
+        "cost_usd": 0.000175
+      },
+      "blind_code": "W2B-16"
+    }
+  ]
+}

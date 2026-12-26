@@ -1,0 +1,20 @@
+{
+  "id": "B2-unslop-only__task-pricing-matrix",
+  "blind_code": "W2B-13",
+  "arm_id": "B2-unslop-only",
+  "task_id": "task-pricing-matrix",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 91773,
+  "duration_seconds": 88.527040386,
+  "usage": {
+    "input_tokens": 13394,
+    "output_tokens": 16362,
+    "thinking_tokens": 2183,
+    "cache_read_tokens": 0,
+    "total_tokens": 29756
+  },
+  "bytes": 44473,
+  "prompt_words": 426,
+  "prompt_sha256": "8a163a94a28f01bd27a387c61fb5d62d8e722fbc8d8b9f34f52fbcf8b49ba3df",
+  "artifact_sha256": "8d6a712ea057c93bd03b33e5dd1ec69633bafb3204148536f6aef75ee033267c"
+}

@@ -1,0 +1,154 @@
+{
+  "suite_id": "wave2-trial-c-critique-safeguards-v1",
+  "seed": "misty-step-wave2-trial-c-2026-12-26",
+  "model": "gemini-4-neon-low",
+  "n_arms": 4,
+  "n_tasks": 4,
+  "n_trials": 16,
+  "blind_order": [
+    {
+      "blind_code": "W2C-01",
+      "id": "C1-oneliner-only__task-idempotent-lease",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "prompt_words": 30,
+      "prompt_sha256": "ed35fa433ff2915ec73a58c9714a8675d4088bad20e232be2419b248d86fb990"
+    },
+    {
+      "blind_code": "W2C-02",
+      "id": "C2-safeguard-only__task-system1-router",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "prompt_words": 120,
+      "prompt_sha256": "60449294c6841ac906503a8c0ab36183686f6ab3338670455ff2b0f60b104350"
+    },
+    {
+      "blind_code": "W2C-03",
+      "id": "C1-oneliner-only__task-auth-boundary",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "prompt_words": 30,
+      "prompt_sha256": "87189798669afb563a0792e0b2b00650cd92490b067d6ea32d09fa8dd95f484b"
+    },
+    {
+      "blind_code": "W2C-04",
+      "id": "C0-baseline__task-idempotent-lease",
+      "arm_id": "C0-baseline",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "prompt_words": 16,
+      "prompt_sha256": "e1f338e377c02075cc152915031e8fd43740fac26dfa3736bf36aa79422b5151"
+    },
+    {
+      "blind_code": "W2C-05",
+      "id": "C0-baseline__task-auth-boundary",
+      "arm_id": "C0-baseline",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "prompt_words": 16,
+      "prompt_sha256": "32d08e0042ed18909cfeda1ae7c8f43f5cc9732fc1dfc2a413be4448d0918526"
+    },
+    {
+      "blind_code": "W2C-06",
+      "id": "C3-composed__task-idempotent-lease",
+      "arm_id": "C3-composed",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "prompt_words": 107,
+      "prompt_sha256": "37e196e12eacaed377869cf434b760f357bd52c5787498d39d064ca884f629a2"
+    },
+    {
+      "blind_code": "W2C-07",
+      "id": "C3-composed__task-auth-boundary",
+      "arm_id": "C3-composed",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "prompt_words": 137,
+      "prompt_sha256": "b80b0ddca44d7355222ee56af54fbcfdc388a72caf9b048aa60b3b06cdd0cb26"
+    },
+    {
+      "blind_code": "W2C-08",
+      "id": "C0-baseline__task-system1-router",
+      "arm_id": "C0-baseline",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "prompt_words": 16,
+      "prompt_sha256": "6a21ef207ebb26a6843a696a87022e52f2d8482d470dd5d4646fa61c4caea937"
+    },
+    {
+      "blind_code": "W2C-09",
+      "id": "C2-safeguard-only__task-idempotent-lease",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-idempotent-lease",
+      "safeguard_skill": "verify",
+      "prompt_words": 93,
+      "prompt_sha256": "8363631ea397e80b4593c32caa157bac85c87db72155103fe3920d982dece9a9"
+    },
+    {
+      "blind_code": "W2C-10",
+      "id": "C1-oneliner-only__task-eval-leakage",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "prompt_words": 30,
+      "prompt_sha256": "a6f9882c8c9b1d0de0ed7d831c6a098069744f61e6d5f639e10a2da0590f7aeb"
+    },
+    {
+      "blind_code": "W2C-11",
+      "id": "C3-composed__task-system1-router",
+      "arm_id": "C3-composed",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "prompt_words": 134,
+      "prompt_sha256": "f5e2ac30801d447a13b64af6de4bef5e7855227571567b5c06d41b0eac0ec1cb"
+    },
+    {
+      "blind_code": "W2C-12",
+      "id": "C0-baseline__task-eval-leakage",
+      "arm_id": "C0-baseline",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "prompt_words": 16,
+      "prompt_sha256": "474339aa446250b1d6047ba6ff233f3b5b34ff49859cbc062bba1673b3408073"
+    },
+    {
+      "blind_code": "W2C-13",
+      "id": "C2-safeguard-only__task-auth-boundary",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-auth-boundary",
+      "safeguard_skill": "verify",
+      "prompt_words": 123,
+      "prompt_sha256": "734e28fa1481b5213b78c3ad06e34744288e4d4e674414121ae03b1a460668f8"
+    },
+    {
+      "blind_code": "W2C-14",
+      "id": "C2-safeguard-only__task-eval-leakage",
+      "arm_id": "C2-safeguard-only",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "prompt_words": 100,
+      "prompt_sha256": "925c32b55d28840b7f051c4bb1cd16a192640727d965dd1ca24a5154458f52f4"
+    },
+    {
+      "blind_code": "W2C-15",
+      "id": "C1-oneliner-only__task-system1-router",
+      "arm_id": "C1-oneliner-only",
+      "task_id": "task-system1-router",
+      "safeguard_skill": "system1-decisions",
+      "prompt_words": 30,
+      "prompt_sha256": "e123855bb5334855b0297a07f84dd0151d3133016956ab6499678ec8a3cd9805"
+    },
+    {
+      "blind_code": "W2C-16",
+      "id": "C3-composed__task-eval-leakage",
+      "arm_id": "C3-composed",
+      "task_id": "task-eval-leakage",
+      "safeguard_skill": "eval-engineering",
+      "prompt_words": 114,
+      "prompt_sha256": "3164f8e0e8a2fc9bfa9e9036edf2aab5351a8690e282ab7ae6592b41d302ae8a"
+    }
+  ]
+}

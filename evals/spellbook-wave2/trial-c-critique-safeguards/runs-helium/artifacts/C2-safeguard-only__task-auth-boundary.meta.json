@@ -1,0 +1,22 @@
+{
+  "id": "C2-safeguard-only__task-auth-boundary",
+  "blind_code": "W2C-13",
+  "arm_id": "C2-safeguard-only",
+  "task_id": "task-auth-boundary",
+  "safeguard_skill": "verify",
+  "model": "gemini-helium-low",
+  "elapsed_ms": 11184,
+  "duration_seconds": 7.976606883,
+  "usage": {
+    "input_tokens": 13148,
+    "output_tokens": 1540,
+    "thinking_tokens": 630,
+    "cache_read_tokens": 0,
+    "total_tokens": 14688
+  },
+  "bytes": 2931,
+  "non_empty_lines": 68,
+  "prompt_words": 123,
+  "prompt_sha256": "734e28fa1481b5213b78c3ad06e34744288e4d4e674414121ae03b1a460668f8",
+  "artifact_sha256": "d7e1688fbfb645c1f8a27be55da057e07abd8afebdd94519d76d8a9952fdd318"
+}

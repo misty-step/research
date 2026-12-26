@@ -1,0 +1,187 @@
+{
+  "schema": "misty-step.wave2-blind-visual-critic/v1",
+  "model": "claude-sonnet-5-5-low",
+  "blind_protocol": "Cross-family critic (Claude Sonnet 5.5) saw only shuffled opaque W2B-XX 1440px and 390px PNGs; zero arm labels, zero HTML source.",
+  "scored_at": "2026-12-26T10:15:14.877Z",
+  "n_scored": 16,
+  "ratings": {
+    "W2B-06": {
+      "blind_code": "W2B-06",
+      "newspaper_score": 0,
+      "generic_saas_score": 2,
+      "modern_software_score": 8,
+      "craft_score": 8,
+      "scannability_score": 7,
+      "visual_family": "Technical Instrument",
+      "one_line_verdict": "Dark instrument panel with an orange particle field and mono telemetry; polished, but the desktop columns are uneven and the mobile stat cards are misaligned.",
+      "elapsed_ms": 7516
+    },
+    "W2B-01": {
+      "blind_code": "W2B-01",
+      "newspaper_score": 4,
+      "generic_saas_score": 1,
+      "modern_software_score": 8,
+      "craft_score": 8,
+      "scannability_score": 7,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream paper, serif headings and mono telemetry with a dark particle field give a distinctive editorial instrument look; the QR is cut off at the fold.",
+      "elapsed_ms": 7646
+    },
+    "W2B-02": {
+      "blind_code": "W2B-02",
+      "newspaper_score": 0,
+      "generic_saas_score": 3,
+      "modern_software_score": 7,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Clean dark hairline dashboard with a clear KPI row and charts, but it's a familiar template; the mobile nav pushes content far down.",
+      "elapsed_ms": 7777
+    },
+    "W2B-05": {
+      "blind_code": "W2B-05",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 8,
+      "visual_family": "Crisp Precision Light",
+      "one_line_verdict": "Clean blue-on-white cards with a clear decision callout and bar chart, but it reads as a polished generic SaaS template.",
+      "elapsed_ms": 7839
+    },
+    "W2B-04": {
+      "blind_code": "W2B-04",
+      "newspaper_score": 4,
+      "generic_saas_score": 1,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 8,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream serif-and-mono ledger with a clear current-plan card, but mobile content clips off the right edge, which hurts polish.",
+      "_note": "Mobile is horizontally clipped (cards and buttons are cut off).",
+      "elapsed_ms": 8076
+    },
+    "W2B-03": {
+      "blind_code": "W2B-03",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean but interchangeable Tailwind-style SaaS: dark sidebar, three pricing cards, indigo CTAs, with no distinctive identity.",
+      "elapsed_ms": 8266
+    },
+    "W2B-08": {
+      "blind_code": "W2B-08",
+      "newspaper_score": 0,
+      "generic_saas_score": 2,
+      "modern_software_score": 8,
+      "craft_score": 8,
+      "scannability_score": 7,
+      "visual_family": "Technical Instrument",
+      "one_line_verdict": "Polished dark mono instrument UI with orange glossary chips and a vivid particle field; dense, but the primary state is clear.",
+      "elapsed_ms": 7420
+    },
+    "W2B-07": {
+      "blind_code": "W2B-07",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 5,
+      "scannability_score": 6,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Competent dark dashboard with a clean chart, but it looks like stock SaaS, and the mobile search icon sits detached in a large blank gap.",
+      "elapsed_ms": 7545
+    },
+    "W2B-10": {
+      "blind_code": "W2B-10",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 5,
+      "craft_score": 5,
+      "scannability_score": 6,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean but interchangeable Tailwind-style pricing cards in sans-serif with an indigo accent; tidy alignment but no distinct identity.",
+      "elapsed_ms": 7708
+    },
+    "W2B-09": {
+      "blind_code": "W2B-09",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Crisp Precision Light",
+      "one_line_verdict": "Clean light card layout with a clear decision callout and mono-labelled bars, but it reads as generic SaaS with no distinctive identity.",
+      "elapsed_ms": 7824
+    },
+    "W2B-11": {
+      "blind_code": "W2B-11",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 6,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Competent dark hairline dashboard with mono numerals, but it reads as stock SaaS. Mobile chart labels are tiny and truncated text appears in the cards.",
+      "elapsed_ms": 7687
+    },
+    "W2B-12": {
+      "blind_code": "W2B-12",
+      "newspaper_score": 4,
+      "generic_saas_score": 1,
+      "modern_software_score": 7,
+      "craft_score": 8,
+      "scannability_score": 7,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream paper with condensed serif headings, mono figure captions and a red bookmark. It's tailored and cohesive, but the mobile chart labels are tiny.",
+      "elapsed_ms": 7751
+    },
+    "W2B-14": {
+      "blind_code": "W2B-14",
+      "newspaper_score": 0,
+      "generic_saas_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean light card dashboard with a strong navy decision callout and clear bar chart, but it reads as standard SaaS boilerplate with an empty right column.",
+      "elapsed_ms": 7223
+    },
+    "W2B-13": {
+      "blind_code": "W2B-13",
+      "newspaper_score": 0,
+      "generic_saas_score": 5,
+      "modern_software_score": 5,
+      "craft_score": 5,
+      "scannability_score": 7,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean but interchangeable Tailwind-style light SaaS: sidebar, three pricing cards and a table, tidy but with no distinctive identity.",
+      "elapsed_ms": 7863
+    },
+    "W2B-16": {
+      "blind_code": "W2B-16",
+      "newspaper_score": 4,
+      "generic_saas_score": 1,
+      "modern_software_score": 7,
+      "craft_score": 8,
+      "scannability_score": 8,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream paper, condensed serif headline and rust-red accents give a convincing editorial look; the decision banner is clear, but the desktop headline leaves a big empty right side.",
+      "elapsed_ms": 7376
+    },
+    "W2B-15": {
+      "blind_code": "W2B-15",
+      "newspaper_score": 0,
+      "generic_saas_score": 3,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 6,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Competent dark dashboard with a nice particle field, but it's card-grid generic; the mobile 'silent errors' stat clips at the edge.",
+      "_": "",
+      "elapsed_ms": 8260
+    }
+  }
+}

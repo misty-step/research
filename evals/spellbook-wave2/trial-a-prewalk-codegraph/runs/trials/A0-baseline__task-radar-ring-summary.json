@@ -1,0 +1,75 @@
+{
+  "id": "A0-baseline__task-radar-ring-summary",
+  "arm_id": "A0-baseline",
+  "task_id": "task-radar-ring-summary",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 1,
+  "total_duration_sec": 67.37,
+  "total_input_tokens": 31731,
+  "total_cache_read_tokens": 214171,
+  "total_output_tokens": 2905,
+  "frontier_all_tokens": 248807,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.20302,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/radar.mjs",
+    "src/routes.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs  |  5 +++--\n src/data/radar.mjs | 10 ++++++++++\n src/routes.mjs     |  3 ++-\n 3 files changed, 15 insertions(+), 3 deletions(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildRadarSummary",
+        "passed": true,
+        "detail": "{\"updated\":\"2026-12-20\",\"total_items\":35,\"by_ring\":{\"adopt\":26,\"value\":3,\"trial\":5,\"retire\":1},\"by_domain\":{\"reasoning-coding\":7,\"system1-decisions\":5,\"speech-audio\":5,\"image-video\":3,\"infrastructure-auth\":15},\"house_defaults\":[\"agent-workf"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Radar summary counts and house defaults"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_cold",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 67.368014573,
+      "usage": {
+        "input_tokens": 31731,
+        "output_tokens": 2905,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 214171,
+        "total_tokens": 34636
+      },
+      "stderr": "",
+      "response_preview": "Items have `id`. `RADAR_META` has `updatedAt` (no `updated`), so I'll use `updatedAt`'s value.\nBuild works; the test grep exited 1, so I'll check the tests.\nLocal server needs the route too.\n`/api/radar-summary.json` is added. `npm run buil"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

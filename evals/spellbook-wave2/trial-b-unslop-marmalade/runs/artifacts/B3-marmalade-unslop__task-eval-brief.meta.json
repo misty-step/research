@@ -1,0 +1,20 @@
+{
+  "id": "B3-marmalade-unslop__task-eval-brief",
+  "blind_code": "W2B-05",
+  "arm_id": "B3-marmalade-unslop",
+  "task_id": "task-eval-brief",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 77367,
+  "duration_seconds": 74.450346564,
+  "usage": {
+    "input_tokens": 13964,
+    "output_tokens": 13503,
+    "thinking_tokens": 1668,
+    "cache_read_tokens": 0,
+    "total_tokens": 27467
+  },
+  "bytes": 37818,
+  "prompt_words": 649,
+  "prompt_sha256": "0139d09ce9ec45fc4a562d297bc62a01dfc7132dfd3065299311ca2fb5528b28",
+  "artifact_sha256": "4d23550339a929758f0731fea790781fde49c6f3b6d322974f31338c4c3025ba"
+}

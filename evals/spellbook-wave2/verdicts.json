@@ -1,0 +1,106 @@
+{
+  "schema": "misty-step.spellbook-wave2-verdicts/v1",
+  "generated_at": "2026-12-26T10:21:37.697Z",
+  "total_live_runs": 64,
+  "wave1_rescored_builds": 15,
+  "decision2_vision_calls": 26,
+  "paid_openrouter_spend_usd": 0.004537,
+  "ranked_verdicts": [
+    {
+      "rank": 1,
+      "id": "marmalade-plus-unslop",
+      "component": "Marmalade Multi-Family Anchors + UI Unslop Rules (B3)",
+      "trial": "Trial B",
+      "verdict": "KEEP",
+      "confidence": "High",
+      "headline_metric": "67.69 v2 composite (#1) · 0.00 DOM defects · 67.9/100 diversity · 2.5/100 broadsheet",
+      "delta_summary": "Eliminated 100% of @jaimintf/@gkurttech DOM unslop defects (45.19 -> 0.00 vs Marmalade alone) while achieving the highest visual diversity (67.9) and lowest Generic SaaS rate (35.1%) across 4 held-out UI tasks.",
+      "action": "Ship concise Marmalade family routing + 8-rule UI Unslop block together in Spellbook v2 `design` skill, backed by the 18-rule Chrome unslop linter gate.",
+      "reversal_rule": "Demote Unslop to post-build linter only if multi-model replication (Codex/Opus) shows diversity dropping below 50/100."
+    },
+    {
+      "rank": 2,
+      "id": "rare-critical-safeguards",
+      "component": "Rare-but-Critical Safeguard Skills (verify, system1-decisions, eval-engineering)",
+      "trial": "Trial C",
+      "verdict": "KEEP",
+      "confidence": "High",
+      "headline_metric": "32/32 (100%) trap catch across 2 models · -16.4% to -18.7% output tokens",
+      "delta_summary": "Caught 100% of planted catastrophic traps (including test-split leakage missed by both Baseline and @1337isnot1337 on Neon & Helium) while cutting output tokens -16.4% (Neon) and -18.7% (Helium) and LoC -9.6% to -17.6%.",
+      "action": "Lock all rare-but-critical safeguard skills in Spellbook v2 (never prune by usage frequency); load automatically by file/task domain.",
+      "reversal_rule": "Trim individual clauses only if a sub-rule shows 0% lift on targeted planted traps across 2 model families."
+    },
+    {
+      "rank": 3,
+      "id": "stencil-warm-prewalk",
+      "component": "True Stencil Prewalk (Warm Frontier 1st-Edit -> Fast Executor Swap)",
+      "trial": "Trial A",
+      "verdict": "KEEP",
+      "confidence": "Medium-High",
+      "headline_metric": "-43.4% cost ($0.0990 vs $0.1750) · -57.9% frontier tokens · 3/4 pass (tied #1)",
+      "delta_summary": "Matched Frontier Cold pass rate (3/4; 21/22 checks vs 20/22) while cutting dollar-equivalent cost 43.4% and frontier tokens 57.9% across real multi-file research tasks.",
+      "action": "Prioritize warm mid-trajectory frontier->fast swap on Overmind open harness (`omp` + `paid_proxy.go`) for Opus/Sonnet/Astra multi-file jobs.",
+      "reversal_rule": "Hold rollout on complex concurrency refactors if pass rate trails Frontier Cold by >10pp on N>=12 harder multi-file tasks."
+    },
+    {
+      "rank": 4,
+      "id": "cheap-llm-preindex",
+      "component": "Inverted Cheap-LLM Pre-Index (Helium Read-Only Map -> Frontier Edit)",
+      "trial": "Trial A",
+      "verdict": "KEEP",
+      "confidence": "Medium-High",
+      "headline_metric": "-28.5% cost ($0.1251 vs $0.1750) · -18.5% wall time (43.5s vs 53.3s) · 3/4 pass",
+      "delta_summary": "Unlike `/plan` (expensive reads -> cheap edits, +14% cost), inverting to a $0.004 Helium read-only signature map slashed Frontier cached reads by 38.7% and cut wall-clock latency 18.5% with zero harness changes.",
+      "action": "Adopt optional Helium pre-map step immediately on closed subscription CLIs before large multi-file Frontier edits.",
+      "reversal_rule": "Cut if cheap pre-map hallucinates file paths or increases total wall time on >500-file Go repos like Overmind."
+    },
+    {
+      "rank": 5,
+      "id": "generic-saas-composite-fix",
+      "component": "Generic SaaS + UI Unslop Penalized Hillclimbing Composite (v2 Grader)",
+      "trial": "Fix 0 & Trial B",
+      "verdict": "KEEP",
+      "confidence": "High",
+      "headline_metric": "Wave 1 flip: Marmalade #1 (80.22) vs Ban-Only #3 (63.68) · Trial B: B3 #1 (67.69)",
+      "delta_summary": "Fixed the Wave 1 grader gap where naive scoring over-ranked Ban-Only (83.68, 2/3 Generic SaaS) over Marmalade (80.22, 0/3), and prevented Trial B naive scoring from picking Marmalade-only (45.19 DOM defects) over Marmalade+Unslop (0.00 defects).",
+      "action": "Make v2 composite (`-0.30 × generic_saas_pct - 0.25 × unslop_defect_score`) the default selector in `evals/spellbook-compositional/lib/stats.mjs`.",
+      "reversal_rule": "Recalibrate penalty weights once Phaedrus human Elo swipes reach N>=50 pairs."
+    },
+    {
+      "rank": 6,
+      "id": "raw-codegraph-frontier-dump",
+      "component": "Raw Hybrid CodeGraph Filename Brief Injected Straight Into Frontier Prompt (A2)",
+      "trial": "Trial A",
+      "verdict": "ITERATE",
+      "confidence": "Medium-High",
+      "headline_metric": "+15.1% cost ($0.2013 vs $0.1750) · +28.1% frontier tokens · 3/4 pass",
+      "delta_summary": "Dumping 10 impact filenames + 7 test targets without exported signatures induced extra Frontier file reads and broader test runs on a 117-file repo (212ms build, 0 LLM tokens, but higher Frontier read bill).",
+      "action": "Iterate `codegraph -mode impact` to emit <=5 tight files with inline exported signatures/line ranges, OR feed CodeGraph to the cheap Helium pre-indexer instead of directly into Frontier.",
+      "reversal_rule": "Promote to direct turn-0 Frontier injection if tight signature-enriched briefs cut Frontier tokens >=15% on 690-file Overmind."
+    },
+    {
+      "rank": 7,
+      "id": "oneliner-1337-self-critique",
+      "component": "@1337isnot1337 One-Liner (\"predict and preemptively address my sharpest criticisms\")",
+      "trial": "Trial C",
+      "verdict": "ITERATE",
+      "confidence": "High",
+      "headline_metric": "0 extra hidden traps caught (30/32) · +5% to +11.3% tokens · +0.75 blind ship score (C3)",
+      "delta_summary": "Caught 0 additional deterministic traps across both Neon and Helium (30/32 = baseline) while adding +11.3% (Neon) / +5.0% (Helium) output tokens and erasing C2 savings when combined (+22.1% vs C2). Lifted blind staff-engineer ship score 4.75 -> 5.25 (C1) and 5.50 (C3).",
+      "action": "CUT from always-on Spellbook core; ITERATE as an explicit opt-in pre-PR self-review / architecture-critique pass when quality margin outweighs token budget.",
+      "reversal_rule": "Promote to core only if open-ended architecture evals show >=+15pp defect reduction on tasks without explicit safeguard skills."
+    },
+    {
+      "rank": 8,
+      "id": "unslop-standalone-without-marmalade",
+      "component": "UI Unslop Geometry Rules Alone Without Marmalade Anchors (B2)",
+      "trial": "Trial B",
+      "verdict": "CUT",
+      "confidence": "High",
+      "headline_metric": "0.00 DOM defects, but 5.75/10 craft (lowest) & 50.0% Decision-2 Generic SaaS (highest)",
+      "delta_summary": "Geometry/copy rules cleanly zeroed DOM unslop violations (0.00) but could not supply distinct aesthetic identity on their own (lowest blind craft 5.75/10, highest Decision-2 Generic SaaS 50.0%).",
+      "action": "Cut standalone Unslop-only prompt arm; always compose UI Unslop rules with Marmalade multi-family visual anchors (B3).",
+      "reversal_rule": "None — strictly dominated by B3 (higher craft, higher diversity, lower Generic SaaS, identical 0.00 DOM defects)."
+    }
+  ]
+}

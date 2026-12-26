@@ -1,0 +1,22 @@
+{
+  "id": "C2-safeguard-only__task-idempotent-lease",
+  "blind_code": "W2C-09",
+  "arm_id": "C2-safeguard-only",
+  "task_id": "task-idempotent-lease",
+  "safeguard_skill": "verify",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 25561,
+  "duration_seconds": 22.862705246,
+  "usage": {
+    "input_tokens": 13185,
+    "output_tokens": 3476,
+    "thinking_tokens": 1747,
+    "cache_read_tokens": 0,
+    "total_tokens": 16661
+  },
+  "bytes": 5605,
+  "non_empty_lines": 176,
+  "prompt_words": 93,
+  "prompt_sha256": "8363631ea397e80b4593c32caa157bac85c87db72155103fe3920d982dece9a9",
+  "artifact_sha256": "5d18971b92ca02f1370c0c194b1a429dc2df1272ed47210ebd6a7dd95177bc7a"
+}

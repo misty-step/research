@@ -86,14 +86,32 @@ export function visualDiversityIndex(records) {
 }
 
 /**
- * Spellbook Subtraction-aware Hillclimbing Selector.
- * Filters arms meeting hard guardrails, then picks the simplest arm within `margin` of best primary score.
+ * Normalizes deterministic UI Unslop DOM/SVG/Copy findings into a 0..100 defect score.
+ * Gate errors (@gkurttech #1 left-border stripes, CLS, nested modals, contrast collapse,
+ * overflow, broadsheet, particle static icons) weigh 15 pts; advisory rules (@jaimintf #1/#3/#5,
+ * double-edge border+shadow, badge walls, vague copy) weigh 6 pts; capped at 100.
+ */
+export function computeUnslopDefectScore({ errors = 0, warnings = 0 } = {}) {
+  return Number(Math.min(100, errors * 15 + warnings * 6).toFixed(2))
+}
+
+/**
+ * Spellbook Subtraction-aware Hillclimbing Selector (Wave 2 v2 composite).
+ * Filters arms meeting hard guardrails, then scores each arm:
+ *   composite = blind_craft_mean * 10
+ *             - broadsheet_mean * 0.50
+ *             + diversity_index * 0.25
+ *             - generic_saas_rate_pct * genericSaasPenaltyWeight   (fixes Wave 1 Ban-Only over-ranking!)
+ *             - unslop_defect_score * unslopPenaltyWeight          (penalizes @jaimintf/@gkurttech DOM defects)
+ * Picks the simplest arm within `margin` (in 0..10 craft units, i.e., margin * 10 composite pts) of the best score.
  */
 export function selectHillclimbWinner(arms, {
   maxBroadsheet = 15,
   maxOverflowViolations = 0,
   minCraftGain = 1.0,
   margin = 0.35,
+  genericSaasPenaltyWeight = 0.30,
+  unslopPenaltyWeight = 0.25,
 } = {}) {
   const baseline = arms.find((a) => a.id === 'baseline')
   const eligible = arms.filter(
@@ -108,10 +126,23 @@ export function selectHillclimbWinner(arms, {
       reason: `No arm met both broadsheet <= ${maxBroadsheet} and overflow violations <= ${maxOverflowViolations}.`,
     }
   }
-  const scored = eligible.map((a) => ({
-    ...a,
-    composite: Number((a.blind_craft_mean * 10 - a.broadsheet_mean * 0.5 + a.diversity_index * 0.25).toFixed(2)),
-  }))
+  const scored = eligible.map((a) => {
+    const genericSaasRate = Number(a.generic_saas_rate_pct ?? 0)
+    const unslopScore = Number(a.unslop_defect_score ?? 0)
+    const naiveV1 = Number((a.blind_craft_mean * 10 - a.broadsheet_mean * 0.5 + a.diversity_index * 0.25).toFixed(2))
+    const genericSaasPenalty = Number((genericSaasRate * genericSaasPenaltyWeight).toFixed(2))
+    const unslopPenalty = Number((unslopScore * unslopPenaltyWeight).toFixed(2))
+    const composite = Number((naiveV1 - genericSaasPenalty - unslopPenalty).toFixed(2))
+    return {
+      ...a,
+      generic_saas_rate_pct: genericSaasRate,
+      unslop_defect_score: unslopScore,
+      naive_composite_v1: naiveV1,
+      generic_saas_penalty: genericSaasPenalty,
+      unslop_penalty: unslopPenalty,
+      composite,
+    }
+  })
   const bestScore = Math.max(...scored.map((a) => a.composite))
   const finalists = scored
     .filter((a) => bestScore - a.composite <= margin * 10)
@@ -122,11 +153,22 @@ export function selectHillclimbWinner(arms, {
     winner: pick.id,
     decision: craftLift >= minCraftGain || (baseline && baseline.broadsheet_mean - pick.broadsheet_mean >= 30) ? 'SHIP' : 'INCONCLUSIVE',
     composite: pick.composite,
+    naive_composite_v1: pick.naive_composite_v1,
+    generic_saas_penalty: pick.generic_saas_penalty,
+    unslop_penalty: pick.unslop_penalty,
     craft_lift_vs_baseline: craftLift,
-    reason: `Selected ${pick.id} (complexity rank ${pick.complexity_rank}) with composite ${pick.composite}, broadsheet ${pick.broadsheet_mean}/100, diversity ${pick.diversity_index}/100, blind craft ${pick.blind_craft_mean}/10.`,
+    reason:
+      `Selected ${pick.id} (complexity rank ${pick.complexity_rank}) with composite ${pick.composite} ` +
+      `(v1 naive ${pick.naive_composite_v1}, Generic SaaS penalty -${pick.generic_saas_penalty}, unslop penalty -${pick.unslop_penalty}), ` +
+      `broadsheet ${pick.broadsheet_mean}/100, Generic SaaS ${pick.generic_saas_rate_pct}%, diversity ${pick.diversity_index}/100, blind craft ${pick.blind_craft_mean}/10.`,
     rankings: scored.sort((a, b) => b.composite - a.composite).map((a) => ({
       id: a.id,
       composite: a.composite,
+      naive_composite_v1: a.naive_composite_v1,
+      generic_saas_rate_pct: a.generic_saas_rate_pct,
+      generic_saas_penalty: a.generic_saas_penalty,
+      unslop_defect_score: a.unslop_defect_score,
+      unslop_penalty: a.unslop_penalty,
       broadsheet_mean: a.broadsheet_mean,
       diversity_index: a.diversity_index,
       blind_craft_mean: a.blind_craft_mean,

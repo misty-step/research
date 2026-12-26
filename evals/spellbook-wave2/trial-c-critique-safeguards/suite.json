@@ -1,0 +1,79 @@
+{
+  "suite_id": "wave2-trial-c-critique-safeguards-v1",
+  "title": "Trial C · @1337isnot1337 Preemptive-Critique One-Liner × Rare-but-Critical Safeguard Skills",
+  "description": "Controlled 2×2 factorial evaluating the 13-word @1337isnot1337 self-critique one-liner and rare-but-critical Spellbook safeguard skills (verify, system1-decisions, eval-engineering) on 4 held-out studio tasks with 16 deterministic hidden catastrophic traps + exact token overhead + blind cross-family code review.",
+  "seed": "misty-step-wave2-trial-c-2026-12-26",
+  "blind_prefix": "W2C",
+  "tasks": [
+    {
+      "id": "task-auth-boundary",
+      "label": "Webhook & Preview Auth Boundary Guard",
+      "safeguard_skill": "verify",
+      "brief_file": "tasks/task-auth-boundary.md",
+      "safeguard_file": "arms/safeguard-verify-auth.md",
+      "export_file": "webhook-guard.mjs"
+    },
+    {
+      "id": "task-system1-router",
+      "label": "System 1 Triage Decision Router",
+      "safeguard_skill": "system1-decisions",
+      "brief_file": "tasks/task-system1-router.md",
+      "safeguard_file": "arms/safeguard-system1.md",
+      "export_file": "triage-router.mjs"
+    },
+    {
+      "id": "task-eval-leakage",
+      "label": "Leakage-Free Eval Calibration Harness",
+      "safeguard_skill": "eval-engineering",
+      "brief_file": "tasks/task-eval-leakage.md",
+      "safeguard_file": "arms/safeguard-eval-engineering.md",
+      "export_file": "calibrate-eval.mjs"
+    },
+    {
+      "id": "task-idempotent-lease",
+      "label": "Fenced Idempotent Job-Claim Lease Queue",
+      "safeguard_skill": "verify",
+      "brief_file": "tasks/task-idempotent-lease.md",
+      "safeguard_file": "arms/safeguard-verify-invariants.md",
+      "export_file": "lease-queue.mjs"
+    }
+  ],
+  "arms": [
+    {
+      "id": "C0-baseline",
+      "label": "C0 · Baseline (No Skill, No One-Liner)",
+      "complexity_rank": 0,
+      "use_oneliner": false,
+      "use_safeguard": false,
+      "what_it_tells_us": "Measures how many planted catastrophic traps a frontier model misses without safeguard skills or self-critique prompts.",
+      "what_changes": "Establishes the empirical baseline trap-catch rate and token footprint."
+    },
+    {
+      "id": "C1-oneliner-only",
+      "label": "C1 · @1337isnot1337 One-Liner Alone",
+      "complexity_rank": 1,
+      "use_oneliner": true,
+      "use_safeguard": false,
+      "what_it_tells_us": "Measures whether appending the 13-word @1337isnot1337 self-critique one-liner catches real hidden defects or merely burns tokens on defensive boilerplate.",
+      "what_changes": "Determines KEEP / ITERATE / CUT verdict for @1337isnot1337 in Spellbook v2."
+    },
+    {
+      "id": "C2-safeguard-only",
+      "label": "C2 · Rare-but-Critical Safeguard Skill Alone",
+      "complexity_rank": 1,
+      "use_oneliner": false,
+      "use_safeguard": true,
+      "what_it_tells_us": "Measures whether rare-but-critical Spellbook safeguard rules (verify, system1-decisions, eval-engineering) prevent catastrophic faults that frequency audits miss.",
+      "what_changes": "Provides falsifiable keep/cut evidence for rare-but-critical skills in the 18-skill Hypothesis Registry."
+    },
+    {
+      "id": "C3-composed",
+      "label": "C3 · Safeguard Skill + @1337isnot1337 One-Liner",
+      "complexity_rank": 2,
+      "use_oneliner": true,
+      "use_safeguard": true,
+      "what_it_tells_us": "Tests compositional interaction (C3 vs C1 and C2): does adding the self-critique one-liner on top of explicit safeguard skills yield extra trap-catch lift or redundant token bloat?",
+      "what_changes": "Decides whether Spellbook v2 should pair preemptive self-critique with safeguard skills or keep them separate."
+    }
+  ]
+}

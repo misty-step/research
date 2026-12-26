@@ -1,0 +1,22 @@
+{
+  "id": "C0-baseline__task-system1-router",
+  "blind_code": "W2C-08",
+  "arm_id": "C0-baseline",
+  "task_id": "task-system1-router",
+  "safeguard_skill": "system1-decisions",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 21568,
+  "duration_seconds": 18.684968504,
+  "usage": {
+    "input_tokens": 12822,
+    "output_tokens": 2483,
+    "thinking_tokens": 1157,
+    "cache_read_tokens": 0,
+    "total_tokens": 15305
+  },
+  "bytes": 4622,
+  "non_empty_lines": 135,
+  "prompt_words": 16,
+  "prompt_sha256": "6a21ef207ebb26a6843a696a87022e52f2d8482d470dd5d4646fa61c4caea937",
+  "artifact_sha256": "d41a19e7bbfb44c1dd0fca4c30f1e491d41f681e27b133eedfa752e350214f4f"
+}

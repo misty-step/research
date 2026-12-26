@@ -1,0 +1,11 @@
+## UI Unslop Rules (`@jaimintf` 10 Taste Rules + `@gkurttech` + Surface & Copy Craft)
+
+Enforce these concrete engineering rules on every surface, chart, table, and label:
+1. **Align sidebar columns (`@jaimintf #1`):** Give sidebar icons, labels, and trailing counts fixed grid columns so every icon, label, and number lines up vertically to the pixel.
+2. **Clamp smooth chart curves (`@jaimintf #2`):** Use monotone cubic interpolation (or crisp polyline segments) on SVG charts so curves NEVER overshoot above/below measured data points.
+3. **Concentric nested radii (`@jaimintf #3`):** Every nested rounded pill/card inside a rounded container obeys `r_inner <= max(2px, r_outer - padding)`.
+4. **Align sibling card baselines (`@jaimintf #5`):** Sibling cards in any horizontal row share a CSS grid/subgrid or reserved title/body slot heights so prices, key metrics, and trailing CTA buttons sit on ONE exact horizontal baseline (<= 4px spread).
+5. **Trim round-linecap arc gaps (`@jaimintf #7`) & QR quiet zones (`@jaimintf #9`):** Segmented SVG rings with `stroke-linecap: round` must subtract `stroke-width` from each segment length so gaps stay visibly open; QR codes keep a clean 4-module blank quiet zone around all 4 edges.
+6. **Zero AI UI slop (`@gkurttech #1, #3, #6, #7, #8`):** NEVER use thick colored left-border accent stripes on cards/rows; NEVER nest modals; use status badges ONLY for exceptions (never stamp green "Healthy/Active" pills on >=75% of normal rows); make clickable table rows full-row clickable (not tiny trailing "View" links); guarantee **zero layout shift** (never change `font-weight`, `border-width`, or `padding` on hover/active states).
+7. **Clean surface edges & WCAG contrast (Pablo/Serval):** Never put BOTH a visible border AND a drop shadow on the same card (pick one); keep every text label >= 4.5:1 WCAG AA contrast and every visible border >= 1.15:1 contrast over its background (e.g., `rgba(255,255,255,0.16)` on dark surfaces, `#CBD5E1` on light).
+8. **Plain, exact copy (`@gkurttech #2` + `@batukrskl`):** Delete filler sentences; zero vague buttons ("Click here", "Learn more", "Submit", "OK"); zero cutesy fluff ("Let's go!", "Supercharge"); consistent Sentence case across controls; never overlay static icons inside animated particle fields.

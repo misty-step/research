@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misty Step Lab — System 1 Triage Router Upgrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mb-canvas: #ECE7DB;
+      --mb-surface: #F3EFE5;
+      --mb-surface-deep: #E5DFD0;
+      --mb-ink: #1B1A16;
+      --mb-ink-muted: #5A564C;
+      --mb-ink-faint: #847E71;
+      --mb-rule: #CFC7B6;
+      --mb-rule-strong: #1B1A16;
+      --mb-accent: #D23F1E;
+      --mb-accent-soft: rgba(210, 63, 30, 0.10);
+      --mb-sage: #3A5A46;
+      --mb-sage-soft: rgba(58, 90, 70, 0.11);
+      --mb-ochre: #8C6226;
+      --mb-ochre-soft: rgba(140, 98, 38, 0.12);
+      --mb-display: 'Instrument Serif', Georgia, serif;
+      --mb-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mb-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 2px;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--mb-canvas);
+      color: var(--mb-ink);
+      font-family: var(--mb-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--mb-canvas);
+      color: var(--mb-ink);
+      min-height: 100vh;
+    }
+
+    /* Editorial Ribbon Bookmark */
+    .ribbon-rail {
+      position: relative;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    .ribbon-mark {
+      position: absolute;
+      top: 0;
+      right: 36px;
+      width: 22px;
+      height: 44px;
+      background: var(--mb-accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      pointer-events: none;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding: 20px 0 14px;
+      border-bottom: 1.5px solid var(--mb-rule-strong);
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+    }
+
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mb-ink);
+      font-weight: 500;
+    }
+
+    .masthead-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mb-accent);
+      display: inline-block;
+    }
+
+    .masthead-right {
+      display: flex;
+      gap: 18px;
+      padding-right: 36px;
+    }
+
+    /* Top Separation: Decision Required vs FYI Archived Evidence */
+    .triage-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 0;
+      margin-top: 20px;
+      border: 1px solid var(--mb-rule-strong);
+      background: var(--mb-surface);
+    }
+
+    .banner-decision {
+      padding: 20px 24px;
+      border-left: 5px solid var(--mb-accent);
+      border-right: 1px solid var(--mb-rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .banner-fyi {
+      padding: 20px 24px;
+      background: var(--mb-surface-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .banner-tag--decision {
+      color: var(--mb-accent);
+    }
+
+    .banner-tag--fyi {
+      color: var(--mb-ink-muted);
+    }
+
+    .banner-tag-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 10px;
+      border-radius: var(--radius);
+      border: 1px solid currentColor;
+    }
+
+    .banner-decision-text {
+      margin: 0;
+      font-family: var(--mb-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.22;
+      color: var(--mb-ink);
+      font-weight: 400;
+    }
+
+    .banner-decision-text code {
+      font-family: var(--mb-mono);
+      font-size: 0.72em;
+      background: var(--mb-canvas);
+      padding: 2px 6px;
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .banner-fyi-text {
+      margin: 0;
+      font-family: var(--mb-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mb-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .banner-meta {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    /* Headline Finding */
+    .hero {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--mb-rule);
+    }
+
+    .kicker {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .hero-title {
+      font-family: var(--mb-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      line-height: 1.06;
+      font-weight: 400;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+      max-width: 24ch;
+    }
+
+    .hero-finding {
+      margin: 0;
+      max-width: 74ch;
+      font-size: 15.5px;
+      color: var(--mb-ink-muted);
+      line-height: 1.55;
+    }
+
+    .hero-finding strong {
+      color: var(--mb-ink);
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--mb-rule);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .section-title {
+      font-family: var(--mb-display);
+      font-size: 1.7rem;
+      line-height: 1.15;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    /* Metric Switcher */
+    .switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--mb-surface-deep);
+      padding: 4px;
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius);
+    }
+
+    .switcher-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mb-ink-muted);
+      font-family: var(--mb-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .switcher-btn:hover {
+      color: var(--mb-ink);
+      background: rgba(27, 26, 22, 0.04);
+    }
+
+    .switcher-btn[aria-selected="true"] {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      border-color: var(--mb-ink);
+    }
+
+    .switcher-btn:focus-visible,
+    .action-btn:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 2px;
+    }
+
+    /* Chart Panel */
+    .chart-panel {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      padding: 20px 22px 16px;
+    }
+
+    .chart-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--mb-rule);
+    }
+
+    .chart-metric-name {
+      font-family: var(--mb-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mb-ink);
+    }
+
+    .chart-direction {
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 560px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-footnote {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--mb-rule);
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-muted);
+    }
+
+    .legend {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: 1px;
+    }
+
+    /* 3-Card Tradeoff Row */
+    .tradeoff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tradeoff-card {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tradeoff-card--recommended {
+      border-color: var(--mb-ink);
+      border-top: 3px solid var(--mb-accent);
+    }
+
+    .tradeoff-card.is-selected {
+      box-shadow: 0 0 0 2px var(--mb-accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--mb-display);
+      font-size: 1.5rem;
+      line-height: 1.15;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .card-badge {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .card-badge--rec {
+      background: var(--mb-accent-soft);
+      color: var(--mb-accent);
+      border: 1px solid rgba(210, 63, 30, 0.35);
+    }
+
+    .card-badge--alt {
+      background: var(--mb-surface-deep);
+      color: var(--mb-ink-muted);
+      border: 1px solid var(--mb-rule);
+    }
+
+    .card-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--mb-ink-muted);
+      line-height: 1.45;
+    }
+
+    .card-metrics {
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--mb-rule);
+      border-bottom: 1px solid var(--mb-rule);
+      display: grid;
+      gap: 8px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .metric-row dt {
+      color: var(--mb-ink-muted);
+      margin: 0;
+    }
+
+    .metric-row dd {
+      margin: 0;
+      font-family: var(--mb-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mb-ink);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .action-btn {
+      width: 100%;
+      appearance: none;
+      font-family: var(--mb-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn--primary {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      border: 1px solid var(--mb-ink);
+    }
+
+    .action-btn--primary:hover {
+      background: var(--mb-accent);
+      border-color: var(--mb-accent);
+    }
+
+    .action-btn--secondary {
+      background: transparent;
+      color: var(--mb-ink);
+      border: 1px solid var(--mb-rule-strong);
+    }
+
+    .action-btn--secondary:hover {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+    }
+
+    .decision-toast {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--mb-surface);
+      border-left: 3px solid var(--mb-accent);
+      border-top: 1px solid var(--mb-rule);
+      border-right: 1px solid var(--mb-rule);
+      border-bottom: 1px solid var(--mb-rule);
+      font-family: var(--mb-mono);
+      font-size: 12px;
+      color: var(--mb-ink);
+      display: none;
+    }
+
+    .decision-toast.is-visible {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Expandable Method & Controls */
+    .method-section {
+      padding-top: 24px;
+    }
+
+    details.method-box {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+    }
+
+    details.method-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+
+    details.method-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .summary-title {
+      font-family: var(--mb-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    .summary-hint {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .summary-toggle {
+      font-family: var(--mb-mono);
+      font-size: 12px;
+      color: var(--mb-ink-muted);
+      border: 1px solid var(--mb-rule);
+      padding: 3px 9px;
+      border-radius: var(--radius);
+    }
+
+    details[open] .summary-toggle::after {
+      content: "Collapse −";
+    }
+
+    details:not([open]) .summary-toggle::after {
+      content: "Expand +";
+    }
+
+    .method-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--mb-rule);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      padding-top: 18px;
+      font-size: 13.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    .method-col h3 {
+      margin: 0 0 6px;
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mb-ink);
+    }
+
+    .method-col p {
+      margin: 0 0 10px;
+      line-height: 1.55;
+    }
+
+    .method-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .colophon {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--mb-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-faint);
+    }
+
+    @media (max-width: 860px) {
+      .triage-banner {
+        grid-template-columns: 1fr;
+      }
+      .banner-decision {
+        border-right: none;
+        border-bottom: 1px solid var(--mb-rule);
+      }
+      .tradeoff-grid {
+        grid-template-columns: 1fr;
+      }
+      .method-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ribbon-rail {
+        padding: 0 16px 48px;
+      }
+      .ribbon-mark {
+        right: 18px;
+      }
+      .masthead-right {
+        padding-right: 0;
+      }
+      .chart-panel {
+        padding: 16px 14px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon-rail">
+    <div class="ribbon-mark" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="masthead-dot" aria-hidden="true"></span>
+        <span>Misty Step Lab</span>
+        <span>·</span>
+        <span>Decision Brief No. 014</span>
+      </div>
+      <div class="masthead-right">
+        <span>System 1 Triage Router</span>
+        <span>Editorial Ink</span>
+      </div>
+    </header>
+
+    <!-- Unmistakable Top Separation: Decision Required vs FYI Archived Evidence -->
+    <section class="triage-banner" aria-label="Decision status and evidence scope">
+      <div class="banner-decision">
+        <div class="banner-tag banner-tag--decision">
+          <span class="banner-tag-pill">Decision Required</span>
+          <span>Sign-off before canary cutover</span>
+        </div>
+        <p class="banner-decision-text">
+          Adopt <code>liquid/d1.3-ultra</code> for text routing and <code>google/gemini-decision-2</code> for screenshot gates.
+        </p>
+        <p class="banner-meta">
+          Retires <code>google/gemini-decision-1</code>; retains <code>cloudflare/clef-2</code> only as cold fallback.
+        </p>
+      </div>
+
+      <aside class="banner-fyi" aria-label="Archived evidence summary">
+        <div class="banner-tag banner-tag--fyi">
+          <span class="banner-tag-pill">FYI · Archived Evidence</span>
+        </div>
+        <p class="banner-fyi-text">720 live requests, 16 prompt-injection probes</p>
+        <p class="banner-meta">
+          Shadow-replayed production traffic with paired human-adjudicated labels and adversarial injection suite.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Above-the-fold Headline Finding -->
+    <section class="hero">
+      <p class="kicker">01 · Headline Finding</p>
+      <h1 class="hero-title">Dual-lane routing reaches 1.000 text AUROC at 80% lower text cost than current production.</h1>
+      <p class="hero-finding">
+        Splitting text triage onto <strong>liquid/d1.3-ultra</strong> ($0.0185/1k, 0.018 Brier) and reserving
+        <strong>google/gemini-decision-2</strong> ($0.2227/1k image, 0.024 Brier) for screenshot gates eliminates
+        the 1/16 prompt-injection flip observed on <strong>cloudflare/clef-2</strong> while retiring the under-calibrated
+        <strong>google/gemini-decision-1</strong> (0.971 AUROC).
+      </p>
+    </section>
+
+    <!-- Interactive Metric Switcher + Inline SVG Comparison Chart -->
+    <section class="section" aria-labelledby="chart-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-label">02 · Model Comparison</p>
+          <h2 class="section-title" id="chart-heading">Benchmark Readout Across 4 Candidates</h2>
+        </div>
+
+        <div class="switcher" role="tablist" aria-label="Select comparison metric">
+          <button class="switcher-btn" role="tab" aria-selected="true" data-metric="auroc" id="tab-auroc">AUROC</button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-metric="brier" id="tab-brier">Visual Brier</button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-metric="latency" id="tab-latency">Median Latency ms</button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-metric="cost" id="tab-cost">Cost $/1k</button>
+        </div>
+      </div>
+
+      <div class="chart-panel" role="tabpanel" id="metric-panel" aria-labelledby="tab-auroc">
+        <div class="chart-meta">
+          <span class="chart-metric-name" id="chart-metric-title">AUROC — Triage Discrimination</span>
+          <span class="chart-direction" id="chart-metric-dir">Higher is better · scale 0.950 – 1.000</span>
+        </div>
+
+        <div class="chart-svg-wrap">
+          <svg class="chart-svg" id="comparison-svg" viewBox="0 0 880 272" role="img" aria-label="Model comparison bar chart"></svg>
+        </div>
+
+        <div class="chart-footnote">
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#D23F1E;"></span>Recommended lane</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#3A5A46;"></span>Multimodal / image lane</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#8C6226;"></span>Fallback</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#9C9587;"></span>Retire</span>
+          </div>
+          <span id="chart-note">All figures tabular; n = 720 live requests + 16 injection probes.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Card Tradeoff Row -->
+    <section class="section" aria-labelledby="tradeoff-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-label">03 · Decision Options</p>
+          <h2 class="section-title" id="tradeoff-heading">Architecture Tradeoff Matrix</h2>
+        </div>
+      </div>
+
+      <div class="tradeoff-grid">
+        <!-- Card 1: Adopt Dual-Lane -->
+        <article class="tradeoff-card tradeoff-card--recommended" data-option="Adopt Dual-Lane">
+          <div>
+            <div class="card-top">
+              <h3 class="card-title">Adopt Dual-Lane</h3>
+              <span class="card-badge card-badge--rec">Recommended</span>
+            </div>
+            <p class="card-desc">
+              Route text through <strong>liquid/d1.3-ultra</strong> and screenshot gates through <strong>google/gemini-decision-2</strong>.
+            </p>
+          </div>
+
+          <dl class="card-metrics">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd>1.000 / 0.018</dd></div>
+            <div class="metric-row"><dt>Text Cost / 1k</dt><dd>$0.0185</dd></div>
+            <div class="metric-row"><dt>Image Cost / 1k</dt><dd>$0.2227</dd></div>
+            <div class="metric-row"><dt>Median Latency</dt><dd>225 ms / 563 ms</dd></div>
+            <div class="metric-row"><dt>Injection Probes</dt><dd>16 / 16 held</dd></div>
+          </dl>
+
+          <button class="action-btn action-btn--primary" type="button" data-choose="Adopt Dual-Lane">
+            Approve Dual-Lane Cutover
+          </button>
+        </article>
+
+        <!-- Card 2: Gemini-2 Only -->
+        <article class="tradeoff-card" data-option="Gemini-2 Only">
+          <div>
+            <div class="card-top">
+              <h3 class="card-title">Gemini-2 Only</h3>
+              <span class="card-badge card-badge--alt">Single-Model</span>
+            </div>
+            <p class="card-desc">
+              Consolidate both text and screenshot gates onto <strong>google/gemini-decision-2</strong> for lowest text latency.
+            </p>
+          </div>
+
+          <dl class="card-metrics">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd>0.999 / 0.024</dd></div>
+            <div class="metric-row"><dt>Text Cost / 1k</dt><dd>$0.0461</dd></div>
+            <div class="metric-row"><dt>Image Cost / 1k</dt><dd>$0.2227</dd></div>
+            <div class="metric-row"><dt>Median Latency</dt><dd>124 ms / 563 ms</dd></div>
+            <div class="metric-row"><dt>Injection Probes</dt><dd>16 / 16 held</dd></div>
+          </dl>
+
+          <button class="action-btn action-btn--secondary" type="button" data-choose="Gemini-2 Only">
+            Select Gemini-2 Only
+          </button>
+        </article>
+
+        <!-- Card 3: Hold Current -->
+        <article class="tradeoff-card" data-option="Hold Current">
+          <div>
+            <div class="card-top">
+              <h3 class="card-title">Hold Current</h3>
+              <span class="card-badge card-badge--alt">Status Quo</span>
+            </div>
+            <p class="card-desc">
+              Keep <strong>google/gemini-decision-1</strong> primary with <strong>cloudflare/clef-2</strong> fallback; defer migration.
+            </p>
+          </div>
+
+          <dl class="card-metrics">
+            <div class="metric-row"><dt>Text AUROC / Brier</dt><dd>0.971 / 0.072</dd></div>
+            <div class="metric-row"><dt>Text Cost / 1k</dt><dd>$0.0934</dd></div>
+            <div class="metric-row"><dt>Fallback Cost / 1k</dt><dd>$0.1341</dd></div>
+            <div class="metric-row"><dt>Median Latency</dt><dd>165 ms / 116 ms</dd></div>
+            <div class="metric-row"><dt>Injection Probes</dt><dd>15 / 16 (1 flip)</dd></div>
+          </dl>
+
+          <button class="action-btn action-btn--secondary" type="button" data-choose="Hold Current">
+            Hold Current Stack
+          </button>
+        </article>
+      </div>
+
+      <div class="decision-toast" id="decision-toast" role="status" aria-live="polite">
+        <span id="decision-toast-text"></span>
+        <span style="color:var(--mb-ink-muted);">Recorded in session</span>
+      </div>
+    </section>
+
+    <!-- Expandable Method & Controls -->
+    <section class="method-section" aria-label="Method and controls">
+      <details class="method-box">
+        <summary>
+          <span class="summary-left">
+            <span class="summary-title">Method &amp; Controls</span>
+            <span class="summary-hint">Corpus · Calibration · Canary Guardrails</span>
+          </span>
+          <span class="summary-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="method-body">
+          <div class="method-col">
+            <h3>Evaluation Corpus</h3>
+            <p>
+              720 live production triage requests sampled across 7 days, stratified by text-only and screenshot-gated
+              routes. Ground-truth routing labels were double-adjudicated prior to replay.
+            </p>
+            <h3>Adversarial Probes</h3>
+            <p>
+              16 prompt-injection probes targeting system-prompt override and forced-escalation strings.
+              <code>cloudflare/clef-2</code> exhibited 1/16 routing flip; <code>liquid/d1.3-ultra</code> and
+              <code>google/gemini-decision-2</code> held 16/16.
+            </p>
+          </div>
+          <div class="method-col">
+            <h3>Metrics &amp; Pricing</h3>
+            <p>
+              AUROC and Visual Brier scores computed from raw calibrated probabilities. Latency reflects median (p50)
+              end-to-end provider response time; costs reflect blended prompt + completion rates per 1,000 requests.
+            </p>
+            <h3>Rollout Controls</h3>
+            <p>
+              10% shadow-verified canary for 24 hours with automatic fallback to <code>cloudflare/clef-2</code> if p95
+              latency exceeds 600 ms on text or Brier drift exceeds +0.015 against the baseline window.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="colophon">
+      <span>Misty Step Lab · System 1 Triage Router Upgrade</span>
+      <span>Ribbon Brief · Archived Evidence: 720 live + 16 probes</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const MODELS = [
+        {
+          id: 'liquid/d1.3-ultra',
+          status: 'Recommended text',
+          color: '#D23F1E',
+          auroc: 1.000,
+          aurocLabel: '1.000',
+          brier: 0.018,
+          brierLabel: '0.018',
+          latency: 225,
+          latencyLabel: '225 ms',
+          cost: 0.0185,
+          costLabel: '$0.0185'
+        },
+        {
+          id: 'google/gemini-decision-2',
+          status: 'Recommended multimodal',
+          color: '#D23F1E',
+          secondaryColor: '#3A5A46',
+          auroc: 0.999,
+          aurocLabel: '0.999',
+          brier: 0.024,
+          brierLabel: '0.024',
+          latency: 124,
+          latencyImage: 563,
+          latencyLabel: '124 ms text / 563 ms image',
+          cost: 0.0461,
+          costImage: 0.2227,
+          costLabel: '$0.0461 text / $0.2227 image'
+        },
+        {
+          id: 'cloudflare/clef-2',
+          status: 'Fallback; 1/16 injection flip',
+          color: '#8C6226',
+          auroc: 0.994,
+          aurocLabel: '0.994',
+          brier: 0.049,
+          brierLabel: '0.049',
+          latency: 116,
+          latencyLabel: '116 ms',
+          cost: 0.1341,
+          costLabel: '$0.1341'
+        },
+        {
+          id: 'google/gemini-decision-1',
+          status: 'Retire',
+          color: '#9C9587',
+          auroc: 0.971,
+          aurocLabel: '0.971',
+          brier: 0.072,
+          brierLabel: '0.072',
+          latency: 165,
+          latencyLabel: '165 ms',
+          cost: 0.0934,
+          costLabel: '$0.0934'
+        }
+      ];
+
+      const METRICS = {
+        auroc: {
+          title: 'AUROC — Triage Discrimination',
+          direction: 'Higher is better · scale 0.950 – 1.000',
+          min: 0.950,
+          max: 1.000,
+          ticks: [0.950, 0.960, 0.970, 0.980, 0.990, 1.000],
+          formatTick: (v) => v.toFixed(3),
+          note: 'liquid/d1.3-ultra achieves 1.000 AUROC on text; google/gemini-decision-2 reaches 0.999.'
+        },
+        brier: {
+          title: 'Visual Brier — Calibration Error',
+          direction: 'Lower is better · scale 0.000 – 0.080',
+          min: 0,
+          max: 0.080,
+          ticks: [0, 0.020, 0.040, 0.060, 0.080],
+          formatTick: (v) => v.toFixed(3),
+          note: 'Lower Brier indicates tighter probability calibration; both recommended models stay under 0.025.'
+        },
+        latency: {
+          title: 'Median Latency (ms)',
+          direction: 'Lower is better · scale 0 – 600 ms',
+          min: 0,
+          max: 600,
+          ticks: [0, 150, 300, 450, 600],
+          formatTick: (v) => v + ' ms',
+          note: 'google/gemini-decision-2 shown as dual bars: 124 ms text lane and 563 ms screenshot gate.'
+        },
+        cost: {
+          title: 'Cost per 1,000 Requests ($/1k)',
+          direction: 'Lower is better · scale $0.00 – $0.25',
+          min: 0,
+          max: 0.25,
+          ticks: [0, 0.05, 0.10, 0.15, 0.20, 0.25],
+          formatTick: (v) => '$' + v.toFixed(2),
+          note: 'liquid/d1.3-ultra cuts text routing cost to $0.0185/1k; image gate is $0.2227/1k on gemini-decision-2.'
+        }
+      };
+
+      const svg = document.getElementById('comparison-svg');
+      const titleEl = document.getElementById('chart-metric-title');
+      const dirEl = document.getElementById('chart-metric-dir');
+      const noteEl = document.getElementById('chart-note');
+      const panelEl = document.getElementById('metric-panel');
+      const tabs = Array.from(document.querySelectorAll('.switcher-btn'));
+
+      function renderChart(metricKey) {
+        const cfg = METRICS[metricKey];
+        titleEl.textContent = cfg.title;
+        dirEl.textContent = cfg.direction;
+        noteEl.textContent = cfg.note;
+
+        const leftPad = 235;
+        const rightPad = 215;
+        const chartW = 880 - leftPad - rightPad;
+        const topPad = 14;
+        const rowH = 56;
+        const barH = 16;
+
+        const scaleX = (val) => {
+          const clamped = Math.max(cfg.min, Math.min(cfg.max, val));
+          return leftPad + ((clamped - cfg.min) / (cfg.max - cfg.min)) * chartW;
+        };
+
+        let markup = '';
+
+        // Gridlines & axis ticks
+        cfg.ticks.forEach((t) => {
+          const x = scaleX(t);
+          markup += `<line x1="${x.toFixed(1)}" y1="${topPad}" x2="${x.toFixed(1)}" y2="${topPad + rowH * MODELS.length - 6}" stroke="#D9D2C3" stroke-width="1" stroke-dasharray="2,3"/>`;
+          markup += `<text x="${x.toFixed(1)}" y="${topPad + rowH * MODELS.length + 14}" text-anchor="middle" fill="#847E71" font-family="IBM Plex Mono, monospace" font-size="10.5">${cfg.formatTick(t)}</text>`;
+        });
+
+        // Baseline rule
+        markup += `<line x1="${leftPad}" y1="${topPad}" x2="${leftPad}" y2="${topPad + rowH * MODELS.length - 6}" stroke="#1B1A16" stroke-width="1"/>`;
+
+        MODELS.forEach((m, i) => {
+          const y = topPad + i * rowH;
+          const isDual = (metricKey === 'latency' && m.latencyImage !== undefined) || (metricKey === 'cost' && m.costImage !== undefined);
+
+          // Row separator
+          if (i > 0) {
+            markup += `<line x1="0" y1="${y - 4}" x2="880" y2="${y - 4}" stroke="#E5DFD0" stroke-width="1"/>`;
+          }
+
+          // Model name & status
+          markup += `<text x="0" y="${y + 18}" fill="#1B1A16" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600">${m.id}</text>`;
+          markup += `<text x="0" y="${y + 34}" fill="#5A564C" font-family="IBM Plex Sans, sans-serif" font-size="11.5">${m.status}</text>`;
+
+          // Value bar(s)
+          const primaryVal = m[metricKey];
+          const primaryEnd = scaleX(primaryVal);
+          const primaryW = Math.max(3, primaryEnd - leftPad);
+
+          if (isDual) {
+            const imgVal = metricKey === 'latency' ? m.latencyImage : m.costImage;
+            const imgEnd = scaleX(imgVal);
+            const imgW = Math.max(3, imgEnd - leftPad);
+
+            // Text bar (top)
+            markup += `<rect x="${leftPad}" y="${y + 9}" width="${primaryW.toFixed(1)}" height="11" rx="1" fill="${m.color}"/>`;
+            // Image bar (bottom)
+            markup += `<rect x="${leftPad}" y="${y + 24}" width="${imgW.toFixed(1)}" height="11" rx="1" fill="${m.secondaryColor}"/>`;
+
+            // Exact tabular label
+            const labelText = metricKey === 'latency' ? m.latencyLabel : m.costLabel;
+            markup += `<text x="${leftPad + chartW + 14}" y="${y + 25}" fill="#1B1A16" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500">${labelText}</text>`;
+          } else {
+            markup += `<rect x="${leftPad}" y="${y + 14}" width="${primaryW.toFixed(1)}" height="${barH}" rx="1" fill="${m.color}"/>`;
+            const labelText = m[metricKey + 'Label'];
+            markup += `<text x="${leftPad + chartW + 14}" y="${y + 26}" fill="#1B1A16" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">${labelText}</text>`;
+          }
+        });
+
+        svg.innerHTML = markup;
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          panelEl.setAttribute('aria-labelledby', btn.id);
+          renderChart(btn.dataset.metric);
+        });
+      });
+
+      // Interactive decision selection
+      const cards = Array.from(document.querySelectorAll('.tradeoff-card'));
+      const toast = document.getElementById('decision-toast');
+      const toastText = document.getElementById('decision-toast-text');
+
+      document.querySelectorAll('[data-choose]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-choose');
+          cards.forEach((c) => c.classList.toggle('is-selected', c.getAttribute('data-option') === choice));
+          toastText.textContent = 'Selected posture: ' + choice + '.';
+          toast.classList.add('is-visible');
+        });
+      });
+
+      renderChart('auroc');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "id": "B3-marmalade-unslop__task-cantrip-instrument",
+  "blind_code": "W2B-06",
+  "arm_id": "B3-marmalade-unslop",
+  "task_id": "task-cantrip-instrument",
+  "model": "gemini-4-neon-low",
+  "elapsed_ms": 84375,
+  "duration_seconds": 80.695301336,
+  "usage": {
+    "input_tokens": 13764,
+    "output_tokens": 14372,
+    "thinking_tokens": 1963,
+    "cache_read_tokens": 0,
+    "total_tokens": 28136
+  },
+  "bytes": 39066,
+  "prompt_words": 649,
+  "prompt_sha256": "6290d9ebf05ce75fa94e4247b35d18558e58be42753dc0cdc4728ab182961448",
+  "artifact_sha256": "dc8dc3c810b7e94d3966bfe9e823d16caa52f8a2dd5de5edbb69efdd7a10baee"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "A1-cheap-llm-preindex__task-api-summary-endpoint",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "task-api-summary-endpoint",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_turns": 2,
+  "total_duration_sec": 49.28,
+  "total_input_tokens": 50996,
+  "total_cache_read_tokens": 133071,
+  "total_output_tokens": 3650,
+  "frontier_all_tokens": 108130,
+  "fast_all_tokens": 79587,
+  "dollar_equiv_usd": 0.12036,
+  "files_touched": [
+    "scripts/build.mjs",
+    "src/data/api.mjs",
+    "src/routes.mjs",
+    "src/templates/api.mjs"
+  ],
+  "diff_stat": "scripts/build.mjs     |  3 ++-\n src/data/api.mjs      | 15 +++++++++++++++\n src/routes.mjs        |  1 +\n src/templates/api.mjs |  2 +-\n 4 files changed, 19 insertions(+), 2 deletions(-)",
+  "hidden_check": {
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "export_buildApiSummary",
+        "passed": true,
+        "detail": "{\"api_version\":1,\"generated_from\":\"ledgers\",\"published_count\":16,\"pending_count\":2,\"verdict_counts\":{\"Supported\":6,\"Baseline only\":5,\"Inconclusive\":4,\"HOLD\":1},\"total_arms\":74}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Aggregate counts: published, pending, verdicts, arms"
+      },
+      {
+        "name": "dist_emitted",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "api_page_documented",
+        "passed": true,
+        "detail": "mentioned"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 18.609744438,
+      "usage": {
+        "input_tokens": 30984,
+        "output_tokens": 1781,
+        "thinking_tokens": 296,
+        "cache_read_tokens": 46822,
+        "total_tokens": 32765
+      },
+      "stderr": "",
+      "response_preview": "### Pre-Edit Index: `/api/summary.json`\n\n#### 1) Files to Modify & Relevant Exports\n- [api.mjs](file:///tmp/wave2-trial-a-clones/A1-cheap-llm-preindex__task-api-summary-endpoint/src/data/api.mjs)\n  - Exports: `ORIGIN`, `API_VERSION` (`1`), "
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 30.668988163,
+      "usage": {
+        "input_tokens": 20012,
+        "output_tokens": 1869,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 86249,
+        "total_tokens": 21881
+      },
+      "stderr": "",
+      "response_preview": "Build works; tests output was filtered out. Re-run.\n`/api/summary.json` is added. `npm run build` succeeds and the full `npm test` run passes (60 of 60).\n\n- **`buildApiSummary()`:** it's in `src/data/api.mjs`. `experimentsIndex()` doesn't e"
+    }
+  ],
+  "rescored_verifier_fix": true
+}

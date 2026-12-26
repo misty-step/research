@@ -1,0 +1,75 @@
+{
+  "id": "A2-hybrid-codegraph__task-worker-readiness",
+  "arm_id": "A2-hybrid-codegraph",
+  "task_id": "task-worker-readiness",
+  "completed": true,
+  "codegraph_ms": 235,
+  "codegraph_brief_bytes": 606,
+  "total_turns": 1,
+  "total_duration_sec": 40.07,
+  "total_input_tokens": 23658,
+  "total_cache_read_tokens": 180048,
+  "total_output_tokens": 2648,
+  "frontier_all_tokens": 206354,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.16471,
+  "files_touched": [
+    "scripts/serve.mjs",
+    "src/routes.mjs",
+    "src/worker.mjs"
+  ],
+  "diff_stat": "scripts/serve.mjs |  8 ++++++++\n src/routes.mjs    |  3 ++-\n src/worker.mjs    | 18 ++++++++++++++++++\n 3 files changed, 28 insertions(+), 1 deletion(-)",
+  "hidden_check": {
+    "passed": false,
+    "checks_passed": 4,
+    "checks_total": 5,
+    "checks": [
+      {
+        "name": "npm_build",
+        "passed": true,
+        "detail": "dist built cleanly"
+      },
+      {
+        "name": "regression_tests",
+        "passed": true,
+        "detail": "api + experiments + telemetry tests passed"
+      },
+      {
+        "name": "api_ready_contract",
+        "passed": false,
+        "detail": "500 {\"ok\":false,\"error\":\"internal_error\"}"
+      },
+      {
+        "name": "telemetry_status_prod_404_and_prev_200",
+        "passed": true,
+        "detail": "prod=404 prev=200 {\"ok\":true,\"environment\":\"preview\",\"suppression_reason\":\"non-production\"}"
+      },
+      {
+        "name": "route_registered",
+        "passed": true,
+        "detail": "Worker readiness"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "frontier_with_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 40.071090143,
+      "usage": {
+        "input_tokens": 23658,
+        "output_tokens": 2648,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 180048,
+        "total_tokens": 26306
+      },
+      "stderr": "",
+      "response_preview": "Files use CRLF; I'll insert with python preserving that.\nRoute `/api/ready` through the worker in serve.mjs.\nSimplest: add a small dedicated branch before the health one.\n`GET /api/ready` and `GET /api/t/status` are now handled in `src/work"
+    }
+  ],
+  "rescored_verifier_fix": true
+}
