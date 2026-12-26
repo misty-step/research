@@ -2,7 +2,7 @@
 .ef-opus { --c: var(--ar-helium); }
 .ef-sonnet { --c: var(--ar-scribe); }
 .ef-opus-text { color: var(--mb-accent-text); }
-.ef-sonnet-text { color: light-dark(#305c96, #96baff); }
+.ef-sonnet-text { color: light-dark(#255799, #96baff); }
 .ar .ef-mark { background: var(--c); color: light-dark(#fff, #0e1115); }
 .ar-front path.ef-line { stroke: var(--c); stroke-width: 2px; stroke-dasharray: none; }
 .ar-bar i.ef-bar { background: var(--c); }
@@ -17,7 +17,7 @@
   padding: 12px 0;
   border-bottom: var(--line);
 }
-.ef-routes b { font: 400 clamp(20px, 2.2vw, 25px)/1.15 var(--mb-display); }
+.ef-routes b { font: 600 clamp(18px, 1.9vw, 22px)/1.2 var(--mb-display); letter-spacing: -0.015em; }
 .ef-routes small { font-size: 13.5px; line-height: 1.4; color: var(--mb-muted); }
 
 .ar .ef-run-rows li { grid-template-columns: 132px minmax(0, 1fr) 82px; min-height: 44px; }

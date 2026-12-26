@@ -5,7 +5,7 @@
 .cn section { margin-top: var(--mb-gap-regions); }
 .cn p, .cn section > ul { max-width: 68ch; text-wrap: pretty; }
 .cn section > ul { padding-left: 1.2em; margin: 0; }
-.cn-answer { font: 400 clamp(21px, 2.4vw, 27px)/1.25 var(--mb-display); margin: var(--mb-gap-groups) 0; }
+.cn-answer { font: 600 clamp(17px, 2vw, 22px)/1.25 var(--mb-display); letter-spacing: -0.02em; margin: var(--mb-gap-groups) 0; }
 
 .cn-matrix { width: 100%; border-collapse: collapse; font-size: 15px; }
 .cn-matrix th { text-align: left; font-weight: 500; }
@@ -33,7 +33,7 @@
 .cn-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .cn-docs.is-one { grid-template-columns: minmax(0, 1fr); margin-top: var(--mb-gap-groups); }
 .cn-doc { display: flex; flex-direction: column; gap: 6px; padding: var(--mb-card-padding); background: var(--mb-surface); border: var(--line); border-radius: var(--mb-card-radius); text-decoration: none; }
-.cn-doc h3 { font: 400 23px/1.15 var(--mb-display); }
+.cn-doc h3 { font: 600 19px/1.2 var(--mb-display); letter-spacing: -0.015em; }
 .cn-doc:hover, .cn-doc:focus-visible { border-color: var(--focus); color: inherit; }
 .cn-doc:hover h3 { color: var(--focus); }
 .cn-doc small { margin-top: auto; color: var(--mb-muted); font: var(--mono); }

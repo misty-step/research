@@ -315,6 +315,54 @@ async function check(width, colorScheme) {
   })
   await capture('radar-cards')
 
+  // 2b. Zero newspaper broadsheet collapse (non-cream canvas + non-serif h1) & 0px card-row CTA baseline drift
+  const instrumentAudit = await page.evaluate(() => {
+    const parseRgb = (s) => {
+      const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(s || '')
+      return m ? [+m[1], +m[2], +m[3]] : null
+    }
+    const bg = parseRgb(getComputedStyle(document.body).backgroundColor)
+    let isWarmCream = false
+    if (bg) {
+      const [r, g, b] = bg.map((v) => v / 255)
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2
+      const d = max - min
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1))
+      let h = 0
+      if (d !== 0) {
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60
+        else if (max === g) h = ((b - r) / d + 2) * 60
+        else h = ((r - g) / d + 4) * 60
+      }
+      isWarmCream = l >= 0.84 && l <= 0.97 && h >= 24 && h <= 58 && s >= 0.14
+    }
+    const h1 = document.querySelector('h1')
+    const primaryH1 = (h1 ? getComputedStyle(h1).fontFamily : '').split(',')[0].trim()
+    const isSerifH1 = /(?:\bserif\b|georgia|times|garamond|playfair|merriweather|instrument\s+serif)/i.test(primaryH1) && !/sans-serif/i.test(primaryH1)
+    const driftedRows = []
+    for (const grid of document.querySelectorAll('.rj-swimlane-grid')) {
+      if (grid.getBoundingClientRect().width <= 0) continue
+      const cards = [...grid.querySelectorAll(':scope > .rj-entry-card')].filter((c) => !c.hidden && c.getBoundingClientRect().width > 0)
+      const rows = []
+      for (const c of cards) {
+        const top = c.getBoundingClientRect().top
+        const row = rows.find((r) => Math.abs(r.top - top) <= 6)
+        if (row) row.cards.push(c)
+        else rows.push({ top, cards: [c] })
+      }
+      for (const row of rows) {
+        if (row.cards.length < 2) continue
+        const tops = row.cards.map((c) => c.querySelector('.rj-model-pill').getBoundingClientRect().top)
+        const spread = Math.max(...tops) - Math.min(...tops)
+        if (spread > 1) driftedRows.push({ ids: row.cards.map((c) => c.dataset.id), spread: +spread.toFixed(2) })
+      }
+    }
+    return { isWarmCream, isSerifH1, primaryH1, driftedRows }
+  })
+  assert.equal(instrumentAudit.isWarmCream, false, `Radar (${width} ${colorScheme}) must not render warm cream broadsheet canvas`)
+  assert.equal(instrumentAudit.isSerifH1, false, `Radar (${width} ${colorScheme}) must not render serif broadsheet h1 (${instrumentAudit.primaryH1})`)
+  assert.deepEqual(instrumentAudit.driftedRows, [], `Radar (${width} ${colorScheme}) card-row CTA baseline drift: ${JSON.stringify(instrumentAudit.driftedRows)}`)
+
   // 3. Zero mid-token wrapping on EVERY canonical model pill (single-line nowrap check)
   const pillAudit = await page.evaluate(() => {
     const pills = [...document.querySelectorAll('.rj-model-pill')]
@@ -381,6 +429,73 @@ async function check(width, colorScheme) {
   assert.equal(await loc('#entry-gemini-decision-1-retired').isVisible(), false)
   // Click again to clear ring filter
   await loc('#radar-ring-group [data-ring-filter="all"]').click()
+
+  await loc('.rj-svg-domain-label[data-svg-domain="reasoning-coding"]').click()
+  assert.equal(await loc('#radar-domain-select').inputValue(), 'reasoning-coding')
+  await page.waitForTimeout(250)
+  const domainContrast = await page.evaluate(() => {
+    const parseColor = (str) => {
+      const m = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/.exec(str || '')
+      return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null
+    }
+    const blend = (fg, bg) => ({
+      r: fg.r * fg.a + bg.r * (1 - fg.a),
+      g: fg.g * fg.a + bg.g * (1 - fg.a),
+      b: fg.b * fg.a + bg.b * (1 - fg.a),
+      a: 1,
+    })
+    const lum = ({ r, g, b }) => {
+      const [rl, gl, bl] = [r, g, b].map((v) => {
+        const s = v / 255
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl
+    }
+    const contrast = (a, b) => {
+      const l1 = lum(a), l2 = lum(b)
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+    }
+    const resolveBg = (el) => {
+      const chain = []
+      let cur = el
+      while (cur && cur.nodeType === 1) {
+        const c = parseColor(getComputedStyle(cur).backgroundColor)
+        if (c && c.a > 0) {
+          chain.push(c)
+          if (c.a >= 0.995) break
+        }
+        cur = cur.parentElement
+      }
+      const rootDark = matchMedia('(prefers-color-scheme: dark)').matches
+      let acc = rootDark ? { r: 14, g: 17, b: 21, a: 1 } : { r: 255, g: 255, b: 255, a: 1 }
+      for (let i = chain.length - 1; i >= 0; i--) acc = blend(chain[i], acc)
+      return acc
+    }
+    return [...document.querySelectorAll('.rj-svg-domain-label')].map((el) => {
+      const cs = getComputedStyle(el)
+      const fg = parseColor(cs.fill)
+      let op = 1
+      for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
+        op *= parseFloat(getComputedStyle(cur).opacity || '1')
+      }
+      const bg = resolveBg(el)
+      const effFg = blend({ ...fg, a: fg.a * op }, bg)
+      return {
+        domain: el.getAttribute('data-svg-domain'),
+        dimmed: el.classList.contains('is-dimmed'),
+        active: el.classList.contains('is-active'),
+        opacity: +op.toFixed(2),
+        ratio: +contrast(effFg, bg).toFixed(2),
+      }
+    })
+  })
+  assert.equal(domainContrast.filter((d) => d.dimmed).length, 4, 'selecting one domain must mark the other four as dimmed')
+  for (const d of domainContrast) {
+    assert.ok(
+      d.ratio >= 4.5,
+      `Radar (${width} ${colorScheme}) domain label ${d.domain} (dimmed=${d.dimmed}, opacity=${d.opacity}) contrast ${d.ratio}:1 < 4.5:1`,
+    )
+  }
 
   await loc('.rj-svg-domain-label[data-svg-domain="speech-audio"]').click()
   assert.equal(await loc('#radar-domain-select').inputValue(), 'speech-audio')

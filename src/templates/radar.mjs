@@ -251,13 +251,17 @@ function renderCard(item) {
     .split(' ')
     .map((t) => `<span class="rj-id-token">${t}</span>`)
     .join(' ')
-  const pickControl = item.isCompactPill
+  const stackTitleHtml =
+    !item.isCompactPill && item.copyId !== item.pick
+      ? `<h3 class="rj-stack-title">${escapeHtml(item.pick)}</h3>`
+      : ''
+
+  const copyPillHtml = item.isCompactPill
     ? `<button type="button" class="rj-model-pill" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
         <span class="rj-model-id">${escapeHtml(item.pick)}</span>
         ${copyState}
       </button>`
-    : `${item.copyId === item.pick ? '' : `<h3 class="rj-stack-title">${escapeHtml(item.pick)}</h3>`}
-      <button type="button" class="rj-model-pill rj-model-pill-wrap" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
+    : `<button type="button" class="rj-model-pill rj-model-pill-wrap" data-copy-id="${escapeHtml(item.copyId)}" aria-label="Copy ${escapeHtml(item.copyId)}">
         <span class="rj-model-id">${idTokens}</span>
         ${copyState}
       </button>`
@@ -269,7 +273,7 @@ function renderCard(item) {
             `<div class="rj-signal-cell${s.wide && signals.length === 3 ? ' rj-signal-wide' : ''}"><dt>${s.k}</dt><dd>${escapeHtml(s.v)}</dd></div>`,
         )
         .join('')}</dl>`
-    : ''
+    : '<div class="rj-signal-grid rj-signal-empty" aria-hidden="true"></div>'
 
   const metaParts = []
   if (showStatusQualifier) metaParts.push(item.status)
@@ -284,9 +288,13 @@ function renderCard(item) {
       ${renderEvidence(item)}
     </div>
 
-    <div class="rj-entry-identity">
+    <div class="rj-entry-head">
       <p class="rj-entry-usecase">${escapeHtml(item.problemClass)}${showSnapshot ? ` <span class="rj-entry-sub">· ${escapeHtml(item.snapshot)}</span>` : ''}</p>
-      ${pickControl}
+      ${stackTitleHtml}
+    </div>
+
+    <div class="rj-entry-cta">
+      ${copyPillHtml}
     </div>
 
     ${signalMarkup}
