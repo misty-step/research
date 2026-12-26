@@ -1,0 +1,43 @@
+{
+  "id": "A2b-tight-sig-codegraph__om-defer-refill",
+  "arm_id": "A2b-tight-sig-codegraph",
+  "task_id": "om-defer-refill",
+  "commit": "68ea52e",
+  "completed": true,
+  "codegraph_ms": 703,
+  "codegraph_brief_bytes": 4480,
+  "total_duration_sec": 83.97,
+  "frontier_all_tokens": 353000,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.25802,
+  "files_touched": [
+    "internal/allowance/allowance.go",
+    "internal/hands/attend.go",
+    "internal/hands/begin.go",
+    "internal/hands/work.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "spawnSync go ETIMEDOUT"
+  },
+  "phases": [
+    {
+      "phase": "frontier_tight_sig_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 83.97135831,
+      "usage": {
+        "input_tokens": 33261,
+        "output_tokens": 4239,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 315500,
+        "total_tokens": 37500
+      },
+      "stderr": "root agent idle; waiting up to 2m30s for 2 background task(s)\n",
+      "response_preview": "Both fixes are in, but I haven't confirmed they compile or pass. `go test ./internal/allowance/... ./internal/hands -run TestDefer` was still running when I stopped. I started it twice, once in the ea"
+    }
+  ]
+}

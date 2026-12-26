@@ -1,0 +1,41 @@
+{
+  "id": "A2b-tight-sig-codegraph__om-adjacent-lines",
+  "arm_id": "A2b-tight-sig-codegraph",
+  "task_id": "om-adjacent-lines",
+  "commit": "58ad3c5",
+  "completed": true,
+  "codegraph_ms": 540,
+  "codegraph_brief_bytes": 1198,
+  "total_duration_sec": 145.79,
+  "frontier_all_tokens": 335561,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.24484,
+  "files_touched": [
+    "internal/kernel/lines.go",
+    "internal/kernel/lines_rule.go"
+  ],
+  "hidden_check": {
+    "passed": true,
+    "output": "ok  \tovermind/internal/hands\t2.060s\nok  \tovermind/internal/rules\t0.767s [no tests to run]"
+  },
+  "phases": [
+    {
+      "phase": "frontier_tight_sig_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 145.785861617,
+      "usage": {
+        "input_tokens": 32094,
+        "output_tokens": 3913,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 299554,
+        "total_tokens": 36007
+      },
+      "stderr": "root agent idle; waiting up to 2m30s for 1 background task(s)\n",
+      "response_preview": "TestRules lives in kernel.\n`JoinLines` now allows an expanding replacement next to an adjacent edit when the join edge is unambiguous. The `landing-lines` rule covers that case, and both tests pass.\n\n"
+    }
+  ]
+}

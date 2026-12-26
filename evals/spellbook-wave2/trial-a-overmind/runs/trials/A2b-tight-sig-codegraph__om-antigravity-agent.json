@@ -1,0 +1,40 @@
+{
+  "id": "A2b-tight-sig-codegraph__om-antigravity-agent",
+  "arm_id": "A2b-tight-sig-codegraph",
+  "task_id": "om-antigravity-agent",
+  "commit": "a99183b",
+  "completed": true,
+  "codegraph_ms": 649,
+  "codegraph_brief_bytes": 4754,
+  "total_duration_sec": 21.8,
+  "frontier_all_tokens": 84047,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.10626,
+  "files_touched": [
+    "internal/runner/antigravity.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "on:status TaskId:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/task-12]: got {Decision:auto_approve Reason: Overwrite:map[]}, want allow without a command or keys\n    antigravity_test.go:67: map[Action:list]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\n    antigravity_test.go:67: map[Action:list Input:text]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\nFAIL\nFAIL\tovermind/internal/runner\t0.504s\n\nspawnSync go ETIMEDOUT"
+  },
+  "phases": [
+    {
+      "phase": "frontier_tight_sig_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 21.80202405,
+      "usage": {
+        "input_tokens": 19483,
+        "output_tokens": 1935,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 62629,
+        "total_tokens": 21418
+      },
+      "stderr": "",
+      "response_preview": "I made all three changes in `internal/runner/antigravity.go`, and `go test ./internal/runner -run TestAntigravity` passes. I didn't add tests for the new `manage_task` rules, so the refusals aren't te"
+    }
+  ]
+}

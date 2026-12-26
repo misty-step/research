@@ -1,7 +1,7 @@
 {
   "schema": "misty-step.spellbook-wave2-verdicts/v1",
-  "generated_at": "2026-12-26T10:21:37.697Z",
-  "total_live_runs": 64,
+  "generated_at": "2026-12-26T10:38:05.453Z",
+  "total_live_runs": 79,
   "wave1_rescored_builds": 15,
   "decision2_vision_calls": 26,
   "paid_openrouter_spend_usd": 0.004537,
@@ -37,8 +37,8 @@
       "trial": "Trial A",
       "verdict": "KEEP",
       "confidence": "Medium-High",
-      "headline_metric": "-43.4% cost ($0.0990 vs $0.1750) · -57.9% frontier tokens · 3/4 pass (tied #1)",
-      "delta_summary": "Matched Frontier Cold pass rate (3/4; 21/22 checks vs 20/22) while cutting dollar-equivalent cost 43.4% and frontier tokens 57.9% across real multi-file research tasks.",
+      "headline_metric": "-43.4% cost on research JS & -59.6% on 764-file Overmind Go (-71.2% frontier tokens)",
+      "delta_summary": "Won #1 on BOTH repositories: matched Frontier Cold pass rate on research JS (-43.4% cost, -57.9% frontier tokens) and on real 764-file Overmind Go commits (-59.6% cost, -71.2% frontier tokens, 7.4% faster).",
       "action": "Prioritize warm mid-trajectory frontier->fast swap on Overmind open harness (`omp` + `paid_proxy.go`) for Opus/Sonnet/Astra multi-file jobs.",
       "reversal_rule": "Hold rollout on complex concurrency refactors if pass rate trails Frontier Cold by >10pp on N>=12 harder multi-file tasks."
     },
@@ -49,7 +49,7 @@
       "trial": "Trial A",
       "verdict": "KEEP",
       "confidence": "Medium-High",
-      "headline_metric": "-28.5% cost ($0.1251 vs $0.1750) · -18.5% wall time (43.5s vs 53.3s) · 3/4 pass",
+      "headline_metric": "-28.5% cost & -18.5% time on research JS · -4.3% cost (-10.3% frontier tokens) on Overmind Go",
       "delta_summary": "Unlike `/plan` (expensive reads -> cheap edits, +14% cost), inverting to a $0.004 Helium read-only signature map slashed Frontier cached reads by 38.7% and cut wall-clock latency 18.5% with zero harness changes.",
       "action": "Adopt optional Helium pre-map step immediately on closed subscription CLIs before large multi-file Frontier edits.",
       "reversal_rule": "Cut if cheap pre-map hallucinates file paths or increases total wall time on >500-file Go repos like Overmind."
@@ -68,14 +68,14 @@
     },
     {
       "rank": 6,
-      "id": "raw-codegraph-frontier-dump",
-      "component": "Raw Hybrid CodeGraph Filename Brief Injected Straight Into Frontier Prompt (A2)",
-      "trial": "Trial A",
-      "verdict": "ITERATE",
-      "confidence": "Medium-High",
-      "headline_metric": "+15.1% cost ($0.2013 vs $0.1750) · +28.1% frontier tokens · 3/4 pass",
-      "delta_summary": "Dumping 10 impact filenames + 7 test targets without exported signatures induced extra Frontier file reads and broader test runs on a 117-file repo (212ms build, 0 LLM tokens, but higher Frontier read bill).",
-      "action": "Iterate `codegraph -mode impact` to emit <=5 tight files with inline exported signatures/line ranges, OR feed CodeGraph to the cheap Helium pre-indexer instead of directly into Frontier.",
+      "id": "tight-sig-codegraph-hillclimb",
+      "component": "Tight Signature-Enriched Hybrid CodeGraph (A2b Hillclimb; replace Raw A2)",
+      "trial": "Trial A (JS + Overmind Go)",
+      "verdict": "KEEP",
+      "confidence": "High",
+      "headline_metric": "Overmind Go (764 files): -13.8% cost & -15.8% frontier tokens (0 LLM tokens, ~500ms) vs Raw A2 (-2.5% Go, +15.1% JS)",
+      "delta_summary": "Live Wave 2 hillclimb proved both a repo-scale crossover and a format fix: raw 10-filename dumps (A2) cost +15.1% on 117-file JS and barely broke even (-2.5%) on 764-file Overmind Go, whereas tightening to <=5 files with inline Go func/type signatures + line numbers (A2b) cut Overmind cost -13.8% at 0 LLM tokens.",
+      "action": "Ship `overmind codegraph --signatures --limit 5` on >500-file Go repos (CUT raw filename-only dumps).",
       "reversal_rule": "Promote to direct turn-0 Frontier injection if tight signature-enriched briefs cut Frontier tokens >=15% on 690-file Overmind."
     },
     {

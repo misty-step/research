@@ -1,0 +1,74 @@
+{
+  "suite_id": "wave2-trial-a-overmind-go-v1",
+  "title": "Trial A-Overmind · Prewalk + Raw vs Tight Signature-Enriched Hybrid CodeGraph on Real 764-File Overmind Go Commits",
+  "description": "Strictly leakage-free replay of 3 real multi-file Overmind Go commits (68ea52e, 58ad3c5, a99183b) checked out at commit~1 with hidden real _test.go files copied in strictly AFTER agent completion. Compares 5 arms including our live Wave 2 hillclimb A2b (Tight Signature-Enriched Hybrid CodeGraph, 0 LLM tokens).",
+  "overmind_repo": "/tmp/overmind-readonly",
+  "frontier_model": "claude-sonnet-5-5-low",
+  "fast_model": "gemini-helium-low",
+  "pricing_per_1m_usd": {
+    "frontier": { "input": 3.0, "cache_read": 0.3, "output": 15.0 },
+    "fast": { "input": 0.15, "cache_read": 0.015, "output": 0.6 }
+  },
+  "tasks": [
+    {
+      "id": "om-defer-refill",
+      "commit": "68ea52e",
+      "label": "Defer yieldRun & measured subscription refill gating (allowance + hands)",
+      "codegraph_seeds": "internal/allowance/allowance.go,internal/hands/attend.go,internal/hands/begin.go",
+      "first_edit_file": "internal/allowance/allowance.go",
+      "test_pkg": "./internal/hands",
+      "test_run": "TestDefer",
+      "hidden_test_files": ["internal/hands/defer_test.go"],
+      "brief": "Fix two coupled bugs in Overmind's job deferral & subscription-refill path across `internal/allowance` and `internal/hands`:\n1. In `internal/allowance/allowance.go`, add `ForRefill(voice json.RawMessage, now time.Time) map[string]Left` that starts from `ForExploration(voice)` and keeps ONLY subscriptions with measured room (`EngineIndex(engine) >= 0`, `share >= kernel.Kept`, `share <= 100`) AND where NO window has a non-zero `Resets` timestamp that is already `<= now` (a reset time passing is not evidence of measured refill room). Use `allowance.ForRefill(voiceRaw, now)` in `internal/hands/begin.go` when selecting an engine for a deferred/parked refill check (`who`).\n2. In `internal/hands/attend.go`: (a) in `pass`, check `kernel.CurrentRun(j.State, j.Run, j.DeferredRun)` after checking active/machine/stopped instead of `if j.Parked` so only the deferred run stops; (b) add `yieldRun(ctx, why, fullSave)` which runs `bin/overmind runner stop`, saves work via `v.save(short, fullSave, true, v.read)`, builds `args := v.used(short)` with `args[\"yielded\"] = true`, and calls `v.carrier.lose(ctx, v.job, v.job.Run, why, false, args)` — and call `v.yieldRun(...)` on `errDeferred` in `attend` instead of setting `v.unstarted = true` and calling `v.lose`.\nRun `go test ./internal/allowance/... ./internal/hands -run TestDefer` to verify compilation and tests."
+    },
+    {
+      "id": "om-adjacent-lines",
+      "commit": "58ad3c5",
+      "label": "Allow non-ambiguous adjacent expanding line edits (kernel/lines + lines_rule)",
+      "codegraph_seeds": "internal/kernel/lines.go,internal/kernel/lines_rule.go",
+      "first_edit_file": "internal/kernel/lines.go",
+      "test_pkg": "./internal/hands ./internal/rules",
+      "test_run": "TestAdjacent|TestRules",
+      "hidden_test_files": ["internal/hands/adjacent_test.go"],
+      "brief": "Relax `JoinLines` in `internal/kernel/lines.go` and update its invariant check in `internal/kernel/lines_rule.go` so an expanding replacement next to an adjacent non-overlapping edit is allowed whenever the join edge is unambiguous:\n1. In `internal/kernel/lines.go`, add `(a LineChange) ambiguousEdge(b LineChange) bool`: if neither `a.expands()` nor `b.expands()`, return false; if either edit is a pure insertion (`Start == End`) or BOTH expand, return true; otherwise check whether the first line of `b.Text` (up to and including its first `\\n`) appears as any line in `a.Text` (if so return true, else false). Use `prev.ambiguousEdge(e)` instead of `(prev.expands() || e.expands())` in `JoinLines`.\n2. In `internal/kernel/lines_rule.go`, update the `landing-lines` rule & `checkLines` to cover pairs including longer replacements and add a planted fault verifying that blocking a longer replacement beside an adjacent edit is caught.\nRun `go test ./internal/rules -run TestRules && go test ./internal/hands -run TestAdjacent` to verify."
+    },
+    {
+      "id": "om-antigravity-agent",
+      "commit": "a99183b",
+      "label": "Scope Antigravity job agent profile & allow read-only manage_task in hook (runner)",
+      "codegraph_seeds": "internal/runner/antigravity.go,internal/runner/antigravity_test.go",
+      "first_edit_file": "internal/runner/antigravity.go",
+      "test_pkg": "./internal/runner ./internal/hands",
+      "test_run": "TestAntigravity|TestOverageCrash",
+      "hidden_test_files": ["internal/runner/antigravity_test.go", "internal/hands/overage_test.go"],
+      "brief": "Tighten Overmind's Antigravity Boat runner in `internal/runner/antigravity.go` so jobs advertise only hook-guarded tools and permit read-only `manage_task`:\n1. In `antigravityHome`, create `<home>/.gemini/config/agents` and write `overmind-job.md` with YAML frontmatter (`name: overmind-job`, `description: Work on one Overmind job.`, `mainAgent: true`, `subagent: false`, `tools: [run_command, read_file, manage_task]`) followed by `antigravityTools` (`\"Use run_command for code and text work. Use read_file only for images and PDFs. Use manage_task only to list your background tasks or check their status.\"`).\n2. Pass `--agent overmind-job` in the Antigravity command invocation.\n3. In `antigravityHook`, decode `conversationId` alongside `toolCall` and allow `manage_task` ONLY when its action is `\"list\"` OR (`\"status\"` with a `taskId` belonging to that same conversation prefix `<conversationId>/` without traversal); refuse `kill`, `send_input`, or cross-conversation `status`.\nRun `go test ./internal/runner -run TestAntigravity` to verify."
+    }
+  ],
+  "arms": [
+    {
+      "id": "A0-baseline",
+      "label": "A0 · Frontier Cold (Baseline)",
+      "complexity_rank": 0
+    },
+    {
+      "id": "A1-cheap-llm-preindex",
+      "label": "A1 · Inverted Cheap-LLM Pre-Index (Helium Map -> Frontier)",
+      "complexity_rank": 1
+    },
+    {
+      "id": "A2-raw-codegraph",
+      "label": "A2 · Raw Hybrid CodeGraph (0 LLM, 10 filenames + tests)",
+      "complexity_rank": 1
+    },
+    {
+      "id": "A2b-tight-sig-codegraph",
+      "label": "A2b · Tight Signature-Enriched CodeGraph (Wave 2 Hillclimb, 0 LLM)",
+      "complexity_rank": 1
+    },
+    {
+      "id": "A3-stencil-prewalk",
+      "label": "A3 · True Stencil Prewalk (Warm Frontier 1st-Edit -> Helium)",
+      "complexity_rank": 2
+    }
+  ]
+}

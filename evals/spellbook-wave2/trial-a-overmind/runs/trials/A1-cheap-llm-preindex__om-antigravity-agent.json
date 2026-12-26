@@ -1,0 +1,58 @@
+{
+  "id": "A1-cheap-llm-preindex__om-antigravity-agent",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "om-antigravity-agent",
+  "commit": "a99183b",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 70.69,
+  "frontier_all_tokens": 176310,
+  "fast_all_tokens": 71300,
+  "dollar_equiv_usd": 0.1501,
+  "files_touched": [
+    "internal/runner/antigravity.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "on:status TaskId:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/task-12]: got {Decision:auto_approve Reason: Overwrite:map[]}, want allow without a command or keys\n    antigravity_test.go:67: map[Action:list]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\n    antigravity_test.go:67: map[Action:list Input:text]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\nFAIL\nFAIL\tovermind/internal/runner\t0.448s\n\nspawnSync go ETIMEDOUT"
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 18.436515898,
+      "usage": {
+        "input_tokens": 24745,
+        "output_tokens": 1572,
+        "thinking_tokens": 216,
+        "cache_read_tokens": 44983,
+        "total_tokens": 26317
+      },
+      "stderr": "",
+      "response_preview": "### Map: Antigravity Boat Runner Tool Guarding\n\n- **[antigravity.go](file:///tmp/wave2-overmind-clones/A1-cheap-llm-preindex__om-antigravity-agent/internal/runner/antigravity.go#L22-L47)** — `func ant"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 52.258387447,
+      "usage": {
+        "input_tokens": 20590,
+        "output_tokens": 2468,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 153252,
+        "total_tokens": 23058
+      },
+      "stderr": "",
+      "response_preview": "Files use CRLF; I'll edit with Python.\nI made all three changes in `internal/runner/antigravity.go`, and `go test ./internal/runner -run TestAntigravity` passes. I didn't add tests for the new `manage"
+    }
+  ]
+}

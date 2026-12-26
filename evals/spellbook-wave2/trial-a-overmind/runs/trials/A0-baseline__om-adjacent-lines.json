@@ -1,0 +1,41 @@
+{
+  "id": "A0-baseline__om-adjacent-lines",
+  "arm_id": "A0-baseline",
+  "task_id": "om-adjacent-lines",
+  "commit": "58ad3c5",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 128.97,
+  "frontier_all_tokens": 383072,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.26862,
+  "files_touched": [
+    "internal/kernel/lines.go",
+    "internal/kernel/lines_rule.go"
+  ],
+  "hidden_check": {
+    "passed": true,
+    "output": "ok  \tovermind/internal/hands\t2.835s\nok  \tovermind/internal/rules\t0.810s [no tests to run]"
+  },
+  "phases": [
+    {
+      "phase": "frontier_cold",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 128.965766023,
+      "usage": {
+        "input_tokens": 26382,
+        "output_tokens": 5610,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 351080,
+        "total_tokens": 31992
+      },
+      "stderr": "",
+      "response_preview": "TestRules lives in kernel; run it and the hands test.\n`JoinLines` now accepts an expanding replacement beside an adjacent edit when the join edge is unambiguous. The tests pass, but not under the exac"
+    }
+  ]
+}

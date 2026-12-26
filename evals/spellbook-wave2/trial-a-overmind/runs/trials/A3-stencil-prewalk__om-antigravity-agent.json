@@ -1,0 +1,59 @@
+{
+  "id": "A3-stencil-prewalk__om-antigravity-agent",
+  "arm_id": "A3-stencil-prewalk",
+  "task_id": "om-antigravity-agent",
+  "commit": "a99183b",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 95.88,
+  "frontier_all_tokens": 137776,
+  "fast_all_tokens": 123316,
+  "dollar_equiv_usd": 0.12656,
+  "files_touched": [
+    "internal/runner/antigravity.go",
+    "internal/runner/antigravity_test.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "ow without a command or keys\n    antigravity_test.go:67: map[Action:list]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\n    antigravity_test.go:67: map[Action:list Input:text]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\nFAIL\nFAIL\tovermind/internal/runner\t0.524s\nok  \tovermind/internal/hands\t10.407s\nFAIL\n\nCommand failed: go test -count=1 ./internal/runner ./internal/hands -run TestAntigravity|TestOverageCrash"
+  },
+  "phases": [
+    {
+      "phase": "frontier_first_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 49.334078157,
+      "usage": {
+        "input_tokens": 16858,
+        "output_tokens": 2186,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 118732,
+        "total_tokens": 19044
+      },
+      "stderr": "root agent idle; waiting up to 1m40s for 1 background task(s)\n",
+      "response_preview": "Use run_command.\nI edited [antigravity.go](file:///tmp/wave2-overmind-clones/A3-stencil-prewalk__om-antigravity-agent/internal/runner/antigravity.go) and stopped. `go test ./internal/runner -run TestA"
+    },
+    {
+      "phase": "fast_executor_finish",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 46.55005849,
+      "usage": {
+        "input_tokens": 30468,
+        "output_tokens": 2760,
+        "thinking_tokens": 508,
+        "cache_read_tokens": 90088,
+        "total_tokens": 33228
+      },
+      "stderr": "root agent idle; waiting up to 2m0s for 1 background task(s)\n",
+      "response_preview": "I added `TestAntigravityManageTask` to [antigravity_test.go](file:///tmp/wave2-overmind-clones/A3-stencil-prewalk__om-antigravity-agent/internal/runner/antigravity_test.go) and started `go test ./inte"
+    }
+  ]
+}

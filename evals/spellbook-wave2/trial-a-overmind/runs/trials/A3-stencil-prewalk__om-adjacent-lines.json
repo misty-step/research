@@ -1,0 +1,59 @@
+{
+  "id": "A3-stencil-prewalk__om-adjacent-lines",
+  "arm_id": "A3-stencil-prewalk",
+  "task_id": "om-adjacent-lines",
+  "commit": "58ad3c5",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 58.33,
+  "frontier_all_tokens": 53530,
+  "fast_all_tokens": 104118,
+  "dollar_equiv_usd": 0.06986,
+  "files_touched": [
+    "internal/kernel/lines.go",
+    "internal/kernel/lines_rule.go"
+  ],
+  "hidden_check": {
+    "passed": true,
+    "output": "ok  \tovermind/internal/hands\t1.511s\nok  \tovermind/internal/rules\t0.175s [no tests to run]"
+  },
+  "phases": [
+    {
+      "phase": "frontier_first_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 12.23880046,
+      "usage": {
+        "input_tokens": 10449,
+        "output_tokens": 1264,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 41817,
+        "total_tokens": 11713
+      },
+      "stderr": "",
+      "response_preview": "Files use CRLF; I'll edit with python-safe matching.\nI edited only [lines.go](file:///tmp/wave2-overmind-clones/A3-stencil-prewalk__om-adjacent-lines/internal/kernel/lines.go), and `go build ./interna"
+    },
+    {
+      "phase": "fast_executor_finish",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 46.086270872,
+      "usage": {
+        "input_tokens": 25758,
+        "output_tokens": 3367,
+        "thinking_tokens": 980,
+        "cache_read_tokens": 74993,
+        "total_tokens": 29125
+      },
+      "stderr": "root agent idle; waiting up to 2m0s for 1 background task(s)\n",
+      "response_preview": "Waiting for `go test ./internal/hands -run TestAdjacent` to finish.\nI updated the `landing-lines` rule and `checkLines` in [lines_rule.go](file:///tmp/wave2-overmind-clones/A3-stencil-prewalk__om-adja"
+    }
+  ]
+}

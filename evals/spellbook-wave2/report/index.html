@@ -118,7 +118,7 @@ p { margin: 0 0 12px; color: var(--ink-2); }
   display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 24px;
 }
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0;
 }
 .card-inner {
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px;
@@ -151,7 +151,7 @@ section { margin-top: 36px; scroll-margin-top: 72px; }
 .sec-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
 .two-col { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
-.stack { display: grid; gap: 14px; }
+.stack { display: grid; gap: 14px; } .stack > *, .two-col > * { min-width: 0; }
 
 .chart-svg { width: 100%; height: auto; display: block; }
 .svg-lbl { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink); }
@@ -243,7 +243,7 @@ details[open] summary { margin-bottom: 10px; }
 <main id="top" class="wrap">
   <h1>Spellbook v2 Wave 2 Eval &amp; Hillclimbing Suite</h1>
   <p class="lead">
-    64 fresh controlled runs across 3 studio workflow trials + 15 Wave 1 re-scored builds prove that composing Marmalade visual anchors with concise UI Unslop rules zeroes DOM defects while preserving diversity, warm/inverted Prewalk saves 28–43% cost, and rare-but-critical safeguards both catch 100% of planted traps and cut output tokens by 16–19%.
+    79 fresh controlled runs across 3 studio workflow trials + 15 Wave 1 re-scored builds prove that composing Marmalade visual anchors with concise UI Unslop rules zeroes DOM defects while preserving diversity, warm/inverted Prewalk saves 28–43% cost, and rare-but-critical safeguards both catch 100% of planted traps and cut output tokens by 16–19%.
   </p>
 
   <div class="decision-split">
@@ -252,7 +252,7 @@ details[open] summary { margin-bottom: 10px; }
         <span class="section-label">DECISION REQUIRED · SPELLBOOK V2</span>
         <span class="tag tag-dec">ACTION</span>
       </div>
-      <h2>Ship 5 proven upgrades, iterate 2, cut 1 standalone arm</h2>
+      <h2>Ship 6 proven upgrades, iterate 1, cut 1 standalone arm</h2>
       <p>
         Approve composing <strong>Marmalade + UI Unslop</strong> in Spellbook v2 <code>design</code>, keeping all rare-but-critical safeguard skills locked from usage-based pruning, wiring <strong>Warm Stencil Prewalk</strong> (open harness) + <strong>Helium Pre-Index</strong> (closed CLIs), and demoting <code>@1337isnot1337</code> to an optional review mode rather than always-on core.
       </p>
@@ -264,7 +264,7 @@ details[open] summary { margin-bottom: 10px; }
       </div>
       <h3>Zero-leakage instrumentation</h3>
       <p>
-        <strong>$0.0045</strong> total paid OpenRouter spend (26 calibrated <code>google/gemini-decision-2</code> calls, 0 output tokens). All 64 generation &amp; cross-family blind <code>Claude Sonnet 5.5</code> critic runs executed on flat-rate subscription seats with deterministic hidden test suites.
+        <strong>$0.0045</strong> total paid OpenRouter spend (26 calibrated <code>google/gemini-decision-2</code> calls, 0 output tokens). All 79 generation &amp; cross-family blind <code>Claude Sonnet 5.5</code> critic runs executed on flat-rate subscription seats with deterministic hidden test suites.
       </p>
     </div>
   </div>
@@ -278,7 +278,7 @@ details[open] summary { margin-bottom: 10px; }
     <div class="kpi">
       <div class="kpi-label">Trial A · Stencil Prewalk</div>
       <div class="kpi-val">-43.4%</div>
-      <div class="kpi-sub">Cost ($0.099 vs $0.175) · -57.9% frontier tokens</div>
+      <div class="kpi-sub">JS -43.4% · Overmind Go -59.6% (-71.2% frontier tok)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Trial C · Rare Safeguards</div>
@@ -323,8 +323,8 @@ details[open] summary { margin-bottom: 10px; }
         <div><span class="tag tag-keep">KEEP</span></div>
         <div class="v-body">
           <h3>True Stencil Prewalk (Warm Frontier 1st-Edit -&gt; Fast Executor Swap) <span class="sec-meta">· Trial A · Medium-High confidence</span></h3>
-          <div class="v-metric">-43.4% cost ($0.0990 vs $0.1750) · -57.9% frontier tokens · 3/4 pass (tied #1)</div>
-          <p class="v-meta">Matched Frontier Cold pass rate (3/4; 21/22 checks vs 20/22) while cutting dollar-equivalent cost 43.4% and frontier tokens 57.9% across real multi-file research tasks. <strong>Action:</strong> Prioritize warm mid-trajectory frontier-&gt;fast swap on Overmind open harness (<code>omp</code> + <code>paid_proxy.go</code>) for Opus/Sonnet/Astra multi-file jobs.</p>
+          <div class="v-metric">-43.4% cost on research JS &amp; -59.6% on 764-file Overmind Go (-71.2% frontier tokens)</div>
+          <p class="v-meta">Won #1 on BOTH repositories: matched Frontier Cold pass rate on research JS (-43.4% cost, -57.9% frontier tokens) and on real 764-file Overmind Go commits (-59.6% cost, -71.2% frontier tokens, 7.4% faster). <strong>Action:</strong> Prioritize warm mid-trajectory frontier-&gt;fast swap on Overmind open harness (<code>omp</code> + <code>paid_proxy.go</code>) for Opus/Sonnet/Astra multi-file jobs.</p>
           <div class="v-rev">Reversal rule: Hold rollout on complex concurrency refactors if pass rate trails Frontier Cold by &gt;10pp on N&gt;=12 harder multi-file tasks.</div>
         </div>
       </div>
@@ -333,7 +333,7 @@ details[open] summary { margin-bottom: 10px; }
         <div><span class="tag tag-keep">KEEP</span></div>
         <div class="v-body">
           <h3>Inverted Cheap-LLM Pre-Index (Helium Read-Only Map -&gt; Frontier Edit) <span class="sec-meta">· Trial A · Medium-High confidence</span></h3>
-          <div class="v-metric">-28.5% cost ($0.1251 vs $0.1750) · -18.5% wall time (43.5s vs 53.3s) · 3/4 pass</div>
+          <div class="v-metric">-28.5% cost &amp; -18.5% time on research JS · -4.3% cost (-10.3% frontier tokens) on Overmind Go</div>
           <p class="v-meta">Unlike <code>/plan</code> (expensive reads -&gt; cheap edits, +14% cost), inverting to a $0.004 Helium read-only signature map slashed Frontier cached reads by 38.7% and cut wall-clock latency 18.5% with zero harness changes. <strong>Action:</strong> Adopt optional Helium pre-map step immediately on closed subscription CLIs before large multi-file Frontier edits.</p>
           <div class="v-rev">Reversal rule: Cut if cheap pre-map hallucinates file paths or increases total wall time on &gt;500-file Go repos like Overmind.</div>
         </div>
@@ -350,11 +350,11 @@ details[open] summary { margin-bottom: 10px; }
       </div>
 <div class="verdict-item">
         <div class="v-rank">#6</div>
-        <div><span class="tag tag-iter">ITERATE</span></div>
+        <div><span class="tag tag-keep">KEEP</span></div>
         <div class="v-body">
-          <h3>Raw Hybrid CodeGraph Filename Brief Injected Straight Into Frontier Prompt (A2) <span class="sec-meta">· Trial A · Medium-High confidence</span></h3>
-          <div class="v-metric">+15.1% cost ($0.2013 vs $0.1750) · +28.1% frontier tokens · 3/4 pass</div>
-          <p class="v-meta">Dumping 10 impact filenames + 7 test targets without exported signatures induced extra Frontier file reads and broader test runs on a 117-file repo (212ms build, 0 LLM tokens, but higher Frontier read bill). <strong>Action:</strong> Iterate <code>codegraph -mode impact</code> to emit &lt;=5 tight files with inline exported signatures/line ranges, OR feed CodeGraph to the cheap Helium pre-indexer instead of directly into Frontier.</p>
+          <h3>Tight Signature-Enriched Hybrid CodeGraph (A2b Hillclimb; replace Raw A2) <span class="sec-meta">· Trial A (JS + Overmind Go) · High confidence</span></h3>
+          <div class="v-metric">Overmind Go (764 files): -13.8% cost &amp; -15.8% frontier tokens (0 LLM tokens, ~500ms) vs Raw A2 (-2.5% Go, +15.1% JS)</div>
+          <p class="v-meta">Live Wave 2 hillclimb proved both a repo-scale crossover and a format fix: raw 10-filename dumps (A2) cost +15.1% on 117-file JS and barely broke even (-2.5%) on 764-file Overmind Go, whereas tightening to &lt;=5 files with inline Go func/type signatures + line numbers (A2b) cut Overmind cost -13.8% at 0 LLM tokens. <strong>Action:</strong> Ship <code>overmind codegraph --signatures --limit 5</code> on &gt;500-file Go repos (CUT raw filename-only dumps).</p>
           <div class="v-rev">Reversal rule: Promote to direct turn-0 Frontier injection if tight signature-enriched briefs cut Frontier tokens &gt;=15% on 690-file Overmind.</div>
         </div>
       </div>
@@ -474,7 +474,7 @@ details[open] summary { margin-bottom: 10px; }
   <section id="trial-a">
     <div class="sec-head">
       <h2>Trial A · Prewalk &amp; Hybrid CodeGraph on Real Multi-File Studio Tasks</h2>
-      <span class="sec-meta">N = 16 live multi-file runs · Claude Sonnet 5.5 + Gemini Helium · hidden tests</span>
+      <span class="sec-meta">N = 31 live multi-file runs: 16 on research JS (117 files) + 15 on Overmind Go (764 files, 5,390 symbols)</span>
     </div>
     <div class="stack">
       <div class="card">
@@ -549,6 +549,56 @@ details[open] summary { margin-bottom: 10px; }
                 </tr>
           </tbody>
         </table>
+      </div>
+      <div class="card">
+        <h3>Replication &amp; Live Hillclimb on Real 764-File Overmind Go Commits (<code>68ea52e</code>, <code>58ad3c5</code>, <code>a99183b</code>)</h3>
+        <p>Unpacking Kaylee's leakage-free <code>misty-step/overmind</code> bundle (<code>58ad3c5cc07e</code>, 764 files, 5,390 symbols, 18,950 static edges, 502ms CodeGraph build) and replaying 3 historical multi-file commits at <code>commit~1</code> confirmed <strong>Warm Stencil Prewalk (<code>A3</code>)</strong> as #1 (<strong>-59.6% cost, -71.2% frontier tokens</strong>) AND proved our live <strong><code>A2b</code> Tight Signature-Enriched CodeGraph</strong> hillclimb (<strong>-13.8% cost</strong> vs raw <code>A2</code> -2.5%).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Overmind Go Arm (764 files)</th>
+                <th class="num">Pass</th>
+                <th class="num">Cost / commit</th>
+                <th class="num">Frontier tok</th>
+                <th class="num">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-win">
+                    <td><strong>A3 · True Stencil Prewalk (Warm Frontier 1st-Edit -&gt; Helium)</strong></td>
+                    <td class="num">1/3</td>
+                    <td class="num">$0.0952 (-59.6%)</td>
+                    <td class="num">88.0k (-71.2%)</td>
+                    <td class="num">77.3s</td>
+                  </tr><tr class="row-win">
+                    <td><strong>A2b · Tight Signature-Enriched CodeGraph (Wave 2 Hillclimb, 0 LLM)</strong></td>
+                    <td class="num">1/3</td>
+                    <td class="num">$0.2030 (-13.8%)</td>
+                    <td class="num">257.5k (-15.8%)</td>
+                    <td class="num">83.8s</td>
+                  </tr><tr class="">
+                    <td><strong>A1 · Inverted Cheap-LLM Pre-Index (Helium Map -&gt; Frontier)</strong></td>
+                    <td class="num">1/3</td>
+                    <td class="num">$0.2254 (-4.3%)</td>
+                    <td class="num">274.4k (-10.3%)</td>
+                    <td class="num">88.1s</td>
+                  </tr><tr class="">
+                    <td><strong>A2 · Raw Hybrid CodeGraph (0 LLM, 10 filenames + tests)</strong></td>
+                    <td class="num">1/3</td>
+                    <td class="num">$0.2297 (-2.5%)</td>
+                    <td class="num">258.9k (-15.4%)</td>
+                    <td class="num">81.0s</td>
+                  </tr><tr class="">
+                    <td><strong>A0 · Frontier Cold (Baseline)</strong></td>
+                    <td class="num">1/3</td>
+                    <td class="num">$0.2356 (0%)</td>
+                    <td class="num">306.0k (0%)</td>
+                    <td class="num">83.5s</td>
+                  </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>

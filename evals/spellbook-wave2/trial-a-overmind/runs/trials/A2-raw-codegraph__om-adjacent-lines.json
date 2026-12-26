@@ -1,0 +1,41 @@
+{
+  "id": "A2-raw-codegraph__om-adjacent-lines",
+  "arm_id": "A2-raw-codegraph",
+  "task_id": "om-adjacent-lines",
+  "commit": "58ad3c5",
+  "completed": true,
+  "codegraph_ms": 661,
+  "codegraph_brief_bytes": 991,
+  "total_duration_sec": 150.02,
+  "frontier_all_tokens": 391740,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.29076,
+  "files_touched": [
+    "internal/kernel/lines.go",
+    "internal/kernel/lines_rule.go"
+  ],
+  "hidden_check": {
+    "passed": true,
+    "output": "ok  \tovermind/internal/hands\t0.811s\nok  \tovermind/internal/rules\t0.198s [no tests to run]"
+  },
+  "phases": [
+    {
+      "phase": "frontier_raw_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 3,
+      "status": "ERROR",
+      "num_turns": 1,
+      "duration_seconds": 150.021869332,
+      "usage": {
+        "input_tokens": 31050,
+        "output_tokens": 6082,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 354608,
+        "total_tokens": 37132
+      },
+      "stderr": "root agent idle; waiting up to 2m30s for 2 background task(s)\nterminating 2 background task(s) on exit\n[agy] print timeout after 2m30s with 2 background task(s) still running; terminating them\nerror: print timeout after 2m30s while the agent was waiting on 2 background task(s); the response may be incomplete; terminated 4cb48520-16eb-4b1a-8545-ce88d0db186f/task-8 (PATH='/home/user/bin'\"${PATH:+:$P",
+      "response_preview": "`JoinLines` now allows an expanding replacement beside an adjacent edit when the join edge is unambiguous. `go test ./internal/kernel` (which holds `TestRules`) and `go test ./internal/hands -run Test"
+    }
+  ]
+}

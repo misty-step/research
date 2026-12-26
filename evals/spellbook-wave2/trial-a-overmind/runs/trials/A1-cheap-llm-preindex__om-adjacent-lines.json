@@ -1,0 +1,59 @@
+{
+  "id": "A1-cheap-llm-preindex__om-adjacent-lines",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "om-adjacent-lines",
+  "commit": "58ad3c5",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 144.56,
+  "frontier_all_tokens": 480955,
+  "fast_all_tokens": 41486,
+  "dollar_equiv_usd": 0.35476,
+  "files_touched": [
+    "internal/kernel/lines.go",
+    "internal/kernel/lines_rule.go"
+  ],
+  "hidden_check": {
+    "passed": true,
+    "output": "ok  \tovermind/internal/hands\t1.940s\nok  \tovermind/internal/rules\t0.300s [no tests to run]"
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 8.902747646,
+      "usage": {
+        "input_tokens": 18569,
+        "output_tokens": 1095,
+        "thinking_tokens": 152,
+        "cache_read_tokens": 21822,
+        "total_tokens": 19664
+      },
+      "stderr": "",
+      "response_preview": "### Pre-edit map\n\n#### 1. `internal/kernel/lines.go`\n- **Struct**: `LineChange` (L11–L14) — `Start, End int; Text string`\n- **Methods & functions**:\n  - `(a LineChange) Overlaps(b LineChange) bool` (L"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 135.660941877,
+      "usage": {
+        "input_tokens": 46913,
+        "output_tokens": 5445,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 428597,
+        "total_tokens": 52358
+      },
+      "stderr": "",
+      "response_preview": "Tests are still compiling; I'll end here and wait for the notification.\n`JoinLines` now allows a longer replacement next to an adjacent edit when the join edge is clear. `go test ./internal/kernel ./i"
+    }
+  ]
+}

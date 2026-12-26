@@ -1,0 +1,40 @@
+{
+  "id": "A0-baseline__om-antigravity-agent",
+  "arm_id": "A0-baseline",
+  "task_id": "om-antigravity-agent",
+  "commit": "a99183b",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 84.04,
+  "frontier_all_tokens": 321590,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.22632,
+  "files_touched": [
+    "internal/runner/antigravity.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "on:status TaskId:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/task-12]: got {Decision:auto_approve Reason: Overwrite:map[]}, want allow without a command or keys\n    antigravity_test.go:67: map[Action:list]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\n    antigravity_test.go:67: map[Action:list Input:text]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\nFAIL\nFAIL\tovermind/internal/runner\t0.486s\n\nspawnSync go ETIMEDOUT"
+  },
+  "phases": [
+    {
+      "phase": "frontier_cold",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 84.039788002,
+      "usage": {
+        "input_tokens": 23012,
+        "output_tokens": 4606,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 293972,
+        "total_tokens": 27618
+      },
+      "stderr": "",
+      "response_preview": "I made the three changes in [antigravity.go](file:///tmp/wave2-overmind-clones/A0-baseline__om-antigravity-agent/internal/runner/antigravity.go). `go test ./internal/runner -run TestAntigravity` passe"
+    }
+  ]
+}

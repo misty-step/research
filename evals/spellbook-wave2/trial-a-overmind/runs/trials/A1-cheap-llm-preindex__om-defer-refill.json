@@ -1,0 +1,61 @@
+{
+  "id": "A1-cheap-llm-preindex__om-defer-refill",
+  "arm_id": "A1-cheap-llm-preindex",
+  "task_id": "om-defer-refill",
+  "commit": "68ea52e",
+  "completed": true,
+  "codegraph_ms": 0,
+  "codegraph_brief_bytes": 0,
+  "total_duration_sec": 49.09,
+  "frontier_all_tokens": 166013,
+  "fast_all_tokens": 65959,
+  "dollar_equiv_usd": 0.17131,
+  "files_touched": [
+    "internal/allowance/allowance.go",
+    "internal/hands/attend.go",
+    "internal/hands/begin.go",
+    "internal/hands/work.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "dial unix /tmp/s-4176653309/o/run/record.sock: connect: no such file or directory\"\n        time=2026-12-26T10:32:20.547Z level=ERROR msg=\"a requested vault key is unavailable\"\n        time=2026-12-26T10:32:20.547Z level=ERROR msg=\"a requested vault key is unavailable\"\n        time=2026-12-26T10:32:20.451Z level=INFO msg=\"the record is open\" events=0 version=0.1.0-dev.3f4e6163b.changed\nFAIL\nFAIL\tovermind/internal/hands\t44.276s\nFAIL\n\nCommand failed: go test -count=1 ./internal/hands -run TestDefer"
+  },
+  "phases": [
+    {
+      "phase": "cheap_preindex",
+      "tier": "fast",
+      "model": "gemini-helium-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 14.235335951,
+      "usage": {
+        "input_tokens": 23438,
+        "output_tokens": 2031,
+        "thinking_tokens": 314,
+        "cache_read_tokens": 40490,
+        "total_tokens": 25469
+      },
+      "stderr": "",
+      "response_preview": "### Pre-Edit Map\n\n#### 1. `ForRefill` in [allowance.go](file:///tmp/wave2-overmind-clones/A1-cheap-llm-preindex__om-defer-refill/internal/allowance/allowance.go)\n- `func ForExploration(voice json.RawM"
+    },
+    {
+      "phase": "frontier_edit",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 34.852243927,
+      "usage": {
+        "input_tokens": 26212,
+        "output_tokens": 3088,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 136713,
+        "total_tokens": 29300
+      },
+      "stderr": "",
+      "response_preview": "I'll add a `DeferredRun` field (JSON `deferred_run`) and make the edits.\nBoth fixes are in. The build passes, but `go test ... -run TestDefer` ran no tests, because there are no `TestDefer` tests yet."
+    }
+  ]
+}

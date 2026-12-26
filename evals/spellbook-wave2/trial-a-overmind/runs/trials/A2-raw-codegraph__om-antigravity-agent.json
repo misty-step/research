@@ -1,0 +1,40 @@
+{
+  "id": "A2-raw-codegraph__om-antigravity-agent",
+  "arm_id": "A2-raw-codegraph",
+  "task_id": "om-antigravity-agent",
+  "commit": "a99183b",
+  "completed": true,
+  "codegraph_ms": 611,
+  "codegraph_brief_bytes": 1089,
+  "total_duration_sec": 55.76,
+  "frontier_all_tokens": 204348,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.18812,
+  "files_touched": [
+    "internal/runner/antigravity.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "n:list]: got {Decision:auto_approve Reason: Overwrite:map[]}, want allow without a command or keys\n    antigravity_test.go:67: map[Action:status TaskId:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/task-12]: got {Decision:auto_approve Reason: Overwrite:map[]}, want allow without a command or keys\n    antigravity_test.go:67: map[Action:list Input:text]: got {Decision:auto_approve Reason: Overwrite:map[]}, want deny without a command or keys\nFAIL\nFAIL\tovermind/internal/runner\t0.583s\n\nspawnSync go ETIMEDOUT"
+  },
+  "phases": [
+    {
+      "phase": "frontier_raw_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 55.764572402,
+      "usage": {
+        "input_tokens": 26415,
+        "output_tokens": 3775,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 174158,
+        "total_tokens": 30190
+      },
+      "stderr": "",
+      "response_preview": "The hook denies `edit_file` and tells me to use `run_command` for code and text work. I'll make the edit that way.\nI made all three changes in [antigravity.go](file:///tmp/wave2-overmind-clones/A2-raw"
+    }
+  ]
+}

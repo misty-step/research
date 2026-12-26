@@ -67,7 +67,7 @@ test('Trial C: 32 runs across 2 models prove rare safeguards hit 100% trap catch
 test('Wave 2 verdicts & standalone report pass zero-newspaper, 0px overflow, 0-defect self-lint', () => {
   const v = readJson('verdicts.json')
   const lint = readJson('results/report-self-lint.json')
-  assert.equal(v.total_live_runs, 64)
+  assert.equal(v.total_live_runs, 79)
   assert.equal(v.ranked_verdicts.length, 8)
   assert.equal(lint.matrix.length, 4)
   for (const m of lint.matrix) {
@@ -77,4 +77,14 @@ test('Wave 2 verdicts & standalone report pass zero-newspaper, 0px overflow, 0-d
     assert.equal(m.metrics.warnings, 0, `${m.id} DOM warnings`)
     assert.equal(m.consoleErrors.length, 0, `${m.id} console errors`)
   }
+})
+
+test('Trial A-Overmind: 15 live Go runs on 764-file Overmind confirm Stencil Prewalk (-59.6%) & A2b hillclimb (-13.8%)', () => {
+  const om = readJson('trial-a-overmind/runs/results.json')
+  assert.equal(om.n_completed, 15)
+  assert.equal(om.trials.length, 15)
+  const byId = Object.fromEntries(om.arms.map((x) => [x.id, x]))
+  assert.ok(byId['A3-stencil-prewalk'].cost_delta_vs_baseline_pct < -50)
+  assert.ok(byId['A2b-tight-sig-codegraph'].cost_delta_vs_baseline_pct < -10)
+  assert.ok(byId['A2b-tight-sig-codegraph'].mean_dollar_equiv_usd < byId['A2-raw-codegraph'].mean_dollar_equiv_usd)
 })

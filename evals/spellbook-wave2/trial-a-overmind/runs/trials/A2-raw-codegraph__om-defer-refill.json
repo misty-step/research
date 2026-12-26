@@ -1,0 +1,43 @@
+{
+  "id": "A2-raw-codegraph__om-defer-refill",
+  "arm_id": "A2-raw-codegraph",
+  "task_id": "om-defer-refill",
+  "commit": "68ea52e",
+  "completed": true,
+  "codegraph_ms": 786,
+  "codegraph_brief_bytes": 1118,
+  "total_duration_sec": 37.14,
+  "frontier_all_tokens": 180725,
+  "fast_all_tokens": 0,
+  "dollar_equiv_usd": 0.21013,
+  "files_touched": [
+    "internal/allowance/allowance.go",
+    "internal/hands/attend.go",
+    "internal/hands/begin.go",
+    "internal/hands/work.go"
+  ],
+  "hidden_check": {
+    "passed": false,
+    "output": "05 111 110 34 58 34 87 111 114 107 105 110 103 34 125]}]\n    drill_test.go:491: they said: time=2026-12-26T10:35:14.105Z level=INFO msg=\"the record is open\" events=0 version=0.1.0-dev.f2c8a1d7d.changed\n        time=2026-12-26T10:35:14.146Z level=ERROR msg=\"a requested vault key is unavailable\"\n        time=2026-12-26T10:35:14.227Z level=ERROR msg=\"a requested vault key is unavailable\"\nFAIL\nFAIL\tovermind/internal/hands\t48.100s\nFAIL\n\nCommand failed: go test -count=1 ./internal/hands -run TestDefer"
+  },
+  "phases": [
+    {
+      "phase": "frontier_raw_codegraph",
+      "tier": "frontier",
+      "model": "claude-sonnet-5-5-low",
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "num_turns": 1,
+      "duration_seconds": 37.140404397,
+      "usage": {
+        "input_tokens": 37681,
+        "output_tokens": 3685,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 139359,
+        "total_tokens": 41366
+      },
+      "stderr": "",
+      "response_preview": "Both fixes are in and the code builds. The test run you asked for didn't test anything, though. `./internal/allowance` has no test files, and `go test ./internal/hands -run TestDefer` matched no tests"
+    }
+  ]
+}
