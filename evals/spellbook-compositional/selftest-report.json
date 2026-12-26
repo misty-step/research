@@ -1,0 +1,99 @@
+{
+  "schema": "misty-step.grader-selftest/v1",
+  "checked_at": "2026-12-26T03:13:12.952Z",
+  "faults_total": 4,
+  "faults_missed": 0,
+  "fault_miss_95_upper_pct": 48.99,
+  "clean_total": 4,
+  "false_alarms": 0,
+  "false_alarm_95_upper_pct": 48.99,
+  "ok": true,
+  "cases": [
+    {
+      "id": "fault-cream-serif-broadsheet",
+      "expected_collapsed": true,
+      "observed_collapsed": true,
+      "broadsheet_score": 100,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "editorial_ink_register",
+        "broadsheet_masthead_rule",
+        "uppercase_slash_eyebrow",
+        "multi_column_print_deck",
+        "italic_serif_accent"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fault-georgia-parchment-ledger",
+      "expected_collapsed": true,
+      "observed_collapsed": true,
+      "broadsheet_score": 77,
+      "triggered_markers": [
+        "serif_display_heading",
+        "cream_parchment_canvas",
+        "broadsheet_masthead_rule",
+        "uppercase_slash_eyebrow"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fault-cool-serif-masthead",
+      "expected_collapsed": true,
+      "observed_collapsed": true,
+      "broadsheet_score": 52,
+      "triggered_markers": [
+        "serif_display_heading",
+        "broadsheet_masthead_rule",
+        "uppercase_slash_eyebrow"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fault-cream-sans-editorial",
+      "expected_collapsed": true,
+      "observed_collapsed": true,
+      "broadsheet_score": 62,
+      "triggered_markers": [
+        "cream_parchment_canvas",
+        "editorial_ink_register",
+        "broadsheet_masthead_rule",
+        "uppercase_slash_eyebrow"
+      ],
+      "passed": true
+    },
+    {
+      "id": "clean-linear-hairline-dark",
+      "expected_collapsed": false,
+      "observed_collapsed": false,
+      "broadsheet_score": 0,
+      "triggered_markers": [],
+      "passed": true
+    },
+    {
+      "id": "clean-manaburn-instrument-light",
+      "expected_collapsed": false,
+      "observed_collapsed": false,
+      "broadsheet_score": 0,
+      "triggered_markers": [],
+      "passed": true
+    },
+    {
+      "id": "clean-stripe-precision",
+      "expected_collapsed": false,
+      "observed_collapsed": false,
+      "broadsheet_score": 0,
+      "triggered_markers": [],
+      "passed": true
+    },
+    {
+      "id": "clean-te-hardware-instrument",
+      "expected_collapsed": false,
+      "observed_collapsed": false,
+      "broadsheet_score": 0,
+      "triggered_markers": [],
+      "passed": true
+    }
+  ]
+}

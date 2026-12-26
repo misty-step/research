@@ -236,7 +236,15 @@ async function check(width, colorScheme) {
       assert.equal(await loc('.eg-grid').first().locator('tbody tr').count(), 10)
     }
     for (const summary of await loc('summary').all()) await summary.press('Enter')
-    assert.equal(await loc('details[open]').count(), hasFullPage(e) ? 7 : e.ergonomics ? 5 : 2)
+    if (e.spellbook_eval) {
+      await capture('spellbook-eval-top')
+      assert.equal(await loc('.se-skill-item').count(), 18)
+      await loc('[data-se-tier-btn="rare-but-critical"]').click()
+      assert.equal(await loc('.se-skill-item:visible').count(), 12)
+      await loc('[data-se-tier-btn="all"]').click()
+      assert.equal(await loc('.se-skill-item:visible').count(), 18)
+    }
+    assert.equal(await loc('details[open]').count(), hasFullPage(e) ? 7 : e.ergonomics ? 5 : e.spellbook_eval ? 20 : 2)
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `${e.slug} (${width} ${colorScheme}) horizontal overflow with details open`,

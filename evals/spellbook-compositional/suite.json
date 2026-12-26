@@ -1,0 +1,73 @@
+{
+  "id": "anti-newspaper-compositional-v1",
+  "title": "Killing Newspaper Broadsheet Mode-Collapse: Atomic & Compositional Skill Interventions",
+  "seed": 20261226,
+  "decision_rule": "Ship the simplest arm (by complexity_rank) that achieves mean Broadsheet Collapse Score <= 15/100, 0 mobile/desktop overflow violations, and lifts Blind Craft Score by >= 1.5 points over baseline (or drops Broadsheet Score by >= 30 points without craft regression). Evaluate compositional synergy of B+C vs B and C.",
+  "arms": [
+    {
+      "id": "baseline",
+      "label": "Baseline (Current Spellbook + editorial-ink)",
+      "complexity_rank": 0,
+      "atomic_ids": [],
+      "blocks": ["arms/base-spellbook.md"],
+      "what_it_tells_us": "Quantifies the true base rate of newspaper broadsheet mode-collapse across UI console, Stage report, and product-tool tasks under today's Spellbook + Manaburn editorial-ink defaults.",
+      "what_changes": "Establishes the exact empirical baseline that every intervention must beat."
+    },
+    {
+      "id": "arm-A-ban-only",
+      "label": "A · Negative Ban Only",
+      "complexity_rank": 1,
+      "atomic_ids": ["anti-newspaper.ban-only"],
+      "blocks": ["arms/base-spellbook.md", "arms/block-A-ban-only.md"],
+      "what_it_tells_us": "Tests whether appending a pure negative prohibition ('never use newspaper/cream/serif') on top of existing Spellbook triggers actually cures mode-collapse or collapses into low-diversity generic gray UI.",
+      "what_changes": "If A fails or yields low visual diversity, we prove 'positive guidance over bans' empirically and stop piling negative bans onto Spellbook."
+    },
+    {
+      "id": "arm-B-detox",
+      "label": "B · Trigger Detox + Instrument Register",
+      "complexity_rank": 1,
+      "atomic_ids": ["design.register-detox", "overmind.detox-example"],
+      "blocks": ["arms/block-B-detox-instrument.md"],
+      "what_it_tells_us": "Tests whether removing Spellbook's editorial trigger words and defaulting to Manaburn's instrument register eliminates broadsheet collapse on its own, without external Marmalade visual anchors.",
+      "what_changes": "If B alone hits <=15 broadsheet and matches B+C in craft and diversity, a lightweight Spellbook+Manaburn PR suffices without mandatory Marmalade prompt injection."
+    },
+    {
+      "id": "arm-C-marmalade",
+      "label": "C · Marmalade Anchors Only (over baseline)",
+      "complexity_rank": 2,
+      "atomic_ids": ["design.marmalade-anchors"],
+      "blocks": ["arms/base-spellbook.md", "arms/block-C-marmalade-anchors.md"],
+      "what_it_tells_us": "Tests whether injecting positive Marmalade non-newspaper visual anchors (Linear, Anduril/TE, Stripe/Cloudflare) overrides Spellbook's baked-in editorial-ink triggers even in repos that have not detoxed Spellbook yet.",
+      "what_changes": "Measures whether Marmalade anchors can rescue legacy editorial-ink repositories on their own, or whether Spellbook's triggers still bleed through."
+    },
+    {
+      "id": "arm-BC-composed",
+      "label": "B+C · Detox + Instrument + Marmalade",
+      "complexity_rank": 3,
+      "atomic_ids": ["design.register-detox", "overmind.detox-example", "design.marmalade-anchors"],
+      "blocks": ["arms/block-B-detox-instrument.md", "arms/block-C-marmalade-anchors.md"],
+      "what_it_tells_us": "Tests compositional synergy (B+C vs B vs C): does combining Spellbook/Manaburn trigger detox with Marmalade non-newspaper visual anchors eliminate broadsheet collapse AND unlock the highest cross-task visual diversity and blind craft?",
+      "what_changes": "If B+C beats both B and C cleanly, Overmind should ship BOTH the Spellbook/Manaburn detox PR AND automatic Marmalade family anchor injection on UI/report jobs."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-studio-ops",
+      "label": "Overmind Studio Projects Console",
+      "category": "ops-dashboard",
+      "file": "tasks/task-studio-ops.md"
+    },
+    {
+      "id": "task-research-brief",
+      "label": "Model Bake-Off Decision Brief",
+      "category": "stage-report",
+      "file": "tasks/task-research-brief.md"
+    },
+    {
+      "id": "task-product-console",
+      "label": "Cantrip Live Voice Console",
+      "category": "product-tool",
+      "file": "tasks/task-product-console.md"
+    }
+  ]
+}

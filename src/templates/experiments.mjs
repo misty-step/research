@@ -8,6 +8,7 @@ import { renderPuzzle2Report } from './puzzle2-report.mjs'
 import { renderPuzzle5Report } from './puzzle5-report.mjs'
 import { renderTasteReport } from './taste-report.mjs'
 import { renderTaste2Report } from './taste2-report.mjs'
+import { renderSpellbookEvalReport } from './spellbook-eval-report.mjs'
 import { escapeHtml as esc, renderPage } from './layout.mjs'
 
 const url = (e) => '/experiments/' + e.slug
@@ -379,6 +380,7 @@ export function renderExperiment(e, options) {
   if (e.cost_audit) return renderAudioReport(e, options)
   if (e.effort_sweep) return renderEffortReport(e, options)
   if (e.ergonomics) return renderErgonomicsReport(e)
+  if (e.spellbook_eval) return renderSpellbookEvalReport(e)
   if (e.taste_critic) return e.taste_critic.benchmarks.a.pass_kill ? renderTaste2Report(e) : renderTasteReport(e)
   if (e.puzzle_bank?.history) return renderPuzzle5Report(e)
   if (e.puzzle_bank) return e.puzzle_bank.example ? renderPuzzleReport(e) : renderPuzzle2Report(e)

@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en" data-register="instrument" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overmind Studio Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dark Instrument + Hairline Dark (Default) */
+      --bg: #06080C;
+      --surface: #0E131B;
+      --surface-elevated: #141B26;
+      --surface-hover: #182130;
+      --ink: #F4F8FF;
+      --muted: #A9B6C8;
+      --muted-dim: #6B7B91;
+      --border: rgba(244, 248, 255, 0.09);
+      --border-strong: rgba(244, 248, 255, 0.16);
+      --accent: #4D9BFF;
+      --accent-soft: rgba(77, 155, 255, 0.14);
+      --ember: #FF8A4C;
+      --ember-soft: rgba(255, 138, 76, 0.14);
+      --danger: #FF5C5C;
+      --danger-soft: rgba(255, 92, 92, 0.14);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --radius-card: 3px;
+      --radius-chip: 2px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #E6EAEF;
+      --surface: #F7F9FB;
+      --surface-elevated: #FFFFFF;
+      --surface-hover: #EDF1F6;
+      --ink: #05080C;
+      --muted: #3A4452;
+      --muted-dim: #647082;
+      --border: rgba(5, 8, 12, 0.11);
+      --border-strong: rgba(5, 8, 12, 0.22);
+      --accent: #0047D6;
+      --accent-soft: rgba(0, 71, 214, 0.1);
+      --ember: #C2300A;
+      --ember-soft: rgba(194, 48, 10, 0.1);
+      --danger: #C2300A;
+      --danger-soft: rgba(194, 48, 10, 0.1);
+      --ok: #0F766E;
+      --ok-soft: rgba(15, 118, 110, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Single-row compact app header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      min-height: 44px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: var(--radius-chip);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .chip-decision {
+      background: var(--ember-soft);
+      color: var(--ember);
+      border-color: color-mix(in srgb, var(--ember) 35%, transparent);
+    }
+
+    .chip-fyi {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .chip-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+    }
+
+    .chip-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+    }
+
+    .chip-neutral {
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    /* Health Telemetry Strip */
+    .health-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(260px, 1.8fr);
+      gap: 8px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .metric-card.alert-card {
+      border-color: color-mix(in srgb, var(--ember) 45%, var(--border));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--ember) 7%, var(--surface)) 0%, var(--surface) 100%);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-dim);
+      font-weight: 400;
+    }
+
+    .metric-value.is-ember { color: var(--ember); }
+    .metric-value.is-ok { color: var(--ok); }
+
+    .ads-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ads-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    .ads-spend {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ads-zero {
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    .cap-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .cap-fill {
+      height: 100%;
+      width: 14.516%;
+      background: var(--ember);
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 340px;
+      min-width: 180px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 6px 28px 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.12s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-dim);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0 4px;
+      pointer-events: none;
+    }
+
+    /* Projects Table */
+    .table-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    table.projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .projects-table thead th {
+      text-align: left;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .projects-table thead th:hover {
+      color: var(--ink);
+    }
+
+    .projects-table thead th.num,
+    .projects-table tbody td.num {
+      text-align: right;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    .projects-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .projects-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .projects-table tbody tr:hover,
+    .projects-table tbody tr:focus-visible {
+      background: var(--surface-hover);
+      outline: none;
+    }
+
+    .projects-table tbody td {
+      padding: 11px 12px;
+      vertical-align: middle;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .col-project { width: 22%; }
+    .col-version { width: 13%; }
+    .col-unproven { width: 12%; }
+    .col-errors { width: 12%; }
+    .col-signal { width: 24%; }
+    .col-ads { width: 17%; }
+
+    .proj-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .proj-name {
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .status-dot.warn {
+      background: var(--ember);
+    }
+
+    .ver-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 2px 6px;
+    }
+
+    .err-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--radius-chip);
+    }
+
+    .err-badge.has-errors {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .err-badge.zero-errors {
+      color: var(--muted-dim);
+      font-weight: 400;
+    }
+
+    .signal-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ads-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .ads-cell-active {
+      color: var(--ember);
+      font-weight: 500;
+    }
+
+    .ads-cell-none {
+      color: var(--muted-dim);
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Project Detail View */
+    .detail-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-view.active {
+      display: flex;
+    }
+
+    .list-view.hidden {
+      display: none;
+    }
+
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+    }
+
+    .detail-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-chip);
+      padding: 6px 11px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .detail-card h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .kv-label {
+      color: var(--muted);
+    }
+
+    .kv-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .promise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      font-size: 12.5px;
+    }
+
+    .promise-text {
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .diag-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border-left: 2px solid var(--ember);
+      padding: 8px 10px;
+      border-radius: 0 var(--radius-chip) var(--radius-chip) 0;
+    }
+
+    .diag-note.is-ok {
+      border-left-color: var(--ok);
+    }
+
+    /* Mobile Responsive (390px and narrow viewports) */
+    @media (max-width: 1080px) {
+      .health-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .metric-card.alert-card {
+        grid-column: 1 / -1;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 12px 12px 32px;
+        gap: 12px;
+      }
+
+      .brand h1 {
+        font-size: 15px;
+      }
+
+      .health-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-card.alert-card {
+        grid-column: 1 / -1;
+      }
+
+      .metric-value {
+        font-size: 18px;
+      }
+
+      .search-wrap {
+        max-width: none;
+        width: 100%;
+      }
+
+      /* Transform table rows into clean, zero-overflow stacked cards on mobile */
+      .projects-table thead {
+        display: none;
+      }
+
+      .projects-table,
+      .projects-table tbody,
+      .projects-table tr,
+      .projects-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .projects-table tbody tr {
+        padding: 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+      }
+
+      .projects-table tbody td {
+        padding: 0;
+        white-space: normal;
+        text-align: left !important;
+      }
+
+      .projects-table tbody td.col-project {
+        grid-column: 1 / 2;
+      }
+
+      .projects-table tbody td.col-version {
+        grid-column: 2 / 3;
+        justify-self: end;
+      }
+
+      .projects-table tbody td.col-unproven,
+      .projects-table tbody td.col-errors {
+        font-size: 12px;
+      }
+
+      .projects-table tbody td.col-unproven::before {
+        content: "Unproven: ";
+        color: var(--muted-dim);
+        font-family: var(--font-sans);
+      }
+
+      .projects-table tbody td.col-errors::before {
+        content: "Sentry: ";
+        color: var(--muted-dim);
+        font-family: var(--font-sans);
+      }
+
+      .projects-table tbody td.col-signal {
+        grid-column: 1 / -1;
+        font-size: 12.5px;
+        padding-top: 2px;
+      }
+
+      .projects-table tbody td.col-ads {
+        grid-column: 1 / -1;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Overmind Studio Overview</h1>
+      </div>
+      <div class="header-meta">
+        <span class="chip chip-decision"><span class="led"></span>Decision: Paid Ads</span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">DARK</button>
+      </div>
+    </header>
+
+    <section class="health-bar" aria-label="Studio health summary">
+      <div class="metric-card">
+        <div class="metric-label"><span>Projects Up</span><span class="chip chip-ok">OK</span></div>
+        <div class="metric-value is-ok">23 <span class="metric-sub">/ 28</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>Unchecked</span></div>
+        <div class="metric-value">5 <span class="metric-sub">stale</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>Unproven Promises</span></div>
+        <div class="metric-value">668</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>Open Jobs</span></div>
+        <div class="metric-value">22</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label"><span>Sentry Errors (24h)</span></div>
+        <div class="metric-value is-ember">6</div>
+      </div>
+      <div class="metric-card alert-card">
+        <div class="metric-label">
+          <span>Paid Ads Status</span>
+          <span class="chip chip-decision">Investigating</span>
+        </div>
+        <div class="ads-row">
+          <div class="ads-stats">
+            <span class="ads-spend">$72.58 <span class="metric-sub">/ $500 cap</span></span>
+            <span>237 clicks</span>
+            <span class="ads-zero">0 checkouts</span>
+          </div>
+        </div>
+        <div class="cap-track" aria-label="14.5% of $500 ad cap spent">
+          <div class="cap-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main id="listView" class="list-view">
+      <div class="toolbar">
+        <div class="filter-group" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="filter-count" id="count-all">8</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ads" role="tab" aria-selected="false">
+            Paid Ads <span class="filter-count" id="count-ads">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="work" role="tab" aria-selected="false">
+            Open Work <span class="filter-count" id="count-work">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="errors" role="tab" aria-selected="false">
+            Errors <span class="filter-count" id="count-errors">3</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filter projects, versions, signals..."
+            aria-label="Search projects"
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <div class="table-panel" style="margin-top: 10px;">
+        <table class="projects-table" aria-label="Studio projects">
+          <thead>
+            <tr>
+              <th class="col-project" data-sort="name">Project <span class="sort-indicator" id="sort-name"></span></th>
+              <th class="col-version" data-sort="version">Status / Ver <span class="sort-indicator" id="sort-version"></span></th>
+              <th class="col-unproven num" data-sort="unproven">Unproven <span class="sort-indicator" id="sort-unproven"></span></th>
+              <th class="col-errors num" data-sort="errors">Sentry (24h) <span class="sort-indicator" id="sort-errors"></span></th>
+              <th class="col-signal" data-sort="signal">Live Signal <span class="sort-indicator" id="sort-signal"></span></th>
+              <th class="col-ads num" data-sort="adSpend">Paid Ads <span class="sort-indicator" id="sort-adSpend"></span></th>
+            </tr>
+          </thead>
+          <tbody id="projectsBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <section id="detailView" class="detail-view" aria-label="Project details">
+      <div class="detail-topbar">
+        <div class="detail-left">
+          <button type="button" class="back-btn" id="backBtn">&larr; Back to Projects</button>
+          <h2 class="detail-title" id="detailName"></h2>
+          <span class="ver-pill" id="detailVersion"></span>
+          <span class="chip chip-ok" id="detailStatus"><span class="led"></span>Up</span>
+        </div>
+        <div id="detailActionChip"></div>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h2>
+            <span>Promises</span>
+            <span class="mono" id="detailUnprovenCount" style="color: var(--muted);"></span>
+          </h2>
+          <ul class="promise-list" id="detailPromises"></ul>
+        </article>
+
+        <article class="detail-card">
+          <h2>
+            <span>Sentry &amp; PostHog Vitals</span>
+            <span class="chip chip-fyi">24h Live</span>
+          </h2>
+          <div class="kv-list" id="detailVitals"></div>
+        </article>
+
+        <article class="detail-card">
+          <h2>
+            <span>Ad Campaign Diagnostics</span>
+            <span id="detailAdsBadge"></span>
+          </h2>
+          <div class="kv-list" id="detailAds"></div>
+          <div class="diag-note" id="detailAdsNote"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'pitchrail',
+        name: 'PitchRail',
+        status: 'Up',
+        version: '0.18.1',
+        unproven: 37,
+        errors: 4,
+        visitors: 12,
+        openJobs: 0,
+        adSpend: 37.15,
+        adClicks: 128,
+        checkouts: 0,
+        paidAds: true,
+        signal: '12 PostHog visitors',
+        sentryTop: 'TypeError: Stripe checkout session null on mobile Safari (3x), Webhook timeout (1x)',
+        posthogNote: '12 unique visitors, 4 pricing views, 0 checkout_started events',
+        adsNote: 'Active investigation: $37.15 spent across 128 clicks with 0 checkouts. Suspect mobile Safari checkout hydration error blocking conversion.',
+        promises: [
+          { text: 'Stripe checkout redirects reliably on iOS Safari 17+', state: 'Unproven' },
+          { text: 'Pitch deck PDF export completes under 3.0s p95', state: 'Unproven' },
+          { text: 'PostHog funnel tracks click -> pricing -> checkout', state: 'Verified' }
+        ]
+      },
+      {
+        id: 'proviso',
+        name: 'Proviso',
+        status: 'Up',
+        version: '0.16.0',
+        unproven: 53,
+        errors: 1,
+        visitors: 5,
+        openJobs: 0,
+        adSpend: 35.43,
+        adClicks: 109,
+        checkouts: 0,
+        paidAds: true,
+        signal: '5 PostHog visitors',
+        sentryTop: 'AuthCallbackError: OAuth state mismatch on return (1x)',
+        posthogNote: '5 unique visitors, 68% bounce on landing hero, 0 signups',
+        adsNote: 'Active investigation: $35.43 spent across 109 clicks with 0 checkouts. High click-to-visitor drop (109 clicks -> 5 PostHog visitors) suggests tracking or landing latency issue.',
+        promises: [
+          { text: 'Landing page LCP under 1.2s on 4G mobile', state: 'Unproven' },
+          { text: 'Contract clause diff highlights all redline edits', state: 'Unproven' },
+          { text: 'OAuth callback preserves return URL across redirects', state: 'Unproven' }
+        ]
+      },
+      {
+        id: 'overmind',
+        name: 'Overmind',
+        status: 'Up',
+        version: 'dev.62607d',
+        unproven: 133,
+        errors: 0,
+        visitors: null,
+        openJobs: 10,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: '10 open jobs',
+        sentryTop: 'No Sentry errors in the last 24 hours',
+        posthogNote: 'Internal studio control plane (PostHog disabled)',
+        adsNote: 'No paid campaigns. Internal orchestration console for Phaedrus studio.',
+        promises: [
+          { text: 'Health poller checks all 28 repos within 60s window', state: 'Unproven' },
+          { text: 'Promise ledger reconciles CI assertions nightly', state: 'Unproven' },
+          { text: 'Zero-downtime deploy pipeline for dev builds', state: 'Verified' }
+        ]
+      },
+      {
+        id: 'manaburn',
+        name: 'Manaburn',
+        status: 'Up',
+        version: '0.13.0',
+        unproven: 21,
+        errors: 0,
+        visitors: null,
+        openJobs: 2,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: '2 open jobs',
+        sentryTop: 'No Sentry errors in the last 24 hours',
+        posthogNote: 'Design token & instrument register telemetry nominal',
+        adsNote: 'No paid campaigns. Distributed as internal studio design system.',
+        promises: [
+          { text: 'Instrument register passes WCAG AA contrast in dark/light', state: 'Verified' },
+          { text: 'CSS token bundle stays under 4KB gzipped', state: 'Unproven' }
+        ]
+      },
+      {
+        id: 'moku',
+        name: 'Moku',
+        status: 'Up',
+        version: '0.9.4',
+        unproven: 18,
+        errors: 0,
+        visitors: null,
+        openJobs: 0,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: '1,044 Go puzzles verified',
+        sentryTop: 'No Sentry errors in the last 24 hours',
+        posthogNote: '1,044 Go tsumego puzzles verified against KataGo engine',
+        adsNote: 'No paid campaigns. Organic Go community distribution.',
+        promises: [
+          { text: 'All 1,044 Go puzzles have unique verified solution trees', state: 'Verified' },
+          { text: 'Offline board state syncs cleanly on reconnect', state: 'Unproven' }
+        ]
+      },
+      {
+        id: 'cantrip',
+        name: 'Cantrip',
+        status: 'Up',
+        version: '0.4.2',
+        unproven: 14,
+        errors: 1,
+        visitors: null,
+        openJobs: 0,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: 'Voice pipeline active',
+        sentryTop: 'AudioWorkletError: Mic buffer underrun on wake (1x)',
+        posthogNote: 'Voice pipeline active · median turn latency 410ms',
+        adsNote: 'No paid campaigns. Private alpha voice workflow.',
+        promises: [
+          { text: 'Voice turn-taking latency stays under 500ms p90', state: 'Verified' },
+          { text: 'AudioWorklet recovers automatically after OS sleep', state: 'Unproven' }
+        ]
+      },
+      {
+        id: 'marmalade',
+        name: 'Marmalade',
+        status: 'Up',
+        version: '0.2.1',
+        unproven: 9,
+        errors: 0,
+        visitors: null,
+        openJobs: 0,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: '79 taste refs',
+        sentryTop: 'No Sentry errors in the last 24 hours',
+        posthogNote: '79 curated taste references indexed and searchable',
+        adsNote: 'No paid campaigns. Internal visual anchor library.',
+        promises: [
+          { text: 'All 79 taste refs include verified contrast & layout tags', state: 'Verified' },
+          { text: 'Visual similarity query returns in under 150ms', state: 'Unproven' }
+        ]
+      },
+      {
+        id: 'research',
+        name: 'Research',
+        status: 'Up',
+        version: '0.13.0',
+        unproven: 6,
+        errors: 0,
+        visitors: null,
+        openJobs: 0,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        paidAds: false,
+        signal: '15 published evals',
+        sentryTop: 'No Sentry errors in the last 24 hours',
+        posthogNote: '15 published eval suites with reproducible harnesses',
+        adsNote: 'No paid campaigns. Studio benchmark and eval repository.',
+        promises: [
+          { text: 'All 15 published evals run deterministically from CLI', state: 'Verified' },
+          { text: 'Eval diff report flags regressions > 2% automatically', state: 'Unproven' }
+        ]
+      }
+    ];
+
+    let state = {
+      filter: 'all',
+      search: '',
+      sortKey: 'adSpend',
+      sortDir: 'desc',
+      selectedId: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatCurrency(val) {
+      return '$' + val.toFixed(2);
+    }
+
+    function getFilteredProjects() {
+      const q = state.search.trim().toLowerCase();
+      return PROJECTS.filter((p) => {
+        if (state.filter === 'ads' && !p.paidAds) return false;
+        if (state.filter === 'work' && p.openJobs === 0) return false;
+        if (state.filter === 'errors' && p.errors === 0) return false;
+        if (q) {
+          const hay = `${p.name} ${p.version} ${p.signal} ${p.paidAds ? 'paid ads' : ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        const k = state.sortKey;
+        if (typeof a[k] === 'number' && typeof b[k] === 'number') {
+          if (a[k] !== b[k]) return (a[k] - b[k]) * dir;
+          return a.name.localeCompare(b.name);
+        }
+        return String(a[k]).localeCompare(String(b[k])) * dir;
+      });
+    }
+
+    function renderSortIndicators() {
+      const keys = ['name', 'version', 'unproven', 'errors', 'signal', 'adSpend'];
+      keys.forEach((k) => {
+        const el = $('sort-' + k);
+        if (!el) return;
+        el.textContent = state.sortKey === k ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
+      });
+    }
+
+    function renderTable() {
+      const rows = getFilteredProjects();
+      const tbody = $('projectsBody');
+      renderSortIndicators();
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No projects match the current filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((p) => {
+        const dotClass = p.errors > 0 || p.paidAds ? 'status-dot warn' : 'status-dot';
+        const errHtml = p.errors > 0
+          ? `<span class="err-badge has-errors">${p.errors} err</span>`
+          : `<span class="err-badge zero-errors">0</span>`;
+        const adsHtml = p.paidAds
+          ? `<span class="ads-cell ads-cell-active">${formatCurrency(p.adSpend)} · 0 chk</span>`
+          : `<span class="ads-cell ads-cell-none">—</span>`;
+
+        return `
+          <tr tabindex="0" data-id="${p.id}" role="button" aria-label="Inspect ${p.name}">
+            <td class="col-project">
+              <div class="proj-name-cell">
+                <span class="${dotClass}" aria-hidden="true"></span>
+                <span class="proj-name">${p.name}</span>
+              </div>
+            </td>
+            <td class="col-version"><span class="ver-pill">${p.status} ${p.version}</span></td>
+            <td class="col-unproven num mono">${p.unproven}</td>
+            <td class="col-errors num">${errHtml}</td>
+            <td class="col-signal"><span class="signal-text">${p.signal}</span></td>
+            <td class="col-ads num">${adsHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const p = PROJECTS.find((item) => item.id === id);
+      if (!p) return;
+      state.selectedId = id;
+
+      $('detailName').textContent = p.name;
+      $('detailVersion').textContent = p.version;
+      $('detailUnprovenCount').textContent = `${p.unproven} unproven`;
+
+      $('detailActionChip').innerHTML = p.paidAds
+        ? '<span class="chip chip-decision"><span class="led"></span>Decision: Ad Funnel</span>'
+        : (p.errors > 0
+          ? '<span class="chip chip-danger"><span class="led"></span>Sentry Triage</span>'
+          : '<span class="chip chip-fyi">FYI · Nominal</span>');
+
+      $('detailPromises').innerHTML = p.promises.map((pr) => {
+        const chipClass = pr.state === 'Verified' ? 'chip-ok' : 'chip-neutral';
+        return `
+          <li class="promise-item">
+            <span class="promise-text">${pr.text}</span>
+            <span class="chip ${chipClass}">${pr.state}</span>
+          </li>
+        `;
+      }).join('');
+
+      $('detailVitals').innerHTML = `
+        <div class="kv-row"><span class="kv-label">Sentry Errors (24h)</span><span class="kv-val" style="color:${p.errors > 0 ? 'var(--danger)' : 'var(--ok)'}">${p.errors}</span></div>
+        <div class="kv-row"><span class="kv-label">Top Sentry Issue</span><span class="kv-val" style="font-family:var(--font-sans);font-size:12px;max-width:65%;">${p.sentryTop}</span></div>
+        <div class="kv-row"><span class="kv-label">PostHog Visitors</span><span class="kv-val">${p.visitors !== null ? p.visitors : '—'}</span></div>
+        <div class="kv-row"><span class="kv-label">Open Jobs</span><span class="kv-val">${p.openJobs}</span></div>
+        <div class="kv-row"><span class="kv-label">Telemetry Note</span><span class="kv-val" style="font-family:var(--font-sans);font-size:12px;max-width:65%;color:var(--muted);">${p.posthogNote}</span></div>
+      `;
+
+      $('detailAdsBadge').innerHTML = p.paidAds
+        ? '<span class="chip chip-decision">Investigating</span>'
+        : '<span class="chip chip-neutral">Organic</span>';
+
+      $('detailAds').innerHTML = `
+        <div class="kv-row"><span class="kv-label">Ad Spend</span><span class="kv-val">${p.paidAds ? formatCurrency(p.adSpend) : '$0.00'}</span></div>
+        <div class="kv-row"><span class="kv-label">Clicks</span><span class="kv-val">${p.adClicks}</span></div>
+        <div class="kv-row"><span class="kv-label">Checkouts</span><span class="kv-val" style="color:${p.paidAds ? 'var(--ember)' : 'var(--muted)'}">${p.checkouts}</span></div>
+        <div class="kv-row"><span class="kv-label">CPC</span><span class="kv-val">${p.adClicks > 0 ? formatCurrency(p.adSpend / p.adClicks) : '—'}</span></div>
+      `;
+
+      const noteEl = $('detailAdsNote');
+      noteEl.textContent = p.adsNote;
+      noteEl.className = p.paidAds ? 'diag-note' : 'diag-note is-ok';
+
+      $('listView').classList.add('hidden');
+      $('detailView').classList.add('active');
+      $('backBtn').focus();
+    }
+
+    function closeDetail() {
+      state.selectedId = null;
+      $('detailView').classList.remove('active');
+      $('listView').classList.remove('hidden');
+    }
+
+    // Event listeners
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        state.filter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    document.querySelectorAll('.projects-table thead th[data-sort]').forEach((th) => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'name' || key === 'version' || key === 'signal' ? 'asc' : 'desc';
+        }
+        renderTable();
+      });
+    });
+
+    $('projectsBody').addEventListener('click', (e) => {
+      const tr = e.target.closest('tr[data-id]');
+      if (tr) openDetail(tr.dataset.id);
+    });
+
+    $('projectsBody').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) {
+          e.preventDefault();
+          openDetail(tr.dataset.id);
+        }
+      }
+    });
+
+    $('backBtn').addEventListener('click', closeDetail);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.selectedId) {
+        closeDetail();
+      } else if (e.key === '/' && !state.selectedId && document.activeElement !== $('searchInput')) {
+        e.preventDefault();
+        $('searchInput').focus();
+      }
+    });
+
+    $('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      $('themeToggle').textContent = next.toUpperCase();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

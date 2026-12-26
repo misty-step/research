@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cantrip — Live Voice &amp; Telemetry Console · Misty Step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mb-canvas: #ECE7DB;
+      --mb-surface: #F3EFE5;
+      --mb-surface-alt: #E6E0D2;
+      --mb-ink: #1B1A16;
+      --mb-ink-muted: #5A564C;
+      --mb-ink-faint: #847E70;
+      --mb-accent: #D23F1E;
+      --mb-accent-soft: rgba(210, 63, 30, 0.11);
+      --mb-rule: rgba(27, 26, 22, 0.15);
+      --mb-rule-strong: rgba(27, 26, 22, 0.34);
+      --mb-ok: #2D6A4F;
+      --mb-ok-soft: rgba(45, 106, 79, 0.11);
+      --mb-warn: #B45309;
+      --mb-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --mb-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mb-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 3px;
+      --radius-md: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--mb-canvas);
+      color: var(--mb-ink);
+      font-family: var(--mb-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* Subtle archival paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.03;
+      background-image: radial-gradient(var(--mb-ink) 0.5px, transparent 0.5px);
+      background-size: 14px 14px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Ribbon Bookmark */
+    .ribbon-mark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+    }
+
+    .ribbon-flag {
+      display: inline-block;
+      width: 9px;
+      height: 15px;
+      background: var(--mb-accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+      flex-shrink: 0;
+    }
+
+    /* Page Shell */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 28px 48px;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--mb-rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--mb-display);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+    }
+
+    .masthead-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 9px;
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: 999px;
+      background: var(--mb-surface);
+      color: var(--mb-ink);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mb-ok);
+      transition: background-color 0.25s ease;
+    }
+
+    .status-dot[data-state="transcribe"] { background: var(--mb-accent); }
+    .status-dot[data-state="distill"] { background: #9A6700; }
+    .status-dot[data-state="error"] { background: var(--mb-accent); animation: pulse-dot 1s infinite; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--mb-rule);
+      background: var(--mb-surface);
+      margin-top: 16px;
+      border-top: 1px solid var(--mb-rule);
+      border-left: 1px solid var(--mb-rule);
+      border-right: 1px solid var(--mb-rule);
+      border-radius: var(--radius-sm);
+    }
+
+    .tele-cell {
+      padding: 11px 16px;
+      border-right: 1px solid var(--mb-rule);
+      min-width: 0;
+    }
+
+    .tele-cell:last-child {
+      border-right: none;
+    }
+
+    .tele-label {
+      display: block;
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      margin-bottom: 3px;
+    }
+
+    .tele-value {
+      font-family: var(--mb-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mb-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tele-value.is-ok {
+      color: var(--mb-ok);
+    }
+
+    .tele-value.is-alert {
+      color: var(--mb-accent);
+    }
+
+    /* Dominant Focal Stage: Particle Field Console */
+    .stage-section {
+      margin-top: 20px;
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--mb-rule);
+      flex-wrap: wrap;
+    }
+
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-figure-num {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-accent);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-title {
+      font-family: var(--mb-display);
+      font-size: 22px;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      background: var(--mb-canvas);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mb-ink-muted);
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--mb-ink);
+      background: rgba(27, 26, 22, 0.05);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 1px;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      border-color: var(--mb-ink);
+    }
+
+    .mode-btn[data-mode="error"][aria-pressed="true"] {
+      background: var(--mb-accent);
+      border-color: var(--mb-accent);
+      color: #FFFDF8;
+    }
+
+    .mode-key {
+      font-size: 10px;
+      opacity: 0.65;
+    }
+
+    /* Particle Canvas Wrapper */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(236, 231, 219, 0.35) 0%, rgba(243, 239, 229, 0.95) 75%);
+      overflow: hidden;
+    }
+
+    #cantrip-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-hud {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-readout {
+      background: rgba(243, 239, 229, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink);
+      max-width: 100%;
+    }
+
+    .hud-readout strong {
+      color: var(--mb-accent);
+      font-weight: 600;
+    }
+
+    .canvas-corner-note {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      color: var(--mb-ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    /* Editorial Ruled Reading Columns */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--mb-rule);
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-eyebrow {
+      font-family: var(--mb-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--mb-display);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    /* Glossary Toggle Control */
+    .glossary-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      background: var(--mb-canvas);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .glossary-toggle:hover {
+      background: var(--mb-surface-alt);
+    }
+
+    .glossary-toggle:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 2px;
+    }
+
+    .toggle-track {
+      width: 28px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--mb-ink-faint);
+      position: relative;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--mb-surface);
+      transition: transform 0.2s ease;
+    }
+
+    .glossary-toggle[aria-pressed="true"] .toggle-track {
+      background: var(--mb-accent);
+    }
+
+    .glossary-toggle[aria-pressed="true"] .toggle-thumb {
+      transform: translateX(13px);
+    }
+
+    /* Accuracy Banner */
+    .accuracy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 18px;
+      background: var(--mb-canvas);
+      border-bottom: 1px solid var(--mb-rule);
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      color: var(--mb-ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .accuracy-metric {
+      color: var(--mb-ink);
+      font-weight: 500;
+    }
+
+    .accuracy-metric .accent-num {
+      color: var(--mb-ok);
+      font-weight: 600;
+    }
+
+    /* Transcript Stream */
+    .transcript-body {
+      padding: 18px 20px 20px;
+    }
+
+    .transcript-entry {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--mb-rule);
+    }
+
+    .transcript-entry:first-child {
+      padding-top: 0;
+    }
+
+    .transcript-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      color: var(--mb-ink-faint);
+      margin-bottom: 5px;
+    }
+
+    .entry-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--mb-ink);
+    }
+
+    /* Domain Term Highlight */
+    .domain-term {
+      appearance: none;
+      font: inherit;
+      color: var(--mb-ink);
+      background: var(--mb-accent-soft);
+      border: none;
+      border-bottom: 1.5px solid var(--mb-accent);
+      border-radius: 2px 2px 0 0;
+      padding: 0 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .domain-term:hover,
+    .domain-term.is-selected {
+      background: var(--mb-accent);
+      color: #FFFDF8;
+    }
+
+    .domain-term:focus-visible {
+      outline: 2px solid var(--mb-ink);
+      outline-offset: 1px;
+    }
+
+    .transcript-body.glossary-off .domain-term {
+      background: transparent;
+      border-bottom-color: transparent;
+      padding: 0;
+      color: inherit;
+      cursor: text;
+    }
+
+    /* Glossary Reference Ledger */
+    .glossary-ledger {
+      border-top: 1px solid var(--mb-rule);
+      background: var(--mb-canvas);
+      padding: 14px 18px;
+    }
+
+    .glossary-ledger[hidden] {
+      display: none;
+    }
+
+    .ledger-title {
+      font-family: var(--mb-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .term-chip {
+      appearance: none;
+      border: 1px solid var(--mb-rule-strong);
+      background: var(--mb-surface);
+      color: var(--mb-ink);
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .term-chip:hover {
+      border-color: var(--mb-accent);
+    }
+
+    .term-chip.is-active {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      border-color: var(--mb-ink);
+    }
+
+    .term-definition {
+      font-size: 13px;
+      color: var(--mb-ink-muted);
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--mb-rule);
+    }
+
+    .term-definition strong {
+      color: var(--mb-ink);
+      font-family: var(--mb-mono);
+      font-size: 12px;
+    }
+
+    /* Right Column: Distilled Overmind Intent */
+    .intent-tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--mb-rule);
+      background: var(--mb-canvas);
+      color: var(--mb-ink-muted);
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      border-color: var(--mb-ink);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 1px;
+    }
+
+    .intent-body {
+      padding: 18px;
+    }
+
+    .intent-card {
+      border-left: 2px solid var(--mb-accent);
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+
+    .intent-action {
+      font-family: var(--mb-display);
+      font-size: 25px;
+      line-height: 1.15;
+      margin: 0 0 6px;
+    }
+
+    .intent-summary {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mb-ink-muted);
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--mb-rule);
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--mb-rule);
+      font-size: 13px;
+    }
+
+    .kv-key {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      font-family: var(--mb-mono);
+      font-size: 12px;
+      color: var(--mb-ink);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .json-view {
+      margin: 0;
+      padding: 14px;
+      background: var(--mb-canvas);
+      border: 1px solid var(--mb-rule);
+      border-radius: var(--radius-sm);
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--mb-ink);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .intent-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--mb-rule);
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--mb-ink);
+      background: var(--mb-ink);
+      color: var(--mb-surface);
+      font-family: var(--mb-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--mb-accent);
+      border-color: var(--mb-accent);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 2px;
+    }
+
+    .action-btn.secondary {
+      background: transparent;
+      color: var(--mb-ink);
+      border-color: var(--mb-rule-strong);
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--mb-canvas);
+      border-color: var(--mb-ink);
+    }
+
+    .dispatch-status {
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ok);
+    }
+
+    /* Footer */
+    .colophon {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--mb-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mb-mono);
+      font-size: 11px;
+      color: var(--mb-ink-faint);
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tele-cell:nth-child(2) {
+        border-right: none;
+      }
+      .tele-cell:nth-child(1),
+      .tele-cell:nth-child(2) {
+        border-bottom: 1px solid var(--mb-rule);
+      }
+      .columns-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        padding: 14px 14px 36px;
+      }
+      .brand-title {
+        font-size: 27px;
+      }
+      .telemetry-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tele-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--mb-rule);
+        padding: 9px 12px;
+      }
+      .tele-cell:last-child {
+        border-bottom: none;
+      }
+      .stage-header {
+        padding: 12px 14px;
+      }
+      .mode-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mode-btn {
+        justify-content: center;
+        padding: 8px 6px;
+      }
+      .canvas-wrap {
+        height: 240px;
+      }
+      .canvas-hud {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .panel-head,
+      .accuracy-bar,
+      .transcript-body,
+      .glossary-ledger,
+      .intent-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .kv-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .kv-val {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="brand-group">
+        <span class="ribbon-mark" aria-label="Misty Step Field Guide Ribbon">
+          <span class="ribbon-flag" aria-hidden="true"></span>
+          Ribbon · Vol. IV
+        </span>
+        <h1 class="brand-title">Cantrip</h1>
+        <span class="brand-sub">Live Voice &amp; Telemetry Console</span>
+      </div>
+      <div class="masthead-meta">
+        <span class="status-pill" aria-live="polite">
+          <span class="status-dot" id="status-dot" data-state="listen"></span>
+          <span id="status-label">Mode: Listen</span>
+        </span>
+        <span class="tabular" id="session-clock">00:04:18</span>
+      </div>
+    </header>
+
+    <!-- Audio & Pipeline Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="Audio and pipeline telemetry">
+      <div class="tele-cell">
+        <span class="tele-label">Pipeline Latency</span>
+        <span class="tele-value tabular" id="tele-latency">218 ms</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">VAD Confidence</span>
+        <span class="tele-value tabular" id="tele-vad">98.4%</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">Active Model</span>
+        <span class="tele-value" id="tele-model">elevenlabs/scribe-v2</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">Sentry Error Stream</span>
+        <span class="tele-value is-ok" id="tele-sentry">0 silent failures · hooked</span>
+      </div>
+    </section>
+
+    <!-- Dominant Focal Stage: Particle-Native State Canvas -->
+    <main>
+      <section class="stage-section" aria-label="Cantrip particle-native voice field">
+        <div class="stage-header">
+          <div class="stage-caption">
+            <span class="stage-figure-num">FIG. 01</span>
+            <h2 class="stage-title">Particle-Native Voice Field</h2>
+          </div>
+
+          <div class="mode-switcher" role="group" aria-label="Cantrip operating mode">
+            <button type="button" class="mode-btn" data-mode="listen" aria-pressed="true">
+              Listen <span class="mode-key" aria-hidden="true">1</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="transcribe" aria-pressed="false">
+              Transcribe <span class="mode-key" aria-hidden="true">2</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="distill" aria-pressed="false">
+              Distill <span class="mode-key" aria-hidden="true">3</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="error" aria-pressed="false">
+              Error/Pause <span class="mode-key" aria-hidden="true">4</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="cantrip-canvas" aria-label="Animated particle field reflecting current Cantrip voice state"></canvas>
+          <div class="canvas-corner-note tabular" id="canvas-physics-note">ORBITAL · 160 PARTICLES · 60 FPS</div>
+          <div class="canvas-hud">
+            <div class="hud-readout" id="hud-mode-desc">
+              <strong>LISTEN</strong> — Ambient VAD ring open; awaiting vocal onset.
+            </div>
+            <div class="hud-readout tabular" id="hud-energy">
+              FLUX 0.34 · COHERENCE 0.92
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ruled Reading Columns -->
+      <div class="columns-grid">
+        <!-- Left Column: Real-Time Transcript & Glossary -->
+        <section class="panel" aria-label="Real-time transcript and domain glossary">
+          <div class="panel-head">
+            <div class="panel-title-group">
+              <span class="panel-eyebrow">Scribe v2 · Live Stream</span>
+              <h2 class="panel-title">Transcript &amp; Glossary</h2>
+            </div>
+
+            <button
+              type="button"
+              class="glossary-toggle"
+              id="glossary-toggle"
+              aria-pressed="true"
+              aria-controls="glossary-ledger"
+            >
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span id="glossary-toggle-label">Glossary Hints: On</span>
+            </button>
+          </div>
+
+          <div class="accuracy-bar">
+            <span class="accuracy-metric tabular">
+              <span class="accent-num">100% term accuracy</span> ($0.27/hr, 4.6s/min)
+            </span>
+            <span class="tabular" id="term-count-note">5 / 5 studio terms matched</span>
+          </div>
+
+          <div class="transcript-body" id="transcript-body">
+            <article class="transcript-entry">
+              <div class="entry-meta tabular">
+                <span>00:03:54</span>
+                <span>·</span>
+                <span>SPEAKER 01</span>
+                <span>·</span>
+                <span>CONF 0.99</span>
+              </div>
+              <p class="entry-text">
+                “Route the morning briefing straight into
+                <button type="button" class="domain-term" data-term="Overmind">Overmind</button>
+                and lock the visual tokens to the
+                <button type="button" class="domain-term" data-term="Manaburn">Manaburn</button>
+                editorial-ink baseline before we cut the release.”
+              </p>
+            </article>
+
+            <article class="transcript-entry">
+              <div class="entry-meta tabular">
+                <span>00:04:06</span>
+                <span>·</span>
+                <span>SPEAKER 01</span>
+                <span>·</span>
+                <span>CONF 0.98</span>
+              </div>
+              <p class="entry-text">
+                “Pull the latest board evaluation from
+                <button type="button" class="domain-term" data-term="KataGo">KataGo</button>,
+                archive the tasting notes in
+                <button type="button" class="domain-term" data-term="Marmalade">Marmalade</button>,
+                and queue a dry-run pass against
+                <button type="button" class="domain-term" data-term="Simulacra">Simulacra</button>.”
+              </p>
+            </article>
+          </div>
+
+          <div class="glossary-ledger" id="glossary-ledger">
+            <p class="ledger-title">
+              <span>Misty Step Domain Lexicon</span>
+              <span class="tabular">100% term accuracy ($0.27/hr, 4.6s/min)</span>
+            </p>
+            <div class="glossary-chips" role="list">
+              <button type="button" class="term-chip is-active" data-term="Overmind">Overmind</button>
+              <button type="button" class="term-chip" data-term="Manaburn">Manaburn</button>
+              <button type="button" class="term-chip" data-term="Marmalade">Marmalade</button>
+              <button type="button" class="term-chip" data-term="KataGo">KataGo</button>
+              <button type="button" class="term-chip" data-term="Simulacra">Simulacra</button>
+            </div>
+            <p class="term-definition" id="term-definition">
+              <strong>Overmind</strong> — Misty Step’s intent router and studio orchestration layer that turns distilled voice commands into structured actions.
+            </p>
+          </div>
+        </section>
+
+        <!-- Right Column: Distilled Overmind Intent Output -->
+        <section class="panel" aria-label="Distilled Overmind intent output">
+          <div class="panel-head">
+            <div class="panel-title-group">
+              <span class="panel-eyebrow">Intent Distillation</span>
+              <h2 class="panel-title">Overmind Output</h2>
+            </div>
+
+            <div class="intent-tabs" role="tablist" aria-label="Intent inspection view">
+              <button type="button" class="tab-btn" role="tab" id="tab-structured" aria-selected="true" aria-controls="panel-structured">Summary</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-json" aria-selected="false" aria-controls="panel-json">JSON</button>
+            </div>
+          </div>
+
+          <div class="intent-body">
+            <div id="panel-structured" role="tabpanel" aria-labelledby="tab-structured">
+              <div class="intent-card">
+                <h3 class="intent-action" id="intent-headline">Dispatch Studio Release Briefing</h3>
+                <p class="intent-summary" id="intent-subline">
+                  Lock Manaburn editorial-ink tokens, attach KataGo evaluation &amp; Marmalade notes, and trigger Simulacra dry-run.
+                </p>
+              </div>
+
+              <ul class="kv-list">
+                <li class="kv-row">
+                  <span class="kv-key">Target Router</span>
+                  <span class="kv-val">overmind.dispatch/v2</span>
+                </li>
+                <li class="kv-row">
+                  <span class="kv-key">Entities Bound</span>
+                  <span class="kv-val">Overmind, Manaburn, KataGo, Marmalade, Simulacra</span>
+                </li>
+                <li class="kv-row">
+                  <span class="kv-key">Intent Confidence</span>
+                  <span class="kv-val tabular" id="intent-conf">0.974</span>
+                </li>
+                <li class="kv-row">
+                  <span class="kv-key">Pipeline State</span>
+                  <span class="kv-val" id="intent-state">Ready for dispatch</span>
+                </li>
+              </ul>
+            </div>
+
+            <div id="panel-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+              <pre class="json-view" id="intent-json">{
+  "router": "overmind.dispatch/v2",
+  "intent": "studio.release_briefing",
+  "confidence": 0.974,
+  "tokens": "manaburn/editorial-ink",
+  "attachments": [
+    "katago/board-eval-latest",
+    "marmalade/tasting-notes"
+  ],
+  "verify_with": "simulacra/dry-run",
+  "sentry": "0 silent failures · hooked"
+}</pre>
+            </div>
+
+            <div class="intent-actions">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="action-btn" id="btn-dispatch">Dispatch to Overmind</button>
+                <button type="button" class="action-btn secondary" id="btn-cycle">Simulate Next Mode</button>
+              </div>
+              <span class="dispatch-status" id="dispatch-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <span>Misty Step Studio · Cantrip Console · Umber Gable / Manaburn Baseline</span>
+      <span class="tabular">Keyboard: 1–4 switch mode · G toggle glossary</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Domain glossary definitions
+      const GLOSSARY = {
+        Overmind: 'Misty Step’s intent router and studio orchestration layer that turns distilled voice commands into structured actions.',
+        Manaburn: 'The studio design token baseline (editorial-ink: warm archival paper #ECE7DB, ink #1B1A16, vermilion #D23F1E).',
+        Marmalade: 'Structured tasting notes and field-guide archive for studio experiments and release logs.',
+        KataGo: 'Neural Go engine used for board evaluation, policy priors, and winrate telemetry.',
+        Simulacra: 'Deterministic dry-run and synthetic verification harness for validating studio pipelines.'
+      };
+
+      // Mode configurations (particle physics, palettes, and telemetry)
+      const MODES = {
+        listen: {
+          label: 'Mode: Listen',
+          hud: '<strong>LISTEN</strong> — Ambient VAD ring open; awaiting vocal onset.',
+          physicsNote: 'ORBITAL RING · 160 PARTICLES · LOW DRAG',
+          energy: 'FLUX 0.34 · COHERENCE 0.92',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          sentryAlert: false,
+          intentState: 'Monitoring vocal onset',
+          palette: ['#1B1A16', '#847E70', '#D23F1E']
+        },
+        transcribe: {
+          label: 'Mode: Transcribe',
+          hud: '<strong>TRANSCRIBE</strong> — Streaming Scribe v2 phonemes with live glossary biasing.',
+          physicsNote: 'LAMINAR WAVE · 160 PARTICLES · HARMONIC FLOW',
+          energy: 'FLUX 0.78 · COHERENCE 0.96',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          sentryAlert: false,
+          intentState: 'Streaming Scribe v2 tokens',
+          palette: ['#D23F1E', '#1B1A16', '#2D6A4F']
+        },
+        distill: {
+          label: 'Mode: Distill',
+          hud: '<strong>DISTILL</strong> — Converging utterance graph into Overmind structured intent.',
+          physicsNote: 'CENTRIPETAL LATTICE · 160 PARTICLES · SPRING LOCK',
+          energy: 'FLUX 0.56 · COHERENCE 0.99',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          sentryAlert: false,
+          intentState: 'Distilled · Ready for dispatch',
+          palette: ['#1B1A16', '#D23F1E', '#B45309']
+        },
+        error: {
+          label: 'Mode: Error/Pause',
+          hud: '<strong>ERROR / PAUSE</strong> — Stream paused on fault boundary; Sentry hook active.',
+          physicsNote: 'DAMPED SCATTER · 160 PARTICLES · FAULT HOLD',
+          energy: 'FLUX 0.08 · COHERENCE 0.41',
+          latency: '218 ms (held)',
+          vad: '0.0% (paused)',
+          sentry: '0 silent failures · hooked (1 paused)',
+          sentryAlert: true,
+          intentState: 'Paused · Awaiting resume',
+          palette: ['#D23F1E', '#B45309', '#5A564C']
+        }
+      };
+
+      const MODE_ORDER = ['listen', 'transcribe', 'distill', 'error'];
+      let currentMode = 'listen';
+      let glossaryEnabled = true;
+
+      // DOM elements
+      const statusDot = document.getElementById('status-dot');
+      const statusLabel = document.getElementById('status-label');
+      const teleLatency = document.getElementById('tele-latency');
+      const teleVad = document.getElementById('tele-vad');
+      const teleSentry = document.getElementById('tele-sentry');
+      const hudModeDesc = document.getElementById('hud-mode-desc');
+      const hudEnergy = document.getElementById('hud-energy');
+      const canvasPhysicsNote = document.getElementById('canvas-physics-note');
+      const intentStateEl = document.getElementById('intent-state');
+      const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+
+      const glossaryToggle = document.getElementById('glossary-toggle');
+      const glossaryToggleLabel = document.getElementById('glossary-toggle-label');
+      const glossaryLedger = document.getElementById('glossary-ledger');
+      const transcriptBody = document.getElementById('transcript-body');
+      const termDefinition = document.getElementById('term-definition');
+      const termCountNote = document.getElementById('term-count-note');
+      const termChips = Array.from(document.querySelectorAll('.term-chip'));
+      const domainTerms = Array.from(document.querySelectorAll('.domain-term'));
+
+      const tabStructured = document.getElementById('tab-structured');
+      const tabJson = document.getElementById('tab-json');
+      const panelStructured = document.getElementById('panel-structured');
+      const panelJson = document.getElementById('panel-json');
+      const btnDispatch = document.getElementById('btn-dispatch');
+      const btnCycle = document.getElementById('btn-cycle');
+      const dispatchStatus = document.getElementById('dispatch-status');
+
+      // Mode switching
+      function setMode(mode) {
+        if (!MODES[mode]) return;
+        currentMode = mode;
+        const cfg = MODES[mode];
+
+        modeButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false');
+        });
+
+        statusDot.dataset.state = mode;
+        statusLabel.textContent = cfg.label;
+        hudModeDesc.innerHTML = cfg.hud;
+        hudEnergy.textContent = cfg.energy;
+        canvasPhysicsNote.textContent = cfg.physicsNote;
+        teleLatency.textContent = cfg.latency;
+        teleVad.textContent = cfg.vad;
+        teleSentry.textContent = cfg.sentry;
+        teleSentry.classList.toggle('is-ok', !cfg.sentryAlert);
+        teleSentry.classList.toggle('is-alert', cfg.sentryAlert);
+        intentStateEl.textContent = cfg.intentState;
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      btnCycle.addEventListener('click', () => {
+        const nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        setMode(MODE_ORDER[nextIdx]);
+      });
+
+      // Glossary toggle & term selection
+      function selectTerm(term) {
+        if (!GLOSSARY[term]) return;
+        termChips.forEach((chip) => {
+          chip.classList.toggle('is-active', chip.dataset.term === term);
+        });
+        domainTerms.forEach((el) => {
+          el.classList.toggle('is-selected', el.dataset.term === term);
+        });
+        termDefinition.innerHTML = '<strong>' + term + '</strong> — ' + GLOSSARY[term];
+      }
+
+      function setGlossary(enabled) {
+        glossaryEnabled = enabled;
+        glossaryToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        glossaryToggleLabel.textContent = enabled ? 'Glossary Hints: On' : 'Glossary Hints: Off';
+        transcriptBody.classList.toggle('glossary-off', !enabled);
+        glossaryLedger.hidden = !enabled;
+        termCountNote.textContent = enabled ? '5 / 5 studio terms matched' : 'Highlights hidden · biasing active';
+      }
+
+      glossaryToggle.addEventListener('click', () => setGlossary(!glossaryEnabled));
+
+      termChips.forEach((chip) => {
+        chip.addEventListener('click', () => selectTerm(chip.dataset.term));
+      });
+
+      domainTerms.forEach((el) => {
+        el.addEventListener('click', () => {
+          if (!glossaryEnabled) setGlossary(true);
+          selectTerm(el.dataset.term);
+        });
+      });
+
+      // Intent tabs
+      function setIntentTab(view) {
+        const isStructured = view === 'structured';
+        tabStructured.setAttribute('aria-selected', isStructured ? 'true' : 'false');
+        tabJson.setAttribute('aria-selected', isStructured ? 'false' : 'true');
+        panelStructured.hidden = !isStructured;
+        panelJson.hidden = isStructured;
+      }
+
+      tabStructured.addEventListener('click', () => setIntentTab('structured'));
+      tabJson.addEventListener('click', () => setIntentTab('json'));
+
+      // Dispatch simulation
+      btnDispatch.addEventListener('click', () => {
+        if (currentMode === 'error') {
+          dispatchStatus.style.color = 'var(--mb-accent)';
+          dispatchStatus.textContent = 'Blocked: resume from Error/Pause first';
+          return;
+        }
+        setMode('distill');
+        dispatchStatus.style.color = 'var(--mb-ok)';
+        dispatchStatus.textContent = 'Dispatched · Overmind ack 218 ms';
+        setTimeout(() => {
+          dispatchStatus.textContent = '';
+        }, 3200);
+      });
+
+      // Keyboard shortcuts (1-4 for modes, G for glossary)
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === '1') setMode('listen');
+        else if (e.key === '2') setMode('transcribe');
+        else if (e.key === '3') setMode('distill');
+        else if (e.key === '4') setMode('error');
+        else if (e.key === 'g' || e.key === 'G') setGlossary(!glossaryEnabled);
+      });
+
+      // Live session clock
+      const clockEl = document.getElementById('session-clock');
+      let elapsedSec = 258;
+      setInterval(() => {
+        if (currentMode !== 'error') {
+          elapsedSec += 1;
+          const h = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');
+          const m = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');
+          const s = String(elapsedSec % 60).padStart(2, '0');
+          clockEl.textContent = h + ':' + m + ':' + s;
+        }
+      }, 1000);
+
+      // Particle-Native Canvas Engine (Zero static icons; pure physics, geometry & color)
+      const canvas = document.getElementById('cantrip-canvas');
+      const ctx = canvas.getContext('2d');
+      const PARTICLE_COUNT = 160;
+      const particles = [];
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const angle = (i / PARTICLE_COUNT) * Math.PI * 2;
+        particles.push({
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          angle: angle,
+          ringOffset: (i % 5) * 0.14,
+          phase: Math.random() * Math.PI * 2,
+          radius: 1.7 + (i % 4) * 0.75,
+          colorIdx: i % 3,
+          seed: (i * 1.6180339) % 1
+        });
+      }
+
+      resizeCanvas();
+      // Initialize positions near center
+      particles.forEach((p) => {
+        p.x = width * 0.5 + Math.cos(p.angle) * 70;
+        p.y = height * 0.5 + Math.sin(p.angle) * 70;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      let t = 0;
+      function animate() {
+        t += 0.016;
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const minDim = Math.min(width, height);
+        const palette = MODES[currentMode].palette;
+
+        // Subtle editorial coordinate hairlines
+        ctx.save();
+        ctx.strokeStyle = 'rgba(27, 26, 22, 0.07)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(width, cy);
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, height);
+        ctx.stroke();
+        ctx.restore();
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const p = particles[i];
+          let tx = cx;
+          let ty = cy;
+          let spring = 0.06;
+          let damping = 0.84;
+
+          if (currentMode === 'listen') {
+            // Breathing orbital ring
+            const baseR = minDim * 0.31 + Math.sin(t * 1.8 + p.phase) * 10 + p.ringOffset * 28;
+            const a = p.angle + t * (0.28 + p.ringOffset * 0.25);
+            tx = cx + Math.cos(a) * baseR;
+            ty = cy + Math.sin(a) * baseR * 0.78;
+            spring = 0.055;
+            damping = 0.86;
+          } else if (currentMode === 'transcribe') {
+            // Flowing laminar phonetic wave ribbons across horizontal axis
+            const norm = i / PARTICLE_COUNT;
+            const ribbon = (i % 3) - 1;
+            const xSpan = width * 0.84;
+            const xPos = (width - xSpan) * 0.5 + ((norm + t * 0.09) % 1) * xSpan;
+            const wave1 = Math.sin(xPos * 0.018 - t * 4.2 + ribbon * 1.2) * (minDim * 0.14);
+            const wave2 = Math.cos(xPos * 0.042 + t * 2.7 + p.phase) * (minDim * 0.055);
+            tx = xPos;
+            ty = cy + ribbon * 26 + wave1 + wave2;
+            spring = 0.11;
+            damping = 0.76;
+          } else if (currentMode === 'distill') {
+            // Converging centripetal lattice / crystalline focus
+            const spiralR = (minDim * 0.06) + (p.seed * minDim * 0.26) * (0.55 + 0.45 * Math.cos(t * 1.3 + p.phase));
+            const a = p.angle * 2 + t * 0.65;
+            tx = cx + Math.cos(a) * spiralR;
+            ty = cy + Math.sin(a) * spiralR;
+            spring = 0.09;
+            damping = 0.82;
+          } else {
+            // Error/Pause: damped fault scatter with subtle horizontal shear
+            const scatterX = (p.seed - 0.5) * width * 0.74;
+            const scatterY = (Math.sin(i * 12.9898) * 0.5) * height * 0.64;
+            const jitter = Math.sin(t * 9 + i) * 1.6;
+            tx = cx + scatterX + jitter;
+            ty = cy + scatterY;
+            spring = 0.035;
+            damping = 0.78;
+          }
+
+          p.vx = (p.vx + (tx - p.x) * spring) * damping;
+          p.vy = (p.vy + (ty - p.y) * spring) * damping;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Subtle neighbor filament in Distill and Listen modes
+          if ((currentMode === 'distill' || currentMode === 'listen') && i % 4 === 0) {
+            const next = particles[(i + 1) % PARTICLE_COUNT];
+            const dx = next.x - p.x;
+            const dy = next.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 64) {
+              ctx.strokeStyle = currentMode === 'distill'
+                ? 'rgba(210, 63, 30, 0.16)'
+                : 'rgba(27, 26, 22, 0.10)';
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(next.x, next.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = palette[p.colorIdx];
+          ctx.globalAlpha = currentMode === 'error' ? 0.55 : 0.85;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

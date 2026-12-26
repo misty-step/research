@@ -1,0 +1,492 @@
+{
+  "schema": "misty-step.newspaper-trigger-audit/v1",
+  "audited_at": "2026-12-26",
+  "total_trigger_lines": 51,
+  "key_skill_diagnosis": {
+    "design": "Omits Manaburn instrument register and Marmalade non-Umber-Gable families; references/exemplars.md:17 seeds 'material:paper'; links visual-first brief river-loom without register guard.",
+    "design-exploration": "Requires 5-8 directions but enforces zero Marmalade family diversity quota, allowing all 6 directions to collapse into editorial-ink cream/serif broadsheet variants.",
+    "present": "Inherits default editorial-ink register on project/research reports without non-newspaper guard or explicit Stage Kind (Decision vs FYI) framing.",
+    "owner-taste": "HARD-LOCKS Umber Gable (mistystep.io cream+serif) as THE single 'Living Anchor' that 'Every product converges toward' (lines 3, 15-16) \u2014 primary mode-collapse attractor!",
+    "overmind": "Canonical intent example embeds 'opening a paper book at the ribbon' and 'Cream paper, serif type and the word ribbon stay' (lines 20, 29).",
+    "design-extract": "Study canvas & test fixture hardcode --paper: #f2ecdc and Georgia, serif display headings (canvas/index.html:15,47,66; test/reference.html:9,19,20,25).",
+    "manaburn": ":root defaults to [data-register='editorial-ink'] (#ECE7DB cream + Instrument Serif); [data-register='instrument'] (cool slate + IBM Plex Sans) is opt-in only."
+  },
+  "findings": [
+    {
+      "repo": "spellbook",
+      "file": "DESIGN.md",
+      "line": 11,
+      "triggers": [
+        "cream-paper",
+        "editorial",
+        "typeset",
+        "field-guide"
+      ],
+      "excerpt": "Take the openness of Misty Step Studio and the precision of a carefully typeset field guide. Build on Manaburn's paper, slate, clear ink, restrained accent, self-hosted faces and t"
+    },
+    {
+      "repo": "spellbook",
+      "file": "DESIGN.md",
+      "line": 22,
+      "triggers": [
+        "typeset"
+      ],
+      "excerpt": "| Index | Scan or filter a typeset library by purpose | The position in the library while reading a skill |"
+    },
+    {
+      "repo": "spellbook",
+      "file": "DESIGN.md",
+      "line": 29,
+      "triggers": [
+        "ruled-column"
+      ],
+      "excerpt": "Readers deciding what to submit or reuse need the answer before the fine print. Keep the summary and contact alongside the ruled reading column, first on phones. Pair both legal li"
+    },
+    {
+      "repo": "spellbook",
+      "file": "intent/retire-slop-check.md",
+      "line": 6,
+      "triggers": [
+        "editorial"
+      ],
+      "excerpt": "- `skills/design/scripts/slop-check.mjs`, its unit test, its static fixtures (`left-border-slop`, `calm-editorial`), and the `/tools/slop-check/` site page are permanently removed "
+    },
+    {
+      "repo": "spellbook",
+      "file": "intent/sota-video-craft-audio-first-remotion.md",
+      "line": 15,
+      "triggers": [
+        "editorial"
+      ],
+      "excerpt": "- **Cohesive UI choreography (Remotion + Stageshow framing):** Never generate UI with diffusion, and never smash static full-screen browser recordings against unrelated AI B-roll. "
+    },
+    {
+      "repo": "spellbook",
+      "file": "intent/video-craft-and-astra-media-review.md",
+      "line": 10,
+      "triggers": [
+        "editorial"
+      ],
+      "excerpt": "- Teach editorial flow across cuts\u2014opening with an unmistakable visual hook in the first two seconds, carrying motion and sound across transitions (J-cuts/L-cuts, rhythmic beat cha"
+    },
+    {
+      "repo": "spellbook",
+      "file": "site/package.json",
+      "line": 19,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "\"@fontsource/instrument-serif\": \"5.3.0\","
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design/references/exemplars.md",
+      "line": 17,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "node scripts/references.mjs find --motion movement:lift material:paper"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 9,
+      "triggers": [
+        "cream-paper",
+        "cream-hex"
+      ],
+      "excerpt": "--paper: #f2ecdc;"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 17,
+      "triggers": [
+        "cream-paper",
+        "serif"
+      ],
+      "excerpt": "body { margin: 0; color: var(--ink); background: var(--paper); font: 400 14px/21px Arial, sans-serif; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 19,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "h1 { font: 400 52px/54px Georgia, serif; letter-spacing: -.06em; margin: 12px 0 24px; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 20,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "h2 { font: 400 30px/30px Georgia, serif; letter-spacing: -.045em; margin: 8px 0 24px; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 25,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": ".reading { color: var(--rust); font: 400 68px/64px Georgia, serif; letter-spacing: -.07em; margin: 0; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/test/reference.html",
+      "line": 41,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "summary:hover { background: var(--paper); }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 9,
+      "triggers": [
+        "cream-hex"
+      ],
+      "excerpt": "--taste-ground: #f2ecdc;"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 15,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "--taste-display: Georgia, serif;"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 16,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "--taste-sans: Arial, sans-serif;"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 40,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "body { margin: 0; background: var(--viewer-ground); color: var(--viewer-ink); font: 15px/1.5 system-ui, sans-serif; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 47,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": ".toolbar strong { font-family: Georgia, serif; font-size: 19px; font-weight: normal; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 66,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "h1 { margin: 0; font: normal clamp(46px, 6vw, 84px)/.95 Georgia, serif; letter-spacing: -.06em; }"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/design-extract/canvas/index.html",
+      "line": 204,
+      "triggers": [
+        "cream-hex"
+      ],
+      "excerpt": "<li><span>Ground</span><span>#F2ECDC \u00b7 91.65%</span></li>"
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/animation-direction/references/experiments.md",
+      "line": 7,
+      "triggers": [
+        "ribbon-book"
+      ],
+      "excerpt": "The most important drawing may be the open space between the cuff and the latch. Give it room. In profile the hammer can seem to hit the runner even when the geometry is right, so "
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/overmind/SKILL.md",
+      "line": 20,
+      "triggers": [
+        "cream-paper",
+        "ribbon-book"
+      ],
+      "excerpt": "Reading should feel like opening a paper book at the ribbon."
+    },
+    {
+      "repo": "spellbook",
+      "file": "skills/overmind/SKILL.md",
+      "line": 29,
+      "triggers": [
+        "cream-paper",
+        "serif",
+        "ribbon-book"
+      ],
+      "excerpt": "- Cream paper, serif type and the word \u201cribbon\u201d stay."
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 2,
+      "triggers": [
+        "Instrument Serif",
+        "serif"
+      ],
+      "excerpt": "font-family: 'Instrument Serif';"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 3,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "src: url('./fonts/instrument-serif-latin-400-normal.woff2') format('woff2');"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 10,
+      "triggers": [
+        "Instrument Serif",
+        "serif"
+      ],
+      "excerpt": "font-family: 'Instrument Serif';"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 11,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "src: url('./fonts/instrument-serif-latin-400-italic.woff2') format('woff2');"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 64,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "--mb-sans: 'IBM Plex Sans', sans-serif;"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 118,
+      "triggers": [
+        "editorial-ink",
+        "editorial"
+      ],
+      "excerpt": "and press. editorial-ink is the default. Set data-register on the root or on"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 121,
+      "triggers": [
+        "editorial-ink",
+        "editorial"
+      ],
+      "excerpt": ":root, [data-register='editorial-ink'] {"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 122,
+      "triggers": [
+        "cream-hex"
+      ],
+      "excerpt": "--mb-canvas: light-dark(#ECE7DB, #0E1115);"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 123,
+      "triggers": [
+        "cream-hex"
+      ],
+      "excerpt": "--mb-surface: light-dark(#F3EFE5, #13171C);"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 130,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "/* The accent for small text: 4.5:1 on paper and slate. --mb-accent is for marks, rules and large type. */"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 134,
+      "triggers": [
+        "cream-hex"
+      ],
+      "excerpt": "--mb-cta-fg: light-dark(#F3EFE5, #0E1115);"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 135,
+      "triggers": [
+        "Instrument Serif",
+        "serif"
+      ],
+      "excerpt": "--mb-display: 'Instrument Serif', serif;"
+    },
+    {
+      "repo": "manaburn",
+      "file": "manaburn.css",
+      "line": 161,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "--mb-display: 'IBM Plex Sans', sans-serif;"
+    },
+    {
+      "repo": "manaburn",
+      "file": "primitives.css",
+      "line": 212,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "for the dots and hatch alternatives. data-mb-texture=\"off\" leaves paper. */"
+    },
+    {
+      "repo": "manaburn",
+      "file": "primitives.css",
+      "line": 246,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "/* Quiet surface for copy over any field texture, WebGL or not: canvas paper"
+    },
+    {
+      "repo": "manaburn",
+      "file": "primitives.css",
+      "line": 249,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "--mb-calm-feather (the design's Quiet area) to keep its text on solid paper. */"
+    },
+    {
+      "repo": "manaburn",
+      "file": "primitives.css",
+      "line": 691,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "box-shadow: 0 0 0 2px var(--mb-range-paper, var(--mb-surface));"
+    },
+    {
+      "repo": "supercortex",
+      "file": "owner-taste/SKILL.md",
+      "line": 3,
+      "triggers": [
+        "umber-gable"
+      ],
+      "excerpt": "description: Visual critique pointer to canonical Spellbook design craft and Misty Step's living Umber Gable anchor for inspecting live screenshots and Verdict decks."
+    },
+    {
+      "repo": "supercortex",
+      "file": "owner-taste/SKILL.md",
+      "line": 12,
+      "triggers": [
+        "converges-anchor"
+      ],
+      "excerpt": "## Living Anchor"
+    },
+    {
+      "repo": "supercortex",
+      "file": "owner-taste/SKILL.md",
+      "line": 13,
+      "triggers": [
+        "umber-gable"
+      ],
+      "excerpt": "- **Flagship live reference:** `https://mistystep.io` (Umber Gable, packaged in `misty-step/umber-gable`) + Overmind Verdict Elo standings."
+    },
+    {
+      "repo": "supercortex",
+      "file": "owner-taste/SKILL.md",
+      "line": 14,
+      "triggers": [
+        "converges-anchor"
+      ],
+      "excerpt": "- Every product converges toward this craft while keeping its **own distinct mark**, a **bespoke 404 page**, and **System-default Light/Dark theme** via a single drawn-SVG icon cyc"
+    },
+    {
+      "repo": "research",
+      "file": "DESIGN.md",
+      "line": 4,
+      "triggers": [
+        "editorial-ink",
+        "editorial"
+      ],
+      "excerpt": "register: \"editorial-ink\""
+    },
+    {
+      "repo": "research",
+      "file": "DESIGN.md",
+      "line": 23,
+      "triggers": [
+        "editorial-ink",
+        "editorial"
+      ],
+      "excerpt": "Built directly on `@misty-step/manaburn` (`editorial-ink` register):"
+    },
+    {
+      "repo": "research",
+      "file": "DESIGN.md",
+      "line": 24,
+      "triggers": [
+        "cream-paper",
+        "cream-hex"
+      ],
+      "excerpt": "- **Surfaces:** Warm archival paper (`#ECE7DB` canvas / `#F3EFE5` surface, `#1B1A16` ink, `#5E5A4F` muted) in Light mode; deep observatory slate (`#0E1115` canvas / `#13171C` surfa"
+    },
+    {
+      "repo": "research",
+      "file": "DESIGN.md",
+      "line": 25,
+      "triggers": [
+        "Instrument Serif",
+        "serif"
+      ],
+      "excerpt": "- **Typography:** Self-hosted `Instrument Serif` (display headlines, at most one italic vermilion phrase per hero), `IBM Plex Sans` (body prose and controls, measure `68ch`), `IBM "
+    },
+    {
+      "repo": "research",
+      "file": "DESIGN.md",
+      "line": 26,
+      "triggers": [
+        "cream-paper"
+      ],
+      "excerpt": "- **Scientific Chart Ink Scale (WCAG AA on paper & slate):**"
+    },
+    {
+      "repo": "research",
+      "file": "src/templates/layout.mjs",
+      "line": 23,
+      "triggers": [
+        "serif"
+      ],
+      "excerpt": "${['instrument-serif-latin-400', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-600', 'ibm-plex-mono-latin-400'].map((f) => `<link rel=\"preload\" href=\"/assets/manaburn/fonts/${f}-"
+    }
+  ]
+}

@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantrip — Voice &amp; Telemetry Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #090b10;
+      --bg-panel: #11141d;
+      --bg-elevated: #171b26;
+      --bg-subtle: #1d2230;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-listen: #38bdf8;
+      --accent-transcribe: #34d399;
+      --accent-distill: #f59e0b;
+      --accent-error: #f43f5e;
+      --accent-active: var(--accent-listen);
+
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --focus-ring: 0 0 0 2px #090b10, 0 0 0 4px var(--accent-active);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-active);
+      box-shadow: 0 0 14px var(--accent-active);
+      flex-shrink: 0;
+      transition: background 240ms ease, box-shadow 240ms ease;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .status-pill strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .telemetry-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .telemetry-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .telemetry-value.ok {
+      color: #6ee7b7;
+    }
+
+    .telemetry-value.warn {
+      color: #fda4af;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    /* Left: Particle Focal Stage */
+    .stage-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-caption {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 50%, #141926 0%, #0b0e16 70%, #080a10 100%);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    #particleCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 10px;
+    }
+
+    .hud-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 11, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-chip strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .canvas-hud-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 10px;
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: border-color 180ms ease, background 180ms ease, transform 120ms ease;
+      min-width: 0;
+    }
+
+    .mode-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent-active);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mode-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mode-key {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .mode-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Right Column: Transcript & Intent */
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Glossary Toggle */
+    .glossary-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .glossary-toggle[aria-pressed="true"] {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.1);
+      color: #a7f3d0;
+    }
+
+    .toggle-track {
+      width: 26px;
+      height: 14px;
+      border-radius: 999px;
+      background: #334155;
+      position: relative;
+      transition: background 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .glossary-toggle[aria-pressed="true"] .toggle-track {
+      background: #10b981;
+    }
+
+    .toggle-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 160ms ease;
+    }
+
+    .glossary-toggle[aria-pressed="true"] .toggle-thumb {
+      transform: translateX(12px);
+    }
+
+    .glossary-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #6ee7b7;
+      flex-wrap: wrap;
+    }
+
+    .glossary-metrics.muted {
+      color: var(--text-muted);
+    }
+
+    /* Transcript Feed */
+    .transcript-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 180px;
+    }
+
+    .transcript-line {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .transcript-ts {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .transcript-text {
+      min-width: 0;
+      word-wrap: break-word;
+    }
+
+    .domain-term {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 1px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-weight: 500;
+      font-size: 0.84em;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .domain-term:hover,
+    .domain-term.selected {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .glossary-off .domain-term {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-primary);
+      padding: 0;
+      margin: 0;
+      font-weight: 400;
+      font-size: inherit;
+      pointer-events: none;
+    }
+
+    .term-inspector {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .term-inspector strong {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    .term-inspector.hidden {
+      display: none;
+    }
+
+    /* Distilled Overmind Intent Output */
+    .segmented-tabs {
+      display: inline-flex;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .intent-structured {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .intent-field {
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .intent-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .intent-key {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .intent-val {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .entity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .entity-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .intent-json {
+      margin: 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .panel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-feedback {
+      font-size: 0.75rem;
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .canvas-frame {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 14px 14px 24px;
+        gap: 14px;
+      }
+
+      .brand-subtitle,
+      .kbd-hint {
+        display: none;
+      }
+
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .telemetry-card {
+        padding: 10px 12px;
+      }
+
+      .telemetry-value {
+        font-size: 0.8125rem;
+      }
+
+      .stage-panel,
+      .panel {
+        padding: 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .canvas-frame {
+        height: 290px;
+      }
+
+      .mode-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .mode-btn {
+        padding: 10px 12px;
+      }
+
+      .intent-structured {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="brandDot" aria-hidden="true"></span>
+        <h1 class="brand-title">Cantrip</h1>
+        <span class="brand-subtitle">Misty Step Voice-to-Intent Console</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-pill" aria-live="polite">
+          <span>State:</span>
+          <strong id="headerModeLabel">Listen</strong>
+        </div>
+        <span class="kbd-hint" aria-hidden="true">Keys 1–4 switch mode</span>
+      </div>
+    </header>
+
+    <section class="telemetry-strip" aria-label="Audio and pipeline telemetry">
+      <div class="telemetry-card">
+        <span class="telemetry-label">Pipeline Latency</span>
+        <span class="telemetry-value tabular" id="metricLatency">218 ms</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">VAD Confidence</span>
+        <span class="telemetry-value tabular" id="metricVad">98.4%</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">Active Model</span>
+        <span class="telemetry-value" id="metricModel">elevenlabs/scribe-v2</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-label">Sentry Error Stream</span>
+        <span class="telemetry-value ok" id="metricSentry">0 silent failures · hooked</span>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="stage-panel" aria-label="Live particle visual state">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <h2 class="stage-title">Particle-Native Voice Field</h2>
+            <p class="stage-caption" id="stageCaption">Orbital acoustic field awaiting speech onset</p>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn-secondary" id="simulateBtn">Simulate Utterance</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="particleCanvas" role="img" aria-label="Animated particle field reflecting Cantrip voice state"></canvas>
+          <div class="canvas-hud-top">
+            <span class="hud-chip">Mode: <strong id="hudMode">Listen</strong></span>
+            <span class="hud-chip tabular">RMS: <strong id="hudRms">-24.2 dB</strong></span>
+          </div>
+          <div class="canvas-hud-bottom">
+            <span class="hud-chip" id="hudPhysics">Geometry: Harmonic Orbit</span>
+            <span class="hud-chip tabular" id="hudParticles">220 particles · 60 fps</span>
+          </div>
+        </div>
+
+        <div class="mode-switcher" role="group" aria-label="Cantrip operating modes">
+          <button type="button" class="mode-btn" data-mode="listen" aria-pressed="true">
+            <span class="mode-btn-top">
+              <span class="mode-name">Listen</span>
+              <span class="mode-key">1</span>
+            </span>
+            <span class="mode-desc">Acoustic capture &amp; VAD</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="transcribe" aria-pressed="false">
+            <span class="mode-btn-top">
+              <span class="mode-name">Transcribe</span>
+              <span class="mode-key">2</span>
+            </span>
+            <span class="mode-desc">Scribe v2 laminar stream</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="distill" aria-pressed="false">
+            <span class="mode-btn-top">
+              <span class="mode-name">Distill</span>
+              <span class="mode-key">3</span>
+            </span>
+            <span class="mode-desc">Overmind intent lock</span>
+          </button>
+
+          <button type="button" class="mode-btn" data-mode="error" aria-pressed="false">
+            <span class="mode-btn-top">
+              <span class="mode-name">Error/Pause</span>
+              <span class="mode-key">4</span>
+            </span>
+            <span class="mode-desc">Suspended drift &amp; hook</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="side-column">
+        <section class="panel" id="transcriptPanel" aria-label="Live Scribe v2 transcript and domain glossary">
+          <div class="panel-header">
+            <h2 class="panel-title">Live Scribe v2 Transcript</h2>
+            <div class="glossary-controls">
+              <button type="button" class="glossary-toggle" id="glossaryToggle" aria-pressed="true">
+                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                <span>Glossary Hints</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glossary-metrics tabular" id="glossaryMetrics">
+            <span>100% term accuracy ($0.27/hr, 4.6s/min)</span>
+            <span id="glossaryStatusText">5 Misty Step terms active</span>
+          </div>
+
+          <div class="transcript-box" id="transcriptFeed" aria-live="polite"></div>
+
+          <div class="term-inspector" id="termInspector">
+            <strong id="termTitle">Overmind</strong>
+            <span id="termDef">Misty Step's central intent router and orchestration layer that turns distilled voice commands into typed actions.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Distilled Overmind intent output">
+          <div class="panel-header">
+            <h2 class="panel-title">Distilled Overmind Intent</h2>
+            <div class="segmented-tabs" role="tablist" aria-label="Intent view format">
+              <button type="button" class="tab-btn" role="tab" id="tabStructured" aria-selected="true">Structured</button>
+              <button type="button" class="tab-btn" role="tab" id="tabJson" aria-selected="false">JSON</button>
+            </div>
+          </div>
+
+          <div class="intent-structured" id="intentStructured">
+            <div class="intent-field">
+              <div class="intent-key">Intent Action</div>
+              <div class="intent-val" id="intentAction">overmind.dispatch.eval_run</div>
+            </div>
+            <div class="intent-field">
+              <div class="intent-key">Confidence</div>
+              <div class="intent-val tabular" id="intentConfidence">0.984</div>
+            </div>
+            <div class="intent-field full">
+              <div class="intent-key">Summary</div>
+              <div class="intent-val" id="intentSummary">Route KataGo policy weights through Simulacra and benchmark Manaburn latency against Marmalade.</div>
+            </div>
+            <div class="intent-field full">
+              <div class="intent-key">Resolved Domain Entities</div>
+              <div class="entity-list" id="intentEntities">
+                <span class="entity-chip">Overmind</span>
+                <span class="entity-chip">Manaburn</span>
+                <span class="entity-chip">Marmalade</span>
+                <span class="entity-chip">KataGo</span>
+                <span class="entity-chip">Simulacra</span>
+              </div>
+            </div>
+          </div>
+
+          <pre class="intent-json hidden" id="intentJson"></pre>
+
+          <div class="panel-footer">
+            <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+            <button type="button" class="btn-secondary" id="copyIntentBtn">Copy Intent JSON</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const GLOSSARY = {
+        Overmind: "Misty Step's central intent router and orchestration layer that turns distilled voice commands into typed actions.",
+        Manaburn: "Design token and theme compilation pipeline governing Misty Step UI primitives and telemetry surfaces.",
+        Marmalade: "Low-latency audio and media asset workbench used to validate streaming pipelines.",
+        KataGo: "Go neural engine integrated into Misty Step's evaluation and policy-analysis benchmarks.",
+        Simulacra: "Synthetic scenario and persona simulator for stress-testing agentic workflows before release."
+      };
+
+      const MODE_CONFIG = {
+        listen: {
+          label: "Listen",
+          accent: "#38bdf8",
+          palette: ["#38bdf8", "#818cf8", "#2dd4bf"],
+          caption: "Orbital acoustic field awaiting speech onset",
+          physics: "Geometry: Harmonic Orbit",
+          latency: "218 ms",
+          vad: "98.4%",
+          rms: "-24.2 dB",
+          sentry: "0 silent failures · hooked",
+          sentryWarn: false
+        },
+        transcribe: {
+          label: "Transcribe",
+          accent: "#34d399",
+          palette: ["#34d399", "#38bdf8", "#a7f3d0"],
+          caption: "Laminar token stream syncing with Scribe v2",
+          physics: "Geometry: Laminar Stream",
+          latency: "218 ms",
+          vad: "99.1%",
+          rms: "-11.6 dB",
+          sentry: "0 silent failures · hooked",
+          sentryWarn: false
+        },
+        distill: {
+          label: "Distill",
+          accent: "#f59e0b",
+          palette: ["#f59e0b", "#fb7185", "#c084fc"],
+          caption: "Centripetal convergence locking Overmind intent",
+          physics: "Geometry: Centripetal Core",
+          latency: "218 ms",
+          vad: "98.4%",
+          rms: "-18.4 dB",
+          sentry: "0 silent failures · hooked",
+          sentryWarn: false
+        },
+        error: {
+          label: "Error/Pause",
+          accent: "#f43f5e",
+          palette: ["#f43f5e", "#fb923c", "#64748b"],
+          caption: "Damped suspension — stream paused with Sentry trace",
+          physics: "Geometry: Suspended Drift",
+          latency: "— ms",
+          vad: "0.0%",
+          rms: "-60.0 dB",
+          sentry: "0 silent failures · hooked",
+          sentryWarn: true
+        }
+      };
+
+      const UTTERANCES = [
+        {
+          lines: [
+            { ts: "00:01.2", text: "Open Overmind and queue a fresh KataGo evaluation against our Simulacra baseline." },
+            { ts: "00:04.8", text: "Verify Manaburn telemetry tokens render cleanly inside Marmalade before publishing." }
+          ],
+          intent: {
+            action: "overmind.dispatch.eval_run",
+            confidence: 0.984,
+            summary: "Route KataGo policy weights through Simulacra and benchmark Manaburn latency against Marmalade.",
+            entities: ["Overmind", "KataGo", "Simulacra", "Manaburn", "Marmalade"],
+            model: "elevenlabs/scribe-v2",
+            latency_ms: 218,
+            sentry_hook: "active"
+          }
+        },
+        {
+          lines: [
+            { ts: "00:09.4", text: "Ask Overmind to snapshot the Marmalade audio buffer and replay it through Simulacra." },
+            { ts: "00:13.1", text: "Tag any KataGo drift and sync the Manaburn console metrics." }
+          ],
+          intent: {
+            action: "overmind.pipeline.replay_snapshot",
+            confidence: 0.991,
+            summary: "Capture Marmalade audio buffer, replay in Simulacra, and log KataGo drift to Manaburn.",
+            entities: ["Overmind", "Marmalade", "Simulacra", "KataGo", "Manaburn"],
+            model: "elevenlabs/scribe-v2",
+            latency_ms: 218,
+            sentry_hook: "active"
+          }
+        }
+      ];
+
+      let currentMode = "listen";
+      let glossaryEnabled = true;
+      let utteranceIndex = 0;
+      let selectedTerm = "Overmind";
+      let intentView = "structured";
+
+      // DOM elements
+      const rootStyle = document.documentElement.style;
+      const headerModeLabel = document.getElementById("headerModeLabel");
+      const stageCaption = document.getElementById("stageCaption");
+      const hudMode = document.getElementById("hudMode");
+      const hudRms = document.getElementById("hudRms");
+      const hudPhysics = document.getElementById("hudPhysics");
+      const metricLatency = document.getElementById("metricLatency");
+      const metricVad = document.getElementById("metricVad");
+      const metricSentry = document.getElementById("metricSentry");
+      const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+      const simulateBtn = document.getElementById("simulateBtn");
+
+      const transcriptPanel = document.getElementById("transcriptPanel");
+      const transcriptFeed = document.getElementById("transcriptFeed");
+      const glossaryToggle = document.getElementById("glossaryToggle");
+      const glossaryMetrics = document.getElementById("glossaryMetrics");
+      const glossaryStatusText = document.getElementById("glossaryStatusText");
+      const termInspector = document.getElementById("termInspector");
+      const termTitle = document.getElementById("termTitle");
+      const termDef = document.getElementById("termDef");
+
+      const tabStructured = document.getElementById("tabStructured");
+      const tabJson = document.getElementById("tabJson");
+      const intentStructured = document.getElementById("intentStructured");
+      const intentJson = document.getElementById("intentJson");
+      const intentAction = document.getElementById("intentAction");
+      const intentConfidence = document.getElementById("intentConfidence");
+      const intentSummary = document.getElementById("intentSummary");
+      const intentEntities = document.getElementById("intentEntities");
+      const copyIntentBtn = document.getElementById("copyIntentBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      function renderTranscript() {
+        const current = UTTERANCES[utteranceIndex];
+        const termPattern = new RegExp("\\b(" + Object.keys(GLOSSARY).join("|") + ")\\b", "g");
+        transcriptFeed.innerHTML = "";
+
+        current.lines.forEach((line) => {
+          const row = document.createElement("div");
+          row.className = "transcript-line";
+
+          const ts = document.createElement("span");
+          ts.className = "transcript-ts tabular";
+          ts.textContent = line.ts;
+
+          const text = document.createElement("div");
+          text.className = "transcript-text";
+
+          const parts = line.text.split(termPattern);
+          parts.forEach((part) => {
+            if (GLOSSARY[part]) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "domain-term" + (part === selectedTerm ? " selected" : "");
+              btn.textContent = part;
+              btn.dataset.term = part;
+              btn.setAttribute("aria-label", "Inspect glossary term " + part);
+              btn.addEventListener("click", () => {
+                selectedTerm = part;
+                updateTermInspector();
+                renderTranscript();
+              });
+              text.appendChild(btn);
+            } else {
+              text.appendChild(document.createTextNode(part));
+            }
+          });
+
+          row.appendChild(ts);
+          row.appendChild(text);
+          transcriptFeed.appendChild(row);
+        });
+      }
+
+      function updateTermInspector() {
+        if (!glossaryEnabled) {
+          termInspector.classList.add("hidden");
+          return;
+        }
+        termInspector.classList.remove("hidden");
+        termTitle.textContent = selectedTerm;
+        termDef.textContent = GLOSSARY[selectedTerm] || "";
+      }
+
+      function renderIntent() {
+        const intent = UTTERANCES[utteranceIndex].intent;
+        intentAction.textContent = intent.action;
+        intentConfidence.textContent = intent.confidence.toFixed(3);
+        intentSummary.textContent = intent.summary;
+
+        intentEntities.innerHTML = "";
+        intent.entities.forEach((ent) => {
+          const chip = document.createElement("span");
+          chip.className = "entity-chip";
+          chip.textContent = ent;
+          intentEntities.appendChild(chip);
+        });
+
+        intentJson.textContent = JSON.stringify(intent, null, 2);
+      }
+
+      function setMode(mode) {
+        if (!MODE_CONFIG[mode]) return;
+        currentMode = mode;
+        const cfg = MODE_CONFIG[mode];
+
+        rootStyle.setProperty("--accent-active", cfg.accent);
+        headerModeLabel.textContent = cfg.label;
+        stageCaption.textContent = cfg.caption;
+        hudMode.textContent = cfg.label;
+        hudRms.textContent = cfg.rms;
+        hudPhysics.textContent = cfg.physics;
+        metricLatency.textContent = cfg.latency;
+        metricVad.textContent = cfg.vad;
+        metricSentry.textContent = cfg.sentry;
+        metricSentry.className = "telemetry-value " + (cfg.sentryWarn ? "warn" : "ok");
+
+        modeButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
+        });
+
+        recolorParticles(cfg.palette);
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "1") setMode("listen");
+        if (e.key === "2") setMode("transcribe");
+        if (e.key === "3") setMode("distill");
+        if (e.key === "4") setMode("error");
+      });
+
+      glossaryToggle.addEventListener("click", () => {
+        glossaryEnabled = !glossaryEnabled;
+        glossaryToggle.setAttribute("aria-pressed", String(glossaryEnabled));
+        transcriptPanel.classList.toggle("glossary-off", !glossaryEnabled);
+        glossaryMetrics.classList.toggle("muted", !glossaryEnabled);
+        glossaryStatusText.textContent = glossaryEnabled ? "5 Misty Step terms active" : "Glossary hints hidden";
+        updateTermInspector();
+      });
+
+      simulateBtn.addEventListener("click", () => {
+        utteranceIndex = (utteranceIndex + 1) % UTTERANCES.length;
+        setMode("transcribe");
+        renderTranscript();
+        renderIntent();
+        setTimeout(() => {
+          if (currentMode === "transcribe") setMode("distill");
+        }, 1600);
+      });
+
+      tabStructured.addEventListener("click", () => {
+        intentView = "structured";
+        tabStructured.setAttribute("aria-selected", "true");
+        tabJson.setAttribute("aria-selected", "false");
+        intentStructured.classList.remove("hidden");
+        intentJson.classList.add("hidden");
+      });
+
+      tabJson.addEventListener("click", () => {
+        intentView = "json";
+        tabStructured.setAttribute("aria-selected", "false");
+        tabJson.setAttribute("aria-selected", "true");
+        intentStructured.classList.add("hidden");
+        intentJson.classList.remove("hidden");
+      });
+
+      copyIntentBtn.addEventListener("click", async () => {
+        const text = JSON.stringify(UTTERANCES[utteranceIndex].intent, null, 2);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+          copyFeedback.textContent = "Copied intent payload";
+        } catch {
+          copyFeedback.textContent = "Payload ready";
+        }
+        setTimeout(() => {
+          copyFeedback.textContent = "";
+        }, 2000);
+      });
+
+      // Particle-Native Canvas Engine (Zero static icons, pure physics & geometry)
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      const PARTICLE_COUNT = 220;
+      const particles = [];
+      let width = 0;
+      let height = 0;
+      let time = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function initParticles() {
+        const palette = MODE_CONFIG[currentMode].palette.map(hexToRgb);
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const angle = (i / PARTICLE_COUNT) * Math.PI * 2;
+          const ring = 0.22 + (i % 5) * 0.14;
+          const rgb = palette[i % palette.length];
+          particles.push({
+            x: width * 0.5 + Math.cos(angle) * 100,
+            y: height * 0.5 + Math.sin(angle) * 100,
+            vx: 0,
+            vy: 0,
+            angle,
+            ring,
+            seed: Math.random() * Math.PI * 2,
+            size: 1.5 + Math.random() * 2.4,
+            r: rgb[0],
+            g: rgb[1],
+            b: rgb[2],
+            tr: rgb[0],
+            tg: rgb[1],
+            tb: rgb[2]
+          });
+        }
+      }
+
+      function recolorParticles(hexPalette) {
+        const rgbPalette = hexPalette.map(hexToRgb);
+        for (let i = 0; i < particles.length; i++) {
+          const rgb = rgbPalette[i % rgbPalette.length];
+          particles[i].tr = rgb[0];
+          particles[i].tg = rgb[1];
+          particles[i].tb = rgb[2];
+        }
+      }
+
+      function stepParticles() {
+        time += 0.016;
+        ctx.fillStyle = "rgba(10, 13, 21, 0.24)";
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const minDim = Math.min(width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Smooth color interpolation
+          p.r += (p.tr - p.r) * 0.06;
+          p.g += (p.tg - p.g) * 0.06;
+          p.b += (p.tb - p.b) * 0.06;
+
+          if (currentMode === "listen") {
+            const breathe = 1 + Math.sin(time * 2.2 + p.ring * 4) * 0.11;
+            const targetRadius = minDim * 0.34 * p.ring * breathe;
+            p.angle += 0.008 + (1 - p.ring) * 0.006;
+            const tx = cx + Math.cos(p.angle) * targetRadius;
+            const ty = cy + Math.sin(p.angle) * targetRadius;
+            p.vx = (p.vx + (tx - p.x) * 0.04) * 0.86;
+            p.vy = (p.vy + (ty - p.y) * 0.04) * 0.86;
+          } else if (currentMode === "transcribe") {
+            const lane = ((i % 9) - 4) / 4;
+            const wave = Math.sin(p.x * 0.018 - time * 5.2 + p.seed) * (minDim * 0.12);
+            const ty = cy + lane * (minDim * 0.28) + wave;
+            p.vx = (p.vx + 0.55) * 0.92;
+            p.vy = (p.vy + (ty - p.y) * 0.06) * 0.82;
+            if (p.x > width + 16) p.x = -16;
+          } else if (currentMode === "distill") {
+            const tightRadius = minDim * (0.07 + (i % 3) * 0.045);
+            p.angle += 0.032;
+            const pulse = 1 + Math.sin(time * 4.5 + p.seed) * 0.08;
+            const tx = cx + Math.cos(p.angle * 1.5 + p.seed) * tightRadius * pulse;
+            const ty = cy + Math.sin(p.angle * 1.5 - p.seed) * tightRadius * pulse;
+            p.vx = (p.vx + (tx - p.x) * 0.07) * 0.82;
+            p.vy = (p.vy + (ty - p.y) * 0.07) * 0.82;
+          } else {
+            // error / pause: damped fragmented drift
+            const jitterX = (Math.sin(time * 7 + p.seed * 3) * 0.28);
+            const jitterY = (Math.cos(time * 6 + p.seed * 2) * 0.28);
+            p.vx = (p.vx + jitterX) * 0.9;
+            p.vy = (p.vy + jitterY) * 0.9;
+            if (p.x < 12) p.vx += 0.4;
+            if (p.x > width - 12) p.vx -= 0.4;
+            if (p.y < 12) p.vy += 0.4;
+            if (p.y > height - 12) p.vy -= 0.4;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const alpha = currentMode === "error" ? 0.55 : 0.85;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(" + Math.round(p.r) + "," + Math.round(p.g) + "," + Math.round(p.b) + "," + alpha + ")";
+          ctx.fill();
+        }
+
+        // Subtle proximity filaments in Distill & Listen modes
+        if (currentMode === "distill" || currentMode === "listen") {
+          const maxDist = currentMode === "distill" ? 46 : 38;
+          ctx.lineWidth = 0.75;
+          for (let i = 0; i < particles.length; i += 2) {
+            const a = particles[i];
+            for (let j = i + 2; j < Math.min(i + 14, particles.length); j += 2) {
+              const b = particles[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const d = Math.hypot(dx, dy);
+              if (d < maxDist) {
+                const lineAlpha = (1 - d / maxDist) * 0.22;
+                ctx.strokeStyle = "rgba(" + Math.round(a.r) + "," + Math.round(a.g) + "," + Math.round(a.b) + "," + lineAlpha + ")";
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(stepParticles);
+      }
+
+      resizeCanvas();
+      initParticles();
+      renderTranscript();
+      updateTermInspector();
+      renderIntent();
+      setMode("listen");
+      requestAnimationFrame(stepParticles);
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -30,6 +30,7 @@ function armSample(e, row) {
     'wave1-go-prompt-sweep': [4, 'Go builds'],
     'real-icp-buyer-simulacra': [5, 'simulated buyers'],
     'overmind-intent-ergonomics': [60, 'requests'],
+    'spellbook-anti-newspaper-eval': [3, 'isolated UI and report builds'],
     'moku-katago-puzzles': [row.puzzles, 'puzzles'],
     'moku-katago-puzzles-v2': [row.puzzles, 'puzzles'],
     'moku-katago-puzzles-v5': [row.puzzles, 'puzzles'],
