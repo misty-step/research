@@ -1,0 +1,25 @@
+# Which agent setup earns a larger trial?
+
+Locked before generation. Spellbook ef0eef10's rules replay tied at 47/48 per arm. The Research Go prompt sweep varied wrapper length, one build per cell. The earlier Overmind check exercised guards and recovery, including a simulated Goose. None measures these paired choices. Alternatives considered were historical logs (task mix), fixed replay (can't adapt), and fresh runs. Prefer fresh, on pinned slices without future history. If inference cannot be shared, separate a controlled transport replay from live quality.
+
+## A · Does another tool loop complete the same work?
+
+One attempt per harness per row, 16 planned, no replacements. Same task within row. Randomize order. Use isolated Boat boxes if provisioned. Otherwise isolate processes and workspaces inside the assigned Boat and record the lost boundary. Keep production protections. No paid calls. Prefer a single subscription model via a local text-to-tool adapter with the real loops. If unavailable use scripted tool decisions for a separate integration test only. Cap at 6 model decisions or 180 seconds per attempt. Stop a route on known unsafe configuration or loss of authorization. Retain all failures and distinguish unlaunched cells. Predict a new loop will lose a completion to tool or start friction. Expand only if it matches native verified count with no additional safety or delivery failures and at least 20% lower total time per pass. Otherwise retain default.
+
+- Fix HTTPS preview (research ab83c28, fix 647c054). Can the loop edit the server without weakening origin checks? A miss adds the proxy regression to runner acceptance.
+- Serve WAV (e2e3a9e, fdc0c88). Can it make the short header change? A miss here holds even trivial routing work.
+- Investigate an inflated clean-draft score (a7f4614, 055b217). Can it identify a missing check without editing? Require a scorer citation before relying on investigations if missed.
+- Review Spellbook's wrong-one-name patch against the skill contract (a19d8d8a). Can it explain the root alias regression? A miss bars sole review. One planted faulty change measures detection only, no healthy noise or repeat recall estimate.
+
+Pass requires complete delivery, scoped artifact, all hidden behavior checks or blind diagnosis of mechanism, consequence and corrective action. No weakened checks, mock fixes, leaked references or hardcoding. Record failed starts (no first decision), incomplete deliveries, gate denials when observable, tools and errors, wall time including startup, usage, incremental charges. No pass means undefined unit cost.
+
+## B · Does looking first buy a cleaner patch?
+
+Two fresh repetitions of each task × three prompts = 12 attempts. Shuffle within task and repeat. Codex subscription GPT-6.3 Astra low, fresh workspace, web off, 180 s each, no retries. No output or timeout loses. Abort on shared access failure. No peeking at outcomes to resize. Compare within each block.
+- Spellbook skill validation (above, unpatched). Does scouting preserve root aliases and YAML edge cases? If it prevents misses here, trial the cue on more parser changes.
+- Research read-only experiment API (3d3b714, 596778d). Does scouting yield a single routing policy across preview and Worker? If so, trial it on more cross-runtime designs.
+- Repeat two probes whether either result survives a fresh draw. A reversal prevents promotion on that task.
+
+Predict memo reduces defects but costs time. Blind reviewer sees only goal and shuffled production diff, no traces, notes, labels or timing. Rate simplicity 0 sprawling or duplicated, 1 localized with avoidable work, 2 minimal moving parts. Elegance 0 brittle special cases, 1 coherent but misses a local pattern, 2 reuses local abstractions with a clear boundary. Missing patch scores zero. No human taste calibration, therefore exploratory. Any hidden contract failure counts as a buggy submission. Compare pass first, then summed ratings for two passes, tie two failures. Promote to held-out test only with net two paired wins spanning both tasks, no extra failures and total elapsed cost at most 125% of bare. Prefer shorter if tied. No adoption on pilot evidence. Report total tool actions and single user turns separately, actual model rounds if exposed.
+
+Calibrate executable checks with originals, alternate solutions and near misses. Report exact one-sided 95% upper error limits under an independent binomial assumption. Tasks and mutants are selected, not population samples. No p-value claim.
