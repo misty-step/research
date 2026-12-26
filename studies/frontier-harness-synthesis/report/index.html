@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" data-register="instrument" data-theme-mode="system" data-resolved-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontier Harness Synthesis: 6 Captures vs. Overmind · Misty Step Research</title>
+  <meta name="description" content="Ruthless synthesis of 6 frontier agent captures against live Overmind (62607daa), Kaylee, and Spellbook, with Prewalk myth-bust and 5 falsifiable upgrades.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var s = localStorage.getItem('mb-frontier-synthesis-theme');
+        if (s === 'light' || s === 'dark' || s === 'system') mode = s;
+      } catch (e) {}
+      var resolved = mode === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : mode;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.dataset.resolvedTheme = resolved;
+    })();
+  </script>
+  <link rel="preload" href="./fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body class="page-shell">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+          <polygon class="ms-slash-0" points="3.5,26 9.5,6 14.3,6 8.3,26"/>
+          <polygon class="ms-slash-1" points="11.3,26 17.3,6 22.1,6 16.1,26"/>
+          <polygon class="ms-slash-2" points="19.1,26 25.1,6 29.5,6 23.5,26"/>
+        </svg>
+        <span class="brand-text">
+          <span>Misty Step</span>
+          <span class="brand-sub">Frontier Harness Synthesis</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a class="nav-link" href="#prewalk">Prewalk Audit</a>
+        <a class="nav-link" href="#upgrades">Top 5 Upgrades</a>
+        <a class="nav-link" href="#delta">6-Source Delta</a>
+        <a class="nav-link" href="#receipts">Receipts</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Theme: System">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap main-content">
+    <div class="stage-bar" role="region" aria-label="Report classification">
+      <div class="stage-chips">
+        <span class="chip chip-fyi"><span class="chip-dot"></span>FYI · 6-Source Audit ($0.00 spend)</span>
+        <span class="chip chip-exp"><span class="chip-dot"></span>OPTIONAL EXPERIMENTS · 5 Ranked Upgrades</span>
+      </div>
+      <div class="stage-meta">2026-12-26 · Overmind 62607daa · N=2,545 runs · 972 jobs</div>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Six frontier captures vs. live Overmind: five upgrades that beat what we built</h1>
+      <p class="hero-lead">
+        Most of the Dec 22–25 captures repeat primitives Overmind already ships (vault proxy, Boat sandboxes, independent check gate, append-only record) or target 500-person Slack orgs. Five gaps genuinely beat our stack — led by <strong>papercut + trajectory efficiency loops</strong> and a critical correction on <strong>Stencil Prewalk</strong> backed by 6.99B live studio tokens.
+      </p>
+
+      <div class="kpi-grid" aria-label="First-party Overmind telemetry">
+        <div class="kpi-card">
+          <span class="kpi-label">Overmind read / cached share</span>
+          <span class="kpi-value sig-blue">99.35%</span>
+          <span class="kpi-sub">6.95B in+cached vs. 45.1M out across 2,545 runs ($901.12 metered)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Opus 5.6 post-first-edit share</span>
+          <span class="kpi-value">72.9%</span>
+          <span class="kpi-sub">GPT-6.3 Astra 56.8% · Gemini 4 Neon 15.5% (writes late)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Interrupted / failed runs</span>
+          <span class="kpi-value sig-red">48.4%</span>
+          <span class="kpi-sub">1,233 of 2,545 runs hit auth, quota, stream, or timeout traps</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Attributed skill loads</span>
+          <span class="kpi-value sig-amber">0 / 899</span>
+          <span class="kpi-sub">All 899 job_loads rows log one opaque blob; 17 explicit Skill steps</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="prewalk" class="section" aria-labelledby="prewalk-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-title-row">
+            <h2 id="prewalk-title">The Prewalk myth-bust and our live trace split</h2>
+            <span class="chip chip-alert">MYTH BUSTED · FYI</span>
+          </div>
+          <p class="section-desc">
+            Stencil’s Prewalk is the opposite of a cheap-model pre-indexing pass. Two-reader handoffs duplicate reads (+14% cost); warm mid-trajectory handoff on the first edit cuts cost 39–47% — but only on post-edit-heavy engines.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="myth-grid">
+          <article class="myth-card">
+            <div class="myth-card-head">
+              <h3>1. Two-reader /plan trap</h3>
+              <span class="chip chip-alert">+14% COST</span>
+            </div>
+            <svg class="ribbon-svg" viewBox="0 0 320 16" preserveAspectRatio="none" aria-label="Two-reader plan duplicates repo reads">
+              <rect x="0" y="1" width="132" height="14" rx="3" fill="var(--sig-red)"/>
+              <rect x="136" y="1" width="22" height="14" rx="3" fill="var(--muted)"/>
+              <rect x="162" y="1" width="106" height="14" rx="3" fill="var(--sig-amber)"/>
+              <rect x="272" y="1" width="48" height="14" rx="3" fill="var(--sig-blue)"/>
+            </svg>
+            <div class="ribbon-caption">Frontier reads ($$$) · 2K plan · Cheap re-reads ($$)</div>
+            <div class="myth-stat">$3.18 vs. $2.78 solo · 12.7m vs. 10.1m</div>
+            <p class="myth-note">A 2K plan postcard forces the second model to re-read the repo. Any cheap LLM pre-pass before Opus/Astra duplicates O(reads) unless it is zero-LLM.</p>
+          </article>
+
+          <article class="myth-card">
+            <div class="myth-card-head">
+              <h3>2. True Stencil /prewalk</h3>
+              <span class="chip chip-built">-39% to -47%</span>
+            </div>
+            <svg class="ribbon-svg" viewBox="0 0 320 16" preserveAspectRatio="none" aria-label="True Prewalk swaps model warm after first edit">
+              <rect x="0" y="1" width="84" height="14" rx="3" fill="var(--sig-blue)"/>
+              <rect x="88" y="1" width="20" height="14" rx="3" fill="var(--sig-green)"/>
+              <rect x="112" y="1" width="208" height="14" rx="3" fill="var(--sig-green)" fill-opacity="0.72"/>
+            </svg>
+            <div class="ribbon-caption">Frontier recon + 1st edit · Warm KV swap to cheap finish</div>
+            <div class="myth-stat">$1.04 Sol-Luna (97% pass) · $1.46 Opus-Flash</div>
+            <p class="myth-note">Frontier lands TODO list + first real edit, then swaps mid-trajectory to cheap executor keeping exact history (zero re-reads, ~3.4x less cheating).</p>
+          </article>
+
+          <article class="myth-card">
+            <div class="myth-card-head">
+              <h3>3. Misty Step two-part fit</h3>
+              <span class="chip chip-exp">HYBRID FIT</span>
+            </div>
+            <svg class="ribbon-svg" viewBox="0 0 320 16" preserveAspectRatio="none" aria-label="Zero-LLM deterministic pre-context plus open-harness prewalk">
+              <rect x="0" y="1" width="54" height="14" rx="3" fill="var(--sig-green)"/>
+              <rect x="58" y="1" width="70" height="14" rx="3" fill="var(--sig-blue)"/>
+              <rect x="132" y="1" width="188" height="14" rx="3" fill="var(--sig-amber)"/>
+            </svg>
+            <div class="ribbon-caption">$0 script map · Frontier 1st edit · omp open-harness swap</div>
+            <div class="myth-stat">Works on subs today + omp open harness</div>
+            <p class="myth-note">Claude/Codex CLIs cannot swap mid-KV (ruling-06haitsefk1qs6av). Attack pre-write steps via $0 load-time scripts; test /prewalk on omp + paid_proxy.go.</p>
+          </article>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Telemetry chart view">
+          <button type="button" class="seg-btn" data-chart-tab="split" aria-pressed="true">Live Overmind Pre/Post Edit</button>
+          <button type="button" class="seg-btn" data-chart-tab="stencil" aria-pressed="false">Stencil SWE-Bench Pro</button>
+          <button type="button" class="seg-btn" data-chart-tab="failures" aria-pressed="false">Overmind Failure Modes</button>
+        </div>
+
+        <div id="chart-stage" class="chart-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="upgrades" class="section" aria-labelledby="upgrades-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-title-row">
+            <h2 id="upgrades-title">Top 5 concrete, falsifiable architectural upgrades</h2>
+            <span class="chip chip-exp">OPTIONAL EXPERIMENTS · NONE RUN YET</span>
+          </div>
+          <p class="section-desc">
+            Ranked by studio leverage per dollar. Every candidate names what nobody knows yet, the exact control arm, and a hard KEEP/DROP rule. Click any row to inspect or fold its experiment spec.
+          </p>
+        </div>
+        <div class="seg-group" role="group" aria-label="Filter upgrades">
+          <button type="button" class="seg-btn" data-upgrade-filter="all" aria-pressed="true">All 5</button>
+          <button type="button" class="seg-btn" data-upgrade-filter="zero" aria-pressed="false">$0.00 Only</button>
+          <button type="button" class="seg-btn" data-upgrade-filter="harness" aria-pressed="false">Harness &amp; Eval</button>
+          <button type="button" class="seg-btn" data-upgrade-filter="proactive" aria-pressed="false">Proactivity &amp; Safety</button>
+        </div>
+      </div>
+
+      <div class="upgrade-list">
+        <article class="upgrade-card" data-open="true" data-tags="harness">
+          <button type="button" class="upgrade-summary" aria-expanded="true">
+            <span class="rank-badge rank-top">#1</span>
+            <span class="upgrade-head-main">
+              <span class="upgrade-title">Always-on overmind papercut verb + post-run Efficiency Scorer into clustered infra/skill PRs</span>
+              <span class="upgrade-tags">
+                <span class="chip chip-exp">OPTIONAL EXPERIMENT</span>
+                <span class="chip">Uber + Warp</span>
+                <span class="chip">~$0.04 System 1</span>
+                <span class="chip">overmind · spellbook</span>
+              </span>
+            </span>
+            <span class="upgrade-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="upgrade-body">
+            <div class="spec-box">
+              <span class="spec-label">LIVE STUDIO GAP</span>
+              <p class="spec-text"><strong>1,233 of 2,545 runs (48.4%)</strong> hit harness, sign-in, stream, or timeout traps; change jobs average <strong>186–295 steps</strong> silently working around broken Boat deps and flags. <code>way=pomodoro</code> has <strong>0 runs</strong>, and <code>sparks/friction.jsonl</code> is trapped inside supercortex.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">WHAT NOBODY KNOWS YET</span>
+              <p class="spec-text">What fraction of Overmind’s &gt;150-step change runs and <code>26/180 (14.4%)</code> failed checks stem from repeatable environment/harness/skill papercuts vs. true task complexity, and whether holistic PRs (banning addendum pile-ons) cut median steps by 15%+.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">EXACT EXPERIMENT &amp; CONTROLS</span>
+              <p class="spec-text">Add <code>overmind papercut</code> CLI verb (<code>{tried, expected, happened, fix}</code> + queryable workaround cache). Run a <code>liquid/d1.3-ultra</code> Efficiency Scorer (~$0.04) over 100 completed change trajectories. Require <strong>&gt;=10 clustered failures</strong> before drafting up to 5 holistic runner/Boat/skill PRs; compare next 50 change jobs vs. baseline 50.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">KEEP / DROP DECISION RULE</span>
+              <p class="spec-text"><strong>KEEP</strong> permanent post-run scoring + papercut loop if median change-job steps drop <strong>&gt;=15%</strong> OR first-pass <code>holds='yes'</code> rises <strong>&gt;=8pp</strong>. <strong>DROP</strong> automated scorer if fewer than 2 actionable clusters emerge per 100 runs.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="upgrade-card" data-open="true" data-tags="harness,zero">
+          <button type="button" class="upgrade-summary" aria-expanded="true">
+            <span class="rank-badge rank-top">#2</span>
+            <span class="upgrade-head-main">
+              <span class="upgrade-title">$0 deterministic load-time pre-context pack + open-harness Stencil /prewalk paired replay</span>
+              <span class="upgrade-tags">
+                <span class="chip chip-exp">OPTIONAL EXPERIMENT</span>
+                <span class="chip">Stencil + Uber</span>
+                <span class="chip">Arm A $0.00 · Arm B &lt;=$2.00</span>
+                <span class="chip">internal/runner/open_harness.go</span>
+              </span>
+            </span>
+            <span class="upgrade-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="upgrade-body">
+            <div class="spec-box">
+              <span class="spec-label">LIVE STUDIO GAP</span>
+              <p class="spec-text"><strong>99.35%</strong> of Overmind’s 6.99B tokens are input/cached reads. Every engine burns <strong>50.6–63.0 steps before its first edit</strong>; Opus 5.6 then burns <strong>72.9%</strong> and GPT-6.3 Astra <strong>56.8%</strong> post-edit. Subscription CLIs block mid-KV swap, and DeepSeek solo had <code>38/92</code> truncated streams.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">WHAT NOBODY KNOWS YET</span>
+              <p class="spec-text">(A) Does a <strong>$0.00 deterministic turn-0 repo/test/lesson snapshot</strong> cut pre-write steps &gt;=20% across Claude/Codex/Antigravity without hurting <code>holds='yes'</code>? (B) On open harness (<code>omp --prewalk-into</code> via <code>paid_proxy.go</code>), does true Stencil 1st-edit handoff beat solo frontier and a cheap-LLM pre-index control?</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">EXACT EXPERIMENT &amp; CONTROLS</span>
+              <p class="spec-text">Paired 24-task replay on <code>overmind</code> &amp; <code>research</code>: <strong>Baseline</strong> vs. <strong>Arm A</strong> ($0 deterministic load-time repo map + test command + recent git log) vs. <strong>Arm B</strong> (true Stencil frontier 1st-edit into fast executor on open harness) vs. <strong>Arm C</strong> (cheap-LLM pre-index control, predicted to lose on total tokens).</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">KEEP / DROP DECISION RULE</span>
+              <p class="spec-text"><strong>KEEP Arm A</strong> globally if pre-edit steps fall <strong>&gt;=20%</strong> with 0 pass regression. <strong>KEEP Arm B</strong> only for open-harness multi-file tasks if pass rate holds <strong>&gt;=92%</strong> of frontier at <strong>&lt;=0.70x</strong> cost; reject Arm C if total cost exceeds baseline.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="upgrade-card" data-open="false" data-tags="harness,zero">
+          <button type="button" class="upgrade-summary" aria-expanded="false">
+            <span class="rank-badge">#3</span>
+            <span class="upgrade-head-main">
+              <span class="upgrade-title">Per-skill invocation &amp; cost-delta telemetry + load-time script mode + Error-Recovery linter</span>
+              <span class="upgrade-tags">
+                <span class="chip chip-exp">OPTIONAL EXPERIMENT</span>
+                <span class="chip">Uber + Stripe Kai</span>
+                <span class="chip">$0.00</span>
+                <span class="chip">internal/runner/loaded.go · spellbook</span>
+              </span>
+            </span>
+            <span class="upgrade-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="upgrade-body">
+            <div class="spec-box">
+              <span class="spec-label">LIVE STUDIO GAP</span>
+              <p class="spec-text">All <strong>899 of 899</strong> skill rows in <code>job_loads</code> log identically as <code>"The list it could choose from"</code> (4,212 avg bytes), with only <strong>17</strong> explicit <code>Skill</code> steps in 95k+ tool calls. We cannot measure per-skill cost delta or isolate heavy tool output in subagents (Uber: -46% cost).</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">WHAT NOBODY KNOWS YET</span>
+              <p class="spec-text">Which of our 18 Spellbook skills deliver positive quality-per-dollar in production Overmind jobs versus dead context bloat, and how many cached tokens are saved by pushing heavy CLI output into bounded subagent workers.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">EXACT EXPERIMENT &amp; CONTROLS</span>
+              <p class="spec-text">Instrument <code>internal/runner/loaded.go</code> to emit <code>{skill, sha256, auto_vs_explicit, tokens_before, tokens_after, holds}</code>. Add a Spellbook CI linter requiring numbered verification steps and a concrete Error-Recovery table (forbidding "try again"). Collect 14 days shadow data, then <code>way=bare</code> ablate bottom-3 ROI skills.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">KEEP / DROP DECISION RULE</span>
+              <p class="spec-text"><strong>RETIRE or COMPRESS</strong> any skill whose <code>way=bare</code> ablation shows <strong>&lt;=0pp</strong> check-pass lift alongside <strong>&gt;+10%</strong> token tax. Keep load-time pre-scripts for skills where turn count drops &gt;=1.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="upgrade-card" data-open="false" data-tags="proactive,zero">
+          <button type="button" class="upgrade-summary" aria-expanded="false">
+            <span class="rank-badge">#4</span>
+            <span class="upgrade-head-main">
+              <span class="upgrade-title">Typed Work Item + Topic SDK + 3-stage entity-resolution funnel + deterministic Handler</span>
+              <span class="upgrade-tags">
+                <span class="chip chip-exp">OPTIONAL EXPERIMENT</span>
+                <span class="chip">Ramp Glass + Sierra Pinecone</span>
+                <span class="chip">$0.00 offline (~$0.05 S1)</span>
+                <span class="chip">internal/parts/ · context_sources</span>
+              </span>
+            </span>
+            <span class="upgrade-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="upgrade-body">
+            <div class="spec-box">
+              <span class="spec-label">LIVE STUDIO GAP</span>
+              <p class="spec-text"><code>overmind see sources</code> shows only <strong>1 active source (voice-memos)</strong> and 0 event-stream subscriptions. Open PRs, CI failures, Sentry alerts, Exa monitors, and phone notes lack a shared <code>Work Item {goal, context.md, references[], cursor}</code>, waking full frontier models on cron polls.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">WHAT NOBODY KNOWS YET</span>
+              <p class="spec-text">What % of frontier wakeups and noisy status pings disappear when webhooks normalize through a <code>Topic SDK</code> (<code>provider:project:entity:event</code>) and resolve via exact-ID lookup, canonical entity filter, and <code>liquid/d1.3-ultra</code> listwise verification (paying semantic cost once per cross-source jump).</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">EXACT EXPERIMENT &amp; CONTROLS</span>
+              <p class="spec-text">Replay 30 days of Overmind <code>events</code>, GitHub PR/CI webhooks, Sentry alerts, and Cantrip notes through a zero-write offline simulator comparing current cron wakeups vs. 3-stage funnel + deterministic Handler short-circuit (code updates status straight to Outbox).</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">KEEP / DROP DECISION RULE</span>
+              <p class="spec-text"><strong>WIRE INTO OVERMIND</strong> if the deterministic + System 1 funnel cuts frontier wakeups <strong>&gt;=60%</strong> while keeping missed-action rate <strong>&lt;2%</strong>; also mine implicit edits/ignores (Ramp: explicit thumbs &lt;3%) into nightly dream.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="upgrade-card" data-open="false" data-tags="proactive,zero">
+          <button type="button" class="upgrade-summary" aria-expanded="false">
+            <span class="rank-badge">#5</span>
+            <span class="upgrade-head-main">
+              <span class="upgrade-title">Weekly anti-wireheading Reality Audit sampler + context-scoped Audience Guard</span>
+              <span class="upgrade-tags">
+                <span class="chip chip-exp">OPTIONAL EXPERIMENT</span>
+                <span class="chip">Hyperfirm + Stripe Kai + Sierra</span>
+                <span class="chip">$0.00</span>
+                <span class="chip">internal/watch/opens.go · gate</span>
+              </span>
+            </span>
+            <span class="upgrade-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <div class="upgrade-body">
+            <div class="spec-box">
+              <span class="spec-label">LIVE STUDIO GAP</span>
+              <p class="spec-text"><code>docs/machines.md</code> explicitly admits <code>opens.go</code> misses soft-200 "not found" pages; internal <code>holds='yes'</code> checks risk epistemic closure. Meanwhile, as PitchRail, Proviso, and consulting repos share Kaylee/Tavern, RBAC alone cannot stop cross-context data leaks across outgoing drafts.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">WHAT NOBODY KNOWS YET</span>
+              <p class="spec-text">What % of our last 30 <code>holds='yes'</code> shipped changes and live product URLs contain silent reality defects (soft-404s, broken stranger onboarding, stale claims, or cross-project token leakage) missed by green internal checks.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">EXACT EXPERIMENT &amp; CONTROLS</span>
+              <p class="spec-text">Run a zero-spend weekly headless-Chrome <strong>Reality Audit</strong> sampling 5 random green ships/URLs against original <code>intent/</code> promises from an unauthenticated stranger context, plus a deterministic pre-outbox <code>context_scope</code> check blocking mixed private project identifiers across <code>say</code>, <code>propose-act</code>, and <code>tavern</code>.</p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">KEEP / DROP DECISION RULE</span>
+              <p class="spec-text"><strong>KEEP</strong> weekly Reality Audit if it catches <strong>&gt;=1 silent green-dashboard defect</strong> in the first 2 weeks (10 sampled ships) with &lt;10% false-alarm rate; keep deterministic Audience Guard permanently if overhead is &lt;5ms.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="delta" class="section" aria-labelledby="delta-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-title-row">
+            <h2 id="delta-title">Ruthless 6-source delta matrix</h2>
+            <span class="chip chip-fyi">FYI · VERBATIM + PRIMARY AUDITED</span>
+          </div>
+          <p class="section-desc">
+            Every saved bookmark and Readwise capture mapped directly against Overmind trunk <code>62607daa</code> and Spellbook <code>ef0eef10</code>. Platitudes and already-shipped ideas are cut cleanly.
+          </p>
+        </div>
+        <div class="seg-group" role="group" aria-label="Filter captures">
+          <button type="button" class="seg-btn" data-source-filter="all" aria-pressed="true">All 6</button>
+          <button type="button" class="seg-btn" data-source-filter="beats" aria-pressed="false">Beats Us</button>
+          <button type="button" class="seg-btn" data-source-filter="built" aria-pressed="false">Mostly Built</button>
+          <button type="button" class="seg-btn" data-source-filter="mismatch" aria-pressed="false">Solo Mismatch</button>
+        </div>
+      </div>
+
+      <div class="matrix-grid">
+        <article class="source-card" data-cats="beats,mismatch">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">@sydneyrunkle: Kai, Pinecone, Glass, River, Flux</h3>
+              <span class="source-ref">captures/x/bookmarks/2026/12/2136545993717928097.md + 5 primary blogs</span>
+            </div>
+            <span class="chip chip-exp">UPGRADES #4, #5</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT + SKIP (SOLO MISMATCH)</div>
+              Cloud teammate + org memory (<code>Kaylee</code>, <code>record</code>, <code>overmind learned</code>), Boat/Docker sandboxes + secretless proxy (<code>internal/vault</code>, <code>internal/gate</code>), scheduled triggers (<code>automations.toml</code>). Skip 500-person Slack public-channel apprenticeship (River) and 520-employee Campsite portals (<code>ruling-06ha734bldg7ve63</code>: one main thread).
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              <strong>Sierra Pinecone</strong> auto-subscribes opening sessions to PR/CI/review event streams gated by cheap classifiers + output audience checks. <strong>Stripe Kai</strong> enforces task-context isolation (not just user RBAC). <strong>DoorDash Flux</strong> hits &lt;5s p95 Firecracker cold-start with declarative YAML tool playbooks.
+            </div>
+          </div>
+        </article>
+
+        <article class="source-card" data-cats="beats">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">Ramp Glass: Table Stakes for Proactive Agents</h3>
+              <span class="source-ref">captures/readwise/2026/12/01m91sb05wk2gbh8w8paq5nrah.md + glass.ramp.com</span>
+            </div>
+            <span class="chip chip-exp">UPGRADE #4</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT (SKIP)</div>
+              Event-log + Markdown memory split (<code>record</code> + <code>supercortex</code> + dreaming), approval-first proactivity (<code>propose-act</code>, <code>ask</code>), hard per-job budget metering (<code>internal/kernel/purse.go</code>), conservatism over noise.
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              <strong>Work Item</strong> primitive (<code>goal</code>, <code>context.md</code>, <code>references[]</code>, <code>cursor</code>) + <strong>Topic SDK</strong> + <strong>3-stage entity-resolution funnel</strong> (pay semantic cost once per cross-source jump) + deterministic Handler short-circuiting straight to Outbox + <strong>implicit preference mining</strong> (explicit thumbs &lt;3%).
+            </div>
+          </div>
+        </article>
+
+        <article class="source-card" data-cats="beats">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">Stencil.so Prewalk: One Single Edit</h3>
+              <span class="source-ref">captures/readwise/2026/10/01m46j12hjqs9v4z5nn0mhq5c5.md · Can Bölük</span>
+            </div>
+            <span class="chip chip-alert">UPGRADE #2 · MYTH BUST</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT / CONSTRAINT</div>
+              Overmind already ships open-harness loopback proxy (<code>internal/runner/open_harness.go</code>, <code>paid_proxy.go</code>), and <code>omp</code> upstreamed <code>--prewalk-into</code>. Standing ruling <code>ruling-06haitsefk1qs6av</code> keeps Anthropic/OpenAI on subscription CLIs (no mid-KV swap there).
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              Kills the cheap-LLM pre-indexing / <code>/plan</code> myth (+14% cost from duplicated reads). Warm <strong>frontier-1st-edit into fast-executor</strong> cuts cost 39–47% &amp; cheating 3.4x — fits Opus (72.9% post-edit) &amp; Astra (56.8%) on open harness, paired with $0 load-time pre-context for all engines.
+            </div>
+          </div>
+        </article>
+
+        <article class="source-card" data-cats="built,mismatch">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">Introducing The Hyperfirm</h3>
+              <span class="source-ref">captures/readwise/2026/12/01makncdnwt8wvd2gb6mtwkkcj.md · hyperfirm.ai</span>
+            </div>
+            <span class="chip chip-exp">UPGRADE #5 (1 DELTA)</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT + SKIP (80% OVERLAP)</div>
+              Hard code/vault caps instead of prompt fences (<code>internal/vault</code>, <code>purse.go</code>), independent check reviewer ("no agent grades its own work"), Chairman principal model (Phaedrus owns capital, exceptions, customer replies). Macro geopolitics &amp; Nockchain rail are pure noise.
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              <strong>Anti-wireheading Reality Audits</strong>: systematic random blind sampling of "green" <code>holds='yes'</code> ships, quiet rejections, and live stranger UX to break epistemic closure (especially since <code>opens.go</code> misses soft-200 error pages) + aggregate cross-job drift caps.
+            </div>
+          </div>
+        </article>
+
+        <article class="source-card" data-cats="beats,mismatch">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">Warp: Shared Factory Components &amp; Self-Improvement</h3>
+              <span class="source-ref">captures/readwise/2026/12/01mafn8pypahb71f8eq1k22haf.md + warp.dev/blog</span>
+            </div>
+            <span class="chip chip-exp">UPGRADE #1</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT + SKIP</div>
+              Git-versioned SHA-256 skill catalog (<code>spellbook/catalog.json</code>, <code>compose.mjs</code>), per-repo <code>automations.toml</code>, dreaming lesson pruning. Multi-team enterprise package inheritance (<code>@org/worker</code> across divisions) is overkill for a 1-person studio.
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              <strong>Post-run Trajectory Efficiency &amp; Test-Quality Scorers</strong> (0–1 rubric on rework, duplicated reads, tool failures) feeding a threshold-gated (<strong>&gt;=10 fails</strong>) scheduled PR agent that <strong>holistically redrafts Boat Dockerfiles, runner code, and skills</strong> (banning addendum pile-ons).
+            </div>
+          </div>
+        </article>
+
+        <article class="source-card" data-cats="beats">
+          <div class="source-top">
+            <div class="source-title-wrap">
+              <h3 class="source-name">Uber Engineering: 1M Agent Skill Invocations / Mo</h3>
+              <span class="source-ref">captures/readwise/2026/11/01m88g3nq2yd8zjnb4c9x22xg3.md · uber.com/blog</span>
+            </div>
+            <span class="chip chip-exp">UPGRADES #1, #2, #3</span>
+          </div>
+          <div class="delta-split">
+            <div class="delta-block">
+              <div class="delta-block-head is-built">ALREADY BUILT (SKIP)</div>
+              3-stage progressive disclosure (<code>SKILL.md</code> + <code>references/</code> + <code>scripts/</code>), surgical <code>Not for:</code> anti-triggers (<code>skill-triggers.test.mjs</code>, proven 85.0% to 94.7% F1), thin CLI Code Mode (-98.4% vs MCP), <code>way=bare</code> skill ablation.
+            </div>
+            <div class="delta-block">
+              <div class="delta-block-head is-delta">ACTUALLY BEATS US</div>
+              Always-on <strong><code>log-papercut</code></strong> verb letting every agent file harness/tool bugs + query workarounds; <strong>per-skill cost-delta telemetry</strong> (<code>cost_after - cost_before</code> vs. our 0/899 attributed rows); <strong>load-time pre-scripts</strong> (-32% cost); <strong>subagent tool-dump isolation</strong> (-46% cost); CI linter enforcing Error-Recovery tables.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="receipts" class="section" aria-label="Provenance and honest limits">
+      <details class="receipt-fold">
+        <summary>
+          <span>Reproducible Receipts, Overmind Trunk Citations &amp; What I Did Not Try</span>
+          <span class="chip">FYI · AUDIT TRAIL</span>
+        </summary>
+        <div class="receipt-body">
+          <p><strong>Verified locally at $0.00 paid spend:</strong></p>
+          <ul>
+            <li><strong>Overmind SQL snapshot:</strong> Frozen in <code>studies/frontier-harness-synthesis/telemetry.json</code> and validated via <code>node studies/frontier-harness-synthesis/audit_overmind.mjs</code> (2,545 runs, 972 jobs, 264 change jobs, 6.99B tokens = 99.35% read/cached + 0.65% output).</li>
+            <li><strong>Overmind trunk audited (<code>62607daa</code>):</strong> <code>docs/how-it-works.md</code>, <code>docs/machines.md</code>, <code>internal/runner/open_harness.go</code>, <code>internal/runner/paid_proxy.go</code>, <code>internal/runner/pomodoro.go</code>, <code>internal/hands/pomodoro.go</code>, <code>internal/hands/subscriptions.go</code>, <code>internal/gate/given.go</code>, <code>internal/voice/memory.go</code>, <code>internal/minds/kaylee.md</code>.</li>
+            <li><strong>Spellbook audited (<code>ef0eef10</code>):</strong> <code>ARCHITECTURE.md</code>, <code>evals/README.md</code>, <code>evals/results.json</code>, <code>evals/skill-triggers.test.mjs</code>, <code>skills/overmind/SKILL.md</code>, <code>rules/core.md</code>.</li>
+            <li><strong>Prior studio knowledge checked first:</strong> <code>https://research.mistystep.io/llms.txt</code>, <code>overmind search</code>, Tavern threads <code>job-06haul1qb1tlqk5v</code> (Uber trigger F1 85.0% to 94.7% + 12 executable oracles), <code>job-06hb0m1bfl8mtmna</code> (anti-newspaper eval), <code>job-06hagismdefqcejn</code>, <code>job-06hb0m1odi317dfs</code>.</li>
+          </ul>
+          <p><strong>What I did not manage or try:</strong></p>
+          <ul>
+            <li><strong>Zero paid model runs ($0.00 cap):</strong> Did not run a live paired <code>/prewalk</code> benchmark or System 1 Efficiency Scorer pass; both are specified with hard KEEP/DROP rules as Optional Experiments #1 and #2.</li>
+            <li><strong>No live repo mutations outside <code>research</code>:</strong> Did not modify <code>misty-step/overmind</code>, <code>misty-step/spellbook</code>, or <code>misty-step/supercortex</code>; all 5 upgrades wait for Phaedrus/Kaylee selection.</li>
+            <li><strong>Heuristic write-step classifier:</strong> Pre- vs. post-first-edit step counts on Overmind’s <code>job_steps</code> classify writes by tool name (<code>edit_file</code>, <code>write_file</code>, <code>Edit</code>, <code>Write</code>, <code>file_change</code>, <code>apply_patch</code>) plus shell write idioms (<code>cat &gt;</code>, <code>cat &lt;&lt;</code>, <code>sed -i</code>, <code>writeFileSync</code>, <code>git commit</code>); non-standard one-liners via Python/Node could shift individual job first-write positions by 1–2 steps.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Misty Step Research · job-06hb0m1n8hsf9hlo · Manaburn Instrument Register (Zero-Newspaper)</span>
+      <span>$0.00 spend · Self-hosted IBM Plex Sans &amp; Mono · Zero external requests</span>
+    </div>
+  </footer>
+</body>
+</html>
