@@ -35,9 +35,9 @@ d=Path('/tmp/setup');(d/'sessions').mkdir(parents=True)
 if arm=='overmind':
  os.environ['BRIDGE']=base
  cmd=['/native',brief,goal]
-elif arm=='goose':
+elif arm in ('goose','recovery'):
  os.environ.update(GOOSE_PROVIDER='openai',OPENAI_HOST=base,OPENAI_BASE_PATH='v1/chat/completions',OPENAI_API_KEY='loopback',GOOSE_MODEL=model,GOOSE_MODE='auto',GOOSE_DISABLE_KEYRING='1',XDG_CONFIG_HOME='/tmp/config',XDG_DATA_HOME='/tmp/data',XDG_STATE_HOME='/tmp/state')
- cmd=['/goose','run','--output-format','stream-json','--name','pilot','--instructions',str(d/'brief.md'),'--text',goal]
+ cmd=['/goose','run','--output-format','stream-json','--name','pilot','--system' if arm=='recovery' else '--instructions',brief if arm=='recovery' else str(d/'brief.md'),'--text',goal]
 else:
  conf=dict(baseUrl=base+'/v1',api='openai-completions',apiKey='loopback',models=[dict(id=model,name=model,reasoning=False,input=['text','image'],contextWindow=131072,maxTokens=32000,cost=dict(input=0,output=0,cacheRead=0,cacheWrite=0))])
  (d/'models.json').write_text(json.dumps(dict(providers=dict(purse=conf))))

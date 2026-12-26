@@ -86,6 +86,7 @@ if __name__=='__main__':
  dest=Path(sys.argv[1]);dest.mkdir(mode=0o700)
  jobs=[(task,a) for task in ['Fix','WAV','Audit','Review'] for a in ['pi','prime','goose','overmind']]
  if sys.argv[2]=='probe':jobs=[('Probe',a) for t,a in jobs[:4]]
+ elif sys.argv[2]=='recovery':jobs=[(task,'recovery') for task in ('Fix','WAV','Audit','Review')]
  else:
   rng=random.Random(62607)
   for i in range(0,16,4):

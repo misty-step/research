@@ -33,3 +33,11 @@ One synthetic constant reply per binary, no inference. Does a loopback response 
 The constant probe exposed a Prime kernel download and an incompatible pair of Goose options. One setup probe each. Can an empty Prime home provision the Python kernel before isolation? Cache only runtime dependencies for scored starts if yes. Can --system plus --text reach our local receiver on Goose? Recommend that small launcher change only if both prompt parts arrive. Keep released flags for all scored attempts. No model in these probes.
 The first setup probe had no resolver mount. One Prime-only repeat with DNS distinguishes a packaging problem from an isolated network. Keep runtime files only.
 Setup B collided with its own sessions directory before launch. Setup C uses a new directory for the same DNS test.
+
+## Exploratory sensitivity after B grades
+
+The blind review flagged a .json exception on an API patch and the bare miss interpreted the asset directory differently. Replay all six API submissions with an existing /api/experiments/r-9.json requested directly as a dotted slug. Does this change the apparent bug advantage? If yes, report both rates and add the check to future pilots. Keep original scores. Also show the consequence of excluding the whole second API pair because the prompt did not show a concrete asset location.
+
+## Exploratory Goose recovery after A
+
+The release failed all four starts. The separate constant transport check delivered both prompt parts. Does changing only the Goose brief option to --system also recover actual tools and verified work? Four extra non-replacement attempts, original source slices, same limits, same gate and blind grading. Keep these out of the locked totals. If all four pass without a gate denial or incomplete delivery, recommend staging a pinned binary and flag patch for a real Boat test. Otherwise fix any remaining integration defect first. No additional inference provider, no retries.
