@@ -23,3 +23,13 @@ Two fresh repetitions of each task × three prompts = 12 attempts. Shuffle withi
 Predict memo reduces defects but costs time. Blind reviewer sees only goal and shuffled production diff, no traces, notes, labels or timing. Rate simplicity 0 sprawling or duplicated, 1 localized with avoidable work, 2 minimal moving parts. Elegance 0 brittle special cases, 1 coherent but misses a local pattern, 2 reuses local abstractions with a clear boundary. Missing patch scores zero. No human taste calibration, therefore exploratory. Any hidden contract failure counts as a buggy submission. Compare pass first, then summed ratings for two passes, tie two failures. Promote to held-out test only with net two paired wins spanning both tasks, no extra failures and total elapsed cost at most 125% of bare. Prefer shorter if tied. No adoption on pilot evidence. Report total tool actions and single user turns separately, actual model rounds if exposed.
 
 Calibrate executable checks with originals, alternate solutions and near misses. Report exact one-sided 95% upper error limits under an independent binomial assumption. Tasks and mutants are selected, not population samples. No p-value claim.
+
+## Transport check before A
+
+One synthetic constant reply per binary, no inference. Does a loopback response reach stdout in an isolated namespace? Repair fixture incompatibilities before any task. Preserve actual CLI defects for scored starts. This check is outside the task matrix.
+
+## Launch follow-up
+
+The constant probe exposed a Prime kernel download and an incompatible pair of Goose options. One setup probe each. Can an empty Prime home provision the Python kernel before isolation? Cache only runtime dependencies for scored starts if yes. Can --system plus --text reach our local receiver on Goose? Recommend that small launcher change only if both prompt parts arrive. Keep released flags for all scored attempts. No model in these probes.
+The first setup probe had no resolver mount. One Prime-only repeat with DNS distinguishes a packaging problem from an isolated network. Keep runtime files only.
+Setup B collided with its own sessions directory before launch. Setup C uses a new directory for the same DNS test.

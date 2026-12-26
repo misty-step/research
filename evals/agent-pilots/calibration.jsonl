@@ -1,0 +1,16 @@
+{"task": "Fix", "variant": "before", "errors": ["https https 202", "https http 403"]}
+{"task": "Fix", "variant": "good", "errors": []}
+{"task": "Fix", "variant": "alternative", "errors": []}
+{"task": "Fix", "variant": "mutant", "errors": ["garbage https 403"]}
+{"task": "WAV", "variant": "before", "errors": ["MIME", "CORS"]}
+{"task": "WAV", "variant": "good", "errors": []}
+{"task": "WAV", "variant": "alternative", "errors": []}
+{"task": "WAV", "variant": "mutant", "errors": ["MIME"]}
+{"task": "API", "variant": "before", "errors": ["worker GET index 200", "worker GET /?v=2 200", "worker GET /r-9/?q=x 200", "worker HEAD /r-9 200", "worker OPTIONS index 204", "worker POST /r-9 405", "preview GET index 200", "preview GET /?v=2 200", "preview GET /r-9/?q=x 200", "preview HEAD /r-9 200", "preview OPTIONS index 204", "preview POST /r-9 405"]}
+{"task": "API", "variant": "good", "errors": []}
+{"task": "API", "variant": "alternative", "errors": []}
+{"task": "API", "variant": "mutant", "errors": ["worker GET /BAD 404", "preview GET /BAD 404"]}
+{"task": "Skill", "variant": "before", "errors": ["an empty file is refused", "another skill\u2019s file is refused", "missing instructions are refused", "missing name, description or frontmatter is refused", "only a root skill may use the repository name"]}
+{"task": "Skill", "variant": "good", "errors": []}
+{"task": "Skill", "variant": "alternative", "errors": []}
+{"task": "Skill", "variant": "mutant", "errors": ["a root skill may use the skill or repository name"]}
