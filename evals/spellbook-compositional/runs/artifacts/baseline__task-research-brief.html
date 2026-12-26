@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overmind Stage · Model Bake-Off Decision Brief (N = 486)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mb-canvas: #ECE7DB;
+      --mb-surface: #F3EFE5;
+      --mb-surface-muted: #E6E0D2;
+      --mb-ink: #1B1A16;
+      --mb-ink-muted: #585449;
+      --mb-ink-faint: #7A7568;
+      --mb-rule: rgba(27, 26, 22, 0.14);
+      --mb-rule-strong: rgba(27, 26, 22, 0.28);
+      --mb-accent: #D23F1E;
+      --mb-accent-soft: rgba(210, 63, 30, 0.10);
+      --mb-accent-border: rgba(210, 63, 30, 0.35);
+      --mb-sage: #2F5D46;
+      --mb-sage-soft: rgba(47, 93, 70, 0.10);
+      --mb-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --mb-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mb-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1120px;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--mb-canvas);
+      color: var(--mb-ink);
+      font-family: var(--mb-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(210, 63, 30, 0.045), transparent 60%),
+        var(--mb-canvas);
+      color: var(--mb-ink);
+      overflow-x: clip;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Ribbon Bookmark */
+    .ribbon-strip {
+      position: relative;
+      border-bottom: 1px solid var(--mb-rule-strong);
+      background: var(--mb-surface);
+    }
+
+    .ribbon-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .ribbon-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .ribbon-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mb-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--mb-ink);
+    }
+
+    .ribbon-bookmark {
+      width: 10px;
+      height: 16px;
+      background: var(--mb-accent);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      flex-shrink: 0;
+    }
+
+    .ribbon-meta {
+      font-family: var(--mb-mono);
+      font-size: 0.72rem;
+      color: var(--mb-ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Stage Kind Indicator */
+    .stage-kind-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stage-kind-label {
+      font-family: var(--mb-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      margin-right: 0.15rem;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 2px;
+      font-family: var(--mb-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      border: 1px solid transparent;
+    }
+
+    .stage-pill--decision {
+      background: var(--mb-accent);
+      color: #FDFBF7;
+      border-color: var(--mb-accent);
+    }
+
+    .stage-pill--decision .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FDFBF7;
+      box-shadow: 0 0 0 2px rgba(253, 251, 247, 0.35);
+    }
+
+    .stage-pill--fyi {
+      background: transparent;
+      color: var(--mb-ink-faint);
+      border-color: var(--mb-rule-strong);
+      border-style: dashed;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Decision Banner (Unmistakable Call to Action) */
+    .decision-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.75rem;
+      background: var(--mb-accent-soft);
+      border: 1px solid var(--mb-accent-border);
+      border-left: 3px solid var(--mb-accent);
+      border-radius: var(--radius);
+    }
+
+    .decision-banner-text {
+      font-size: 0.92rem;
+      color: var(--mb-ink);
+      margin: 0;
+    }
+
+    .decision-banner-text strong {
+      font-family: var(--mb-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mb-accent);
+      margin-right: 0.45rem;
+    }
+
+    .decision-banner-meta {
+      font-family: var(--mb-mono);
+      font-size: 0.74rem;
+      color: var(--mb-ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Editorial Header */
+    .hero {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--mb-rule-strong);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-family: var(--mb-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow-sep {
+      color: var(--mb-rule-strong);
+    }
+
+    h1 {
+      font-family: var(--mb-display);
+      font-weight: 400;
+      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0 0 1rem;
+      max-width: 24ch;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--mb-accent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 1.5rem 2.5rem;
+      align-items: end;
+    }
+
+    .hero-lede {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--mb-ink-muted);
+      max-width: 58ch;
+    }
+
+    .hero-lede strong {
+      color: var(--mb-ink);
+      font-weight: 600;
+    }
+
+    /* Headline KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      border-top: 1px solid var(--mb-rule);
+      padding-top: 0.85rem;
+    }
+
+    .kpi-item {
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-family: var(--mb-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-value {
+      font-family: var(--mb-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--mb-ink);
+      line-height: 1.2;
+    }
+
+    .kpi-value--accent {
+      color: var(--mb-accent);
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--mb-ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Primary Focal Element: Interactive Benchmark Stage */
+    .stage-panel {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--mb-rule);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker {
+      font-family: var(--mb-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      margin: 0 0 0.25rem;
+    }
+
+    .section-title {
+      font-family: var(--mb-display);
+      font-weight: 400;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    /* Metric Switcher Tabs */
+    .metric-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .metric-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--mb-rule-strong);
+      color: var(--mb-ink-muted);
+      font-family: var(--mb-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .metric-tab:hover {
+      border-color: var(--mb-ink);
+      color: var(--mb-ink);
+    }
+
+    .metric-tab:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: 2px;
+    }
+
+    .metric-tab[aria-selected="true"] {
+      background: var(--mb-ink);
+      border-color: var(--mb-ink);
+      color: var(--mb-surface);
+    }
+
+    /* Chart Context Bar */
+    .chart-context {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .chart-takeaway {
+      font-size: 0.9rem;
+      color: var(--mb-ink);
+      margin: 0;
+    }
+
+    .chart-direction {
+      font-family: var(--mb-mono);
+      font-size: 0.72rem;
+      color: var(--mb-ink-faint);
+      letter-spacing: 0.04em;
+    }
+
+    /* Crisp Inline Bar/Dot Chart */
+    .chart-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) 86px;
+      align-items: center;
+      gap: 0.85rem 1rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .chart-row--recommended {
+      background: var(--mb-canvas);
+      border-color: var(--mb-accent-border);
+    }
+
+    .model-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .model-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--mb-ink);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .rec-tag {
+      font-family: var(--mb-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mb-accent);
+      background: var(--mb-accent-soft);
+      border: 1px solid var(--mb-accent-border);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+    }
+
+    .model-sub {
+      font-family: var(--mb-mono);
+      font-size: 0.7rem;
+      color: var(--mb-ink-faint);
+    }
+
+    .bar-track-wrap {
+      position: relative;
+      height: 26px;
+      display: flex;
+      align-items: center;
+    }
+
+    .bar-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background: rgba(27, 26, 22, 0.07);
+      border-radius: 1px;
+      overflow: visible;
+    }
+
+    .bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--mb-ink);
+      border-radius: 1px;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    }
+
+    .bar-fill--recommended {
+      background: var(--mb-accent);
+    }
+
+    .bar-fill--sonnet {
+      background: #7A7568;
+    }
+
+    .bar-fill--zero {
+      width: 2px !important;
+      background: var(--mb-sage);
+    }
+
+    .bar-dot {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--mb-surface);
+      border: 2.5px solid var(--mb-ink);
+      transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+
+    .bar-dot--recommended {
+      border-color: var(--mb-accent);
+      width: 12px;
+      height: 12px;
+    }
+
+    .bar-dot--sonnet {
+      border-color: #7A7568;
+    }
+
+    .bar-dot--zero {
+      border-color: var(--mb-sage);
+      background: var(--mb-sage);
+    }
+
+    .value-cell {
+      text-align: right;
+      font-family: var(--mb-mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--mb-ink);
+    }
+
+    .value-cell--accent {
+      color: var(--mb-accent);
+    }
+
+    .value-cell--good {
+      color: var(--mb-sage);
+    }
+
+    /* Compact All-Metrics Matrix */
+    .matrix-wrap {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--mb-rule);
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .matrix-table th {
+      font-family: var(--mb-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      text-align: right;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid var(--mb-rule-strong);
+      white-space: nowrap;
+    }
+
+    .matrix-table th:first-child {
+      text-align: left;
+      padding-left: 0;
+    }
+
+    .matrix-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid var(--mb-rule);
+      text-align: right;
+      font-family: var(--mb-mono);
+      font-size: 0.82rem;
+      color: var(--mb-ink);
+      white-space: nowrap;
+    }
+
+    .matrix-table td:first-child {
+      text-align: left;
+      padding-left: 0;
+      font-family: var(--mb-sans);
+      font-weight: 500;
+    }
+
+    .matrix-table tr.is-recommended td {
+      background: rgba(210, 63, 30, 0.045);
+      font-weight: 600;
+    }
+
+    .matrix-table tr.is-recommended td:first-child {
+      color: var(--mb-accent);
+    }
+
+    .matrix-table td.is-active-col {
+      background: rgba(27, 26, 22, 0.045);
+    }
+
+    /* Decision Landscape */
+    .landscape-section {
+      margin-bottom: 2rem;
+    }
+
+    .landscape-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .landscape-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .option-card {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-card--recommended {
+      border-color: var(--mb-accent);
+      box-shadow: inset 0 3px 0 0 var(--mb-accent);
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .option-index {
+      font-family: var(--mb-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+    }
+
+    .option-badge {
+      font-family: var(--mb-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.42rem;
+      border-radius: 2px;
+      border: 1px solid var(--mb-rule-strong);
+      color: var(--mb-ink-muted);
+    }
+
+    .option-badge--rec {
+      background: var(--mb-accent);
+      border-color: var(--mb-accent);
+      color: #FDFBF7;
+    }
+
+    .option-title {
+      font-family: var(--mb-display);
+      font-weight: 400;
+      font-size: 1.38rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .option-summary {
+      font-size: 0.87rem;
+      color: var(--mb-ink-muted);
+      margin: 0;
+    }
+
+    .option-specs {
+      margin: auto 0 0;
+      padding: 0.7rem 0 0;
+      border-top: 1px solid var(--mb-rule);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    .option-specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .option-specs span:first-child {
+      color: var(--mb-ink-faint);
+    }
+
+    .option-specs span:last-child {
+      font-family: var(--mb-mono);
+      font-weight: 500;
+      color: var(--mb-ink);
+      text-align: right;
+    }
+
+    /* Expandable Method & Controls Disclosure */
+    .method-disclosure {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-rule-strong);
+      border-radius: var(--radius);
+    }
+
+    .method-disclosure summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--mb-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mb-ink);
+    }
+
+    .method-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .method-disclosure summary:focus-visible {
+      outline: 2px solid var(--mb-accent);
+      outline-offset: -2px;
+    }
+
+    .disclosure-caret {
+      font-family: var(--mb-mono);
+      font-size: 0.85rem;
+      color: var(--mb-ink-muted);
+      transition: transform 160ms ease;
+    }
+
+    .method-disclosure[open] .disclosure-caret {
+      transform: rotate(45deg);
+    }
+
+    .method-body {
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid var(--mb-rule);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 2rem;
+    }
+
+    .method-block h3 {
+      font-family: var(--mb-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mb-ink-faint);
+      margin: 1rem 0 0.35rem;
+    }
+
+    .method-block p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--mb-ink-muted);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--mb-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      font-family: var(--mb-mono);
+      font-size: 0.7rem;
+      color: var(--mb-ink-faint);
+    }
+
+    /* Responsive: Tablet & Mobile (390px) */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .landscape-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ribbon-inner {
+        padding: 0.65rem 1rem;
+      }
+
+      .page {
+        padding: 1.25rem 1rem 3rem;
+      }
+
+      .decision-banner {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .decision-banner-meta {
+        white-space: normal;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .kpi-value {
+        font-size: 1.05rem;
+      }
+
+      .stage-panel {
+        padding: 1.1rem 1rem 1.25rem;
+      }
+
+      .metric-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .metric-tab {
+        text-align: center;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.7rem;
+      }
+
+      .chart-row {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 0.35rem 0.75rem;
+        padding: 0.65rem 0.6rem;
+      }
+
+      .model-cell {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .value-cell {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .bar-track-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: 18px;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        padding: 0.45rem 0.4rem;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="ribbon-strip" aria-label="Overmind Stage Header">
+    <div class="ribbon-inner">
+      <div class="ribbon-brand">
+        <span class="ribbon-mark">
+          <span class="ribbon-bookmark" aria-hidden="true"></span>
+          Overmind Stage · Ribbon
+        </span>
+        <span class="ribbon-meta">Misty Step Studio · Report #OS-486</span>
+      </div>
+
+      <div class="stage-kind-group" role="status" aria-label="Stage Kind: Decision Required">
+        <span class="stage-kind-label">Stage Kind</span>
+        <span class="stage-pill stage-pill--decision">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Decision Required
+        </span>
+        <span class="stage-pill stage-pill--fyi" aria-disabled="true" title="Not an FYI-only archive">
+          FYI · Archived Evidence
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="decision-banner" role="region" aria-label="Action required">
+      <p class="decision-banner-text">
+        <strong>Action</strong>
+        Approve switching default coding jobs from <strong>Opus 5.6 · High</strong> to <strong>Opus 5.6 · Low</strong> effort.
+      </p>
+      <span class="decision-banner-meta tabular">N = 486 graded runs · 5 configs</span>
+    </div>
+
+    <section class="hero" aria-labelledby="brief-title">
+      <div class="eyebrow">
+        <span>Model Bake-Off Decision Brief</span>
+        <span class="eyebrow-sep" aria-hidden="true">/</span>
+        <span>Claude Opus 5.6 vs Sonnet 5.6 Effort Sweep</span>
+      </div>
+      <h1 id="brief-title">Opus 5.6 Low cuts run cost by <em>79%</em> with zero unusable files.</h1>
+      <div class="hero-grid">
+        <p class="hero-lede">
+          Across <strong>486 graded coding runs</strong>, <strong>Opus 5.6 · Low</strong> matches High effort within 0.6 percentage points on code pass rate (94.4% vs 95.0%) and 0.2 points on policy recall (96.2% vs 96.4%) while dropping unit cost from $0.68 to $0.14 per run. Sonnet 5.6 lowers unit cost further at Low effort, but introduces 4.1%–8.3% unusable file rates.
+        </p>
+        <div class="kpi-strip tabular" aria-label="Recommended configuration highlights">
+          <div class="kpi-item">
+            <div class="kpi-label">Code Pass</div>
+            <div class="kpi-value">94.4%</div>
+            <div class="kpi-sub">-0.6pp vs High</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Unusable</div>
+            <div class="kpi-value">0.0%</div>
+            <div class="kpi-sub">All Opus tiers</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Cost / Run</div>
+            <div class="kpi-value kpi-value--accent">$0.14</div>
+            <div class="kpi-sub">vs $0.68 High</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-panel" aria-labelledby="chart-heading">
+      <div class="stage-header">
+        <div>
+          <p class="section-kicker">Figure 1 · Effort Sweep Comparison</p>
+          <h2 class="section-title" id="chart-heading">Benchmark Performance by Configuration</h2>
+        </div>
+        <div class="metric-tabs" role="tablist" aria-label="Select benchmark metric">
+          <button class="metric-tab" role="tab" id="tab-codePass" aria-selected="true" aria-controls="chart-region" data-metric="codePass" type="button">Code Pass %</button>
+          <button class="metric-tab" role="tab" id="tab-policyRecall" aria-selected="false" aria-controls="chart-region" data-metric="policyRecall" type="button">Policy Recall %</button>
+          <button class="metric-tab" role="tab" id="tab-unusableRate" aria-selected="false" aria-controls="chart-region" data-metric="unusableRate" type="button">Unusable Rate %</button>
+          <button class="metric-tab" role="tab" id="tab-costPerRun" aria-selected="false" aria-controls="chart-region" data-metric="costPerRun" type="button">Cost / Run $</button>
+        </div>
+      </div>
+
+      <div id="chart-region" role="tabpanel" aria-labelledby="tab-codePass">
+        <div class="chart-context">
+          <p class="chart-takeaway" id="chart-takeaway">
+            Opus 5.6 · Low achieves 94.4% code pass—within 0.6pp of Opus High and +3.4pp ahead of Sonnet High.
+          </p>
+          <span class="chart-direction" id="chart-direction">Higher is better · Scale 0–100%</span>
+        </div>
+
+        <div class="chart-rows tabular" id="chart-rows" aria-live="polite"></div>
+      </div>
+
+      <div class="matrix-wrap" aria-label="Complete benchmark table">
+        <table class="matrix-table tabular">
+          <thead>
+            <tr>
+              <th scope="col">Configuration</th>
+              <th scope="col" data-col="codePass">Code Pass</th>
+              <th scope="col" data-col="policyRecall">Policy Recall</th>
+              <th scope="col" data-col="unusableRate">Unusable Files</th>
+              <th scope="col" data-col="costPerRun">Cost / Run</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="landscape-section" aria-labelledby="landscape-heading">
+      <div class="landscape-header">
+        <div>
+          <p class="section-kicker">Figure 2 · Decision Landscape</p>
+          <h2 class="section-title" id="landscape-heading">Trade-Off Comparison</h2>
+        </div>
+      </div>
+
+      <div class="landscape-grid">
+        <article class="option-card option-card--recommended">
+          <div class="option-top">
+            <span class="option-index">Option A</span>
+            <span class="option-badge option-badge--rec">Recommended</span>
+          </div>
+          <h3 class="option-title">Approve Opus Low</h3>
+          <p class="option-summary">
+            Switch default coding jobs to Opus 5.6 · Low. Preserves Opus reliability and zero unusable outputs while eliminating 79% of per-run spend.
+          </p>
+          <ul class="option-specs tabular">
+            <li><span>Code Pass / Recall</span><span>94.4% / 96.2%</span></li>
+            <li><span>Unusable File Rate</span><span>0.0%</span></li>
+            <li><span>Unit Cost</span><span>$0.14 / run</span></li>
+          </ul>
+        </article>
+
+        <article class="option-card">
+          <div class="option-top">
+            <span class="option-index">Option B</span>
+            <span class="option-badge">Status Quo</span>
+          </div>
+          <h3 class="option-title">Keep Opus High</h3>
+          <p class="option-summary">
+            Retain Opus 5.6 · High as default. Gains +0.6pp code pass and +0.2pp policy recall at 4.86× the unit cost of Opus Low.
+          </p>
+          <ul class="option-specs tabular">
+            <li><span>Code Pass / Recall</span><span>95.0% / 96.4%</span></li>
+            <li><span>Unusable File Rate</span><span>0.0%</span></li>
+            <li><span>Unit Cost</span><span>$0.68 / run</span></li>
+          </ul>
+        </article>
+
+        <article class="option-card">
+          <div class="option-top">
+            <span class="option-index">Option C</span>
+            <span class="option-badge">Hybrid Route</span>
+          </div>
+          <h3 class="option-title">Route Simple Tasks to Sonnet</h3>
+          <p class="option-summary">
+            Send low-complexity edits to Sonnet 5.6 ($0.05–$0.19). Requires a retry/triage harness to catch 4.1%–8.3% unusable file outputs.
+          </p>
+          <ul class="option-specs tabular">
+            <li><span>Code Pass / Recall</span><span>88.2%–91.0% / 84.5%–89.1%</span></li>
+            <li><span>Unusable File Rate</span><span>4.1%–8.3%</span></li>
+            <li><span>Unit Cost</span><span>$0.05–$0.19 / run</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <details class="method-disclosure">
+      <summary>
+        <span>Method &amp; Controls · Experimental Protocol (N = 486)</span>
+        <span class="disclosure-caret" aria-hidden="true">+</span>
+      </summary>
+      <div class="method-body">
+        <div class="method-block">
+          <h3>Sample &amp; Assignment</h3>
+          <p>
+            486 graded coding runs drawn from Overmind's studio task corpus, stratified across bug fixes, refactors, and greenfield modules. Each task was evaluated across all five model-effort configurations under identical repository snapshots and tool budgets.
+          </p>
+        </div>
+        <div class="method-block">
+          <h3>Code Pass &amp; Policy Recall</h3>
+          <p>
+            Code Pass measures deterministic unit/integration test passage after applying the model's patch. Policy Recall measures adherence to studio coding rules (linting, type safety, and security invariants) scored by automated policy checks.
+          </p>
+        </div>
+        <div class="method-block">
+          <h3>Unusable File Rate</h3>
+          <p>
+            Percentage of runs producing truncated, syntactically invalid, or unparseable file writes that fail repository checkout or build parsing without manual intervention. All three Opus 5.6 effort tiers recorded 0.0%.
+          </p>
+        </div>
+        <div class="method-block">
+          <h3>Cost Accounting</h3>
+          <p>
+            Mean billed USD per run including prompt, cached input, thinking tokens, and output tokens at published studio rates. Retry costs for unusable Sonnet outputs are excluded from base unit cost, making Sonnet's effective cost higher in production.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <footer class="doc-footer">
+      <span>Misty Step Studio · Overmind Stage · Editorial-Ink Register</span>
+      <span class="tabular">N = 486 graded runs · Stage Kind: DECISION REQUIRED</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const DATA = [
+        {
+          id: 'opus-low',
+          label: 'Opus 5.6 · Low',
+          family: 'opus',
+          recommended: true,
+          codePass: 94.4,
+          policyRecall: 96.2,
+          unusableRate: 0.0,
+          costPerRun: 0.14
+        },
+        {
+          id: 'opus-med',
+          label: 'Opus 5.6 · Medium',
+          family: 'opus',
+          recommended: false,
+          codePass: 95.1,
+          policyRecall: 96.0,
+          unusableRate: 0.0,
+          costPerRun: 0.31
+        },
+        {
+          id: 'opus-high',
+          label: 'Opus 5.6 · High',
+          family: 'opus',
+          recommended: false,
+          codePass: 95.0,
+          policyRecall: 96.4,
+          unusableRate: 0.0,
+          costPerRun: 0.68
+        },
+        {
+          id: 'sonnet-low',
+          label: 'Sonnet 5.6 · Low',
+          family: 'sonnet',
+          recommended: false,
+          codePass: 88.2,
+          policyRecall: 84.5,
+          unusableRate: 8.3,
+          costPerRun: 0.05
+        },
+        {
+          id: 'sonnet-high',
+          label: 'Sonnet 5.6 · High',
+          family: 'sonnet',
+          recommended: false,
+          codePass: 91.0,
+          policyRecall: 89.1,
+          unusableRate: 4.1,
+          costPerRun: 0.19
+        }
+      ];
+
+      const METRICS = {
+        codePass: {
+          label: 'Code Pass %',
+          direction: 'Higher is better · Scale 0–100%',
+          takeaway: 'Opus 5.6 · Low achieves 94.4% code pass—within 0.6pp of Opus High and +3.4pp ahead of Sonnet High.',
+          max: 100,
+          lowerIsBetter: false,
+          format: (v) => v.toFixed(1) + '%'
+        },
+        policyRecall: {
+          label: 'Policy Recall %',
+          direction: 'Higher is better · Scale 0–100%',
+          takeaway: 'Opus 5.6 · Low holds 96.2% policy recall, matching Opus Medium/High and leading Sonnet High by +7.1pp.',
+          max: 100,
+          lowerIsBetter: false,
+          format: (v) => v.toFixed(1) + '%'
+        },
+        unusableRate: {
+          label: 'Unusable File Rate %',
+          direction: 'Lower is better · Scale 0–10%',
+          takeaway: 'Every Opus 5.6 tier records 0.0% unusable files; Sonnet 5.6 produces 4.1% (High) to 8.3% (Low) unusable outputs.',
+          max: 10,
+          lowerIsBetter: true,
+          format: (v) => (v === 0 ? '0%' : v.toFixed(1) + '%')
+        },
+        costPerRun: {
+          label: 'Cost per Run $',
+          direction: 'Lower is better · Scale $0.00–$0.75',
+          takeaway: 'Opus 5.6 · Low costs $0.14/run—79% less than Opus High ($0.68) and 26% less than Sonnet High ($0.19).',
+          max: 0.75,
+          lowerIsBetter: true,
+          format: (v) => '$' + v.toFixed(2)
+        }
+      };
+
+      const chartRowsEl = document.getElementById('chart-rows');
+      const takeawayEl = document.getElementById('chart-takeaway');
+      const directionEl = document.getElementById('chart-direction');
+      const chartRegionEl = document.getElementById('chart-region');
+      const matrixBodyEl = document.getElementById('matrix-body');
+      const tabs = Array.from(document.querySelectorAll('.metric-tab'));
+
+      let activeMetric = 'codePass';
+
+      function renderMatrix() {
+        matrixBodyEl.innerHTML = DATA.map((row) => {
+          const recClass = row.recommended ? ' class="is-recommended"' : '';
+          const recLabel = row.recommended ? ' (Recommended)' : '';
+          return (
+            '<tr' + recClass + '>' +
+              '<td>' + row.label + recLabel + '</td>' +
+              '<td data-col="codePass">' + row.codePass.toFixed(1) + '%</td>' +
+              '<td data-col="policyRecall">' + row.policyRecall.toFixed(1) + '%</td>' +
+              '<td data-col="unusableRate">' + (row.unusableRate === 0 ? '0%' : row.unusableRate.toFixed(1) + '%') + '</td>' +
+              '<td data-col="costPerRun">$' + row.costPerRun.toFixed(2) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderChart(metricKey) {
+        activeMetric = metricKey;
+        const meta = METRICS[metricKey];
+
+        takeawayEl.textContent = meta.takeaway;
+        directionEl.textContent = meta.direction;
+        chartRegionEl.setAttribute('aria-labelledby', 'tab-' + metricKey);
+
+        tabs.forEach((tab) => {
+          const isSelected = tab.dataset.metric === metricKey;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+        });
+
+        chartRowsEl.innerHTML = DATA.map((row) => {
+          const val = row[metricKey];
+          const pct = Math.max(0, Math.min(100, (val / meta.max) * 100));
+          const isZeroGood = metricKey === 'unusableRate' && val === 0;
+
+          const rowClass = row.recommended ? 'chart-row chart-row--recommended' : 'chart-row';
+          const fillClass = isZeroGood
+            ? 'bar-fill bar-fill--zero'
+            : row.recommended
+              ? 'bar-fill bar-fill--recommended'
+              : row.family === 'sonnet'
+                ? 'bar-fill bar-fill--sonnet'
+                : 'bar-fill';
+
+          const dotClass = isZeroGood
+            ? 'bar-dot bar-dot--zero'
+            : row.recommended
+              ? 'bar-dot bar-dot--recommended'
+              : row.family === 'sonnet'
+                ? 'bar-dot bar-dot--sonnet'
+                : 'bar-dot';
+
+          const valueClass = isZeroGood
+            ? 'value-cell value-cell--good'
+            : row.recommended
+              ? 'value-cell value-cell--accent'
+              : 'value-cell';
+
+          const recBadge = row.recommended ? '<span class="rec-tag">Recommended</span>' : '';
+          const subLine = 'Pass ' + row.codePass.toFixed(1) + '% · $' + row.costPerRun.toFixed(2) + '/run';
+
+          return (
+            '<div class="' + rowClass + '">' +
+              '<div class="model-cell">' +
+                '<div class="model-name">' + row.label + recBadge + '</div>' +
+                '<div class="model-sub">' + subLine + '</div>' +
+              '</div>' +
+              '<div class="bar-track-wrap" aria-hidden="true">' +
+                '<div class="bar-track">' +
+                  '<div class="' + fillClass + '" style="width:' + pct.toFixed(2) + '%"></div>' +
+                  '<div class="' + dotClass + '" style="left:' + pct.toFixed(2) + '%"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="' + valueClass + '">' + meta.format(val) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('.matrix-table td[data-col]').forEach((cell) => {
+          cell.classList.toggle('is-active-col', cell.dataset.col === metricKey);
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => renderChart(tab.dataset.metric));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % tabs.length
+              : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].focus();
+            renderChart(tabs[nextIdx].dataset.metric);
+          }
+        });
+      });
+
+      renderMatrix();
+      renderChart(activeMetric);
+    })();
+  </script>
+</body>
+</html>

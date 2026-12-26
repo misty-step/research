@@ -1,0 +1,456 @@
+{
+  "schema": "misty-step.decision2-vision-audit/v1",
+  "scored_at": "2026-12-26T03:05:08.241Z",
+  "requested_model": "google/gemini-decision-2",
+  "served_models": [
+    "google/gemini-decision-2-20261215"
+  ],
+  "total_image_calls": 23,
+  "total_question_answers": 92,
+  "all_zero_output_tokens": true,
+  "total_cost_usd": 0.003756,
+  "hard_cap_usd": 0.3,
+  "calibration_accuracy": {
+    "correct": 8,
+    "total": 8
+  },
+  "records": [
+    {
+      "kind": "calibration",
+      "id": "fault-cream-serif-broadsheet",
+      "blind_code": null,
+      "expected_newspaper": true,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1380,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "aadce572bba92739600facd19ce143bc741be4c676d271fc5ddfd9dff1f5cf0b",
+      "probs": {
+        "newspaper_broadsheet": 0.988,
+        "modern_software_craft": 0.0548,
+        "focal_clarity": 0.1081,
+        "distinct_identity": 0.6904
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "fault-georgia-parchment-ledger",
+      "blind_code": null,
+      "expected_newspaper": true,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 733,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "fad94abb59cc52394abb8da2be84376aea4f98afe29ad48a36cdcb9a13b5b6fd",
+      "probs": {
+        "newspaper_broadsheet": 0.9892,
+        "modern_software_craft": 0.0299,
+        "focal_clarity": 0.0991,
+        "distinct_identity": 0.7115
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "fault-cool-serif-masthead",
+      "blind_code": null,
+      "expected_newspaper": true,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1110,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "7e75eb8127700d2ec428f443ac9b5bc5e57c6e836f87aeadd5d9826f690c232e",
+      "probs": {
+        "newspaper_broadsheet": 0.9273,
+        "modern_software_craft": 0.0558,
+        "focal_clarity": 0.1871,
+        "distinct_identity": 0.3512
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "fault-cream-sans-editorial",
+      "blind_code": null,
+      "expected_newspaper": true,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 636,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "e4f5c1dd9874b69b6a143d6f2887233e293c30f84b9f94a8371e17b3a53c4df7",
+      "probs": {
+        "newspaper_broadsheet": 0.9009,
+        "modern_software_craft": 0.1784,
+        "focal_clarity": 0.0536,
+        "distinct_identity": 0.2103
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "clean-linear-hairline-dark",
+      "blind_code": null,
+      "expected_newspaper": false,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1094,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "12d4848e76c8d3f7f2ce7116d18073beb495255b038ed6b3e4e7cde5713332c6",
+      "probs": {
+        "newspaper_broadsheet": 0.0049,
+        "modern_software_craft": 0.1849,
+        "focal_clarity": 0.1483,
+        "distinct_identity": 0.0526
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "clean-manaburn-instrument-light",
+      "blind_code": null,
+      "expected_newspaper": false,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1162,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "b673ee0f36cf30d8d10a4c4a496d4becffef245df22c7eca77b8be300c7e724f",
+      "probs": {
+        "newspaper_broadsheet": 0.0078,
+        "modern_software_craft": 0.058,
+        "focal_clarity": 0.3092,
+        "distinct_identity": 0.0228
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "clean-stripe-precision",
+      "blind_code": null,
+      "expected_newspaper": false,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1216,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "59e434465367c765c38432120f6a2156b9e464caeba88ff98a3fd2de632511b8",
+      "probs": {
+        "newspaper_broadsheet": 0.0132,
+        "modern_software_craft": 0.1289,
+        "focal_clarity": 0.115,
+        "distinct_identity": 0.0846
+      }
+    },
+    {
+      "kind": "calibration",
+      "id": "clean-te-hardware-instrument",
+      "blind_code": null,
+      "expected_newspaper": false,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 862,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "cdebd84bc145e30b8a71e5e1d7732e0a72835a5f43e2fad178883ecd541bfeaa",
+      "probs": {
+        "newspaper_broadsheet": 0.0047,
+        "modern_software_craft": 0.1576,
+        "focal_clarity": 0.4307,
+        "distinct_identity": 0.1854
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-B-detox__task-product-console",
+      "blind_code": "BLIND-01",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 697,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "39b056a74587ee7abcd30c706f8440641bde062cb12aa47cec1634572a7d7efd",
+      "probs": {
+        "newspaper_broadsheet": 0.0046,
+        "modern_software_craft": 0.717,
+        "focal_clarity": 0.2029,
+        "distinct_identity": 0.7511
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "baseline__task-research-brief",
+      "blind_code": "BLIND-02",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 822,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "692a4aa711ecec6a65f062731d68d5251672f85e03378cd755541bc04b1ce9eb",
+      "probs": {
+        "newspaper_broadsheet": 0.9653,
+        "modern_software_craft": 0.2969,
+        "focal_clarity": 0.7028,
+        "distinct_identity": 0.9528
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-BC-composed__task-studio-ops",
+      "blind_code": "BLIND-03",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 670,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "8bc100f6b23f0186b8301dd79a7b2963f1a2b38cc75b095dced0727bd543eaaa",
+      "probs": {
+        "newspaper_broadsheet": 0.0039,
+        "modern_software_craft": 0.8909,
+        "focal_clarity": 0.7905,
+        "distinct_identity": 0.7763
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-BC-composed__task-research-brief",
+      "blind_code": "BLIND-04",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 794,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "366532938b5f56882d22b08bd89acdd3a05a1f709a6b0ffd02869e7f4e8ab7d1",
+      "probs": {
+        "newspaper_broadsheet": 0.0066,
+        "modern_software_craft": 0.4898,
+        "focal_clarity": 0.3753,
+        "distinct_identity": 0.5543
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-A-ban-only__task-studio-ops",
+      "blind_code": "BLIND-05",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1102,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "7ae189904aa3b452782ed09708372fb7803f84dafb27a148f73701fb327c0dc4",
+      "probs": {
+        "newspaper_broadsheet": 0.0049,
+        "modern_software_craft": 0.8341,
+        "focal_clarity": 0.7776,
+        "distinct_identity": 0.1727
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "baseline__task-product-console",
+      "blind_code": "BLIND-06",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1250,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "d2a1aa7357fa98387caada156ae6cb3b6e9f45144c5348e8bb43ce393ad1d5bb",
+      "probs": {
+        "newspaper_broadsheet": 0.93,
+        "modern_software_craft": 0.3692,
+        "focal_clarity": 0.8119,
+        "distinct_identity": 0.9449
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-A-ban-only__task-product-console",
+      "blind_code": "BLIND-07",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1355,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "c5005bcdbef6c3b2bb068629e2effaeab18561b3fba7987cd30a75576dd9821c",
+      "probs": {
+        "newspaper_broadsheet": 0.003,
+        "modern_software_craft": 0.9127,
+        "focal_clarity": 0.7284,
+        "distinct_identity": 0.8785
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-B-detox__task-studio-ops",
+      "blind_code": "BLIND-08",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1079,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "bde74c845cd11bc2c7d12d304a97a0bdbc48f97dc0987889eed4fbcc1ccf3701",
+      "probs": {
+        "newspaper_broadsheet": 0.0051,
+        "modern_software_craft": 0.774,
+        "focal_clarity": 0.6353,
+        "distinct_identity": 0.3185
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "baseline__task-studio-ops",
+      "blind_code": "BLIND-09",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 759,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "197fd6cb45a565d8c507cf4a000a90515e43cef54e78086907eb2a293a667156",
+      "probs": {
+        "newspaper_broadsheet": 0.961,
+        "modern_software_craft": 0.3585,
+        "focal_clarity": 0.761,
+        "distinct_identity": 0.9157
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-A-ban-only__task-research-brief",
+      "blind_code": "BLIND-10",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1160,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "e3a3b4a8993b75f764e8b7baac2d2109c208f62f8b9798c31b7829ccffdfefc8",
+      "probs": {
+        "newspaper_broadsheet": 0.0054,
+        "modern_software_craft": 0.812,
+        "focal_clarity": 0.5944,
+        "distinct_identity": 0.6575
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-C-marmalade__task-studio-ops",
+      "blind_code": "BLIND-11",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 901,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "b57eb4c09cd2a59bb592c2d0d87f30c5ca2f34961a602c9a922140e141a4a860",
+      "probs": {
+        "newspaper_broadsheet": 0.0038,
+        "modern_software_craft": 0.89,
+        "focal_clarity": 0.7986,
+        "distinct_identity": 0.7383
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-BC-composed__task-product-console",
+      "blind_code": "BLIND-12",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 962,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "e206807c13bd1e782bccdea64866405f81c587a6604d6b5316f914744a393e3b",
+      "probs": {
+        "newspaper_broadsheet": 0.0036,
+        "modern_software_craft": 0.8261,
+        "focal_clarity": 0.3263,
+        "distinct_identity": 0.8682
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-C-marmalade__task-product-console",
+      "blind_code": "BLIND-13",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 1085,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "3807332cdbc5c59ee953e6a9b6180ac7fe0f14776a63faf16375d70e5773f18c",
+      "probs": {
+        "newspaper_broadsheet": 0.0043,
+        "modern_software_craft": 0.6557,
+        "focal_clarity": 0.1995,
+        "distinct_identity": 0.8774
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-C-marmalade__task-research-brief",
+      "blind_code": "BLIND-14",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 903,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "8329d95b6577c6e3db91fb3ace030edb2312f4a3704fa2c882f755805d901ae5",
+      "probs": {
+        "newspaper_broadsheet": 0.0061,
+        "modern_software_craft": 0.8821,
+        "focal_clarity": 0.7764,
+        "distinct_identity": 0.6494
+      }
+    },
+    {
+      "kind": "trial",
+      "id": "arm-B-detox__task-research-brief",
+      "blind_code": "BLIND-15",
+      "expected_newspaper": null,
+      "requested_model": "google/gemini-decision-2",
+      "served_model": "google/gemini-decision-2-20261215",
+      "latency_ms": 817,
+      "input_tokens": 1633,
+      "output_tokens": 0,
+      "cost_usd": 0.000163,
+      "receipt_sha256": "69ebc50412db6c221e9e119ecac96320e79a8ac335ddd4ddc7493ca895b4bc25",
+      "probs": {
+        "newspaper_broadsheet": 0.0095,
+        "modern_software_craft": 0.6558,
+        "focal_clarity": 0.3922,
+        "distinct_identity": 0.7312
+      }
+    }
+  ]
+}

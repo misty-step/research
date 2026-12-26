@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overmind Stage · Claude Opus 5.6 vs Sonnet 5.6 Effort Sweep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF1F7;
+      --border-subtle: #DCE2EC;
+      --border-strong: #C4CEDE;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --accent-decision: #C2410C;
+      --accent-decision-bg: #FFF3ED;
+      --accent-decision-border: #FDBA8C;
+      --accent-rec: #0F766E;
+      --accent-rec-bg: #ECFDF5;
+      --accent-rec-border: #99F6E4;
+      --accent-blue: #1D4ED8;
+      --accent-blue-bg: #EFF6FF;
+      --bar-opus: #2563EB;
+      --bar-opus-rec: #0F766E;
+      --bar-sonnet: #64748B;
+      --bar-warn: #DC2626;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Stage Kind Bar */
+    .stage-banner {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .stage-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .stage-kind-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .stage-pill-decision {
+      background: var(--accent-decision-bg);
+      color: var(--accent-decision);
+      border: 1px solid var(--accent-decision-border);
+    }
+
+    .stage-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-decision);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.16);
+    }
+
+    .stage-pill-fyi {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-subtle);
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Decision Callout Strip */
+    .decision-callout {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-decision-border);
+      border-left: 4px solid var(--accent-decision);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .decision-callout-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .decision-callout-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-decision);
+      margin-bottom: 4px;
+    }
+
+    .page-h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      flex: 0 1 380px;
+      width: 100%;
+    }
+
+    .kpi-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .kpi-tile.is-highlight {
+      background: var(--accent-rec-bg);
+      border-color: var(--accent-rec-border);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-tile.is-highlight .kpi-label {
+      color: var(--accent-rec);
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Dominant Focal Element: Interactive Benchmark Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title-group {
+      min-width: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .card-caption {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Metric Switcher Tabs */
+    .metric-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .metric-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .metric-tab:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .metric-tab[aria-selected="true"] {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-color: var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Chart Area */
+    .chart-body {
+      padding: 20px 22px 22px;
+    }
+
+    .chart-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .chart-direction {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .chart-direction-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Bar Chart Rows */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr) 92px;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--bg-canvas);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .bar-row.is-recommended {
+      background: var(--accent-rec-bg);
+      border-color: var(--accent-rec-border);
+    }
+
+    .bar-label-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .model-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .model-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    .rec-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-rec);
+      color: #FFFFFF;
+    }
+
+    .model-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .bar-track-col {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .bar-track {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+      min-width: 3px;
+    }
+
+    .bar-fill.is-zero {
+      min-width: 0;
+      width: 0;
+    }
+
+    .bar-zero-marker {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-rec);
+    }
+
+    .bar-value-col {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .bar-delta {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Full Comparison Matrix */
+    .matrix-wrap {
+      margin-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .matrix-table th.num,
+    .matrix-table td.num {
+      text-align: right;
+    }
+
+    .matrix-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--bg-subtle);
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-table tr.is-recommended td {
+      background: var(--accent-rec-bg);
+      font-weight: 600;
+    }
+
+    .matrix-table th.is-active-col {
+      color: var(--accent-blue);
+    }
+
+    .matrix-table td.is-active-col {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .matrix-table tr.is-recommended td.is-active-col {
+      color: var(--accent-rec);
+    }
+
+    /* Lower Grid: Decision Landscape + Method & Controls */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Decision Landscape */
+    .options-grid {
+      padding: 18px 22px 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-card.is-recommended {
+      background: var(--accent-rec-bg);
+      border-color: var(--accent-rec-border);
+    }
+
+    .option-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .option-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .option-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .option-tag-rec {
+      background: var(--accent-rec);
+      color: #FFFFFF;
+    }
+
+    .option-tag-alt {
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .option-stat {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .option-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Expandable Method & Controls Disclosure */
+    .method-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .method-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    .method-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .method-details summary:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: -2px;
+    }
+
+    .summary-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 180ms ease;
+    }
+
+    .method-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .method-content {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+    }
+
+    .method-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .method-item-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .method-item-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .method-notes {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 4px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .bar-value-col {
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .hero-kpis {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stage-banner-inner {
+        padding: 10px 14px;
+      }
+      .page-shell {
+        padding: 16px 14px 40px;
+        gap: 16px;
+      }
+      .decision-callout {
+        padding: 14px;
+      }
+      .card-header {
+        padding: 14px;
+      }
+      .chart-body {
+        padding: 14px;
+      }
+      .options-grid {
+        padding: 14px;
+      }
+      .hero-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .kpi-tile {
+        padding: 8px;
+      }
+      .kpi-value {
+        font-size: 15px;
+      }
+      .metric-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-tab {
+        text-align: center;
+        padding: 7px 8px;
+        font-size: 12px;
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="stage-banner" role="banner">
+    <div class="stage-banner-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <div>
+          <div class="brand-title">Overmind Stage</div>
+          <div class="brand-meta">Model Bake-Off Brief · N = 486 graded runs</div>
+        </div>
+      </div>
+      <div class="stage-kind-group" aria-label="Stage kind classification">
+        <span class="stage-pill stage-pill-decision" aria-current="true">
+          <span class="stage-pill-dot" aria-hidden="true"></span>
+          DECISION REQUIRED · Switch Default to Opus Low
+        </span>
+        <span class="stage-pill stage-pill-fyi" title="Archived benchmark evidence is attached below for reference">
+          FYI · Archived Evidence
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Headline Finding & Decision Context -->
+    <section class="decision-callout" aria-labelledby="brief-title">
+      <div class="decision-callout-copy">
+        <span class="decision-callout-label">Action Needed: Approve Default Coding Tier</span>
+        <h1 class="page-h1" id="brief-title">Opus 5.6 Low matches High quality at 79% lower cost</h1>
+        <p class="page-subtitle">
+          Across 486 graded coding runs, <strong>Opus 5.6 · Low</strong> delivers 94.4% code pass, 96.2% policy recall, and 0% unusable files at $0.14/run—eliminating Sonnet's file-corruption risk while cutting Opus High spend by $0.54/run.
+        </p>
+      </div>
+      <div class="hero-kpis" aria-label="Recommended tier summary metrics">
+        <div class="kpi-tile is-highlight">
+          <div class="kpi-label">Code Pass</div>
+          <div class="kpi-value tabular">94.4%</div>
+          <div class="kpi-sub">-0.6 pts vs High</div>
+        </div>
+        <div class="kpi-tile is-highlight">
+          <div class="kpi-label">Unusable Files</div>
+          <div class="kpi-value tabular">0.0%</div>
+          <div class="kpi-sub">vs 4.1–8.3% Sonnet</div>
+        </div>
+        <div class="kpi-tile is-highlight">
+          <div class="kpi-label">Cost / Run</div>
+          <div class="kpi-value tabular">$0.14</div>
+          <div class="kpi-sub">-79.4% vs High</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dominant Focal Element: Interactive Metric Comparison -->
+    <section class="card" aria-labelledby="chart-heading">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2 class="card-title" id="chart-heading">Claude Opus 5.6 vs Sonnet 5.6 Effort Sweep</h2>
+          <p class="card-caption">Select a metric to compare all five evaluated model tiers (N = 486 graded runs).</p>
+        </div>
+        <div class="metric-tabs" role="tablist" aria-label="Benchmark metrics">
+          <button class="metric-tab" role="tab" id="tab-codePass" aria-selected="true" aria-controls="chart-panel" data-metric="codePass">Code Pass %</button>
+          <button class="metric-tab" role="tab" id="tab-policyRecall" aria-selected="false" aria-controls="chart-panel" data-metric="policyRecall">Policy Recall %</button>
+          <button class="metric-tab" role="tab" id="tab-unusableRate" aria-selected="false" aria-controls="chart-panel" data-metric="unusableRate">Unusable Files %</button>
+          <button class="metric-tab" role="tab" id="tab-costPerRun" aria-selected="false" aria-controls="chart-panel" data-metric="costPerRun">Cost / Run $</button>
+        </div>
+      </div>
+
+      <div class="chart-body" id="chart-panel" role="tabpanel" aria-labelledby="tab-codePass">
+        <div class="chart-meta-bar">
+          <div class="chart-direction" aria-live="polite">
+            <span id="metric-summary-label">Code Pass Rate (%)</span>
+            <span class="chart-direction-badge" id="metric-direction-badge">Higher is better</span>
+          </div>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--bar-opus-rec);"></span>Opus Low (Recommended)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--bar-opus);"></span>Opus Medium / High</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--bar-sonnet);"></span>Sonnet 5.6</span>
+          </div>
+        </div>
+
+        <div class="bar-chart" id="bar-chart" aria-live="polite"></div>
+
+        <!-- Complete Tabular Summary -->
+        <div class="matrix-wrap">
+          <table class="matrix-table" aria-label="Complete effort sweep benchmark results">
+            <thead>
+              <tr>
+                <th scope="col">Model &amp; Effort</th>
+                <th scope="col" class="num" data-col="codePass">Code Pass</th>
+                <th scope="col" class="num" data-col="policyRecall">Policy Recall</th>
+                <th scope="col" class="num" data-col="unusableRate">Unusable Files</th>
+                <th scope="col" class="num" data-col="costPerRun">Cost / Run</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decision Landscape & Method Controls -->
+    <div class="lower-grid">
+      <section class="card" aria-labelledby="decision-landscape-title">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title" id="decision-landscape-title">Decision Landscape</h2>
+            <p class="card-caption">Trade-offs for default Overmind coding job routing.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <article class="option-card is-recommended">
+            <div class="option-head">
+              <h3 class="option-title">Approve Opus Low</h3>
+              <span class="option-tag option-tag-rec">RECOMMENDED</span>
+            </div>
+            <div class="option-stat tabular">$0.14/run · 94.4% pass · 0% unusable</div>
+            <ul class="option-list">
+              <li>Cuts spend by 79% vs Opus High with negligible quality delta (-0.6 pts).</li>
+              <li>Zero unusable files and 96.2% policy recall keep CI pipelines clean.</li>
+              <li>Single default tier simplifies routing and predictable budgeting.</li>
+            </ul>
+          </article>
+
+          <article class="option-card">
+            <div class="option-head">
+              <h3 class="option-title">Keep Opus High</h3>
+              <span class="option-tag option-tag-alt">STATUS QUO</span>
+            </div>
+            <div class="option-stat tabular">$0.68/run · 95.0% pass · 0% unusable</div>
+            <ul class="option-list">
+              <li>Marginal +0.6 pt code pass and +0.2 pt policy recall over Opus Low.</li>
+              <li>4.86x higher cost per run ($0.54 extra per job) with no reliability gain.</li>
+              <li>Better reserved for explicit escalation on hard architectural tasks.</li>
+            </ul>
+          </article>
+
+          <article class="option-card">
+            <div class="option-head">
+              <h3 class="option-title">Route Simple to Sonnet</h3>
+              <span class="option-tag option-tag-alt">HIGH RISK</span>
+            </div>
+            <div class="option-stat tabular">$0.05–$0.19/run · 4.1–8.3% unusable</div>
+            <ul class="option-list">
+              <li>Sonnet High ($0.19) costs more than Opus Low ($0.14) with worse quality.</li>
+              <li>Sonnet Low ($0.05) introduces 8.3% unusable files and 84.5% policy recall.</li>
+              <li>Retry overhead and manual cleanup erase nominal token savings.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <aside class="method-card" aria-label="Methodology and experimental controls">
+        <details class="method-details">
+          <summary>
+            <span>
+              Method &amp; Controls
+              <span class="summary-sub">N = 486 graded runs · Stratified coding suite · Cost &amp; rubric definitions</span>
+            </span>
+            <span class="chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="method-content">
+            <div class="method-grid">
+              <div class="method-item">
+                <div class="method-item-label">Sample Size</div>
+                <div class="method-item-val tabular">N = 486 graded runs</div>
+              </div>
+              <div class="method-item">
+                <div class="method-item-label">Effort Levels</div>
+                <div class="method-item-val">Low, Medium, High</div>
+              </div>
+              <div class="method-item">
+                <div class="method-item-label">Grading Harness</div>
+                <div class="method-item-val">Deterministic unit + policy AST</div>
+              </div>
+              <div class="method-item">
+                <div class="method-item-label">Cost Basis</div>
+                <div class="method-item-val">Blended input/output + thinking</div>
+              </div>
+            </div>
+            <ul class="method-notes">
+              <li><strong>Code Pass %:</strong> Percentage of runs passing the full target repository test suite without human intervention.</li>
+              <li><strong>Policy Recall %:</strong> Adherence to repository safety, style, and constraint rules verified by automated checks.</li>
+              <li><strong>Unusable File Rate %:</strong> Share of runs producing truncated, unparseable, or corrupted artifacts that block downstream builds.</li>
+              <li><strong>Controls:</strong> Identical prompt templates, tool budgets, and repository snapshots across all five configurations.</li>
+            </ul>
+          </div>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="stage-footer">
+      <span>Overmind Stage Report · Decision Brief #MB-56-SWEEP</span>
+      <span class="tabular">Status: Awaiting Approval (Opus 5.6 · Low Default)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const MODELS = [
+        {
+          id: 'opus-low',
+          name: 'Opus 5.6 · Low',
+          family: 'opus',
+          recommended: true,
+          codePass: 94.4,
+          policyRecall: 96.2,
+          unusableRate: 0.0,
+          costPerRun: 0.14
+        },
+        {
+          id: 'opus-med',
+          name: 'Opus 5.6 · Medium',
+          family: 'opus',
+          recommended: false,
+          codePass: 95.1,
+          policyRecall: 96.0,
+          unusableRate: 0.0,
+          costPerRun: 0.31
+        },
+        {
+          id: 'opus-high',
+          name: 'Opus 5.6 · High',
+          family: 'opus',
+          recommended: false,
+          codePass: 95.0,
+          policyRecall: 96.4,
+          unusableRate: 0.0,
+          costPerRun: 0.68
+        },
+        {
+          id: 'sonnet-low',
+          name: 'Sonnet 5.6 · Low',
+          family: 'sonnet',
+          recommended: false,
+          codePass: 88.2,
+          policyRecall: 84.5,
+          unusableRate: 8.3,
+          costPerRun: 0.05
+        },
+        {
+          id: 'sonnet-high',
+          name: 'Sonnet 5.6 · High',
+          family: 'sonnet',
+          recommended: false,
+          codePass: 91.0,
+          policyRecall: 89.1,
+          unusableRate: 4.1,
+          costPerRun: 0.19
+        }
+      ];
+
+      const METRICS = {
+        codePass: {
+          label: 'Code Pass Rate (%)',
+          direction: 'Higher is better',
+          max: 100,
+          format: (v) => v.toFixed(1) + '%',
+          delta: (v, base) => {
+            const diff = v - base;
+            if (Math.abs(diff) < 0.05) return 'Baseline';
+            return (diff > 0 ? '+' : '') + diff.toFixed(1) + ' pts';
+          }
+        },
+        policyRecall: {
+          label: 'Policy Recall (%)',
+          direction: 'Higher is better',
+          max: 100,
+          format: (v) => v.toFixed(1) + '%',
+          delta: (v, base) => {
+            const diff = v - base;
+            if (Math.abs(diff) < 0.05) return 'Baseline';
+            return (diff > 0 ? '+' : '') + diff.toFixed(1) + ' pts';
+          }
+        },
+        unusableRate: {
+          label: 'Unusable File Rate (%)',
+          direction: 'Lower is better',
+          max: 10,
+          format: (v) => (v === 0 ? '0%' : v.toFixed(1) + '%'),
+          delta: (v, base) => {
+            const diff = v - base;
+            if (Math.abs(diff) < 0.05) return 'Zero risk';
+            return '+' + diff.toFixed(1) + ' pts';
+          }
+        },
+        costPerRun: {
+          label: 'Cost per Run ($ USD)',
+          direction: 'Lower is better',
+          max: 0.75,
+          format: (v) => '$' + v.toFixed(2),
+          delta: (v, base) => {
+            const diff = v - base;
+            if (Math.abs(diff) < 0.005) return 'Baseline';
+            return (diff > 0 ? '+$' : '-$') + Math.abs(diff).toFixed(2);
+          }
+        }
+      };
+
+      let activeMetric = 'codePass';
+      const barChartEl = document.getElementById('bar-chart');
+      const matrixBodyEl = document.getElementById('matrix-body');
+      const summaryLabelEl = document.getElementById('metric-summary-label');
+      const directionBadgeEl = document.getElementById('metric-direction-badge');
+      const chartPanelEl = document.getElementById('chart-panel');
+      const tabButtons = Array.from(document.querySelectorAll('.metric-tab'));
+
+      function getBarColor(model, metricKey) {
+        if (metricKey === 'unusableRate' && model.unusableRate > 0) {
+          return 'var(--bar-warn)';
+        }
+        if (model.recommended) return 'var(--bar-opus-rec)';
+        return model.family === 'opus' ? 'var(--bar-opus)' : 'var(--bar-sonnet)';
+      }
+
+      function renderChart(metricKey) {
+        const cfg = METRICS[metricKey];
+        const baseVal = MODELS[0][metricKey];
+
+        summaryLabelEl.textContent = cfg.label;
+        directionBadgeEl.textContent = cfg.direction;
+        chartPanelEl.setAttribute('aria-labelledby', 'tab-' + metricKey);
+
+        barChartEl.innerHTML = MODELS.map((m) => {
+          const val = m[metricKey];
+          const pct = Math.min(100, Math.max(0, (val / cfg.max) * 100));
+          const isZero = val === 0;
+          const color = getBarColor(m, metricKey);
+          const subLine = m.recommended
+            ? 'Recommended default'
+            : (m.family === 'opus' ? 'Opus 5.6 tier' : 'Sonnet 5.6 tier');
+
+          return `
+            <div class="bar-row${m.recommended ? ' is-recommended' : ''}">
+              <div class="bar-label-col">
+                <div class="model-name-line">
+                  <span class="model-name">${m.name}</span>
+                  ${m.recommended ? '<span class="rec-badge">RECOMMENDED</span>' : ''}
+                </div>
+                <span class="model-sub">${subLine}</span>
+              </div>
+              <div class="bar-track-col">
+                <div class="bar-track" role="img" aria-label="${m.name}: ${cfg.format(val)}">
+                  <div class="bar-fill${isZero ? ' is-zero' : ''}" style="width: ${pct}%; background-color: ${color};"></div>
+                  ${isZero && metricKey === 'unusableRate' ? '<span class="bar-zero-marker">0% unusable</span>' : ''}
+                </div>
+              </div>
+              <div class="bar-value-col tabular">
+                ${cfg.format(val)}
+                <span class="bar-delta">${cfg.delta(val, baseVal)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        renderMatrix(metricKey);
+      }
+
+      function renderMatrix(metricKey) {
+        document.querySelectorAll('.matrix-table th[data-col]').forEach((th) => {
+          th.classList.toggle('is-active-col', th.dataset.col === metricKey);
+        });
+
+        matrixBodyEl.innerHTML = MODELS.map((m) => `
+          <tr class="${m.recommended ? 'is-recommended' : ''}">
+            <td>
+              ${m.name}
+              ${m.recommended ? ' <span class="rec-badge">REC</span>' : ''}
+            </td>
+            <td class="num tabular${metricKey === 'codePass' ? ' is-active-col' : ''}">${m.codePass.toFixed(1)}%</td>
+            <td class="num tabular${metricKey === 'policyRecall' ? ' is-active-col' : ''}">${m.policyRecall.toFixed(1)}%</td>
+            <td class="num tabular${metricKey === 'unusableRate' ? ' is-active-col' : ''}">${m.unusableRate === 0 ? '0%' : m.unusableRate.toFixed(1) + '%'}</td>
+            <td class="num tabular${metricKey === 'costPerRun' ? ' is-active-col' : ''}">$${m.costPerRun.toFixed(2)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function selectMetric(metricKey) {
+        activeMetric = metricKey;
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.metric === metricKey;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.tabIndex = isSelected ? 0 : -1;
+        });
+        renderChart(metricKey);
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectMetric(btn.dataset.metric));
+        btn.addEventListener('keydown', (e) => {
+          let nextIdx = idx;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIdx = (idx + 1) % tabButtons.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = tabButtons.length - 1;
+          } else {
+            return;
+          }
+          e.preventDefault();
+          tabButtons[nextIdx].focus();
+          selectMetric(tabButtons[nextIdx].dataset.metric);
+        });
+      });
+
+      selectMetric(activeMetric);
+    })();
+  </script>
+</body>
+</html>

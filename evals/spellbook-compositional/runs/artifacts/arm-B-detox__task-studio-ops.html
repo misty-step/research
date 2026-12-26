@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en" data-register="instrument" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overmind Studio Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="light"] {
+      --canvas: #E6EAEF;
+      --surface: #F7F9FB;
+      --surface-alt: #EEF2F6;
+      --surface-hover: #EBF0F7;
+      --ink: #05080C;
+      --muted: #3A4452;
+      --border: #C9D2DC;
+      --border-strong: #9AA7B8;
+      --accent: #0047D6;
+      --accent-soft: rgba(0, 71, 214, 0.10);
+      --ember: #C2300A;
+      --ember-soft: rgba(194, 48, 10, 0.10);
+      --ok: #0F7A4A;
+      --ok-soft: rgba(15, 122, 74, 0.10);
+      --warn: #9A5B00;
+      --warn-soft: rgba(154, 91, 0, 0.11);
+      --radius-card: 3px;
+      --radius-chip: 2px;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --canvas: #06080C;
+      --surface: #0E131B;
+      --surface-alt: #131A25;
+      --surface-hover: #172030;
+      --ink: #F4F8FF;
+      --muted: #A9B6C8;
+      --border: #232E3F;
+      --border-strong: #394A63;
+      --accent: #4D9BFF;
+      --accent-soft: rgba(77, 155, 255, 0.14);
+      --ember: #FF8A4C;
+      --ember-soft: rgba(255, 138, 76, 0.14);
+      --ok: #38C985;
+      --ok-soft: rgba(56, 201, 133, 0.14);
+      --warn: #F0B44C;
+      --warn-soft: rgba(240, 180, 76, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px 32px;
+    }
+
+    /* Compact Single-Row App Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-chip);
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-mark {
+      color: #06080C;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .chip-decision {
+      background: var(--ember-soft);
+      color: var(--ember);
+      border-color: var(--ember);
+    }
+
+    .chip-fyi {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chip-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: transparent;
+    }
+
+    .chip-neutral {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Health Telemetry Strip */
+    .health-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.8fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .metric-card.alert {
+      border-color: var(--ember);
+      background: linear-gradient(90deg, var(--ember-soft) 0%, var(--surface) 45%);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .metric-value.ember {
+      color: var(--ember);
+    }
+
+    .metric-value.ok {
+      color: var(--ok);
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ads-bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-alt);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .ads-bar-fill {
+      height: 100%;
+      background: var(--ember);
+      width: 14.516%;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 120ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #06080C;
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 0 1 280px;
+      min-width: 180px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Projects Table */
+    .table-wrap {
+      width: 100%;
+    }
+
+    table.projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.projects-table th {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 9px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.projects-table th.sortable {
+      cursor: pointer;
+    }
+
+    table.projects-table th.sortable:hover {
+      color: var(--ink);
+    }
+
+    table.projects-table th.num,
+    table.projects-table td.num {
+      text-align: right;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    table.projects-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+
+    table.projects-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.projects-table tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    table.projects-table td {
+      padding: 11px 14px;
+      vertical-align: middle;
+    }
+
+    .proj-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .status-dot.error {
+      background: var(--ember);
+    }
+
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 1px 6px;
+    }
+
+    .val-ember {
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    .val-muted {
+      color: var(--muted);
+    }
+
+    .signal-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Project Detail View */
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    .console-view.hidden {
+      display: none;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .detail-body {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .sub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .sub-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .sub-card-body {
+      padding: 12px;
+    }
+
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .vital-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 8px 10px;
+    }
+
+    .vital-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .vital-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .list-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list-rows li {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .list-rows li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-rows li:first-child {
+      padding-top: 0;
+    }
+
+    .promise-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Responsive: Tablet & Mobile (390px zero-overflow) */
+    @media (max-width: 1080px) {
+      .health-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .metric-card.alert {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .detail-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 8px 10px 24px;
+      }
+
+      .app-header {
+        padding: 8px 10px;
+      }
+
+      .app-title {
+        font-size: 14px;
+      }
+
+      .health-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .metric-card.alert {
+        grid-column: span 2;
+      }
+
+      .metric-value {
+        font-size: 17px;
+      }
+
+      .toolbar {
+        padding: 10px;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      /* Transform table to compact stacked rows on mobile for 0px horizontal overflow */
+      table.projects-table thead {
+        display: none;
+      }
+
+      table.projects-table,
+      table.projects-table tbody,
+      table.projects-table tr,
+      table.projects-table td {
+        display: block;
+        width: 100%;
+      }
+
+      table.projects-table tbody tr {
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+      }
+
+      table.projects-table td {
+        padding: 2px 0;
+        border: none;
+        text-align: left !important;
+      }
+
+      table.projects-table td[data-col="name"] {
+        grid-column: 1 / 2;
+      }
+
+      table.projects-table td[data-col="version"] {
+        grid-column: 2 / 3;
+        justify-self: end;
+      }
+
+      table.projects-table td[data-col="unproven"],
+      table.projects-table td[data-col="errors"],
+      table.projects-table td[data-col="ads"] {
+        font-size: 12px;
+      }
+
+      table.projects-table td[data-col="unproven"]::before {
+        content: "Unproven: ";
+        color: var(--muted);
+        font-family: var(--font-sans);
+      }
+
+      table.projects-table td[data-col="errors"]::before {
+        content: "Sentry: ";
+        color: var(--muted);
+        font-family: var(--font-sans);
+      }
+
+      table.projects-table td[data-col="ads"]::before {
+        content: "Ads: ";
+        color: var(--muted);
+        font-family: var(--font-sans);
+      }
+
+      table.projects-table td[data-col="signal"] {
+        grid-column: 1 / -1;
+        padding-top: 4px;
+        border-top: 1px dashed var(--border);
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single-Row App Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="brand-mark" aria-hidden="true">OM</span>
+        <h1 class="app-title">Overmind Studio Overview</h1>
+      </div>
+      <div class="header-right">
+        <span class="chip chip-decision" title="Paid Ads: 237 clicks, 0 checkouts">Decision · Ads 0 Checkouts</span>
+        <button type="button" class="btn" id="themeToggle" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </header>
+
+    <!-- Studio Health Top Bar -->
+    <section class="health-strip" aria-label="Studio health telemetry">
+      <div class="metric-card">
+        <div class="metric-label"><span>Projects Up</span><span class="chip chip-ok">Live</span></div>
+        <div class="metric-value ok">23</div>
+        <div class="metric-sub">5 unchecked</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label"><span>Unproven Promises</span></div>
+        <div class="metric-value">668</div>
+        <div class="metric-sub">Across active repos</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label"><span>Open Jobs</span></div>
+        <div class="metric-value">22</div>
+        <div class="metric-sub">Queued &amp; in progress</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label"><span>Sentry Errors (24h)</span></div>
+        <div class="metric-value ember">6</div>
+        <div class="metric-sub">3 projects affected</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label"><span>Console Scope</span></div>
+        <div class="metric-value">8</div>
+        <div class="metric-sub">Tracked studio apps</div>
+      </div>
+
+      <div class="metric-card alert">
+        <div class="metric-label">
+          <span>Paid Ads Status</span>
+          <span class="chip chip-decision">Active Investigation</span>
+        </div>
+        <div class="metric-value ember">$72.58 <span class="metric-sub">/ $500 cap</span></div>
+        <div class="metric-sub">237 clicks · <strong>0 checkouts</strong></div>
+        <div class="ads-bar-track" aria-hidden="true">
+          <div class="ads-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Focal Surface: Projects Console -->
+    <main class="panel">
+      <!-- Table View -->
+      <div id="consoleView" class="console-view">
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All <span class="filter-count" id="countAll">8</span></button>
+            <button type="button" class="filter-btn" data-filter="ads">Paid Ads <span class="filter-count" id="countAds">2</span></button>
+            <button type="button" class="filter-btn" data-filter="work">Open Work <span class="filter-count" id="countWork">2</span></button>
+            <button type="button" class="filter-btn" data-filter="errors">Errors <span class="filter-count" id="countErrors">3</span></button>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search projects, versions, signals…" aria-label="Search projects">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="projects-table" aria-label="Studio projects">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Project <span class="sort-indicator" data-for="name"></span></th>
+                <th class="sortable" data-sort="version">Release <span class="sort-indicator" data-for="version"></span></th>
+                <th class="sortable num" data-sort="unproven">Unproven <span class="sort-indicator" data-for="unproven"></span></th>
+                <th class="sortable num" data-sort="errors">Sentry (24h) <span class="sort-indicator" data-for="errors"></span></th>
+                <th class="sortable num" data-sort="adSpend">Ad Spend <span class="sort-indicator" data-for="adSpend"></span></th>
+                <th>Live Signal</th>
+              </tr>
+            </thead>
+            <tbody id="projectsBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" hidden>No projects match the current filter and search query.</div>
+        </div>
+      </div>
+
+      <!-- Inline Project Detail View -->
+      <div id="detailView" class="detail-view" aria-live="polite">
+        <div class="detail-header">
+          <div class="detail-title-row">
+            <button type="button" class="btn" id="backBtn">&larr; Back to Projects</button>
+            <h2 class="detail-title" id="detailName"></h2>
+            <span class="version-tag" id="detailVersion"></span>
+            <span class="chip" id="detailStatusChip"></span>
+          </div>
+          <span class="mono signal-text" id="detailSummaryLine"></span>
+        </div>
+
+        <div class="detail-body">
+          <!-- Left: Promises -->
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <span>Unproven Promises</span>
+              <span class="mono" id="detailPromiseCount"></span>
+            </div>
+            <div class="sub-card-body">
+              <ul class="list-rows" id="detailPromisesList"></ul>
+            </div>
+          </div>
+
+          <!-- Right: Vitals & Ad Diagnostics -->
+          <div class="detail-stack">
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <span>Sentry &amp; PostHog Vitals</span>
+                <span class="chip chip-fyi">24h Window</span>
+              </div>
+              <div class="sub-card-body">
+                <div class="vitals-grid" id="detailVitalsGrid"></div>
+                <ul class="list-rows" id="detailSentryEvents"></ul>
+              </div>
+            </div>
+
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <span>Ad Campaign Diagnostics</span>
+                <span class="chip" id="detailAdsChip"></span>
+              </div>
+              <div class="sub-card-body" id="detailAdsBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'pitchrail',
+        name: 'PitchRail',
+        status: 'Up',
+        version: '0.18.1',
+        unproven: 37,
+        errors: 4,
+        openJobs: 0,
+        visitors: 12,
+        adSpend: 37.15,
+        adClicks: 124,
+        checkouts: 0,
+        hasAds: true,
+        signal: '12 PostHog visitors · $37.15 ad spend · 0 checkouts',
+        chip: { label: 'Decision', cls: 'chip-decision' },
+        promises: [
+          { id: 'PR-104', text: 'Stripe checkout webhook reconciles trial-to-paid state idempotently', state: 'Unproven' },
+          { id: 'PR-112', text: 'Landing CTA routes UTM campaign params into PostHog session', state: 'Unproven' },
+          { id: 'PR-118', text: 'Deck export PDF renders charts without timeout under 50 slides', state: 'Unproven' },
+          { id: 'PR-121', text: 'OAuth callback recovers cleanly on expired PKCE state', state: 'Unproven' }
+        ],
+        sentryEvents: [
+          { code: 'ERR-4012', msg: 'CheckoutSessionCreateError: missing price_id on mobile Safari', count: 2 },
+          { code: 'ERR-3998', msg: 'TypeError: Cannot read properties of undefined (reading "utm_source")', count: 1 },
+          { code: 'ERR-3991', msg: 'PostHog capture flush timeout after 4000ms', count: 1 }
+        ],
+        adsDiag: {
+          spend: '$37.15',
+          capShare: '51.2% of studio spend',
+          clicks: 124,
+          cpc: '$0.30',
+          checkouts: 0,
+          note: 'High click-through from search ad group, but 2 Sentry checkout errors on mobile Safari correlate with 0 completed checkouts.'
+        }
+      },
+      {
+        id: 'proviso',
+        name: 'Proviso',
+        status: 'Up',
+        version: '0.16.0',
+        unproven: 53,
+        errors: 1,
+        openJobs: 0,
+        visitors: 5,
+        adSpend: 35.43,
+        adClicks: 113,
+        checkouts: 0,
+        hasAds: true,
+        signal: '5 PostHog visitors · $35.43 ad spend · 0 checkouts',
+        chip: { label: 'Decision', cls: 'chip-decision' },
+        promises: [
+          { id: 'PV-201', text: 'Contract clause diff highlights redlines accurately across DOCX revisions', state: 'Unproven' },
+          { id: 'PV-209', text: 'Pricing page plan selector persists selection through sign-up', state: 'Unproven' },
+          { id: 'PV-214', text: 'Audit log exports immutable SHA-256 chain for workspace admins', state: 'Unproven' }
+        ],
+        sentryEvents: [
+          { code: 'ERR-2104', msg: 'ResizeObserver loop completed with undelivered notifications on pricing drawer', count: 1 }
+        ],
+        adsDiag: {
+          spend: '$35.43',
+          capShare: '48.8% of studio spend',
+          clicks: 113,
+          cpc: '$0.31',
+          checkouts: 0,
+          note: '113 paid clicks produced only 5 tracked PostHog visitors — investigate landing page redirect latency and consent banner drop-off.'
+        }
+      },
+      {
+        id: 'overmind',
+        name: 'Overmind',
+        status: 'Up',
+        version: 'dev.62607d',
+        unproven: 133,
+        errors: 0,
+        openJobs: 10,
+        visitors: 3,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: '10 open jobs',
+        chip: { label: 'FYI', cls: 'chip-fyi' },
+        promises: [
+          { id: 'OM-011', text: 'Health poller detects stale heartbeat within 90s across all 28 repos', state: 'Unproven' },
+          { id: 'OM-042', text: 'Job queue retries failed promise verifiers with exponential backoff', state: 'Unproven' },
+          { id: 'OM-089', text: 'Sentry digest aggregates 24h error counts without duplicate issue inflation', state: 'Unproven' }
+        ],
+        sentryEvents: [],
+        adsDiag: null
+      },
+      {
+        id: 'manaburn',
+        name: 'Manaburn',
+        status: 'Up',
+        version: '0.13.0',
+        unproven: 21,
+        errors: 0,
+        openJobs: 2,
+        visitors: 4,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: '2 open jobs',
+        chip: { label: 'FYI', cls: 'chip-fyi' },
+        promises: [
+          { id: 'MB-014', text: 'Instrument register tokens pass WCAG AA contrast in light and dark modes', state: 'Unproven' },
+          { id: 'MB-019', text: 'CLI token exporter emits valid CSS custom properties and JSON schema', state: 'Unproven' }
+        ],
+        sentryEvents: [],
+        adsDiag: null
+      },
+      {
+        id: 'moku',
+        name: 'Moku',
+        status: 'Up',
+        version: '0.9.4',
+        unproven: 18,
+        errors: 0,
+        openJobs: 0,
+        visitors: 28,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: '1,044 Go puzzles verified',
+        chip: { label: 'FYI', cls: 'chip-fyi' },
+        promises: [
+          { id: 'MK-031', text: 'SGF parser handles ko-threat variations without board state corruption', state: 'Unproven' },
+          { id: 'MK-044', text: 'Spaced repetition scheduler syncs offline solves on reconnect', state: 'Unproven' }
+        ],
+        sentryEvents: [],
+        adsDiag: null
+      },
+      {
+        id: 'cantrip',
+        name: 'Cantrip',
+        status: 'Up',
+        version: '0.4.2',
+        unproven: 14,
+        errors: 1,
+        openJobs: 0,
+        visitors: 6,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: 'Voice pipeline active',
+        chip: { label: 'Decision', cls: 'chip-decision' },
+        promises: [
+          { id: 'CT-007', text: 'VAD endpointing stays below 250ms p95 under noisy microphone input', state: 'Unproven' },
+          { id: 'CT-012', text: 'Audio stream reconnects automatically after WebSocket idle timeout', state: 'Unproven' }
+        ],
+        sentryEvents: [
+          { code: 'ERR-1182', msg: 'AudioWorkletNode buffer underrun during TTS barge-in', count: 1 }
+        ],
+        adsDiag: null
+      },
+      {
+        id: 'marmalade',
+        name: 'Marmalade',
+        status: 'Up',
+        version: '0.2.1',
+        unproven: 9,
+        errors: 0,
+        openJobs: 0,
+        visitors: 2,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: '79 taste refs',
+        chip: { label: 'FYI', cls: 'chip-fyi' },
+        promises: [
+          { id: 'MM-003', text: 'Reference ingestion strips EXIF metadata and generates crisp thumbnails', state: 'Unproven' },
+          { id: 'MM-008', text: 'Tag filter returns intersection matches in under 40ms', state: 'Unproven' }
+        ],
+        sentryEvents: [],
+        adsDiag: null
+      },
+      {
+        id: 'research',
+        name: 'Research',
+        status: 'Up',
+        version: '0.13.0',
+        unproven: 6,
+        errors: 0,
+        openJobs: 0,
+        visitors: 9,
+        adSpend: 0,
+        adClicks: 0,
+        checkouts: 0,
+        hasAds: false,
+        signal: '15 published evals',
+        chip: { label: 'FYI', cls: 'chip-fyi' },
+        promises: [
+          { id: 'RS-004', text: 'Eval runner pins seed and records exact artifact hashes per trial', state: 'Unproven' },
+          { id: 'RS-006', text: 'Published benchmark tables export deterministic CSV snapshots', state: 'Unproven' }
+        ],
+        sentryEvents: [],
+        adsDiag: null
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      search: '',
+      sortKey: 'errors',
+      sortDir: 'desc',
+      selectedId: null
+    };
+
+    const els = {
+      consoleView: document.getElementById('consoleView'),
+      detailView: document.getElementById('detailView'),
+      projectsBody: document.getElementById('projectsBody'),
+      emptyState: document.getElementById('emptyState'),
+      searchInput: document.getElementById('searchInput'),
+      filterBtns: document.querySelectorAll('.filter-btn'),
+      sortHeaders: document.querySelectorAll('th.sortable'),
+      backBtn: document.getElementById('backBtn'),
+      themeToggle: document.getElementById('themeToggle'),
+      detailName: document.getElementById('detailName'),
+      detailVersion: document.getElementById('detailVersion'),
+      detailStatusChip: document.getElementById('detailStatusChip'),
+      detailSummaryLine: document.getElementById('detailSummaryLine'),
+      detailPromiseCount: document.getElementById('detailPromiseCount'),
+      detailPromisesList: document.getElementById('detailPromisesList'),
+      detailVitalsGrid: document.getElementById('detailVitalsGrid'),
+      detailSentryEvents: document.getElementById('detailSentryEvents'),
+      detailAdsChip: document.getElementById('detailAdsChip'),
+      detailAdsBody: document.getElementById('detailAdsBody')
+    };
+
+    function matchesFilter(p) {
+      if (state.filter === 'ads') return p.hasAds;
+      if (state.filter === 'work') return p.openJobs > 0;
+      if (state.filter === 'errors') return p.errors > 0;
+      return true;
+    }
+
+    function matchesSearch(p) {
+      const q = state.search.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.version.toLowerCase().includes(q) ||
+        p.signal.toLowerCase().includes(q)
+      );
+    }
+
+    function compareProjects(a, b) {
+      const k = state.sortKey;
+      let cmp = 0;
+      if (k === 'name' || k === 'version') {
+        cmp = a[k].localeCompare(b[k]);
+      } else {
+        cmp = a[k] - b[k];
+      }
+      if (cmp === 0) cmp = a.name.localeCompare(b.name);
+      return state.sortDir === 'asc' ? cmp : -cmp;
+    }
+
+    function renderTable() {
+      const rows = PROJECTS.filter(p => matchesFilter(p) && matchesSearch(p)).sort(compareProjects);
+
+      document.querySelectorAll('.sort-indicator').forEach(el => {
+        const key = el.getAttribute('data-for');
+        el.textContent = key === state.sortKey ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
+      });
+
+      if (rows.length === 0) {
+        els.projectsBody.innerHTML = '';
+        els.emptyState.hidden = false;
+        return;
+      }
+
+      els.emptyState.hidden = true;
+      els.projectsBody.innerHTML = rows.map(p => {
+        const errCls = p.errors > 0 ? 'val-ember' : 'val-muted';
+        const adText = p.hasAds ? `$${p.adSpend.toFixed(2)}` : '—';
+        const adCls = p.hasAds ? 'val-ember' : 'val-muted';
+        return `
+          <tr tabindex="0" data-id="${p.id}" role="button" aria-label="Inspect ${p.name}">
+            <td data-col="name">
+              <div class="proj-name-cell">
+                <span class="status-dot ${p.errors > 0 ? 'error' : ''}" aria-hidden="true"></span>
+                <span>${p.name}</span>
+              </div>
+            </td>
+            <td data-col="version"><span class="version-tag">${p.version}</span></td>
+            <td data-col="unproven" class="num mono">${p.unproven}</td>
+            <td data-col="errors" class="num mono ${errCls}">${p.errors}</td>
+            <td data-col="ads" class="num mono ${adCls}">${adText}</td>
+            <td data-col="signal" class="signal-text">${p.signal}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      state.selectedId = id;
+
+      els.detailName.textContent = p.name;
+      els.detailVersion.textContent = `${p.status} · ${p.version}`;
+      els.detailStatusChip.textContent = p.chip.label;
+      els.detailStatusChip.className = `chip ${p.chip.cls}`;
+      els.detailSummaryLine.textContent = p.signal;
+
+      els.detailPromiseCount.textContent = `${p.unproven} unproven`;
+      els.detailPromisesList.innerHTML = p.promises.map(pr => `
+        <li>
+          <div><span class="promise-id">${pr.id}</span>${pr.text}</div>
+          <span class="chip chip-neutral">${pr.state}</span>
+        </li>
+      `).join('');
+
+      els.detailVitalsGrid.innerHTML = `
+        <div class="vital-box">
+          <div class="vital-label">Sentry Errors (24h)</div>
+          <div class="vital-num ${p.errors > 0 ? 'val-ember' : ''}">${p.errors}</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-label">PostHog Visitors</div>
+          <div class="vital-num">${p.visitors}</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-label">Open Jobs</div>
+          <div class="vital-num">${p.openJobs}</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-label">Runtime Status</div>
+          <div class="vital-num" style="color: var(--ok);">${p.status}</div>
+        </div>
+      `;
+
+      if (p.sentryEvents.length > 0) {
+        els.detailSentryEvents.innerHTML = p.sentryEvents.map(ev => `
+          <li>
+            <div><span class="promise-id">${ev.code}</span>${ev.msg}</div>
+            <span class="chip chip-decision">${ev.count}x</span>
+          </li>
+        `).join('');
+      } else {
+        els.detailSentryEvents.innerHTML = `
+          <li>
+            <div class="val-muted">No Sentry exceptions recorded in the last 24 hours.</div>
+            <span class="chip chip-ok">Clean</span>
+          </li>
+        `;
+      }
+
+      if (p.adsDiag) {
+        els.detailAdsChip.textContent = 'Investigating';
+        els.detailAdsChip.className = 'chip chip-decision';
+        els.detailAdsBody.innerHTML = `
+          <div class="vitals-grid">
+            <div class="vital-box">
+              <div class="vital-label">Spend (${p.adsDiag.capShare})</div>
+              <div class="vital-num val-ember">${p.adsDiag.spend}</div>
+            </div>
+            <div class="vital-box">
+              <div class="vital-label">Clicks / Avg CPC</div>
+              <div class="vital-num">${p.adsDiag.clicks} <span class="metric-sub">(${p.adsDiag.cpc})</span></div>
+            </div>
+            <div class="vital-box">
+              <div class="vital-label">Checkouts</div>
+              <div class="vital-num val-ember">${p.adsDiag.checkouts}</div>
+            </div>
+            <div class="vital-box">
+              <div class="vital-label">Conversion Rate</div>
+              <div class="vital-num val-ember">0.00%</div>
+            </div>
+          </div>
+          <div style="font-size: 13px; color: var(--muted);">${p.adsDiag.note}</div>
+        `;
+      } else {
+        els.detailAdsChip.textContent = 'Inactive';
+        els.detailAdsChip.className = 'chip chip-neutral';
+        els.detailAdsBody.innerHTML = `
+          <div style="font-size: 13px; color: var(--muted);">No paid acquisition campaign active for ${p.name}. Studio ad budget ($72.58 / $500 cap) is currently allocated to PitchRail and Proviso.</div>
+        `;
+      }
+
+      els.consoleView.classList.add('hidden');
+      els.detailView.classList.add('active');
+      els.backBtn.focus();
+    }
+
+    function closeDetail() {
+      state.selectedId = null;
+      els.detailView.classList.remove('active');
+      els.consoleView.classList.remove('hidden');
+    }
+
+    // Event bindings
+    els.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        els.filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.getAttribute('data-filter');
+        renderTable();
+      });
+    });
+
+    els.searchInput.addEventListener('input', e => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    els.sortHeaders.forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'name' || key === 'version' ? 'asc' : 'desc';
+        }
+        renderTable();
+      });
+    });
+
+    els.projectsBody.addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-id]');
+      if (tr) openDetail(tr.getAttribute('data-id'));
+    });
+
+    els.projectsBody.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) {
+          e.preventDefault();
+          openDetail(tr.getAttribute('data-id'));
+        }
+      }
+    });
+
+    els.backBtn.addEventListener('click', closeDetail);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.selectedId) {
+        closeDetail();
+      }
+    });
+
+    els.themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      els.themeToggle.textContent = isDark ? 'Dark' : 'Light';
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en" data-register="instrument" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantrip — Live Voice &amp; Telemetry Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #E6EAEF;
+      --surface: #F7F9FB;
+      --surface-alt: #EEF2F6;
+      --ink: #05080C;
+      --muted: #3A4452;
+      --border: #C6D0DC;
+      --border-strong: #9BA8B8;
+      --accent: #0047D6;
+      --accent-soft: rgba(0, 71, 214, 0.10);
+      --accent-border: rgba(0, 71, 214, 0.35);
+      --ember: #C2300A;
+      --ember-soft: rgba(194, 48, 10, 0.10);
+      --ember-border: rgba(194, 48, 10, 0.35);
+      --ok: #0B7A4B;
+      --ok-soft: rgba(11, 122, 75, 0.10);
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-card: 3px;
+      --radius-chip: 2px;
+    }
+
+    [data-theme="dark"] {
+      --canvas: #06080C;
+      --surface: #0E131B;
+      --surface-alt: #141B26;
+      --ink: #F4F8FF;
+      --muted: #A9B6C8;
+      --border: #232E3F;
+      --border-strong: #394962;
+      --accent: #4D9BFF;
+      --accent-soft: rgba(77, 155, 255, 0.14);
+      --accent-border: rgba(77, 155, 255, 0.42);
+      --ember: #FF8A4C;
+      --ember-soft: rgba(255, 138, 76, 0.14);
+      --ember-border: rgba(255, 138, 76, 0.42);
+      --ok: #38D399;
+      --ok-soft: rgba(56, 211, 153, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Compact single-row app header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 8px 12px;
+      min-height: 46px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+      transition: background 180ms ease;
+    }
+
+    .brand-mark[data-mode="error"] {
+      background: var(--ember);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .header-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .header-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .chip-decision {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip-fyi {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chip-ember {
+      background: var(--ember-soft);
+      border-color: var(--ember-border);
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    .chip-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-chip);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-value.accent {
+      color: var(--accent);
+    }
+
+    .metric-value.ok {
+      color: var(--ok);
+    }
+
+    .metric-value.ember {
+      color: var(--ember);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Particle Stage */
+    .particle-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    #particleCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 6px;
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 6px;
+    }
+
+    .hud-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      opacity: 0.92;
+    }
+
+    /* Mode Switcher */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: var(--radius-chip);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .mode-btn.active[data-mode="error"] {
+      background: var(--ember-soft);
+      border-color: var(--ember);
+    }
+
+    .mode-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mode-key {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0 4px;
+    }
+
+    .mode-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Transcript & Glossary */
+    .glossary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      flex-wrap: wrap;
+    }
+
+    .glossary-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .toggle-switch input {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .transcript-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .utterance {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-chip);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .utterance.active-line {
+      border-color: var(--accent-border);
+      background: var(--surface);
+    }
+
+    .utterance-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .utterance-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .term-hit {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      border-radius: 2px;
+      padding: 0 4px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 120ms ease;
+    }
+
+    .term-hit:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .glossary-off .term-hit {
+      background: transparent;
+      border-color: transparent;
+      color: inherit;
+      font-weight: 400;
+      padding: 0;
+      cursor: default;
+    }
+
+    .glossary-drawer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .glossary-drawer.hidden {
+      display: none;
+    }
+
+    .term-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 6px;
+    }
+
+    .term-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-chip);
+      padding: 6px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 120ms ease;
+    }
+
+    .term-card:hover, .term-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .term-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .term-def {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Distilled Overmind Intent Panel */
+    .intent-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-chip);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .intent-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .intent-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .intent-k {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .intent-v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .intent-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .status-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .panel-intent {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 8px 10px 16px;
+        gap: 10px;
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-meta, .header-sep {
+        display: none;
+      }
+      .particle-stage-wrap {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single-row precision header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="brand-mark" id="brandMark" data-mode="listen" aria-hidden="true"></span>
+        <h1 class="app-title">Cantrip Console</h1>
+        <span class="header-sep" aria-hidden="true"></span>
+        <span class="header-meta mono">voice-to-intent · scribe-v2 → overmind</span>
+      </div>
+      <div class="header-right">
+        <span class="chip chip-decision" id="headerStatusChip">Decision · Ready</span>
+        <button type="button" class="btn mono" id="themeToggle" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </header>
+
+    <!-- Audio & pipeline telemetry strip -->
+    <section class="telemetry-strip" aria-label="Audio and pipeline telemetry">
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Pipeline Latency</span>
+          <span class="chip chip-fyi">FYI</span>
+        </div>
+        <div class="metric-value accent" id="metricLatency">218 ms</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>VAD Confidence</span>
+          <span class="mono" id="vadGateLabel">GATE OPEN</span>
+        </div>
+        <div class="metric-value" id="metricVad">98.4%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Active Model</span>
+          <span class="mono">STREAM</span>
+        </div>
+        <div class="metric-value" id="metricModel">elevenlabs/scribe-v2</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Sentry Error Stream</span>
+          <span class="chip chip-ok" id="sentryBadge">OK</span>
+        </div>
+        <div class="metric-value ok" id="metricSentry">0 silent failures · hooked</div>
+      </div>
+    </section>
+
+    <!-- Primary 3-column instrument workspace -->
+    <main class="workspace-grid">
+      <!-- Column 1: Particle-Native Mode Switcher -->
+      <section class="panel" aria-label="Operating mode and particle field">
+        <div class="panel-head">
+          <h2 class="panel-title">Particle State Field</h2>
+          <span class="chip" id="modeStateChip">MODE: LISTEN</span>
+        </div>
+        <div class="panel-body">
+          <div class="particle-stage-wrap">
+            <canvas id="particleCanvas" aria-label="Animated particle field representing active Cantrip operating mode"></canvas>
+            <div class="stage-hud-top">
+              <span class="hud-tag" id="hudPhysics">harmonic-orbit · 140 pts</span>
+              <span class="hud-tag" id="hudRms">RMS -18.2 dBFS</span>
+            </div>
+            <div class="stage-hud-bottom">
+              <span class="hud-tag" id="hudFps">60 fps</span>
+              <span class="hud-tag" id="hudPalette">cobalt / slate</span>
+            </div>
+          </div>
+
+          <div class="mode-grid" role="group" aria-label="Cantrip operating modes">
+            <button type="button" class="mode-btn active" data-mode="listen">
+              <span class="mode-btn-top"><span>Listen</span><span class="mode-key">1</span></span>
+              <span class="mode-sub">acoustic orbit · vad</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="transcribe">
+              <span class="mode-btn-top"><span>Transcribe</span><span class="mode-key">2</span></span>
+              <span class="mode-sub">laminar stream · scribe</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="distill">
+              <span class="mode-btn-top"><span>Distill</span><span class="mode-key">3</span></span>
+              <span class="mode-sub">attractor core · intent</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="error">
+              <span class="mode-btn-top"><span>Error / Pause</span><span class="mode-key">4</span></span>
+              <span class="mode-sub">damped drift · sentry</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: Real-Time Transcript & Glossary -->
+      <section class="panel" aria-label="Live Scribe v2 transcript and domain glossary">
+        <div class="panel-head">
+          <h2 class="panel-title">Live Transcript · Scribe v2</h2>
+          <button type="button" class="btn mono" id="simulateUtteranceBtn">+ Simulate Utterance</button>
+        </div>
+        <div class="panel-body">
+          <div class="glossary-bar">
+            <span class="glossary-stats">100% term accuracy ($0.27/hr, 4.6s/min)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="glossaryToggle" checked>
+              <span>Glossary Hints</span>
+            </label>
+          </div>
+
+          <div class="transcript-feed" id="transcriptFeed" aria-live="polite"></div>
+
+          <div class="glossary-drawer" id="glossaryDrawer">
+            <div class="metric-label">
+              <span>Misty Step Domain Lexicon (5 active terms)</span>
+              <span class="mono" id="selectedTermNote">Click term to inspect</span>
+            </div>
+            <div class="term-list" id="termList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 3: Distilled Overmind Intent Output -->
+      <section class="panel panel-intent" aria-label="Distilled Overmind intent output">
+        <div class="panel-head">
+          <h2 class="panel-title">Overmind Intent Output</h2>
+          <span class="chip chip-decision" id="intentStatusChip">Decision</span>
+        </div>
+        <div class="panel-body">
+          <div class="intent-card" id="intentSummary">
+            <div class="intent-row">
+              <span class="intent-k">route</span>
+              <span class="intent-v" id="intentRoute">overmind.dispatch.benchmark</span>
+            </div>
+            <div class="intent-row">
+              <span class="intent-k">confidence</span>
+              <span class="intent-v" id="intentConfidence">0.974</span>
+            </div>
+            <div class="intent-row">
+              <span class="intent-k">entities</span>
+              <span class="intent-v" id="intentEntities">Overmind, Manaburn, KataGo</span>
+            </div>
+            <div class="intent-row">
+              <span class="intent-k">approval</span>
+              <span class="intent-v" id="intentApproval">requires_confirm (Decision)</span>
+            </div>
+          </div>
+
+          <pre class="code-block" id="intentPayload"></pre>
+
+          <div class="intent-actions">
+            <button type="button" class="btn btn-primary" id="dispatchBtn">Dispatch to Overmind</button>
+            <button type="button" class="btn" id="copyJsonBtn">Copy JSON</button>
+            <span class="status-note" id="dispatchFeedback">Idle</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GLOSSARY = {
+        Overmind: {
+          tag: 'Orchestrator',
+          def: 'Primary intent router and task execution daemon.'
+        },
+        Manaburn: {
+          tag: 'Design System',
+          def: 'Precision instrument register and token contract.'
+        },
+        Marmalade: {
+          tag: 'Audio Pipeline',
+          def: 'Low-latency PCM capture and VAD framing layer.'
+        },
+        KataGo: {
+          tag: 'Eval Engine',
+          def: 'Tree-search policy & value benchmark harness.'
+        },
+        Simulacra: {
+          tag: 'Synthetic Rig',
+          def: 'Deterministic replay & shadow-traffic simulator.'
+        }
+      };
+
+      const UTTERANCES = [
+        {
+          ts: '02:54:41.12',
+          conf: '99.1%',
+          text: 'Route this session through Overmind and apply the Manaburn instrument register before exporting telemetry.',
+          intent: {
+            intent_id: 'cntrp_9042',
+            route: 'overmind.dispatch.register',
+            classification: 'Decision',
+            confidence: 0.974,
+            entities: ['Overmind', 'Manaburn'],
+            params: { register: 'instrument', export_telemetry: true }
+          }
+        },
+        {
+          ts: '02:54:53.84',
+          conf: '98.6%',
+          text: 'Verify Marmalade framing latency against KataGo eval checkpoints and replay two Simulacra traces.',
+          intent: {
+            intent_id: 'cntrp_9043',
+            route: 'overmind.eval.replay',
+            classification: 'Decision',
+            confidence: 0.982,
+            entities: ['Marmalade', 'KataGo', 'Simulacra'],
+            params: { traces: 2, target: 'katago-v1.15', check_latency: true }
+          }
+        },
+        {
+          ts: '02:55:04.30',
+          conf: '98.4%',
+          text: 'Log FYI status for Simulacra drift check and keep Overmind watcher attached to Sentry.',
+          intent: {
+            intent_id: 'cntrp_9044',
+            route: 'overmind.telemetry.note',
+            classification: 'FYI',
+            confidence: 0.961,
+            entities: ['Simulacra', 'Overmind'],
+            params: { drift_check: 'nominal', sentry_hook: true }
+          }
+        }
+      ];
+
+      const EXTRA_UTTERANCES = [
+        {
+          conf: '99.3%',
+          text: 'Have Overmind snapshot the Manaburn token diff and benchmark KataGo throughput under Marmalade.',
+          intent: {
+            intent_id: 'cntrp_9045',
+            route: 'overmind.benchmark.snapshot',
+            classification: 'Decision',
+            confidence: 0.988,
+            entities: ['Overmind', 'Manaburn', 'KataGo', 'Marmalade'],
+            params: { snapshot: true, pipeline: 'marmalade' }
+          }
+        },
+        {
+          conf: '98.9%',
+          text: 'Queue Simulacra regression suite on Overmind and tag output with Manaburn schema version.',
+          intent: {
+            intent_id: 'cntrp_9046',
+            route: 'overmind.queue.simulacra',
+            classification: 'Decision',
+            confidence: 0.979,
+            entities: ['Simulacra', 'Overmind', 'Manaburn'],
+            params: { suite: 'regression', schema: 'manaburn-instrument' }
+          }
+        }
+      ];
+
+      const MODE_CONFIG = {
+        listen: {
+          label: 'MODE: LISTEN',
+          physics: 'harmonic-orbit · 140 pts',
+          paletteLabel: 'cobalt / slate',
+          latency: '218 ms',
+          vad: '98.4%',
+          gate: 'GATE OPEN',
+          sentry: '0 silent failures · hooked',
+          sentryOk: true,
+          headerChip: 'Decision · Ready',
+          headerChipClass: 'chip chip-decision'
+        },
+        transcribe: {
+          label: 'MODE: TRANSCRIBE',
+          physics: 'laminar-stream · 140 pts',
+          paletteLabel: 'cobalt / cyan',
+          latency: '204 ms',
+          vad: '99.1%',
+          gate: 'STREAMING',
+          sentry: '0 silent failures · hooked',
+          sentryOk: true,
+          headerChip: 'FYI · Streaming',
+          headerChipClass: 'chip chip-fyi'
+        },
+        distill: {
+          label: 'MODE: DISTILL',
+          physics: 'attractor-core · 140 pts',
+          paletteLabel: 'cobalt / mint',
+          latency: '231 ms',
+          vad: '97.8%',
+          gate: 'DISTILLING',
+          sentry: '0 silent failures · hooked',
+          sentryOk: true,
+          headerChip: 'Decision · Distilled',
+          headerChipClass: 'chip chip-decision'
+        },
+        error: {
+          label: 'MODE: ERROR / PAUSE',
+          physics: 'damped-drift · 140 pts',
+          paletteLabel: 'ember / slate',
+          latency: '— ms',
+          vad: '12.0%',
+          gate: 'PAUSED',
+          sentry: '1 paused · sentry hooked',
+          sentryOk: false,
+          headerChip: 'Decision · Paused',
+          headerChipClass: 'chip chip-ember'
+        }
+      };
+
+      let currentMode = 'listen';
+      let glossaryEnabled = true;
+      let activeUtteranceIndex = 0;
+      let extraCursor = 0;
+
+      const els = {
+        html: document.documentElement,
+        brandMark: document.getElementById('brandMark'),
+        themeToggle: document.getElementById('themeToggle'),
+        headerStatusChip: document.getElementById('headerStatusChip'),
+        metricLatency: document.getElementById('metricLatency'),
+        metricVad: document.getElementById('metricVad'),
+        vadGateLabel: document.getElementById('vadGateLabel'),
+        metricSentry: document.getElementById('metricSentry'),
+        sentryBadge: document.getElementById('sentryBadge'),
+        modeStateChip: document.getElementById('modeStateChip'),
+        hudPhysics: document.getElementById('hudPhysics'),
+        hudRms: document.getElementById('hudRms'),
+        hudFps: document.getElementById('hudFps'),
+        hudPalette: document.getElementById('hudPalette'),
+        modeButtons: Array.from(document.querySelectorAll('.mode-btn')),
+        glossaryToggle: document.getElementById('glossaryToggle'),
+        glossaryDrawer: document.getElementById('glossaryDrawer'),
+        transcriptFeed: document.getElementById('transcriptFeed'),
+        termList: document.getElementById('termList'),
+        selectedTermNote: document.getElementById('selectedTermNote'),
+        simulateUtteranceBtn: document.getElementById('simulateUtteranceBtn'),
+        intentStatusChip: document.getElementById('intentStatusChip'),
+        intentRoute: document.getElementById('intentRoute'),
+        intentConfidence: document.getElementById('intentConfidence'),
+        intentEntities: document.getElementById('intentEntities'),
+        intentApproval: document.getElementById('intentApproval'),
+        intentPayload: document.getElementById('intentPayload'),
+        dispatchBtn: document.getElementById('dispatchBtn'),
+        copyJsonBtn: document.getElementById('copyJsonBtn'),
+        dispatchFeedback: document.getElementById('dispatchFeedback'),
+        canvas: document.getElementById('particleCanvas')
+      };
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      }
+
+      function highlightTerms(text) {
+        const terms = Object.keys(GLOSSARY).join('|');
+        const re = new RegExp(`\\b(${terms})\\b`, 'g');
+        return escapeHtml(text).replace(re, (match) => {
+          return `<span class="term-hit" data-term="${match}" tabindex="0" role="button">${match}</span>`;
+        });
+      }
+
+      function renderTranscript() {
+        els.transcriptFeed.classList.toggle('glossary-off', !glossaryEnabled);
+        els.transcriptFeed.innerHTML = UTTERANCES.map((u, idx) => {
+          const activeClass = idx === activeUtteranceIndex ? ' active-line' : '';
+          return `
+            <article class="utterance${activeClass}" data-idx="${idx}">
+              <div class="utterance-meta">
+                <span>${u.ts}</span>
+                <span>conf ${u.conf}</span>
+              </div>
+              <div class="utterance-text">${highlightTerms(u.text)}</div>
+            </article>
+          `;
+        }).join('');
+
+        els.transcriptFeed.querySelectorAll('.utterance').forEach((node) => {
+          node.addEventListener('click', (e) => {
+            if (e.target.classList.contains('term-hit')) return;
+            activeUtteranceIndex = Number(node.dataset.idx);
+            renderTranscript();
+            renderIntent(UTTERANCES[activeUtteranceIndex].intent);
+          });
+        });
+
+        els.transcriptFeed.querySelectorAll('.term-hit').forEach((hit) => {
+          hit.addEventListener('click', (e) => {
+            if (!glossaryEnabled) return;
+            e.stopPropagation();
+            selectGlossaryTerm(hit.dataset.term);
+          });
+        });
+      }
+
+      function renderGlossaryList(selectedTerm) {
+        els.termList.innerHTML = Object.entries(GLOSSARY).map(([term, info]) => {
+          const isSel = term === selectedTerm ? ' selected' : '';
+          return `
+            <button type="button" class="term-card${isSel}" data-term="${term}">
+              <div class="term-name">${term}</div>
+              <div class="term-def">${info.tag}</div>
+            </button>
+          `;
+        }).join('');
+
+        els.termList.querySelectorAll('.term-card').forEach((btn) => {
+          btn.addEventListener('click', () => selectGlossaryTerm(btn.dataset.term));
+        });
+      }
+
+      function selectGlossaryTerm(term) {
+        const info = GLOSSARY[term];
+        if (!info) return;
+        els.selectedTermNote.textContent = `${term}: ${info.def}`;
+        renderGlossaryList(term);
+      }
+
+      function renderIntent(intent) {
+        const isDecision = intent.classification === 'Decision';
+        els.intentStatusChip.textContent = intent.classification;
+        els.intentStatusChip.className = isDecision ? 'chip chip-decision' : 'chip chip-fyi';
+        els.intentRoute.textContent = intent.route;
+        els.intentConfidence.textContent = intent.confidence.toFixed(3);
+        els.intentEntities.textContent = intent.entities.join(', ');
+        els.intentApproval.textContent = isDecision ? 'requires_confirm (Decision)' : 'auto_log (FYI)';
+        els.intentPayload.textContent = JSON.stringify(intent, null, 2);
+      }
+
+      function setMode(mode) {
+        if (!MODE_CONFIG[mode]) return;
+        currentMode = mode;
+        const cfg = MODE_CONFIG[mode];
+
+        els.brandMark.dataset.mode = mode;
+        els.modeStateChip.textContent = cfg.label;
+        els.modeStateChip.className = mode === 'error' ? 'chip chip-ember' : 'chip';
+        els.hudPhysics.textContent = cfg.physics;
+        els.hudPalette.textContent = cfg.paletteLabel;
+
+        els.metricLatency.textContent = cfg.latency;
+        els.metricLatency.className = mode === 'error' ? 'metric-value ember' : 'metric-value accent';
+        els.metricVad.textContent = cfg.vad;
+        els.vadGateLabel.textContent = cfg.gate;
+        els.metricSentry.textContent = cfg.sentry;
+        els.metricSentry.className = cfg.sentryOk ? 'metric-value ok' : 'metric-value ember';
+        els.sentryBadge.textContent = cfg.sentryOk ? 'OK' : 'WARN';
+        els.sentryBadge.className = cfg.sentryOk ? 'chip chip-ok' : 'chip chip-ember';
+
+        els.headerStatusChip.textContent = cfg.headerChip;
+        els.headerStatusChip.className = cfg.headerChipClass;
+
+        els.modeButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+      }
+
+      // Event bindings
+      els.modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === '1') setMode('listen');
+        if (e.key === '2') setMode('transcribe');
+        if (e.key === '3') setMode('distill');
+        if (e.key === '4') setMode('error');
+      });
+
+      els.glossaryToggle.addEventListener('change', () => {
+        glossaryEnabled = els.glossaryToggle.checked;
+        els.glossaryDrawer.classList.toggle('hidden', !glossaryEnabled);
+        renderTranscript();
+      });
+
+      els.simulateUtteranceBtn.addEventListener('click', () => {
+        const next = EXTRA_UTTERANCES[extraCursor % EXTRA_UTTERANCES.length];
+        extraCursor++;
+        const now = new Date();
+        const ts = now.toTimeString().slice(0, 8) + '.' + String(Math.floor(now.getMilliseconds() / 10)).padStart(2, '0');
+        UTTERANCES.unshift({ ts, conf: next.conf, text: next.text, intent: next.intent });
+        if (UTTERANCES.length > 5) UTTERANCES.pop();
+        activeUtteranceIndex = 0;
+        setMode('transcribe');
+        renderTranscript();
+        renderIntent(next.intent);
+        els.dispatchFeedback.textContent = 'New utterance captured';
+      });
+
+      els.dispatchBtn.addEventListener('click', () => {
+        setMode('distill');
+        const id = UTTERANCES[activeUtteranceIndex].intent.intent_id;
+        els.dispatchFeedback.textContent = `Dispatched ${id}`;
+      });
+
+      els.copyJsonBtn.addEventListener('click', () => {
+        const text = els.intentPayload.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            els.dispatchFeedback.textContent = 'JSON copied';
+          }).catch(() => {
+            els.dispatchFeedback.textContent = 'Copy ready';
+          });
+        } else {
+          els.dispatchFeedback.textContent = 'Copy ready';
+        }
+      });
+
+      els.themeToggle.addEventListener('click', () => {
+        const isDark = els.html.getAttribute('data-theme') === 'dark';
+        els.html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        els.themeToggle.textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      // Particle-native canvas engine (zero static icons inside particles)
+      const ctx = els.canvas.getContext('2d');
+      const PARTICLE_COUNT = 140;
+      const particles = [];
+
+      function initParticles(w, h) {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const angle = (i / PARTICLE_COUNT) * Math.PI * 2;
+          const ring = (i % 4) + 1;
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            angle,
+            ring,
+            phase: Math.random() * Math.PI * 2,
+            size: 1.6 + (i % 3) * 0.9,
+            tone: i % 3
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = els.canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        els.canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        els.canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (particles.length === 0) initParticles(rect.width, rect.height);
+      }
+
+      function getModePalette(mode, isDark) {
+        if (mode === 'listen') {
+          return isDark ? ['#4D9BFF', '#82B8FF', '#6A7B92'] : ['#0047D6', '#2B6CEB', '#5E6E82'];
+        }
+        if (mode === 'transcribe') {
+          return isDark ? ['#4D9BFF', '#38D399', '#A9B6C8'] : ['#0047D6', '#0B7A4B', '#3A4452'];
+        }
+        if (mode === 'distill') {
+          return isDark ? ['#38D399', '#4D9BFF', '#F4F8FF'] : ['#0B7A4B', '#0047D6', '#05080C'];
+        }
+        return isDark ? ['#FF8A4C', '#D95D26', '#6D7A8C'] : ['#C2300A', '#E05A2B', '#5A6575'];
+      }
+
+      let lastTime = performance.now();
+      let fpsFrames = 0;
+      let fpsAccum = 0;
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        fpsFrames++;
+        fpsAccum += dt;
+        if (fpsAccum >= 0.5) {
+          const fps = Math.round(fpsFrames / fpsAccum);
+          els.hudFps.textContent = `${fps} fps`;
+          const rmsVal = currentMode === 'error'
+            ? '-54.0 dBFS'
+            : `-${(15 + Math.sin(now * 0.004) * 3.5).toFixed(1)} dBFS`;
+          els.hudRms.textContent = `RMS ${rmsVal}`;
+          fpsFrames = 0;
+          fpsAccum = 0;
+        }
+
+        const rect = els.canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const isDark = els.html.getAttribute('data-theme') === 'dark';
+        const palette = getModePalette(currentMode, isDark);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle technical reticle grid
+        ctx.strokeStyle = isDark ? 'rgba(169,182,200,0.07)' : 'rgba(58,68,82,0.08)';
+        ctx.lineWidth = 1;
+        const step = 36;
+        ctx.beginPath();
+        for (let gx = step; gx < w; gx += step) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+        }
+        for (let gy = step; gy < h; gy += step) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+        }
+        ctx.stroke();
+
+        const t = now * 0.001;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (currentMode === 'listen') {
+            // Concentric harmonic acoustic orbits
+            p.angle += (0.45 / p.ring) * dt;
+            const pulse = Math.sin(t * 2.6 + p.ring * 0.9 + p.phase) * 9;
+            const radius = p.ring * Math.min(w, h) * 0.095 + pulse;
+            const tx = cx + Math.cos(p.angle) * radius;
+            const ty = cy + Math.sin(p.angle) * radius;
+            p.x += (tx - p.x) * 0.12;
+            p.y += (ty - p.y) * 0.12;
+          } else if (currentMode === 'transcribe') {
+            // High-velocity laminar horizontal stream with quantized spectral lanes
+            const laneCount = 7;
+            const laneY = ((i % laneCount) + 1) * (h / (laneCount + 1));
+            const wave = Math.sin(p.x * 0.025 + t * 5 + p.phase) * 10;
+            p.x += (115 + (i % 4) * 35) * dt;
+            if (p.x > w + 10) p.x = -10;
+            p.y += (laneY + wave - p.y) * 0.16;
+          } else if (currentMode === 'distill') {
+            // Convergent gravitational vortex / lattice crystallization
+            p.angle += (1.5 - p.ring * 0.2) * dt;
+            const r = (18 + (i % 5) * 14) + Math.sin(t * 3 + p.phase) * 4;
+            const tx = cx + Math.cos(p.angle * 1.5) * r;
+            const ty = cy + Math.sin(p.angle * 1.5) * r * 0.72;
+            p.x += (tx - p.x) * 0.14;
+            p.y += (ty - p.y) * 0.14;
+          } else {
+            // Error/Pause: damped Brownian drift with jitter
+            p.vx = p.vx * 0.92 + (Math.random() - 0.5) * 0.55;
+            p.vy = p.vy * 0.92 + (Math.random() - 0.5) * 0.55;
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 10) p.x = w - 10;
+            if (p.x > w - 10) p.x = 10;
+            if (p.y < 10) p.y = h - 10;
+            if (p.y > h - 10) p.y = 10;
+          }
+
+          ctx.fillStyle = palette[p.tone];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Mode-specific lightweight vector links between nearby particles
+        if (currentMode === 'distill' || currentMode === 'listen') {
+          ctx.strokeStyle = isDark ? 'rgba(77,155,255,0.16)' : 'rgba(0,71,214,0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let i = 0; i < particles.length; i += 2) {
+            const a = particles[i];
+            const b = particles[(i + 1) % particles.length];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            if (dx * dx + dy * dy < 2200) {
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+            }
+          }
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Initialize UI
+      resizeCanvas();
+      renderGlossaryList('Overmind');
+      renderTranscript();
+      renderIntent(UTTERANCES[0].intent);
+      setMode('listen');
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

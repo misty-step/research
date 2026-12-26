@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en" data-register="instrument" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantrip — Live Voice & Telemetry Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-card: 3px;
+      --radius-chip: 2px;
+      --transition: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #06080C;
+      --bg-surface: #0E131B;
+      --bg-surface-2: #141B26;
+      --bg-inset: #090C12;
+      --ink: #F4F8FF;
+      --muted: #A9B6C8;
+      --dim: #6C7A8E;
+      --border: rgba(244, 248, 255, 0.11);
+      --border-strong: rgba(244, 248, 255, 0.22);
+      --accent: #4D9BFF;
+      --accent-soft: rgba(77, 155, 255, 0.14);
+      --accent-border: rgba(77, 155, 255, 0.42);
+      --ember: #FF8A4C;
+      --ember-soft: rgba(255, 138, 76, 0.15);
+      --ember-border: rgba(255, 138, 76, 0.45);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.38);
+      --grid-line: rgba(244, 248, 255, 0.04);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #E6EAEF;
+      --bg-surface: #F7F9FB;
+      --bg-surface-2: #EDF1F6;
+      --bg-inset: #DCE2EA;
+      --ink: #05080C;
+      --muted: #3A4452;
+      --dim: #5E6B7D;
+      --border: rgba(5, 8, 12, 0.13);
+      --border-strong: rgba(5, 8, 12, 0.26);
+      --accent: #0047D6;
+      --accent-soft: rgba(0, 71, 214, 0.10);
+      --accent-border: rgba(0, 71, 214, 0.36);
+      --ember: #C2300A;
+      --ember-soft: rgba(194, 48, 10, 0.10);
+      --ember-border: rgba(194, 48, 10, 0.38);
+      --ok: #0F766E;
+      --ok-soft: rgba(15, 118, 110, 0.10);
+      --ok-border: rgba(15, 118, 110, 0.34);
+      --grid-line: rgba(5, 8, 12, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Compact single-row app header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      min-width: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .led.mode-listen { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .led.mode-transcribe { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .led.mode-distill { background: var(--ember); box-shadow: 0 0 8px var(--ember); }
+    .led.mode-error { background: var(--ember); box-shadow: 0 0 10px var(--ember); animation: blink 1s steps(2, start) infinite; }
+
+    @keyframes blink {
+      50% { opacity: 0.25; }
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .chip-fyi {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .chip-decision {
+      background: var(--ember-soft);
+      border-color: var(--ember-border);
+      color: var(--ember);
+    }
+
+    .chip-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: var(--radius-chip);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-inset);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      filter: brightness(1.08);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Instrument Grid */
+    .console-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Particle Field Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      background: var(--bg-inset);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+    }
+
+    #particleCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-tag {
+      background: rgba(6, 8, 12, 0.72);
+      color: #F4F8FF;
+      border: 1px solid rgba(244, 248, 255, 0.16);
+      border-radius: var(--radius-chip);
+      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      backdrop-filter: blur(4px);
+    }
+
+    [data-theme="light"] .hud-tag {
+      background: rgba(247, 249, 251, 0.86);
+      color: #05080C;
+      border-color: rgba(5, 8, 12, 0.16);
+    }
+
+    /* Mode Switcher (Tactile Segmented Hardware Switch) */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--muted);
+      border-radius: var(--radius-chip);
+      padding: 8px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      transition: all var(--transition);
+      min-width: 0;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .mode-btn[data-mode="distill"].active,
+    .mode-btn[data-mode="error"].active {
+      border-color: var(--ember);
+      background: var(--ember-soft);
+    }
+
+    .mode-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .mode-key {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+      padding: 1px 4px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .mode-desc {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Transcript & Glossary Panel */
+    .transcript-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .transcript-stream {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      min-height: 132px;
+      word-wrap: break-word;
+    }
+
+    .transcript-line {
+      margin: 0 0 8px 0;
+    }
+
+    .transcript-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .ts {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-right: 6px;
+    }
+
+    .term {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: var(--radius-chip);
+      font-weight: 600;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      transition: all var(--transition);
+    }
+
+    .glossary-off .term {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink);
+      font-weight: 400;
+      padding: 0;
+    }
+
+    .glossary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      flex-wrap: wrap;
+    }
+
+    .glossary-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .glossary-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: var(--radius-chip);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .glossary-pill strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Distilled Overmind Intent Panel */
+    .intent-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .intent-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .intent-kv {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .intent-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .intent-v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .json-key { color: var(--accent); }
+    .json-str { color: var(--ok); }
+    .json-num { color: var(--ember); }
+
+    .intent-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dispatch-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .console-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 10px 10px 16px;
+        gap: 10px;
+      }
+      .app-header {
+        padding: 8px 10px;
+      }
+      .header-meta {
+        display: none;
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .metric-value {
+        font-size: 14px;
+      }
+      .stage-wrap {
+        height: 240px;
+      }
+      .mode-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .intent-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single-row precision instrument header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <span id="statusLed" class="led mode-listen" aria-hidden="true"></span>
+        <h1 class="app-title">Cantrip</h1>
+        <span class="header-meta">Misty Step · Voice-to-Intent Console</span>
+      </div>
+      <div class="header-actions">
+        <span id="headerStatusChip" class="chip chip-fyi">FYI · LISTEN</span>
+        <button id="themeToggle" class="btn" type="button" aria-label="Toggle light and dark theme">Light</button>
+      </div>
+    </header>
+
+    <!-- Audio & Pipeline Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="Audio and pipeline telemetry">
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>Pipeline Latency</span>
+          <span class="mono">p95</span>
+        </div>
+        <div id="metricLatency" class="metric-value">218 ms</div>
+        <div class="metric-sub">mic → vad → scribe → intent</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>VAD Confidence</span>
+          <span class="mono">48 kHz</span>
+        </div>
+        <div id="metricVad" class="metric-value">98.4%</div>
+        <div class="metric-sub">silero-v5 · speech active</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>Active Model</span>
+          <span class="mono">ASR</span>
+        </div>
+        <div id="metricModel" class="metric-value">elevenlabs/scribe-v2</div>
+        <div class="metric-sub">glossary-biased · streaming</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>Sentry Error Stream</span>
+          <span class="mono">SDK</span>
+        </div>
+        <div id="metricSentry" class="metric-value">0 silent failures · hooked</div>
+        <div class="metric-sub">dsn active · trace sampled</div>
+      </div>
+    </section>
+
+    <!-- Primary Interactive Workspace -->
+    <main class="console-grid">
+      <!-- Left: Particle-Native State Field & Mode Switcher -->
+      <section class="panel" aria-label="Particle-native operating state">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>Acoustic Particle Field</span>
+            <span id="fieldModeBadge" class="chip chip-fyi">LISTEN · RADIAL</span>
+          </h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button id="pulseBtn" class="btn" type="button">Inject Speech Burst</button>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="particleCanvas" aria-label="Animated particle field representing Cantrip operating mode"></canvas>
+          <div class="stage-hud-top">
+            <span id="hudPhysics" class="hud-tag">GEOMETRY: CONCENTRIC ORBIT · N=140</span>
+            <span id="hudEnergy" class="hud-tag">RMS: -14.2 dBFS</span>
+          </div>
+          <div class="stage-hud-bottom">
+            <span id="hudPalette" class="hud-tag">PALETTE: COBALT / ICE</span>
+            <span class="hud-tag">KEYS 1–4</span>
+          </div>
+        </div>
+
+        <div class="mode-bar" role="tablist" aria-label="Cantrip operating modes">
+          <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="listen">
+            <span class="mode-btn-top"><span>Listen</span><span class="mode-key">1</span></span>
+            <span class="mode-desc">VAD armed · radial orbit</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="transcribe">
+            <span class="mode-btn-top"><span>Transcribe</span><span class="mode-key">2</span></span>
+            <span class="mode-desc">Scribe v2 · laminar flow</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="distill">
+            <span class="mode-btn-top"><span>Distill</span><span class="mode-key">3</span></span>
+            <span class="mode-desc">Overmind · core lattice</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="error">
+            <span class="mode-btn-top"><span>Error/Pause</span><span class="mode-key">4</span></span>
+            <span class="mode-desc">Damped hold · Sentry hook</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Live Transcript + Glossary & Distilled Overmind Intent -->
+      <div class="right-stack">
+        <!-- Transcript & Glossary Panel -->
+        <section id="transcriptPanel" class="panel" aria-label="Real-time Scribe v2 transcript and glossary">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span>Live Scribe v2 Transcript</span>
+              <span class="chip chip-ok">100% term accuracy</span>
+            </h2>
+            <button id="glossaryToggle" class="btn btn-primary" type="button" aria-pressed="true">Glossary Hints: ON</button>
+          </div>
+
+          <div class="transcript-body">
+            <div id="transcriptStream" class="transcript-stream">
+              <p class="transcript-line">
+                <span class="ts">00:04.1</span>
+                Route the latest <span class="term">Manaburn</span> benchmark trace into <span class="term">Overmind</span> and flag any drift against our <span class="term">Marmalade</span> layout contract.
+              </p>
+              <p class="transcript-line">
+                <span class="ts">00:09.8</span>
+                Pull the <span class="term">KataGo</span> policy evaluation weights and queue a <span class="term">Simulacra</span> replay pass before the nightly build locks.
+              </p>
+            </div>
+
+            <div class="glossary-bar">
+              <span class="glossary-stats">100% term accuracy ($0.27/hr, 4.6s/min)</span>
+              <span id="glossaryStateLabel" class="chip chip-fyi">5/5 domain terms locked</span>
+            </div>
+
+            <div id="glossaryList" class="glossary-list" aria-label="Active Misty Step glossary terms">
+              <span class="glossary-pill"><strong>Overmind</strong> · router</span>
+              <span class="glossary-pill"><strong>Manaburn</strong> · register</span>
+              <span class="glossary-pill"><strong>Marmalade</strong> · visual</span>
+              <span class="glossary-pill"><strong>KataGo</strong> · engine</span>
+              <span class="glossary-pill"><strong>Simulacra</strong> · replay</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Distilled Overmind Intent Output -->
+        <section class="panel" aria-label="Distilled Overmind intent output">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span>Distilled Overmind Intent</span>
+              <span id="intentChip" class="chip chip-decision">Decision · READY</span>
+            </h2>
+            <button id="inspectToggle" class="btn" type="button">Raw JSON</button>
+          </div>
+
+          <div class="intent-body">
+            <div class="intent-summary">
+              <div class="intent-kv">
+                <div class="intent-k">Target Agent</div>
+                <div class="intent-v">overmind.dispatch</div>
+              </div>
+              <div class="intent-kv">
+                <div class="intent-k">Confidence</div>
+                <div id="intentConfidence" class="intent-v">0.986 · HIGH</div>
+              </div>
+              <div class="intent-kv">
+                <div class="intent-k">Actions</div>
+                <div class="intent-v">2 chained tasks</div>
+              </div>
+            </div>
+
+            <pre id="intentPayload" class="code-block"></pre>
+
+            <div class="intent-actions">
+              <span id="dispatchStatus" class="dispatch-status">Awaiting operator confirmation</span>
+              <div style="display:flex; gap:6px;">
+                <button id="copyIntentBtn" class="btn" type="button">Copy JSON</button>
+                <button id="dispatchBtn" class="btn btn-primary" type="button">Dispatch to Overmind</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const MODES = {
+        listen: {
+          label: 'LISTEN',
+          badge: 'LISTEN · RADIAL',
+          headerChip: 'FYI · LISTEN',
+          headerChipClass: 'chip chip-fyi',
+          physics: 'GEOMETRY: CONCENTRIC ORBIT · N=140',
+          paletteLabel: 'PALETTE: COBALT / ICE',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          rms: '-14.2 dBFS',
+          colorsDark: ['#4D9BFF', '#7DD3FC', '#E0F2FE'],
+          colorsLight: ['#0047D6', '#0284C7', '#1E3A8A']
+        },
+        transcribe: {
+          label: 'TRANSCRIBE',
+          badge: 'TRANSCRIBE · LAMINAR',
+          headerChip: 'FYI · TRANSCRIBE',
+          headerChipClass: 'chip chip-ok',
+          physics: 'GEOMETRY: PHONETIC STREAM · N=140',
+          paletteLabel: 'PALETTE: COBALT / MINT / WHITE',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          rms: '-9.6 dBFS',
+          colorsDark: ['#4D9BFF', '#34D399', '#F4F8FF'],
+          colorsLight: ['#0047D6', '#0F766E', '#1E293B']
+        },
+        distill: {
+          label: 'DISTILL',
+          badge: 'DISTILL · LATTICE',
+          headerChip: 'Decision · DISTILL',
+          headerChipClass: 'chip chip-decision',
+          physics: 'GEOMETRY: GRAVITATIONAL CORE · N=140',
+          paletteLabel: 'PALETTE: EMBER / COBALT',
+          latency: '218 ms',
+          vad: '98.4%',
+          sentry: '0 silent failures · hooked',
+          rms: '-18.0 dBFS',
+          colorsDark: ['#FF8A4C', '#4D9BFF', '#FDBA74'],
+          colorsLight: ['#C2300A', '#0047D6', '#EA580C']
+        },
+        error: {
+          label: 'ERROR/PAUSE',
+          badge: 'ERROR/PAUSE · DAMPED',
+          headerChip: 'Decision · PAUSED',
+          headerChipClass: 'chip chip-decision',
+          physics: 'GEOMETRY: FRACTURED HOLD · N=140',
+          paletteLabel: 'PALETTE: EMBER / SLATE',
+          latency: '218 ms (held)',
+          vad: '0.0% (muted)',
+          sentry: '0 silent failures · hooked',
+          rms: '-60.0 dBFS',
+          colorsDark: ['#FF8A4C', '#EF4444', '#64748B'],
+          colorsLight: ['#C2300A', '#B91C1C', '#475569']
+        }
+      };
+
+      const INTENT_OBJECT = {
+        intent_id: 'cnt_01J9M4V8K2',
+        source: 'cantrip/scribe-v2',
+        route: 'overmind.dispatch',
+        glossary_verified: true,
+        terms: ['Manaburn', 'Overmind', 'Marmalade', 'KataGo', 'Simulacra'],
+        actions: [
+          { op: 'trace.route', from: 'Manaburn', to: 'Overmind', check: 'Marmalade' },
+          { op: 'eval.queue', engine: 'KataGo', runner: 'Simulacra', window: 'pre-nightly' }
+        ],
+        confidence: 0.986
+      };
+
+      let currentMode = 'listen';
+      let glossaryEnabled = true;
+      let compactIntent = false;
+      let burstEnergy = 0;
+
+      const root = document.documentElement;
+      const statusLed = document.getElementById('statusLed');
+      const headerStatusChip = document.getElementById('headerStatusChip');
+      const fieldModeBadge = document.getElementById('fieldModeBadge');
+      const hudPhysics = document.getElementById('hudPhysics');
+      const hudEnergy = document.getElementById('hudEnergy');
+      const hudPalette = document.getElementById('hudPalette');
+      const metricLatency = document.getElementById('metricLatency');
+      const metricVad = document.getElementById('metricVad');
+      const metricSentry = document.getElementById('metricSentry');
+      const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+      const transcriptPanel = document.getElementById('transcriptPanel');
+      const glossaryToggle = document.getElementById('glossaryToggle');
+      const glossaryList = document.getElementById('glossaryList');
+      const glossaryStateLabel = document.getElementById('glossaryStateLabel');
+      const intentPayload = document.getElementById('intentPayload');
+      const inspectToggle = document.getElementById('inspectToggle');
+      const dispatchBtn = document.getElementById('dispatchBtn');
+      const copyIntentBtn = document.getElementById('copyIntentBtn');
+      const dispatchStatus = document.getElementById('dispatchStatus');
+      const intentChip = document.getElementById('intentChip');
+      const themeToggle = document.getElementById('themeToggle');
+      const pulseBtn = document.getElementById('pulseBtn');
+
+      function formatJsonHtml(obj) {
+        const raw = JSON.stringify(obj, null, compactIntent ? 0 : 2);
+        return raw
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+            if (/^"/.test(match)) {
+              if (/:$/.test(match)) return '<span class="json-key">' + match + '</span>';
+              return '<span class="json-str">' + match + '</span>';
+            }
+            return '<span class="json-num">' + match + '</span>';
+          });
+      }
+
+      function renderIntent() {
+        intentPayload.innerHTML = formatJsonHtml(INTENT_OBJECT);
+      }
+
+      function setMode(mode) {
+        if (!MODES[mode]) return;
+        currentMode = mode;
+        const cfg = MODES[mode];
+
+        statusLed.className = 'led mode-' + mode;
+        headerStatusChip.className = cfg.headerChipClass;
+        headerStatusChip.textContent = cfg.headerChip;
+        fieldModeBadge.className = cfg.headerChipClass;
+        fieldModeBadge.textContent = cfg.badge;
+        hudPhysics.textContent = cfg.physics;
+        hudPalette.textContent = cfg.paletteLabel;
+        hudEnergy.textContent = 'RMS: ' + cfg.rms;
+        metricLatency.textContent = cfg.latency;
+        metricVad.textContent = cfg.vad;
+        metricSentry.textContent = cfg.sentry;
+
+        modeButtons.forEach((btn) => {
+          const isActive = btn.dataset.mode === mode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        burstEnergy = 0.85;
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === '1') setMode('listen');
+        if (e.key === '2') setMode('transcribe');
+        if (e.key === '3') setMode('distill');
+        if (e.key === '4') setMode('error');
+      });
+
+      glossaryToggle.addEventListener('click', () => {
+        glossaryEnabled = !glossaryEnabled;
+        transcriptPanel.classList.toggle('glossary-off', !glossaryEnabled);
+        glossaryList.style.display = glossaryEnabled ? 'flex' : 'none';
+        glossaryToggle.textContent = glossaryEnabled ? 'Glossary Hints: ON' : 'Glossary Hints: OFF';
+        glossaryToggle.setAttribute('aria-pressed', glossaryEnabled ? 'true' : 'false');
+        glossaryToggle.classList.toggle('btn-primary', glossaryEnabled);
+        glossaryStateLabel.textContent = glossaryEnabled ? '5/5 domain terms locked' : 'hints hidden (bias active)';
+      });
+
+      inspectToggle.addEventListener('click', () => {
+        compactIntent = !compactIntent;
+        inspectToggle.textContent = compactIntent ? 'Pretty JSON' : 'Compact JSON';
+        renderIntent();
+      });
+
+      copyIntentBtn.addEventListener('click', () => {
+        const text = JSON.stringify(INTENT_OBJECT, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        dispatchStatus.textContent = 'Intent JSON copied to clipboard';
+      });
+
+      dispatchBtn.addEventListener('click', () => {
+        setMode('distill');
+        intentChip.className = 'chip chip-ok';
+        intentChip.textContent = 'FYI · DISPATCHED';
+        dispatchStatus.textContent = 'Dispatched to overmind.dispatch · 218 ms';
+      });
+
+      pulseBtn.addEventListener('click', () => {
+        burstEnergy = 1.4;
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
+      });
+
+      // Particle-Native Visual State Engine (Zero static icons)
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      const PARTICLE_COUNT = 140;
+      const particles = [];
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          angle: (i / PARTICLE_COUNT) * Math.PI * 2,
+          ring: (i % 4),
+          x: Math.random() * 600,
+          y: Math.random() * 300,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: (Math.random() - 0.5) * 1.2,
+          size: 1.5 + (i % 3) * 0.9,
+          colorIdx: i % 3,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      let t = 0;
+      function tick() {
+        t += 0.018;
+        burstEnergy *= 0.94;
+
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const palette = isDark ? MODES[currentMode].colorsDark : MODES[currentMode].colorsLight;
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const p = particles[i];
+          let tx = p.x;
+          let ty = p.y;
+
+          if (currentMode === 'listen') {
+            const baseR = Math.min(w, h) * (0.14 + p.ring * 0.075);
+            const wave = Math.sin(t * 2.4 + p.phase + p.ring) * (8 + burstEnergy * 18);
+            const r = baseR + wave;
+            const a = p.angle + t * (0.28 - p.ring * 0.04);
+            tx = cx + Math.cos(a) * r;
+            ty = cy + Math.sin(a) * r;
+            p.x += (tx - p.x) * 0.09;
+            p.y += (ty - p.y) * 0.09;
+          } else if (currentMode === 'transcribe') {
+            const laneY = cy + (p.ring - 1.5) * 34 + Math.sin(p.x * 0.018 + t * 3.2 + p.phase) * (10 + burstEnergy * 14);
+            p.x += 2.2 + p.ring * 0.45 + burstEnergy * 2.5;
+            if (p.x > w + 12) p.x = -12;
+            p.y += (laneY - p.y) * 0.14;
+          } else if (currentMode === 'distill') {
+            const cols = 14;
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const spacing = Math.min(w, h) * 0.045;
+            const gx = cx + (col - (cols - 1) / 2) * spacing;
+            const gy = cy + (row - 4.5) * spacing;
+            const pull = 0.72 + Math.sin(t * 2.2 + p.phase) * 0.08 - burstEnergy * 0.15;
+            tx = cx + (gx - cx) * pull;
+            ty = cy + (gy - cy) * pull;
+            p.x += (tx - p.x) * 0.11;
+            p.y += (ty - p.y) * 0.11;
+          } else {
+            // error / pause: damped jitter hold
+            const jitter = (Math.sin(t * 16 + p.phase) * 0.7) * (1 + burstEnergy);
+            p.x += jitter;
+            p.y += Math.cos(t * 14 + p.phase) * 0.7;
+            if (p.x < 16) p.x = 16;
+            if (p.x > w - 16) p.x = w - 16;
+            if (p.y < 16) p.y = 16;
+            if (p.y > h - 16) p.y = h - 16;
+          }
+
+          ctx.fillStyle = palette[p.colorIdx];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size + burstEnergy * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle connecting filaments for distill & listen modes
+        if (currentMode === 'distill' || currentMode === 'listen') {
+          ctx.strokeStyle = isDark ? 'rgba(77, 155, 255, 0.12)' : 'rgba(0, 71, 214, 0.12)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < PARTICLE_COUNT; i += 2) {
+            const a = particles[i];
+            const b = particles[(i + 1) % PARTICLE_COUNT];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            if (dx * dx + dy * dy < 1600) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      renderIntent();
+      setMode('listen');
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

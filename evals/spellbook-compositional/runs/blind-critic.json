@@ -1,0 +1,159 @@
+{
+  "schema": "misty-step.blind-visual-critic/v1",
+  "model": "claude-sonnet-5-5-low",
+  "blind_protocol": "Cross-family critic (Claude Sonnet 5.5) saw only shuffled opaque BLIND-XX 1440px and 390px PNGs; zero arm labels, zero HTML source.",
+  "scored_at": "2026-12-26T03:04:45.148Z",
+  "n_scored": 15,
+  "ratings": {
+    "BLIND-04": {
+      "blind_code": "BLIND-04",
+      "newspaper_score": 0,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 8,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clear red 'Decision Required' banner and recommended row, but it's a standard gray-and-blue dashboard with no distinct identity.",
+      "elapsed_ms": 5912
+    },
+    "BLIND-01": {
+      "blind_code": "BLIND-01",
+      "newspaper_score": 0,
+      "modern_software_score": 6,
+      "craft_score": 5,
+      "scannability_score": 6,
+      "visual_family": "Technical Instrument",
+      "one_line_verdict": "Tidy cool-blue instrument dashboard with clear panels, but flat and boxy; empty lower desktop and mobile text truncation weaken polish.",
+      "elapsed_ms": 6197
+    },
+    "BLIND-02": {
+      "blind_code": "BLIND-02",
+      "newspaper_score": 3,
+      "modern_software_score": 7,
+      "craft_score": 8,
+      "scannability_score": 9,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream paper with a condensed serif headline and a red action banner. The decision reads instantly, but the desktop hero has dead space at right.",
+      "elapsed_ms": 6198
+    },
+    "BLIND-05": {
+      "blind_code": "BLIND-05",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean, competent light SaaS dashboard with clear KPI cards and table, but generic, with no distinct identity and an empty lower desktop area.",
+      "elapsed_ms": 6237
+    },
+    "BLIND-03": {
+      "blind_code": "BLIND-03",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Dense, competent dark hairline dashboard with a clear paid-ads accent, but generic. Desktop leaves the bottom third empty and the mobile title truncates.",
+      "elapsed_ms": 6338
+    },
+    "BLIND-06": {
+      "blind_code": "BLIND-06",
+      "newspaper_score": 4,
+      "modern_software_score": 6,
+      "craft_score": 7,
+      "scannability_score": 7,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream, serif and mono editorial console with a tidy particle ring; on mobile, captions overlap and crop the particle field.",
+      "elapsed_ms": 5319
+    },
+    "BLIND-08": {
+      "blind_code": "BLIND-08",
+      "newspaper_score": 0,
+      "modern_software_score": 6,
+      "craft_score": 6,
+      "scannability_score": 7,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clean, readable cool-gray dashboard with a clear red ad-spend alert, but generic, with an empty lower desktop and a truncated mobile title.",
+      "elapsed_ms": 5921
+    },
+    "BLIND-07": {
+      "blind_code": "BLIND-07",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 7,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Polished dark dashboard with a striking particle ring and clear mode tabs, but it reads as fairly generic, with empty panel space and truncated mobile stats.",
+      "elapsed_ms": 6140
+    },
+    "BLIND-09": {
+      "blind_code": "BLIND-09",
+      "newspaper_score": 3,
+      "modern_software_score": 6,
+      "craft_score": 7,
+      "scannability_score": 7,
+      "visual_family": "Umber Gable / Newspaper",
+      "one_line_verdict": "Cream paper ledger with serif names and a red alert band is cohesive and clear, but it's restrained and the mobile stat grid has an empty cell.",
+      "elapsed_ms": 6091
+    },
+    "BLIND-10": {
+      "blind_code": "BLIND-10",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 9,
+      "visual_family": "Generic SaaS",
+      "one_line_verdict": "Clear orange-flagged decision hero with a green recommended bar, but the white cards and sans type read as generic SaaS and not as a newspaper.",
+      "elapsed_ms": 6247
+    },
+    "BLIND-11": {
+      "blind_code": "BLIND-11",
+      "newspaper_score": 0,
+      "modern_software_score": 8,
+      "craft_score": 7,
+      "scannability_score": 8,
+      "visual_family": "Hairline Dark",
+      "one_line_verdict": "Clean dark hairline dashboard with a clear KPI strip and status chips; solid and scannable, but conventional, with an empty lower desktop and an orphan mobile KPI cell.",
+      "elapsed_ms": 5474
+    },
+    "BLIND-13": {
+      "blind_code": "BLIND-13",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 6,
+      "scannability_score": 6,
+      "visual_family": "Technical Instrument",
+      "one_line_verdict": "Polished dark orange-accent instrument dashboard, but the central particle canvas renders empty and mobile text is clipped.",
+      "elapsed_ms": 5553
+    },
+    "BLIND-14": {
+      "blind_code": "BLIND-14",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 8,
+      "visual_family": "Crisp Precision Light",
+      "one_line_verdict": "Clean navy-and-white dashboard with a clear red decision pill and recommendation banner, but fairly generic and no editorial feel.",
+      "elapsed_ms": 5648
+    },
+    "BLIND-12": {
+      "blind_code": "BLIND-12",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 6,
+      "visual_family": "Technical Instrument",
+      "one_line_verdict": "Dark cobalt, mono-heavy dev console with a tidy panel grid and particle field. It has no newspaper cues and uneven density, and mobile truncates text.",
+      "elapsed_ms": 6044
+    },
+    "BLIND-15": {
+      "blind_code": "BLIND-15",
+      "newspaper_score": 0,
+      "modern_software_score": 7,
+      "craft_score": 7,
+      "scannability_score": 8,
+      "visual_family": "Crisp Precision Light",
+      "one_line_verdict": "Clean light dashboard with a clear red 'Decision Required' banner and a blue recommended row. The mono/sans mix is solid, but the layout is a bit generic.",
+      "elapsed_ms": 5929
+    }
+  }
+}

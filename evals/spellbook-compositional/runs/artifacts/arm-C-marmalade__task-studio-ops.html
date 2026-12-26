@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overmind — Studio Projects Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0E0F12;
+      --bg-surface: #16181D;
+      --bg-surface-hover: #1C1F26;
+      --bg-elevated: #1F222A;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent-indigo: #5E6AD2;
+      --accent-indigo-soft: rgba(94, 106, 210, 0.14);
+      --status-emerald: #10B981;
+      --status-emerald-soft: rgba(16, 185, 129, 0.12);
+      --status-amber: #F59E0B;
+      --status-amber-soft: rgba(245, 158, 11, 0.12);
+      --status-red: #EF4444;
+      --status-red-soft: rgba(239, 68, 68, 0.12);
+      --font-sans: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(14, 15, 18, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--accent-indigo-soft);
+      border: 1px solid rgba(94, 106, 210, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      box-shadow: 0 0 8px rgba(94, 106, 210, 0.8);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      color: var(--text-secondary);
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .led-emerald {
+      background: var(--status-emerald);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+    }
+
+    .led-amber {
+      background: var(--status-amber);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+    }
+
+    .led-red {
+      background: var(--status-red);
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);
+    }
+
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    /* Health Telemetry Strip */
+    .health-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(260px, 1.8fr);
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .health-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .health-cell:last-child {
+      border-right: none;
+    }
+
+    .health-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .health-value {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .health-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .health-cell--ads {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.06) 0%, rgba(22, 24, 29, 0) 100%);
+    }
+
+    .ads-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--status-amber-soft);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      white-space: nowrap;
+    }
+
+    .ads-metrics {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .ads-spend {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ads-cap {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .ads-detail {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .ads-detail strong {
+      color: #FCA5A5;
+      font-weight: 600;
+    }
+
+    .cap-bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .cap-bar-fill {
+      height: 100%;
+      width: 14.516%;
+      background: var(--status-amber);
+      border-radius: 2px;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 1px;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .filter-btn[aria-pressed="true"] .filter-count {
+      color: var(--text-secondary);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      width: 14px;
+      height: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 7px 32px 7px 32px;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 2px rgba(94, 106, 210, 0.25);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Projects Table Panel */
+    .table-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .table-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .table-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    table.projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .projects-table thead th {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .sort-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sort-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .sort-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .sort-indicator {
+      font-size: 10px;
+      color: var(--accent-indigo);
+      width: 10px;
+      display: inline-block;
+    }
+
+    .th-right, .td-right {
+      text-align: right;
+    }
+
+    .th-right .sort-btn {
+      justify-content: flex-end;
+    }
+
+    .projects-table tbody tr {
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .projects-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .projects-table tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .projects-table tbody tr:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: -2px;
+      background: var(--bg-surface-hover);
+    }
+
+    .projects-table td {
+      padding: 13px 16px;
+      vertical-align: middle;
+    }
+
+    .proj-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .metric-pill--error {
+      background: var(--status-red-soft);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .metric-pill--ok {
+      color: var(--text-muted);
+    }
+
+    .metric-pill--ads {
+      background: var(--status-amber-soft);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .signal-text {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .row-chevron {
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: transform 0.12s ease, color 0.12s ease;
+      display: inline-block;
+    }
+
+    .projects-table tbody tr:hover .row-chevron {
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Project Detail View */
+    .detail-view {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .detail-view.is-active {
+      display: flex;
+    }
+
+    .overview-view.is-hidden {
+      display: none;
+    }
+
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .back-btn:focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
+    .detail-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-summary {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 68ch;
+    }
+
+    .detail-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .panel-body {
+      padding: 14px 18px;
+    }
+
+    .promise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .promise-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .promise-item:first-child {
+      padding-top: 0;
+    }
+
+    .promise-text {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .promise-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-tag--unproven {
+      background: var(--status-amber-soft);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .status-tag--proven {
+      background: var(--status-emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .vitals-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kv-row:first-child {
+      padding-top: 0;
+    }
+
+    .kv-key {
+      color: var(--text-secondary);
+    }
+
+    .kv-val {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .callout {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--status-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 12px;
+      color: #FDE68A;
+      line-height: 1.45;
+    }
+
+    .callout--neutral {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    /* Mobile Responsive (390px and below, zero horizontal overflow) */
+    @media (max-width: 1080px) {
+      .health-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .health-cell {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .health-cell--ads {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: none;
+      }
+      .detail-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+      .kbd-hint, .brand-sep, .brand-sub {
+        display: none;
+      }
+      .health-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .health-cell {
+        padding: 12px 14px;
+      }
+      .health-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .health-cell--ads {
+        grid-column: 1 / -1;
+        border-right: none;
+      }
+      .main-content {
+        padding: 16px;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+      .filter-group {
+        width: 100%;
+      }
+      .filter-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      /* Card-style rows on mobile so table never overflows 390px */
+      .projects-table thead {
+        display: none;
+      }
+      .projects-table, .projects-table tbody, .projects-table tr, .projects-table td {
+        display: block;
+        width: 100%;
+      }
+      .projects-table tbody tr {
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        align-items: center;
+      }
+      .projects-table td {
+        padding: 0;
+        border: none;
+        text-align: left;
+      }
+      .projects-table td[data-col="name"] {
+        grid-column: 1 / 2;
+      }
+      .projects-table td[data-col="version"] {
+        grid-column: 2 / 3;
+        text-align: right;
+      }
+      .projects-table td[data-col="unproven"],
+      .projects-table td[data-col="errors"],
+      .projects-table td[data-col="ads"] {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .projects-table td[data-col="unproven"]::before {
+        content: "Unproven:";
+        color: var(--text-muted);
+      }
+      .projects-table td[data-col="errors"]::before {
+        content: "Sentry:";
+        color: var(--text-muted);
+      }
+      .projects-table td[data-col="ads"]::before {
+        content: "Ads:";
+        color: var(--text-muted);
+      }
+      .projects-table td[data-col="signal"] {
+        grid-column: 1 / -1;
+        margin-top: 2px;
+      }
+      .projects-table td[data-col="action"] {
+        display: none;
+      }
+      .detail-hero {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span class="brand-mark-dot"></span></div>
+        <span class="brand-title">Overmind</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Studio Overview</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="kbd-hint"><kbd>/</kbd> Search</span>
+        <span class="live-pill">
+          <span class="led led-emerald" aria-hidden="true"></span>
+          <span>Live Telemetry</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Studio Health Strip -->
+    <section class="health-strip" aria-label="Studio health overview">
+      <div class="health-cell">
+        <span class="health-label"><span class="led led-emerald" aria-hidden="true"></span>Projects Up</span>
+        <span class="health-value tabular">23</span>
+        <span class="health-sub tabular">5 unchecked</span>
+      </div>
+      <div class="health-cell">
+        <span class="health-label">Unproven Promises</span>
+        <span class="health-value tabular">668</span>
+        <span class="health-sub">Across studio</span>
+      </div>
+      <div class="health-cell">
+        <span class="health-label">Open Jobs</span>
+        <span class="health-value tabular">22</span>
+        <span class="health-sub">Active queue</span>
+      </div>
+      <div class="health-cell">
+        <span class="health-label"><span class="led led-red" aria-hidden="true"></span>Sentry Errors</span>
+        <span class="health-value tabular">6</span>
+        <span class="health-sub">Last 24h</span>
+      </div>
+      <div class="health-cell">
+        <span class="health-label">Unchecked</span>
+        <span class="health-value tabular">5</span>
+        <span class="health-sub">Pending probe</span>
+      </div>
+      <div class="health-cell health-cell--ads">
+        <div class="ads-header">
+          <span class="health-label">Paid Ads Status</span>
+          <span class="flag-badge"><span class="led led-amber" aria-hidden="true"></span>Active Investigation</span>
+        </div>
+        <div class="ads-metrics">
+          <span class="ads-spend tabular">$72.58 <span class="ads-cap">/ $500 cap</span></span>
+          <span class="ads-detail tabular">237 clicks &middot; <strong>0 checkouts</strong></span>
+        </div>
+        <div class="cap-bar" role="progressbar" aria-valuenow="72.58" aria-valuemin="0" aria-valuemax="500" aria-label="Paid ads spend against $500 cap">
+          <div class="cap-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Overview View (Dominant Focal Element: Projects Table) -->
+      <div id="overview-view" class="overview-view">
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+              All <span class="filter-count tabular" id="count-all">8</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="ads" aria-pressed="false">
+              Paid Ads <span class="filter-count tabular" id="count-ads">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="open" aria-pressed="false">
+              Open Work <span class="filter-count tabular" id="count-open">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="errors" aria-pressed="false">
+              Errors <span class="filter-count tabular" id="count-errors">3</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75"></circle>
+              <path d="M10.5 10.5L14 14" stroke-linecap="round"></path>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Filter projects, versions, signals..."
+              aria-label="Search projects"
+              autocomplete="off"
+            >
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <section class="table-panel" aria-label="Studio projects">
+          <div class="table-header-bar">
+            <h1 class="table-title">Studio Projects</h1>
+            <span class="table-meta tabular" id="table-summary">Showing 8 of 8 projects</span>
+          </div>
+
+          <table class="projects-table">
+            <thead>
+              <tr>
+                <th>
+                  <button type="button" class="sort-btn" data-sort="name">
+                    Project <span class="sort-indicator" data-ind="name"></span>
+                  </button>
+                </th>
+                <th>
+                  <button type="button" class="sort-btn" data-sort="version">
+                    Status / Version <span class="sort-indicator" data-ind="version"></span>
+                  </button>
+                </th>
+                <th class="th-right">
+                  <button type="button" class="sort-btn" data-sort="unproven">
+                    Unproven <span class="sort-indicator" data-ind="unproven"></span>
+                  </button>
+                </th>
+                <th class="th-right">
+                  <button type="button" class="sort-btn" data-sort="errors">
+                    Sentry (24h) <span class="sort-indicator" data-ind="errors"></span>
+                  </button>
+                </th>
+                <th>Signal / Telemetry</th>
+                <th class="th-right">
+                  <button type="button" class="sort-btn" data-sort="adSpend">
+                    Ad Spend <span class="sort-indicator" data-ind="adSpend"></span>
+                  </button>
+                </th>
+                <th style="width: 32px;" aria-label="Open detail"></th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- Project Detail View -->
+      <section id="detail-view" class="detail-view" aria-label="Project details" aria-live="polite">
+        <div class="detail-topbar">
+          <button type="button" id="back-btn" class="back-btn">
+            <span aria-hidden="true">&larr;</span>
+            <span>Back to Projects</span>
+          </button>
+          <span class="kbd-hint"><kbd>Esc</kbd> Return to table</span>
+        </div>
+
+        <div class="detail-hero">
+          <div>
+            <div class="detail-title-row">
+              <h2 id="detail-name" class="detail-title"></h2>
+              <span id="detail-version" class="version-chip"></span>
+              <span id="detail-flag" class="flag-badge" style="display: none;"></span>
+            </div>
+            <p id="detail-desc" class="detail-summary"></p>
+          </div>
+        </div>
+
+        <div class="detail-kpis" id="detail-kpis"></div>
+
+        <div class="detail-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Promises Ledger</h3>
+              <span id="detail-promise-count" class="panel-badge tabular"></span>
+            </div>
+            <div class="panel-body">
+              <ul id="detail-promises" class="promise-list"></ul>
+            </div>
+          </div>
+
+          <div class="vitals-stack">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Live Sentry &amp; PostHog Vitals</h3>
+                <span class="panel-badge">24h window</span>
+              </div>
+              <div class="panel-body">
+                <ul id="detail-vitals" class="kv-list"></ul>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Ad Campaign Diagnostics</h3>
+                <span id="detail-ads-badge" class="panel-badge"></span>
+              </div>
+              <div class="panel-body">
+                <ul id="detail-ads" class="kv-list"></ul>
+                <div id="detail-ads-callout" class="callout"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        {
+          id: 'pitchrail',
+          name: 'PitchRail',
+          status: 'Up',
+          version: '0.18.1',
+          unproven: 37,
+          errors: 4,
+          visitors: 12,
+          adSpend: 37.15,
+          clicks: 129,
+          checkouts: 0,
+          openJobs: 0,
+          hasAds: true,
+          signal: '12 PostHog visitors · 0 checkouts',
+          summary: 'Outbound pitch sequencing and deck telemetry SaaS. Currently running paid acquisition tests with active checkout funnel investigation.',
+          sentryTopError: 'TypeError: Cannot read properties of undefined (reading "priceId") in checkout.ts:84',
+          posthogEvent: 'pricing_cta_clicked (9) -> checkout_init (3) -> checkout_complete (0)',
+          adsStatus: 'Active Investigation',
+          adsDiagnosis: '129 clicks at $0.29 avg CPC delivered 12 PostHog sessions, but 0 completed checkouts. Correlated with 4 Sentry errors in Stripe session initialization.',
+          promises: [
+            { id: 'PR-104', text: 'Stripe checkout session creates cleanly for all 3 plan tiers', state: 'unproven' },
+            { id: 'PR-098', text: 'Deck viewer tracks per-slide dwell time under 150ms overhead', state: 'unproven' },
+            { id: 'PR-091', text: 'Webhook retry queue recovers dropped billing events automatically', state: 'unproven' },
+            { id: 'PR-082', text: 'Magic link authentication delivers within 5s p95', state: 'proven' }
+          ]
+        },
+        {
+          id: 'proviso',
+          name: 'Proviso',
+          status: 'Up',
+          version: '0.16.0',
+          unproven: 53,
+          errors: 1,
+          visitors: 5,
+          adSpend: 35.43,
+          clicks: 108,
+          checkouts: 0,
+          openJobs: 0,
+          hasAds: true,
+          signal: '5 PostHog visitors · 0 checkouts',
+          summary: 'Contract clause review and redline assistant. Receiving paid search traffic with low landing-to-session attribution.',
+          sentryTopError: 'RateLimitExceeded: Upstream PDF parser timeout on >40 page upload',
+          posthogEvent: 'landing_view (5) -> sample_upload (2) -> checkout_complete (0)',
+          adsStatus: 'Active Investigation',
+          adsDiagnosis: '108 ad clicks at $0.33 avg CPC but only 5 recorded PostHog visitors—possible ad-blocker drop-off or slow cold-start redirect before analytics fires.',
+          promises: [
+            { id: 'PV-211', text: 'Landing page FCP under 1.2s on mobile 4G', state: 'unproven' },
+            { id: 'PV-204', text: 'PDF redline export preserves original numbering and footnotes', state: 'unproven' },
+            { id: 'PV-197', text: 'PostHog session capture fires prior to OAuth redirect', state: 'unproven' },
+            { id: 'PV-180', text: 'Clause risk classifier cites exact section references', state: 'proven' }
+          ]
+        },
+        {
+          id: 'overmind',
+          name: 'Overmind',
+          status: 'Up',
+          version: 'dev.62607d',
+          unproven: 133,
+          errors: 0,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 10,
+          hasAds: false,
+          signal: '10 open jobs',
+          summary: 'Internal studio control plane aggregating uptime, promise verification, job queues, Sentry errors, and paid acquisition telemetry.',
+          sentryTopError: 'None in last 24h',
+          posthogEvent: 'Internal studio console (PostHog disabled)',
+          adsStatus: 'Internal / Organic',
+          adsDiagnosis: 'Internal studio infrastructure. No paid acquisition campaigns configured.',
+          promises: [
+            { id: 'OM-412', text: 'Health probe completes all 28 studio endpoints within 10s', state: 'unproven' },
+            { id: 'OM-405', text: 'Unchecked projects auto-escalate after 2 missed heartbeats', state: 'unproven' },
+            { id: 'OM-399', text: 'Ad spend cap alert triggers webhook at 80% utilization', state: 'unproven' },
+            { id: 'OM-388', text: 'Zero Sentry regressions on dev.62607d deploy', state: 'proven' }
+          ]
+        },
+        {
+          id: 'manaburn',
+          name: 'Manaburn',
+          status: 'Up',
+          version: '0.13.0',
+          unproven: 21,
+          errors: 0,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 2,
+          hasAds: false,
+          signal: '2 open jobs',
+          summary: 'Studio design token and CSS primitive library powering typography, layout grids, and accessible interactive controls.',
+          sentryTopError: 'None in last 24h',
+          posthogEvent: 'Package registry telemetry only',
+          adsStatus: 'Internal / Organic',
+          adsDiagnosis: 'Core studio design system. Distributed internally with zero paid spend.',
+          promises: [
+            { id: 'MB-074', text: 'All contrast pairs meet WCAG AA across dark and light registers', state: 'unproven' },
+            { id: 'MB-068', text: 'Zero horizontal overflow across 390px and 1440px reference frames', state: 'proven' },
+            { id: 'MB-061', text: 'Token bundle stays under 8KB gzipped', state: 'proven' }
+          ]
+        },
+        {
+          id: 'moku',
+          name: 'Moku',
+          status: 'Up',
+          version: '0.9.4',
+          unproven: 18,
+          errors: 0,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 0,
+          hasAds: false,
+          signal: '1,044 Go puzzles verified',
+          summary: 'Interactive Go (Baduk) tsumego trainer with deterministic engine verification and spaced-repetition mastery.',
+          sentryTopError: 'None in last 24h',
+          posthogEvent: '1,044 Go puzzles verified · 99.8% solver match',
+          adsStatus: 'Organic Only',
+          adsDiagnosis: 'Growing organically via Go club shares. Paid campaigns paused pending v1.0 mobile release.',
+          promises: [
+            { id: 'MK-118', text: 'All 1,044 verified puzzles pass KataGo refutation checks', state: 'proven' },
+            { id: 'MK-112', text: 'Board touch targets remain accurate on 390px viewports', state: 'unproven' },
+            { id: 'MK-105', text: 'Offline puzzle pack syncs cleanly on reconnect', state: 'unproven' }
+          ]
+        },
+        {
+          id: 'cantrip',
+          name: 'Cantrip',
+          status: 'Up',
+          version: '0.4.2',
+          unproven: 14,
+          errors: 1,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 0,
+          hasAds: false,
+          signal: 'Voice pipeline active',
+          summary: 'Low-latency voice command and dictation pipeline for hands-free studio workflows.',
+          sentryTopError: 'AudioWorkletError: Buffer underrun during 48kHz->16kHz resample',
+          posthogEvent: 'Voice pipeline active · 142 utterances processed (24h)',
+          adsStatus: 'Internal / Alpha',
+          adsDiagnosis: 'Alpha voice pipeline. Not running paid acquisition.',
+          promises: [
+            { id: 'CT-049', text: 'End-to-end voice turn latency stays below 450ms p95', state: 'unproven' },
+            { id: 'CT-044', text: 'AudioWorklet recovers gracefully from sample-rate drift', state: 'unproven' },
+            { id: 'CT-039', text: 'Streaming VAD suppresses background keyboard clicks', state: 'proven' }
+          ]
+        },
+        {
+          id: 'marmalade',
+          name: 'Marmalade',
+          status: 'Up',
+          version: '0.2.1',
+          unproven: 9,
+          errors: 0,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 0,
+          hasAds: false,
+          signal: '79 taste refs',
+          summary: 'Curated visual taste index and reference anchor library for product craft benchmarking.',
+          sentryTopError: 'None in last 24h',
+          posthogEvent: '79 taste refs indexed · 0 broken snapshots',
+          adsStatus: 'Internal / Organic',
+          adsDiagnosis: 'Internal craft reference system. No paid ads.',
+          promises: [
+            { id: 'MM-031', text: 'All 79 taste refs render crisp thumbnails without layout shift', state: 'proven' },
+            { id: 'MM-027', text: 'Tag filtering returns results in under 16ms', state: 'unproven' }
+          ]
+        },
+        {
+          id: 'research',
+          name: 'Research',
+          status: 'Up',
+          version: '0.13.0',
+          unproven: 6,
+          errors: 0,
+          visitors: null,
+          adSpend: 0,
+          clicks: 0,
+          checkouts: null,
+          openJobs: 0,
+          hasAds: false,
+          signal: '15 published evals',
+          summary: 'Studio evaluation harness and public benchmark archive for agentic workflows and model craft.',
+          sentryTopError: 'None in last 24h',
+          posthogEvent: '15 published evals · static CDN edge hit 99.4%',
+          adsStatus: 'Organic Only',
+          adsDiagnosis: 'Published research hub. Organic distribution only.',
+          promises: [
+            { id: 'RS-019', text: 'All 15 published evals reproduce from pinned commit hashes', state: 'proven' },
+            { id: 'RS-014', text: 'Automated nightly regression suite completes within 15m', state: 'unproven' }
+          ]
+        }
+      ];
+
+      let state = {
+        filter: 'all',
+        search: '',
+        sortKey: 'adSpend',
+        sortDir: 'desc',
+        selectedId: null
+      };
+
+      const overviewEl = document.getElementById('overview-view');
+      const detailEl = document.getElementById('detail-view');
+      const tbodyEl = document.getElementById('projects-tbody');
+      const summaryEl = document.getElementById('table-summary');
+      const searchInput = document.getElementById('project-search');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const sortBtns = Array.from(document.querySelectorAll('.sort-btn'));
+      const backBtn = document.getElementById('back-btn');
+
+      function matchesFilter(p, filter) {
+        if (filter === 'ads') return p.hasAds;
+        if (filter === 'open') return p.openJobs > 0;
+        if (filter === 'errors') return p.errors > 0;
+        return true;
+      }
+
+      function matchesSearch(p, q) {
+        if (!q) return true;
+        const hay = `${p.name} ${p.version} ${p.signal} ${p.summary}`.toLowerCase();
+        return hay.includes(q);
+      }
+
+      function getFilteredProjects() {
+        const q = state.search.trim().toLowerCase();
+        const list = PROJECTS.filter(p => matchesFilter(p, state.filter) && matchesSearch(p, q));
+        list.sort((a, b) => {
+          let av = a[state.sortKey];
+          let bv = b[state.sortKey];
+          if (typeof av === 'string') {
+            av = av.toLowerCase();
+            bv = bv.toLowerCase();
+            return state.sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+          }
+          return state.sortDir === 'asc' ? av - bv : bv - av;
+        });
+        return list;
+      }
+
+      function renderSortIndicators() {
+        document.querySelectorAll('.sort-indicator').forEach(el => {
+          const key = el.getAttribute('data-ind');
+          if (key === state.sortKey) {
+            el.textContent = state.sortDir === 'asc' ? '▲' : '▼';
+          } else {
+            el.textContent = '';
+          }
+        });
+      }
+
+      function formatCurrency(val) {
+        return val > 0 ? `$${val.toFixed(2)}` : '—';
+      }
+
+      function renderTable() {
+        const rows = getFilteredProjects();
+        summaryEl.textContent = `Showing ${rows.length} of ${PROJECTS.length} projects`;
+        renderSortIndicators();
+
+        if (rows.length === 0) {
+          tbodyEl.innerHTML = `<tr><td colspan="7" class="empty-state">No projects match the current filter and search query.</td></tr>`;
+          return;
+        }
+
+        tbodyEl.innerHTML = rows.map(p => {
+          const errorCell = p.errors > 0
+            ? `<span class="metric-pill metric-pill--error tabular">${p.errors} ${p.errors === 1 ? 'error' : 'errors'}</span>`
+            : `<span class="metric-pill metric-pill--ok tabular">0</span>`;
+
+          const adsCell = p.adSpend > 0
+            ? `<span class="metric-pill metric-pill--ads tabular">${formatCurrency(p.adSpend)}</span>`
+            : `<span class="metric-pill metric-pill--ok tabular">—</span>`;
+
+          return `
+            <tr tabindex="0" role="button" data-id="${p.id}" aria-label="Open details for ${p.name}">
+              <td data-col="name">
+                <div class="proj-name-cell">
+                  <span class="led led-emerald" aria-hidden="true"></span>
+                  <span class="proj-name">${p.name}</span>
+                </div>
+              </td>
+              <td data-col="version">
+                <span class="version-chip">${p.status} ${p.version}</span>
+              </td>
+              <td data-col="unproven" class="td-right tabular mono">${p.unproven}</td>
+              <td data-col="errors" class="td-right">${errorCell}</td>
+              <td data-col="signal"><span class="signal-text">${p.signal}</span></td>
+              <td data-col="ads" class="td-right">${adsCell}</td>
+              <td data-col="action" class="td-right"><span class="row-chevron" aria-hidden="true">&rsaquo;</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function openDetail(id) {
+        const p = PROJECTS.find(item => item.id === id);
+        if (!p) return;
+        state.selectedId = id;
+
+        document.getElementById('detail-name').textContent = p.name;
+        document.getElementById('detail-version').textContent = `${p.status} ${p.version}`;
+        document.getElementById('detail-desc').textContent = p.summary;
+
+        const flagEl = document.getElementById('detail-flag');
+        if (p.hasAds && p.checkouts === 0) {
+          flagEl.style.display = 'inline-flex';
+          flagEl.innerHTML = `<span class="led led-amber" aria-hidden="true"></span>0 Checkouts · Investigating`;
+        } else {
+          flagEl.style.display = 'none';
+        }
+
+        document.getElementById('detail-kpis').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Unproven Promises</div>
+            <div class="kpi-val tabular">${p.unproven}</div>
+            <div class="kpi-note">Pending verification</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sentry Errors (24h)</div>
+            <div class="kpi-val tabular" style="color: ${p.errors > 0 ? '#FCA5A5' : 'var(--text-primary)'}">${p.errors}</div>
+            <div class="kpi-note">${p.errors > 0 ? 'Requires triage' : 'Clean window'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">${p.visitors !== null ? 'PostHog Visitors' : 'Open Jobs'}</div>
+            <div class="kpi-val tabular">${p.visitors !== null ? p.visitors : p.openJobs}</div>
+            <div class="kpi-note">${p.visitors !== null ? 'Last 24h sessions' : 'Queued work items'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ad Spend</div>
+            <div class="kpi-val tabular">${formatCurrency(p.adSpend)}</div>
+            <div class="kpi-note">${p.hasAds ? `${p.clicks} clicks · ${p.checkouts} checkouts` : 'No paid campaign'}</div>
+          </div>
+        `;
+
+        document.getElementById('detail-promise-count').textContent = `${p.unproven} unproven`;
+        document.getElementById('detail-promises').innerHTML = p.promises.map(pr => `
+          <li class="promise-item">
+            <div>
+              <span class="promise-text">${pr.text}</span>
+              <span class="promise-id">${pr.id}</span>
+            </div>
+            <span class="status-tag status-tag--${pr.state}">${pr.state}</span>
+          </li>
+        `).join('');
+
+        document.getElementById('detail-vitals').innerHTML = `
+          <li class="kv-row">
+            <span class="kv-key">Deployment</span>
+            <span class="kv-val mono">${p.status} · ${p.version}</span>
+          </li>
+          <li class="kv-row">
+            <span class="kv-key">Sentry (24h)</span>
+            <span class="kv-val tabular">${p.errors} ${p.errors === 1 ? 'error' : 'errors'}</span>
+          </li>
+          <li class="kv-row">
+            <span class="kv-key">Top Sentry Issue</span>
+            <span class="kv-val mono" style="font-size: 12px; max-width: 65%; word-break: break-word;">${p.sentryTopError}</span>
+          </li>
+          <li class="kv-row">
+            <span class="kv-key">PostHog / Signal</span>
+            <span class="kv-val" style="font-size: 12px; max-width: 65%;">${p.posthogEvent}</span>
+          </li>
+        `;
+
+        document.getElementById('detail-ads-badge').textContent = p.adsStatus;
+        document.getElementById('detail-ads').innerHTML = `
+          <li class="kv-row">
+            <span class="kv-key">Spend</span>
+            <span class="kv-val tabular mono">${formatCurrency(p.adSpend)}</span>
+          </li>
+          <li class="kv-row">
+            <span class="kv-key">Clicks</span>
+            <span class="kv-val tabular mono">${p.hasAds ? p.clicks : '—'}</span>
+          </li>
+          <li class="kv-row">
+            <span class="kv-key">Checkouts</span>
+            <span class="kv-val tabular mono">${p.hasAds ? p.checkouts : '—'}</span>
+          </li>
+        `;
+
+        const calloutEl = document.getElementById('detail-ads-callout');
+        calloutEl.textContent = p.adsDiagnosis;
+        calloutEl.className = p.hasAds ? 'callout' : 'callout callout--neutral';
+
+        overviewEl.classList.add('is-hidden');
+        detailEl.classList.add('is-active');
+        backBtn.focus();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function closeDetail() {
+        const lastId = state.selectedId;
+        state.selectedId = null;
+        detailEl.classList.remove('is-active');
+        overviewEl.classList.remove('is-hidden');
+        if (lastId) {
+          const row = tbodyEl.querySelector(`tr[data-id="${lastId}"]`);
+          if (row) row.focus();
+        }
+      }
+
+      // Event Listeners
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderTable();
+        });
+      });
+
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        renderTable();
+      });
+
+      sortBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sort');
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = key === 'name' || key === 'version' ? 'asc' : 'desc';
+          }
+          renderTable();
+        });
+      });
+
+      tbodyEl.addEventListener('click', e => {
+        const row = e.target.closest('tr[data-id]');
+        if (row) openDetail(row.getAttribute('data-id'));
+      });
+
+      tbodyEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const row = e.target.closest('tr[data-id]');
+          if (row) {
+            e.preventDefault();
+            openDetail(row.getAttribute('data-id'));
+          }
+        }
+      });
+
+      backBtn.addEventListener('click', closeDetail);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && !state.selectedId) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape') {
+          if (state.selectedId) {
+            closeDetail();
+          } else if (document.activeElement === searchInput && searchInput.value) {
+            searchInput.value = '';
+            state.search = '';
+            renderTable();
+          }
+        }
+      });
+
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

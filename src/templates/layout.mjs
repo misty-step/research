@@ -10,10 +10,12 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;')
 }
 
-export function renderPage({ title, description, canonicalPath, bodyHtml, stylesheet, bare = false }) {
+export function renderPage({ title, description, canonicalPath, bodyHtml, stylesheet, script, register, bare = false }) {
   const radar = canonicalPath === '/radar'
+  const regAttr = register ? ` data-register="${escapeHtml(register)}"` : ''
+  const extraScripts = [script ?? []].flat().map((src) => `\n<script type="module" src="${src}"></script>`).join('')
   return `<!doctype html>
-<html lang="en"><head>
+<html lang="en"${regAttr}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} · Misty Step Research</title>
 <meta name="description" content="${escapeHtml(description)}">
@@ -25,7 +27,7 @@ ${['instrument-serif-latin-400', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin
 <link rel="stylesheet" href="/assets/manaburn/manaburn.css">
 <link rel="stylesheet" href="/assets/research.css">${[stylesheet ?? []].flat().map((href) => `\n<link rel="stylesheet" href="${href}">`).join('')}
 <script type="module" src="/assets/js/chrome.mjs"></script>
-${radar ? '<script type="module" src="/assets/js/radar-app.mjs"></script>' : ''}
+${radar ? '<script type="module" src="/assets/js/radar-app.mjs"></script>' : ''}${extraScripts}
 </head><body class="mb-page">
 ${bare ? '' : `<header><nav class="wrap" aria-label="Main">
 <a class="brand" href="/" aria-label="Misty Step Research home">${renderInlineMarkSvg()}<span class="brand-lockup"><span class="brand-parent">Misty Step</span> <span class="brand-pillar">Research</span></span></a>

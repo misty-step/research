@@ -45,7 +45,7 @@ export function build() {
   // 2. Copy research styles, client ESM modules, and adaptive Light/Dark favicon
   cpSync(join(ROOT, 'src', 'styles', 'research.css'), join(DIST, 'assets', 'research.css'))
   cpSync(join(ROOT, 'src', 'client'), join(DIST, 'assets', 'js'), { recursive: true })
-  for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css', 'gpu-reports.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
+  for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css', 'gpu-reports.css', 'spellbook-eval-report.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
   writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
   // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
@@ -111,6 +111,17 @@ export function build() {
 
   const ergonomics = join(ROOT, 'evals', 'overmind-ergonomics')
   cpSync(ergonomics, join(DIST, 'artifacts', 'overmind-intent-ergonomics'), { recursive: true, filter: (f) => !f.includes('__pycache__') })
+
+  const spellbookEval = join(ROOT, 'evals', 'spellbook-compositional')
+  const spellbookOut = join(DIST, 'artifacts', 'spellbook-anti-newspaper-eval')
+  mkdirSync(spellbookOut, { recursive: true })
+  for (const file of ['skill-hypothesis-registry.json', 'trigger-audit.json', 'selftest-report.json']) {
+    cpSync(join(spellbookEval, file), join(spellbookOut, file))
+  }
+  for (const file of ['results.json', 'decision2-vision.json', 'blind-critic.json', 'provenance.json']) {
+    cpSync(join(spellbookEval, 'runs', file), join(spellbookOut, file))
+  }
+  cpSync(join(spellbookEval, 'runs', 'screenshots'), join(spellbookOut, 'screenshots'), { recursive: true })
 
   // 5. Cloudflare Pages / Workers static headers (strict CSP, zero inline scripts)
   const headers = `/*
