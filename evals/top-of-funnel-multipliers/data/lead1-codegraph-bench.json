@@ -1,0 +1,1276 @@
+{
+  "graph_stats": {
+    "repo": "misty-step/overmind",
+    "build_ms": 420.844,
+    "file_count": 690,
+    "go_files": 561,
+    "js_files": 70,
+    "html_files": 59,
+    "symbol_count": 4897,
+    "static_edges": 14770,
+    "contract_edges": 3500
+  },
+  "commit_eval_summary": {
+    "dir_only": {
+      "n_commits": 162,
+      "n_with_tests": 65,
+      "recall_at_10": 0.1508,
+      "recall_at_20": 0.1845,
+      "precision_at_10": 0.16,
+      "test_recall_at_15": 0.3821,
+      "mrr": 0.3022
+    },
+    "static_ast": {
+      "n_commits": 162,
+      "n_with_tests": 65,
+      "recall_at_10": 0.2269,
+      "recall_at_20": 0.306,
+      "precision_at_10": 0.1494,
+      "test_recall_at_15": 0.5477,
+      "mrr": 0.4017
+    },
+    "ast_contracts": {
+      "n_commits": 162,
+      "n_with_tests": 65,
+      "recall_at_10": 0.277,
+      "recall_at_20": 0.3404,
+      "precision_at_10": 0.1707,
+      "test_recall_at_15": 0.5967,
+      "mrr": 0.507
+    },
+    "ast_contracts_cochange": {
+      "n_commits": 162,
+      "n_with_tests": 65,
+      "recall_at_10": 0.3559,
+      "recall_at_20": 0.4758,
+      "precision_at_10": 0.2111,
+      "test_recall_at_15": 0.5967,
+      "mrr": 0.5913
+    }
+  },
+  "commit_eval_sample": [
+    {
+      "hash": "1b3ddbe",
+      "subject": "An agent gets what we have learned, decided and tried before it starts, and",
+      "seed": "internal/parts/knows/brief.go",
+      "n_targets": 5,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.8,
+          "r20": 0.8,
+          "p10": 0.4,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.4,
+          "r20": 0.8,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.4,
+          "r20": 0.4,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.4,
+          "r20": 0.4,
+          "p10": 0.2,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "3ae0f56",
+      "subject": "A renewed sign-in is used by the very next agent, without starting anything",
+      "seed": "internal/signin/signin.go",
+      "n_targets": 2,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 1.0
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 1.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 1.0
+        }
+      }
+    },
+    {
+      "hash": "402aef8",
+      "subject": "Every key and every dollar has a page, and a key is sealed in the browser b",
+      "seed": "internal/door/keys.go",
+      "n_targets": 4,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "5501437",
+      "subject": "What Phaedrus wants from now on reaches Kaylee with every reply, and an ans",
+      "seed": "internal/parts/asks/questions.go",
+      "n_targets": 9,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.556,
+          "r20": 0.556,
+          "p10": 0.833,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.444,
+          "r20": 0.556,
+          "p10": 0.4,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.222,
+          "r20": 0.556,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.556,
+          "r20": 0.556,
+          "p10": 0.5,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "bb8cf6e",
+      "subject": "Claude's sign-in is read fresh each time she wakes, so a renewed one is use",
+      "seed": "internal/signin/signin.go",
+      "n_targets": 4,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 1.0
+        },
+        "static_ast": {
+          "r10": 0.25,
+          "r20": 0.5,
+          "p10": 0.1,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.25,
+          "r20": 0.5,
+          "p10": 0.1,
+          "test_r": 1.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.25,
+          "r20": 0.5,
+          "p10": 0.1,
+          "test_r": 1.0
+        }
+      }
+    },
+    {
+      "hash": "7fb8aa9",
+      "subject": "Stopping everything keeps every job's place and resuming goes on from there",
+      "seed": "internal/hands/way.go",
+      "n_targets": 9,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.222,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.444,
+          "r20": 0.556,
+          "p10": 0.4,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.444,
+          "r20": 0.556,
+          "p10": 0.4,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.444,
+          "r20": 0.556,
+          "p10": 0.4,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "7646aa9",
+      "subject": "A finished thing opens at its right size and keeps running while the conver",
+      "seed": "internal/door/page/static/things.js",
+      "n_targets": 6,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.167,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.167,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.333,
+          "r20": 0.5,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.667,
+          "r20": 0.833,
+          "p10": 0.4,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "3172aa4",
+      "subject": "The administrator's commands run as Kaylee's own account, and the invented ",
+      "seed": "internal/demo/looking.go",
+      "n_targets": 8,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.333,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.25,
+          "r20": 0.375,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.25,
+          "r20": 0.375,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.375,
+          "r20": 0.375,
+          "p10": 0.3,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "dbe19d5",
+      "subject": "On a server the administrator's commands run as Kaylee's own account, so a ",
+      "seed": "internal/demo/jobs.go",
+      "n_targets": 2,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.5,
+          "r20": 0.5,
+          "p10": 0.167,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.5,
+          "r20": 0.5,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "6469af3",
+      "subject": "The finished thing stands largest in the conversation, a stop shows with on",
+      "seed": "internal/door/page/static/page.css",
+      "n_targets": 7,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.143,
+          "r20": 0.143,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.714,
+          "r20": 0.714,
+          "p10": 0.5,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "200199c",
+      "subject": "wip",
+      "seed": "internal/drill/drill.go",
+      "n_targets": 2,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": 0.0
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 1.0,
+          "p10": 0.0,
+          "test_r": 0.0
+        },
+        "ast_contracts": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": 0.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": 0.0
+        }
+      }
+    },
+    {
+      "hash": "97bf2a0",
+      "subject": "wip",
+      "seed": "internal/drill/drills.go",
+      "n_targets": 6,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.167,
+          "r20": 0.167,
+          "p10": 0.143,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.167,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.167,
+          "r20": 0.167,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.167,
+          "r20": 0.167,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "8606c4f",
+      "subject": "Stepping aside shows only what is said there, a failing part never takes th",
+      "seed": "internal/door/talk.go",
+      "n_targets": 4,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.25,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 0.75,
+          "p10": 0.2,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "cd62b27",
+      "subject": "What he goes on saying in the terminal can be brought in again: only the ne",
+      "seed": "internal/parts/talk/views.go",
+      "n_targets": 3,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "948c963",
+      "subject": "The tide app reads well on a phone, the demo has a backup of its own that i",
+      "seed": "internal/demo/things/tides.html",
+      "n_targets": 7,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.143,
+          "r20": 0.143,
+          "p10": 0.125,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.286,
+          "r20": 0.286,
+          "p10": 0.2,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "818dca3",
+      "subject": "wip minds",
+      "seed": "internal/minds/minds.go",
+      "n_targets": 5,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.4,
+          "r20": 0.4,
+          "p10": 1.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.4,
+          "r20": 0.4,
+          "p10": 1.0,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.4,
+          "r20": 0.4,
+          "p10": 1.0,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "4e15435",
+      "subject": "Help for one thing says everything about it, also the parts inside",
+      "seed": "cmd/overmind/ask.go",
+      "n_targets": 3,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "e4157ee",
+      "subject": "When her machine is gone, a page that is open says so within seconds and si",
+      "seed": "away/src/index.js",
+      "n_targets": 4,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.5,
+          "r20": 0.75,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.5,
+          "r20": 0.75,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 0.75,
+          "p10": 0.2,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "9f6be4e",
+      "subject": "A key taken out of a message can be put in the vault right beside it, and a",
+      "seed": "internal/parts/keys/asks.go",
+      "n_targets": 8,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.125,
+          "r20": 0.125,
+          "p10": 0.5,
+          "test_r": 0.0
+        },
+        "static_ast": {
+          "r10": 0.125,
+          "r20": 0.125,
+          "p10": 0.1,
+          "test_r": 0.0
+        },
+        "ast_contracts": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.2,
+          "test_r": 0.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.25,
+          "r20": 0.5,
+          "p10": 0.2,
+          "test_r": 0.0
+        }
+      }
+    },
+    {
+      "hash": "868a003",
+      "subject": "wip",
+      "seed": "internal/hands/visitors.go",
+      "n_targets": 4,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.25,
+          "r20": 0.25,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "7f0afa3",
+      "subject": "An agent works in a box of its own here, with limits, no way around the gat",
+      "seed": "internal/hands/machine/box.go",
+      "n_targets": 11,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.364,
+          "r20": 0.364,
+          "p10": 0.667,
+          "test_r": 1.0
+        },
+        "static_ast": {
+          "r10": 0.455,
+          "r20": 0.545,
+          "p10": 0.5,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.455,
+          "r20": 0.545,
+          "p10": 0.5,
+          "test_r": 1.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.455,
+          "r20": 0.545,
+          "p10": 0.5,
+          "test_r": 1.0
+        }
+      }
+    },
+    {
+      "hash": "97d53ab",
+      "subject": "Her favorite engine is awake again right after a crash and takes the next m",
+      "seed": "internal/voice/thread.go",
+      "n_targets": 11,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.364,
+          "r20": 0.455,
+          "p10": 0.4,
+          "test_r": 0.0
+        },
+        "static_ast": {
+          "r10": 0.364,
+          "r20": 0.545,
+          "p10": 0.4,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.364,
+          "r20": 0.545,
+          "p10": 0.4,
+          "test_r": 0.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.455,
+          "r20": 0.545,
+          "p10": 0.5,
+          "test_r": 0.0
+        }
+      }
+    },
+    {
+      "hash": "a91e382",
+      "subject": "Every session and every old row comes in whole however long it is, one unre",
+      "seed": "internal/bringin/old/old.go",
+      "n_targets": 6,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.167,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.167,
+          "r20": 0.333,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.0,
+          "r20": 0.333,
+          "p10": 0.0,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "433d198",
+      "subject": "What is found reads as plain words, opens where it came from, and looks rig",
+      "seed": "internal/door/page/static/search.css",
+      "n_targets": 8,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.375,
+          "r20": 0.375,
+          "p10": 0.3,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.75,
+          "r20": 0.875,
+          "p10": 0.6,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "cdc0ad7",
+      "subject": "What is known is read again three times as fast, and what an agent is given",
+      "seed": "internal/parts/knows/find.go",
+      "n_targets": 3,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 1.0,
+          "r20": 1.0,
+          "p10": 0.3,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 1.0,
+          "r20": 1.0,
+          "p10": 0.3,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.667,
+          "r20": 0.667,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.667,
+          "r20": 1.0,
+          "p10": 0.2,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "82e38d4",
+      "subject": "However the hands or an agent die, a job is done once and by the same agent",
+      "seed": "internal/hands/work.go",
+      "n_targets": 6,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.5,
+          "r20": 0.5,
+          "p10": 0.3,
+          "test_r": 1.0
+        },
+        "static_ast": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": 1.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 0.5,
+          "p10": 0.3,
+          "test_r": 1.0
+        }
+      }
+    },
+    {
+      "hash": "5ac5c6e",
+      "subject": "A backup is only called one when everything is really there, and the front ",
+      "seed": "cmd/overmind/care.go",
+      "n_targets": 2,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "1baf87c",
+      "subject": "The demo starts quiet on a machine with nothing on it, where a stand-in ans",
+      "seed": "internal/demo/looking.go",
+      "n_targets": 3,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.667,
+          "r20": 0.667,
+          "p10": 0.333,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.667,
+          "r20": 1.0,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.667,
+          "r20": 1.0,
+          "p10": 0.2,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 1.0,
+          "r20": 1.0,
+          "p10": 0.3,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "6b1029a",
+      "subject": "The briefing also shows what is finished and waits for a yes, and what is a",
+      "seed": "internal/door/asks.go",
+      "n_targets": 2,
+      "n_tests": 0,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "static_ast": {
+          "r10": 0.0,
+          "r20": 0.0,
+          "p10": 0.0,
+          "test_r": null
+        },
+        "ast_contracts": {
+          "r10": 0.5,
+          "r20": 0.5,
+          "p10": 0.1,
+          "test_r": null
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.5,
+          "r20": 1.0,
+          "p10": 0.1,
+          "test_r": null
+        }
+      }
+    },
+    {
+      "hash": "600af22",
+      "subject": "A job shows what it looked up and how it was handed out, more work than the",
+      "seed": "internal/hands/seat.go",
+      "n_targets": 6,
+      "n_tests": 1,
+      "by_mode": {
+        "dir_only": {
+          "r10": 0.167,
+          "r20": 0.167,
+          "p10": 0.1,
+          "test_r": 1.0
+        },
+        "static_ast": {
+          "r10": 0.167,
+          "r20": 0.167,
+          "p10": 0.1,
+          "test_r": 1.0
+        },
+        "ast_contracts": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": 1.0
+        },
+        "ast_contracts_cochange": {
+          "r10": 0.333,
+          "r20": 0.333,
+          "p10": 0.2,
+          "test_r": 1.0
+        }
+      }
+    }
+  ],
+  "boat_trace_summary": {
+    "n_jobs": 11,
+    "total_steps": 2465,
+    "grep_steps": 889,
+    "read_steps": 536,
+    "discovery_steps": 1425,
+    "discovery_share": 0.5781,
+    "pre_edit_discovery": 568,
+    "mean_graph_r20": 0.3081,
+    "est_grep_turns_saved": 170
+  },
+  "boat_traces": [
+    {
+      "job_id": "job-06ha1pdb8qhrhb88",
+      "title": "Stage, version B: chat beside a stage",
+      "commit": "9c9b1f0",
+      "total_steps": 578,
+      "grep_steps": 192,
+      "read_steps": 148,
+      "edit_steps": 46,
+      "test_steps": 44,
+      "first_edit_step": 50,
+      "pre_edit_discovery": 37,
+      "touched_code": 17,
+      "touched_tests": 0,
+      "seed": "internal/demo/month.go",
+      "graph_r20": 0.0,
+      "graph_test_r": null,
+      "est_grep_turns_saved": 0,
+      "tokens_in": 580315,
+      "worth": 19.610527799999996
+    },
+    {
+      "job_id": "job-06ha1uh4oml1kavu",
+      "title": "Make it true: Overmind needs a persistent view that shows me ever",
+      "commit": "ca4212a",
+      "total_steps": 185,
+      "grep_steps": 56,
+      "read_steps": 47,
+      "edit_steps": 4,
+      "test_steps": 28,
+      "first_edit_step": 32,
+      "pre_edit_discovery": 25,
+      "touched_code": 21,
+      "touched_tests": 3,
+      "seed": "internal/door/activity.go",
+      "graph_r20": 0.2,
+      "graph_test_r": 0.333,
+      "est_grep_turns_saved": 7,
+      "tokens_in": 354611,
+      "worth": 8.329457799999998
+    },
+    {
+      "job_id": "job-06ha2oprghnjf11m",
+      "title": "Finished work goes live by itself",
+      "commit": "ab08aae",
+      "total_steps": 235,
+      "grep_steps": 121,
+      "read_steps": 43,
+      "edit_steps": 14,
+      "test_steps": 37,
+      "first_edit_step": 39,
+      "pre_edit_discovery": 35,
+      "touched_code": 7,
+      "touched_tests": 1,
+      "seed": "internal/hands/landing.go",
+      "graph_r20": 0.333,
+      "graph_test_r": 1.0,
+      "est_grep_turns_saved": 26,
+      "tokens_in": 32903,
+      "worth": 16.843222200000003
+    },
+    {
+      "job_id": "job-06ha7331q298fjml",
+      "title": "The new Overmind opens at overmind.mistystep.io, brought up to da",
+      "commit": "256b1b2",
+      "total_steps": 76,
+      "grep_steps": 34,
+      "read_steps": 5,
+      "edit_steps": 4,
+      "test_steps": 10,
+      "first_edit_step": 18,
+      "pre_edit_discovery": 5,
+      "touched_code": 28,
+      "touched_tests": 4,
+      "seed": "away/src/index.js",
+      "graph_r20": 0.185,
+      "graph_test_r": 0.5,
+      "est_grep_turns_saved": 4,
+      "tokens_in": 182003,
+      "worth": 0
+    },
+    {
+      "job_id": "job-06ha7331rj8i1ito",
+      "title": "The chat: a box that stays beautiful when it is full, one thread,",
+      "commit": "c8c8d61",
+      "total_steps": 166,
+      "grep_steps": 64,
+      "read_steps": 50,
+      "edit_steps": 8,
+      "test_steps": 16,
+      "first_edit_step": 59,
+      "pre_edit_discovery": 52,
+      "touched_code": 21,
+      "touched_tests": 0,
+      "seed": "internal/door/live.go",
+      "graph_r20": 0.2,
+      "graph_test_r": null,
+      "est_grep_turns_saved": 8,
+      "tokens_in": 261197,
+      "worth": 9.7739978
+    },
+    {
+      "job_id": "job-06ha7nvdtqjso36f",
+      "title": "Many changes go live side by side, in minutes",
+      "commit": "06a4f96",
+      "total_steps": 255,
+      "grep_steps": 103,
+      "read_steps": 36,
+      "edit_steps": 5,
+      "test_steps": 16,
+      "first_edit_step": 78,
+      "pre_edit_discovery": 45,
+      "touched_code": 28,
+      "touched_tests": 4,
+      "seed": "internal/hands/attend.go",
+      "graph_r20": 0.333,
+      "graph_test_r": 0.5,
+      "est_grep_turns_saved": 22,
+      "tokens_in": 585373,
+      "worth": 0
+    },
+    {
+      "job_id": "job-06ha7nvdvniaqd7l",
+      "title": "A room for every wish, with everybody at work in it",
+      "commit": "802e5bc",
+      "total_steps": 385,
+      "grep_steps": 112,
+      "read_steps": 23,
+      "edit_steps": 6,
+      "test_steps": 14,
+      "first_edit_step": 76,
+      "pre_edit_discovery": 30,
+      "touched_code": 21,
+      "touched_tests": 1,
+      "seed": "internal/door/activity.go",
+      "graph_r20": 0.15,
+      "graph_test_r": 1.0,
+      "est_grep_turns_saved": 11,
+      "tokens_in": 392711,
+      "worth": 0
+    },
+    {
+      "job_id": "job-06ha89k50a80e8oh",
+      "title": "What Kaylee passes to agents never lands on Phaedrus's stage",
+      "commit": "63e8fc8",
+      "total_steps": 99,
+      "grep_steps": 30,
+      "read_steps": 5,
+      "edit_steps": 0,
+      "test_steps": 5,
+      "first_edit_step": 99,
+      "pre_edit_discovery": 35,
+      "touched_code": 12,
+      "touched_tests": 1,
+      "seed": "cmd/overmind/ask.go",
+      "graph_r20": 0.273,
+      "graph_test_r": 1.0,
+      "est_grep_turns_saved": 5,
+      "tokens_in": 134630,
+      "worth": 0
+    },
+    {
+      "job_id": "job-06haimrm8bt15smm",
+      "title": "Pomodoro zoom-out loop for long-running agents",
+      "commit": "df2b50d",
+      "total_steps": 78,
+      "grep_steps": 22,
+      "read_steps": 36,
+      "edit_steps": 0,
+      "test_steps": 7,
+      "first_edit_step": 78,
+      "pre_edit_discovery": 58,
+      "touched_code": 15,
+      "touched_tests": 3,
+      "seed": "internal/hands/attend.go",
+      "graph_r20": 0.286,
+      "graph_test_r": 0.667,
+      "est_grep_turns_saved": 4,
+      "tokens_in": 419964,
+      "worth": 0
+    },
+    {
+      "job_id": "job-06haiueufv3o0bnm",
+      "title": "Rebase and land Tavern (resolve conflicts with current live Overm",
+      "commit": "3cf2bac",
+      "total_steps": 246,
+      "grep_steps": 108,
+      "read_steps": 107,
+      "edit_steps": 0,
+      "test_steps": 21,
+      "first_edit_step": 246,
+      "pre_edit_discovery": 215,
+      "touched_code": 14,
+      "touched_tests": 4,
+      "seed": "cmd/overmind/tavern.go",
+      "graph_r20": 1.0,
+      "graph_test_r": 0.5,
+      "est_grep_turns_saved": 70,
+      "tokens_in": 12232085,
+      "worth": 0.13964969540000002
+    },
+    {
+      "job_id": "job-06haj2cc1964qs1p",
+      "title": "Save only real workspace changes so local disk and R2 stop growin",
+      "commit": "800691d",
+      "total_steps": 162,
+      "grep_steps": 47,
+      "read_steps": 36,
+      "edit_steps": 4,
+      "test_steps": 16,
+      "first_edit_step": 38,
+      "pre_edit_discovery": 31,
+      "touched_code": 8,
+      "touched_tests": 4,
+      "seed": "internal/hands/attend.go",
+      "graph_r20": 0.429,
+      "graph_test_r": 0.25,
+      "est_grep_turns_saved": 13,
+      "tokens_in": 506624,
+      "worth": 0
+    }
+  ]
+}

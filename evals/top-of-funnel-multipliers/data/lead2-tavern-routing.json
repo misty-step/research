@@ -1,0 +1,205 @@
+{
+  "run_at": "2026-12-26T03:26:37.625Z",
+  "models": {
+    "primary": "liquid/d1.3-ultra",
+    "outside_judge": "google/gemini-decision-2"
+  },
+  "corpus": {
+    "n_jobs": 15,
+    "n_posts": 30,
+    "total_pairs": 450,
+    "self_echoes_skipped": 0,
+    "evaluated_pairs": 450,
+    "post_n_range": [
+      2701,
+      2892
+    ]
+  },
+  "live_telemetry": {
+    "liquid_ok": 450,
+    "liquid_p50_ms": 228,
+    "liquid_p95_ms": 425,
+    "liquid_cost_usd": 0.011802,
+    "liquid_cost_per_1k_usd": 0.0262,
+    "zero_output_token_pct": 1,
+    "gemini_audit_ok": 59,
+    "gemini_p50_ms": 125,
+    "gemini_cost_usd": 0.004072,
+    "total_spend_usd": 0.015875,
+    "hard_cap_usd": 0.2,
+    "agreement_pct": 0.9661,
+    "cohens_kappa": 0.8554,
+    "low_stratum_fn_audit": {
+      "checked": 20,
+      "positives": 0
+    }
+  },
+  "audit_strategies": {
+    "current_tellsTavern_same_proj_fts": {
+      "tp": 4,
+      "fp": 7,
+      "fn": 4,
+      "tn": 44,
+      "precision": 0.3636,
+      "recall": 0.5,
+      "f1": 0.4211,
+      "f05": 0.3846,
+      "noise_reduction": 0.8627,
+      "cross_project_recall": 0,
+      "delivered": 11
+    },
+    "unfiltered_broadcast": {
+      "tp": 8,
+      "fp": 51,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.1356,
+      "recall": 1,
+      "f1": 0.2388,
+      "f05": 0.1639,
+      "noise_reduction": 0,
+      "cross_project_recall": 1,
+      "delivered": 59
+    },
+    "cross_project_bm25_top3": {
+      "tp": 7,
+      "fp": 9,
+      "fn": 1,
+      "tn": 42,
+      "precision": 0.4375,
+      "recall": 0.875,
+      "f1": 0.5833,
+      "f05": 0.4861,
+      "noise_reduction": 0.8235,
+      "cross_project_recall": 1,
+      "delivered": 16
+    },
+    "liquid_tau_030": {
+      "tp": 8,
+      "fp": 7,
+      "fn": 0,
+      "tn": 44,
+      "precision": 0.5333,
+      "recall": 1,
+      "f1": 0.6957,
+      "f05": 0.5882,
+      "noise_reduction": 0.8627,
+      "cross_project_recall": 1,
+      "delivered": 15
+    },
+    "liquid_tau_050": {
+      "tp": 7,
+      "fp": 1,
+      "fn": 1,
+      "tn": 50,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "f05": 0.875,
+      "noise_reduction": 0.9804,
+      "cross_project_recall": 1,
+      "delivered": 8
+    },
+    "liquid_tau_065": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "tn": 51,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "f05": 0.8333,
+      "noise_reduction": 1,
+      "cross_project_recall": 0.25,
+      "delivered": 4
+    },
+    "liquid_tau_080": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 7,
+      "tn": 51,
+      "precision": 1,
+      "recall": 0.125,
+      "f1": 0.2222,
+      "f05": 0.4167,
+      "noise_reduction": 1,
+      "cross_project_recall": 0,
+      "delivered": 1
+    }
+  },
+  "full_board_thresholds": {
+    "tau_30": {
+      "delivered_pairs": 19,
+      "total_pairs": 450,
+      "delivery_rate": 0.0422,
+      "noise_suppressed_pct": 0.9578,
+      "avg_posts_per_job": 1.27,
+      "urgent_push_pairs": 0,
+      "batch_digest_pairs": 19,
+      "cross_project_delivered": 9
+    },
+    "tau_50": {
+      "delivered_pairs": 8,
+      "total_pairs": 450,
+      "delivery_rate": 0.0178,
+      "noise_suppressed_pct": 0.9822,
+      "avg_posts_per_job": 0.53,
+      "urgent_push_pairs": 0,
+      "batch_digest_pairs": 8,
+      "cross_project_delivered": 4
+    },
+    "tau_65": {
+      "delivered_pairs": 4,
+      "total_pairs": 450,
+      "delivery_rate": 0.0089,
+      "noise_suppressed_pct": 0.9911,
+      "avg_posts_per_job": 0.27,
+      "urgent_push_pairs": 0,
+      "batch_digest_pairs": 4,
+      "cross_project_delivered": 1
+    },
+    "tau_80": {
+      "delivered_pairs": 1,
+      "total_pairs": 450,
+      "delivery_rate": 0.0022,
+      "noise_suppressed_pct": 0.9978,
+      "avg_posts_per_job": 0.07,
+      "urgent_push_pairs": 0,
+      "batch_digest_pairs": 1,
+      "cross_project_delivered": 0
+    }
+  },
+  "two_stage_funnel": {
+    "stage1_kept": 450,
+    "stage1_skipped": 0,
+    "stage1_savings_pct": 0,
+    "stage1_dropped_positives": 0,
+    "megaswarm_50x200_full_usd_day": 0.2623,
+    "megaswarm_50x200_funnel_usd_day": 0.2623
+  },
+  "prompt_cache_model": {
+    "metered_runs": 400,
+    "total_uncached_tokens_in": 74528173,
+    "total_cached_tokens": 2652224174,
+    "total_input_tokens": 2726752347,
+    "weighted_cache_ratio": 0.9727,
+    "median_cache_ratio": 0.9528,
+    "avg_total_input_tokens_per_run": 6816881,
+    "prefix_bust_cost_multiplier": 8.03
+  },
+  "top_cross_project_catches": [
+    {
+      "job_id": "job-06hb0k5fjd506og0",
+      "job_project": "proviso",
+      "job_title": "Proviso: fix edge UTM/click-ID cookie, PostHog , mobile onboarding friction & loud Sentry telemetry",
+      "post_n": 2723,
+      "post_project": "supercortex",
+      "post_kind": "found",
+      "post_title": "Ads & Marketing System Audit: dial in PitchRail, Proviso & studio paid campaigns (read-only + blueprint)",
+      "p_rel": 0.775,
+      "p_urg": 0.488,
+      "gemini_p_rel": 0.892,
+      "caught_by_tellsTavern": false
+    }
+  ]
+}

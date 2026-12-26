@@ -1,0 +1,1365 @@
+{
+  "repo": "overmind",
+  "window_days": 30,
+  "total_commits": 428,
+  "fix_commits": 92,
+  "date_min": "2026-12-22T23:24:10+00:00",
+  "date_max": "2026-12-25T16:51:48-08:00",
+  "top_files": [
+    {
+      "path": "internal/door/talk.go",
+      "subsystem": "internal/door",
+      "commits": 28,
+      "fixCommits": 12,
+      "add": 493,
+      "del": 174,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 1,
+          "del": 1,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "2609b71",
+          "date": "2026-12-23",
+          "add": 11,
+          "del": 0,
+          "subject": "Taken back: Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "7644119",
+          "date": "2026-12-23",
+          "add": 0,
+          "del": 11,
+          "subject": "Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "d5c08c5",
+          "date": "2026-12-23",
+          "add": 0,
+          "del": 1,
+          "subject": "Four places instead of fourteen; what answers never breaks letter by letter; nobody waits for the pr"
+        },
+        {
+          "hash": "ca9a2ff",
+          "date": "2026-12-23",
+          "add": 26,
+          "del": 11,
+          "subject": "A short answer or a question of hers never folds away: a line between steps folds only when a whole "
+        },
+        {
+          "hash": "e7fc8a2",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 0,
+          "subject": "What needs Phaedrus never stands in the conversation: it has one place, in a card that can be decide"
+        },
+        {
+          "hash": "b9f0391",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 0,
+          "subject": "Read wide tables without splitting metres from their numbers. Open a file or ask to save it, with a "
+        },
+        {
+          "hash": "0baa4c1",
+          "date": "2026-12-23",
+          "add": 5,
+          "del": 0,
+          "subject": "Let Phaedrus claim a device with a passkey. Keep their first message through cancellation, reload an"
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 0,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        },
+        {
+          "hash": "14111a4",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Stepping aside shows only what is said there, a failing part never takes the conversation with it, a"
+        },
+        {
+          "hash": "8606c4f",
+          "date": "2026-12-23",
+          "add": 39,
+          "del": 22,
+          "subject": "Stepping aside shows only what is said there, a failing part never takes the conversation with it, a"
+        },
+        {
+          "hash": "6469af3",
+          "date": "2026-12-23",
+          "add": 10,
+          "del": 0,
+          "subject": "The finished thing stands largest in the conversation, a stop shows with one press to go on, and ear"
+        }
+      ],
+      "loc": 320,
+      "churn": 667,
+      "delRatio": 0.261,
+      "fixDensity": 0.429,
+      "score": 98.41
+    },
+    {
+      "path": "internal/voice/thread.go",
+      "subsystem": "internal/voice",
+      "commits": 29,
+      "fixCommits": 12,
+      "add": 1012,
+      "del": 173,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 20,
+          "del": 3,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 42,
+          "del": 4,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "1901492",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Only the standing orders that somebody asked for run by themselves, and other words for one drop not"
+        },
+        {
+          "hash": "b751e76",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 3,
+          "subject": "An empty answer never reaches Phaedrus: \"(nothing)\" in any spelling is passed over and the next engi"
+        },
+        {
+          "hash": "ce3c2a7",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 2,
+          "subject": "A stop of Phaedrus's reaches only the jobs given away in that conversation, a dictation that arrives"
+        },
+        {
+          "hash": "20dbea1",
+          "date": "2026-12-23",
+          "add": 20,
+          "del": 0,
+          "subject": "An engine that lost the conversation is told it again at once, the one that waits hears every answer"
+        },
+        {
+          "hash": "baf3b0c",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 0,
+          "subject": "She is here only while there is a way out: a company that cannot be reached is passed over, a machin"
+        },
+        {
+          "hash": "317c8de",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "A conversation of 400 MB from another computer comes in within a minute, whole and once, while she g"
+        },
+        {
+          "hash": "a25fcf4",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 2,
+          "subject": "When every subscription is out, Claude Sonnet, Gemini Neon and DeepSeek take a message from each oth"
+        },
+        {
+          "hash": "5a29ec0",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 3,
+          "subject": "No engine sees the sign-in of another, and after a stop she also names what an engine had begun in t"
+        },
+        {
+          "hash": "97d53ab",
+          "date": "2026-12-23",
+          "add": 88,
+          "del": 50,
+          "subject": "Her favorite engine is awake again right after a crash and takes the next message, a cancelled sign-"
+        },
+        {
+          "hash": "f81d6c6",
+          "date": "2026-12-23",
+          "add": 42,
+          "del": 5,
+          "subject": "A command she left running keeps her answer open: stop ends it, she says how it ended, and handed-ov"
+        }
+      ],
+      "loc": 840,
+      "churn": 1185,
+      "delRatio": 0.146,
+      "fixDensity": 0.414,
+      "score": 97.34
+    },
+    {
+      "path": "internal/parts/knows/search.go",
+      "subsystem": "internal/parts/knows",
+      "commits": 38,
+      "fixCommits": 12,
+      "add": 598,
+      "del": 133,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 2,
+          "del": 2,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 2,
+          "del": 2,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "63e8fc8",
+          "date": "2026-12-24",
+          "add": 1,
+          "del": 1,
+          "subject": "What Kaylee passes to agents never lands on Phaedrus's stage From /work/job-06ha89k50a80e8oh"
+        },
+        {
+          "hash": "d1bc69b",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "An error that hurts somebody in one of our products starts the work on it by itself, once; the page "
+        },
+        {
+          "hash": "e32c1c4",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Simulated people live a day in our products and never in a real one; what hurt them most is mended o"
+        },
+        {
+          "hash": "af2e037",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 0,
+          "subject": "A change to Overmind that passed its check goes live by itself, one at a time, and comes out again i"
+        },
+        {
+          "hash": "e7fc8a2",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 0,
+          "subject": "What needs Phaedrus never stands in the conversation: it has one place, in a card that can be decide"
+        },
+        {
+          "hash": "f6a8865",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Whoever comes through their own sign-in at Cloudflare is in, on any device: no word, no press, no pa"
+        },
+        {
+          "hash": "29c39e2",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 1,
+          "subject": "Only a device they touched speaks as Phaedrus: the word, a key and the server's own terminal never d"
+        },
+        {
+          "hash": "02260d6",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "When Kaylee is gone, a second way that needs no browser rings too, once, and again when she is back;"
+        },
+        {
+          "hash": "fdcc212",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 0,
+          "subject": "The Keys page shows the one year-long key Claude runs on, when it runs out, and replaces it without "
+        },
+        {
+          "hash": "68179cb",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "What is known is read again three times as fast, and what an agent is given names each thing once"
+        }
+      ],
+      "loc": 466,
+      "churn": 731,
+      "delRatio": 0.182,
+      "fixDensity": 0.316,
+      "score": 93.55
+    },
+    {
+      "path": "internal/door/page/talk.html",
+      "subsystem": "internal/door/page",
+      "commits": 32,
+      "fixCommits": 10,
+      "add": 296,
+      "del": 158,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 4,
+          "del": 8,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "d5c08c5",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "Four places instead of fourteen; what answers never breaks letter by letter; nobody waits for the pr"
+        },
+        {
+          "hash": "b367464",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "Show None when chosen and leave effort blank when it was never reported"
+        },
+        {
+          "hash": "b9f0391",
+          "date": "2026-12-23",
+          "add": 10,
+          "del": 1,
+          "subject": "Read wide tables without splitting metres from their numbers. Open a file or ask to save it, with a "
+        },
+        {
+          "hash": "0baa4c1",
+          "date": "2026-12-23",
+          "add": 12,
+          "del": 1,
+          "subject": "Let Phaedrus claim a device with a passkey. Keep their first message through cancellation, reload an"
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 43,
+          "del": 21,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        },
+        {
+          "hash": "fdcc212",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "The Keys page shows the one year-long key Claude runs on, when it runs out, and replaces it without "
+        },
+        {
+          "hash": "dda84dc",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 1,
+          "subject": "Stopping everything also ends visits and trials, the page says at once what was in the middle, and i"
+        },
+        {
+          "hash": "8606c4f",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Stepping aside shows only what is said there, a failing part never takes the conversation with it, a"
+        },
+        {
+          "hash": "6469af3",
+          "date": "2026-12-23",
+          "add": 5,
+          "del": 2,
+          "subject": "The finished thing stands largest in the conversation, a stop shows with one press to go on, and ear"
+        }
+      ],
+      "loc": 139,
+      "churn": 454,
+      "delRatio": 0.348,
+      "fixDensity": 0.313,
+      "score": 82.5
+    },
+    {
+      "path": "internal/door/page/static/views.js",
+      "subsystem": "internal/door/page",
+      "commits": 32,
+      "fixCommits": 9,
+      "add": 1004,
+      "del": 267,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 4,
+          "del": 4,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 1,
+          "del": 1,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "63e8fc8",
+          "date": "2026-12-24",
+          "add": 34,
+          "del": 9,
+          "subject": "What Kaylee passes to agents never lands on Phaedrus's stage From /work/job-06ha89k50a80e8oh"
+        },
+        {
+          "hash": "2609b71",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Taken back: Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "7644119",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "d5c08c5",
+          "date": "2026-12-23",
+          "add": 10,
+          "del": 5,
+          "subject": "Four places instead of fourteen; what answers never breaks letter by letter; nobody waits for the pr"
+        },
+        {
+          "hash": "1901492",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Only the standing orders that somebody asked for run by themselves, and other words for one drop not"
+        },
+        {
+          "hash": "e7fc8a2",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 3,
+          "subject": "What needs Phaedrus never stands in the conversation: it has one place, in a card that can be decide"
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 251,
+          "del": 0,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        }
+      ],
+      "loc": 738,
+      "churn": 1271,
+      "delRatio": 0.21,
+      "fixDensity": 0.281,
+      "score": 77.85
+    },
+    {
+      "path": "internal/hands/attend.go",
+      "subsystem": "internal/hands",
+      "commits": 27,
+      "fixCommits": 9,
+      "add": 911,
+      "del": 162,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 6,
+          "del": 6,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 75,
+          "del": 17,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "800691d",
+          "date": "2026-12-24",
+          "add": 18,
+          "del": 3,
+          "subject": "Save only real workspace changes so local disk and R2 stop growing by ~45 GB/day From /work/job-06ha"
+        },
+        {
+          "hash": "844694b",
+          "date": "2026-12-24",
+          "add": 4,
+          "del": 0,
+          "subject": "Stop 0%-Claude death loops, keep Antigravity prompts untruncated, and fix Antigravity Boat runner"
+        },
+        {
+          "hash": "df2b50d",
+          "date": "2026-12-24",
+          "add": 33,
+          "del": 5,
+          "subject": "Pomodoro zoom-out loop for long-running agents From /work/job-06haimrm8bt15smm"
+        },
+        {
+          "hash": "5824394",
+          "date": "2026-12-22",
+          "add": 4,
+          "del": 6,
+          "subject": "A note among agents never breaks off somebody's work. Of 53 steps cut off on the evening of 22 Decem"
+        },
+        {
+          "hash": "17303a1",
+          "date": "2026-12-23",
+          "add": 10,
+          "del": 3,
+          "subject": "One job never stops the hands: a mistake in our own code costs what was being done and nothing else,"
+        },
+        {
+          "hash": "3409972",
+          "date": "2026-12-23",
+          "add": 8,
+          "del": 1,
+          "subject": "A replaced Claude key reaches every agent at work on any machine: it ends its step, starts again whe"
+        },
+        {
+          "hash": "eb87886",
+          "date": "2026-12-23",
+          "add": 14,
+          "del": 2,
+          "subject": "What is said to a working agent counts as heard within a second or so also when it ends in empty lin"
+        }
+      ],
+      "loc": 750,
+      "churn": 1073,
+      "delRatio": 0.151,
+      "fixDensity": 0.333,
+      "score": 72.3
+    },
+    {
+      "path": "internal/runner/harness.go",
+      "subsystem": "internal/runner",
+      "commits": 20,
+      "fixCommits": 10,
+      "add": 568,
+      "del": 62,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 7,
+          "del": 1,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 52,
+          "del": 20,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "844694b",
+          "date": "2026-12-24",
+          "add": 1,
+          "del": 1,
+          "subject": "Stop 0%-Claude death loops, keep Antigravity prompts untruncated, and fix Antigravity Boat runner"
+        },
+        {
+          "hash": "df2b50d",
+          "date": "2026-12-24",
+          "add": 57,
+          "del": 4,
+          "subject": "Pomodoro zoom-out loop for long-running agents From /work/job-06haimrm8bt15smm"
+        },
+        {
+          "hash": "b660042",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Codex asks before every step also when it thinks for Kaylee, and the text of a changed file is never"
+        },
+        {
+          "hash": "faaf75c",
+          "date": "2026-12-23",
+          "add": 16,
+          "del": 1,
+          "subject": "Every engine asks before every step: what needs a yes is refused with the way to propose it, nothing"
+        },
+        {
+          "hash": "3409972",
+          "date": "2026-12-23",
+          "add": 88,
+          "del": 8,
+          "subject": "A replaced Claude key reaches every agent at work on any machine: it ends its step, starts again whe"
+        },
+        {
+          "hash": "dda84dc",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 2,
+          "subject": "Stopping everything also ends visits and trials, the page says at once what was in the middle, and i"
+        },
+        {
+          "hash": "3ae0f56",
+          "date": "2026-12-23",
+          "add": 5,
+          "del": 5,
+          "subject": "A renewed sign-in is used by the very next agent, without starting anything again"
+        },
+        {
+          "hash": "2b2351f",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 2,
+          "subject": "Every job has a page that reads as a story: what came of it, what was asked, every step, and a way t"
+        }
+      ],
+      "loc": 507,
+      "churn": 630,
+      "delRatio": 0.098,
+      "fixDensity": 0.5,
+      "score": 70.82
+    },
+    {
+      "path": "internal/door/page/static/page.css",
+      "subsystem": "internal/door/page",
+      "commits": 33,
+      "fixCommits": 8,
+      "add": 564,
+      "del": 227,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 14,
+          "del": 5,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "d5c08c5",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 9,
+          "subject": "Four places instead of fourteen; what answers never breaks letter by letter; nobody waits for the pr"
+        },
+        {
+          "hash": "e7fc8a2",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 10,
+          "subject": "What needs Phaedrus never stands in the conversation: it has one place, in a card that can be decide"
+        },
+        {
+          "hash": "b9f0391",
+          "date": "2026-12-23",
+          "add": 17,
+          "del": 5,
+          "subject": "Read wide tables without splitting metres from their numbers. Open a file or ask to save it, with a "
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 6,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        },
+        {
+          "hash": "fdcc212",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 0,
+          "subject": "The Keys page shows the one year-long key Claude runs on, when it runs out, and replaces it without "
+        },
+        {
+          "hash": "8606c4f",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 0,
+          "subject": "Stepping aside shows only what is said there, a failing part never takes the conversation with it, a"
+        },
+        {
+          "hash": "6469af3",
+          "date": "2026-12-23",
+          "add": 9,
+          "del": 3,
+          "subject": "The finished thing stands largest in the conversation, a stop shows with one press to go on, and ear"
+        }
+      ],
+      "loc": 338,
+      "churn": 791,
+      "delRatio": 0.287,
+      "fixDensity": 0.242,
+      "score": 68.72
+    },
+    {
+      "path": "internal/door/page/static/page.js",
+      "subsystem": "internal/door/page",
+      "commits": 33,
+      "fixCommits": 8,
+      "add": 487,
+      "del": 171,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 47,
+          "del": 12,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "e7fc8a2",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "What needs Phaedrus never stands in the conversation: it has one place, in a card that can be decide"
+        },
+        {
+          "hash": "b9f0391",
+          "date": "2026-12-23",
+          "add": 13,
+          "del": 0,
+          "subject": "Read wide tables without splitting metres from their numbers. Open a file or ask to save it, with a "
+        },
+        {
+          "hash": "0baa4c1",
+          "date": "2026-12-23",
+          "add": 14,
+          "del": 3,
+          "subject": "Let Phaedrus claim a device with a passkey. Keep their first message through cancellation, reload an"
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 10,
+          "del": 65,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        },
+        {
+          "hash": "a49c12d",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "Typing stop in the menu stops everything with one more press"
+        },
+        {
+          "hash": "6469af3",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 2,
+          "subject": "The finished thing stands largest in the conversation, a stop shows with one press to go on, and ear"
+        },
+        {
+          "hash": "4a86aba",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 0,
+          "subject": "A new project opens its own page, and what he is writing is never redrawn under his hands"
+        }
+      ],
+      "loc": 317,
+      "churn": 658,
+      "delRatio": 0.26,
+      "fixDensity": 0.242,
+      "score": 65.42
+    },
+    {
+      "path": "internal/parts/work/verbs.go",
+      "subsystem": "internal/parts/work",
+      "commits": 22,
+      "fixCommits": 9,
+      "add": 568,
+      "del": 79,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 30,
+          "del": 3,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 71,
+          "del": 19,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "df2b50d",
+          "date": "2026-12-24",
+          "add": 26,
+          "del": 6,
+          "subject": "Pomodoro zoom-out loop for long-running agents From /work/job-06haimrm8bt15smm"
+        },
+        {
+          "hash": "63e8fc8",
+          "date": "2026-12-24",
+          "add": 2,
+          "del": 2,
+          "subject": "What Kaylee passes to agents never lands on Phaedrus's stage From /work/job-06ha89k50a80e8oh"
+        },
+        {
+          "hash": "e32c1c4",
+          "date": "2026-12-23",
+          "add": 6,
+          "del": 0,
+          "subject": "Simulated people live a day in our products and never in a real one; what hurt them most is mended o"
+        },
+        {
+          "hash": "ce3c2a7",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 3,
+          "subject": "A stop of Phaedrus's reaches only the jobs given away in that conversation, a dictation that arrives"
+        },
+        {
+          "hash": "258adf1",
+          "date": "2026-12-23",
+          "add": 5,
+          "del": 4,
+          "subject": "On the server itself overmind talk speaks beside the conversation instead of signing a device in, an"
+        },
+        {
+          "hash": "b8679ff",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 3,
+          "subject": "One word for one thing everywhere, and Overmind never says I: the short list is in AGENTS.md"
+        },
+        {
+          "hash": "eb87886",
+          "date": "2026-12-23",
+          "add": 9,
+          "del": 2,
+          "subject": "What is said to a working agent counts as heard within a second or so also when it ends in empty lin"
+        }
+      ],
+      "loc": 490,
+      "churn": 647,
+      "delRatio": 0.122,
+      "fixDensity": 0.409,
+      "score": 65.38
+    },
+    {
+      "path": "internal/hands/begin.go",
+      "subsystem": "internal/hands",
+      "commits": 33,
+      "fixCommits": 8,
+      "add": 752,
+      "del": 170,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 34,
+          "del": 14,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 71,
+          "del": 28,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "800691d",
+          "date": "2026-12-24",
+          "add": 68,
+          "del": 18,
+          "subject": "Save only real workspace changes so local disk and R2 stop growing by ~45 GB/day From /work/job-06ha"
+        },
+        {
+          "hash": "844694b",
+          "date": "2026-12-24",
+          "add": 2,
+          "del": 2,
+          "subject": "Stop 0%-Claude death loops, keep Antigravity prompts untruncated, and fix Antigravity Boat runner"
+        },
+        {
+          "hash": "e32c1c4",
+          "date": "2026-12-23",
+          "add": 6,
+          "del": 1,
+          "subject": "Simulated people live a day in our products and never in a real one; what hurt them most is mended o"
+        },
+        {
+          "hash": "1901492",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 8,
+          "subject": "Only the standing orders that somebody asked for run by themselves, and other words for one drop not"
+        },
+        {
+          "hash": "3409972",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 10,
+          "subject": "A replaced Claude key reaches every agent at work on any machine: it ends its step, starts again whe"
+        },
+        {
+          "hash": "3ae0f56",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 3,
+          "subject": "A renewed sign-in is used by the very next agent, without starting anything again"
+        }
+      ],
+      "loc": 583,
+      "churn": 922,
+      "delRatio": 0.184,
+      "fixDensity": 0.242,
+      "score": 64.69
+    },
+    {
+      "path": "internal/door/door.go",
+      "subsystem": "internal/door",
+      "commits": 25,
+      "fixCommits": 8,
+      "add": 550,
+      "del": 118,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 9,
+          "del": 2,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "2609b71",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 45,
+          "subject": "Taken back: Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "7644119",
+          "date": "2026-12-23",
+          "add": 45,
+          "del": 2,
+          "subject": "Agents at work shows everybody again; a page arrives whole or says why it could not open"
+        },
+        {
+          "hash": "e32c1c4",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 0,
+          "subject": "Simulated people live a day in our products and never in a real one; what hurt them most is mended o"
+        },
+        {
+          "hash": "f6a8865",
+          "date": "2026-12-23",
+          "add": 65,
+          "del": 21,
+          "subject": "Whoever comes through their own sign-in at Cloudflare is in, on any device: no word, no press, no pa"
+        },
+        {
+          "hash": "bab7d6a",
+          "date": "2026-12-23",
+          "add": 49,
+          "del": 3,
+          "subject": "After an update a browser never holds old scripts beside the new page: their address changes with th"
+        },
+        {
+          "hash": "29c39e2",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 0,
+          "subject": "Only a device they touched speaks as Phaedrus: the word, a key and the server's own terminal never d"
+        },
+        {
+          "hash": "889a033",
+          "date": "2026-12-23",
+          "add": 9,
+          "del": 5,
+          "subject": "He can come in from outside: a proxy's other address never keeps him out"
+        }
+      ],
+      "loc": 433,
+      "churn": 668,
+      "delRatio": 0.177,
+      "fixDensity": 0.32,
+      "score": 61.24
+    },
+    {
+      "path": "internal/voice/here.go",
+      "subsystem": "internal/voice",
+      "commits": 16,
+      "fixCommits": 9,
+      "add": 291,
+      "del": 53,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 1,
+          "del": 1,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "844694b",
+          "date": "2026-12-24",
+          "add": 52,
+          "del": 0,
+          "subject": "Stop 0%-Claude death loops, keep Antigravity prompts untruncated, and fix Antigravity Boat runner"
+        },
+        {
+          "hash": "e076aa0",
+          "date": "2026-12-23",
+          "add": 11,
+          "del": 2,
+          "subject": "Kaylee may think in silence. The watch starts her voice again only when nothing at all comes from it"
+        },
+        {
+          "hash": "b751e76",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "An empty answer never reaches Phaedrus: \"(nothing)\" in any spelling is passed over and the next engi"
+        },
+        {
+          "hash": "baf3b0c",
+          "date": "2026-12-23",
+          "add": 51,
+          "del": 3,
+          "subject": "She is here only while there is a way out: a company that cannot be reached is passed over, a machin"
+        },
+        {
+          "hash": "94d134d",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "A conversation of 400 MB from another computer comes in within a minute, whole and once, while she g"
+        },
+        {
+          "hash": "fdcc212",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "The Keys page shows the one year-long key Claude runs on, when it runs out, and replaces it without "
+        },
+        {
+          "hash": "97d53ab",
+          "date": "2026-12-23",
+          "add": 0,
+          "del": 26,
+          "subject": "Her favorite engine is awake again right after a crash and takes the next message, a cancelled sign-"
+        },
+        {
+          "hash": "f81d6c6",
+          "date": "2026-12-23",
+          "add": 4,
+          "del": 0,
+          "subject": "A command she left running keeps her answer open: stop ends it, she says how it ended, and handed-ov"
+        }
+      ],
+      "loc": 239,
+      "churn": 344,
+      "delRatio": 0.154,
+      "fixDensity": 0.563,
+      "score": 60.69
+    },
+    {
+      "path": "internal/hands/end.go",
+      "subsystem": "internal/hands",
+      "commits": 21,
+      "fixCommits": 7,
+      "add": 508,
+      "del": 204,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 1,
+          "del": 1,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "efb76f9",
+          "date": "2026-12-25",
+          "add": 6,
+          "del": 0,
+          "subject": "Look into what went wrong in Overmind, mend the cause and write in three sentences what we learn fro"
+        },
+        {
+          "hash": "800691d",
+          "date": "2026-12-24",
+          "add": 3,
+          "del": 1,
+          "subject": "Save only real workspace changes so local disk and R2 stop growing by ~45 GB/day From /work/job-06ha"
+        },
+        {
+          "hash": "e32c1c4",
+          "date": "2026-12-23",
+          "add": 6,
+          "del": 0,
+          "subject": "Simulated people live a day in our products and never in a real one; what hurt them most is mended o"
+        },
+        {
+          "hash": "1901492",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 23,
+          "subject": "Only the standing orders that somebody asked for run by themselves, and other words for one drop not"
+        },
+        {
+          "hash": "af2e037",
+          "date": "2026-12-23",
+          "add": 18,
+          "del": 2,
+          "subject": "A change to Overmind that passed its check goes live by itself, one at a time, and comes out again i"
+        },
+        {
+          "hash": "2845800",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "Nothing that Overmind's hands offer reaches Phaedrus: every checked change goes to Kaylee, and an ex"
+        }
+      ],
+      "loc": 305,
+      "churn": 712,
+      "delRatio": 0.287,
+      "fixDensity": 0.333,
+      "score": 59.16
+    },
+    {
+      "path": "internal/door/status.go",
+      "subsystem": "internal/door",
+      "commits": 19,
+      "fixCommits": 7,
+      "add": 393,
+      "del": 173,
+      "fixes": [
+        {
+          "hash": "62607da",
+          "date": "2026-12-25",
+          "add": 15,
+          "del": 33,
+          "subject": "Cap concurrent landing trials and cancel superseded speculative batches From /work/job-06hap1mv5mpb3"
+        },
+        {
+          "hash": "b367464",
+          "date": "2026-12-23",
+          "add": 2,
+          "del": 2,
+          "subject": "Show None when chosen and leave effort blank when it was never reported"
+        },
+        {
+          "hash": "0e30ba2",
+          "date": "2026-12-23",
+          "add": 20,
+          "del": 5,
+          "subject": "Build Kaylee’s conversation out of Manaburn. Keep What answers and the composer in hand while SOUL.m"
+        },
+        {
+          "hash": "fdcc212",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 1,
+          "subject": "The Keys page shows the one year-long key Claude runs on, when it runs out, and replaces it without "
+        },
+        {
+          "hash": "8e61c95",
+          "date": "2026-12-23",
+          "add": 1,
+          "del": 1,
+          "subject": "Every engine starts from what it can really wake again, follows new instructions, and is called by t"
+        },
+        {
+          "hash": "dda84dc",
+          "date": "2026-12-23",
+          "add": 3,
+          "del": 3,
+          "subject": "Stopping everything also ends visits and trials, the page says at once what was in the middle, and i"
+        },
+        {
+          "hash": "6469af3",
+          "date": "2026-12-23",
+          "add": 7,
+          "del": 0,
+          "subject": "The finished thing stands largest in the conversation, a stop shows with one press to go on, and ear"
+        }
+      ],
+      "loc": 221,
+      "churn": 566,
+      "delRatio": 0.306,
+      "fixDensity": 0.368,
+      "score": 57.95
+    }
+  ],
+  "top_subsystems": [
+    {
+      "subsystem": "internal/door",
+      "commits": 119,
+      "fixCommits": 33,
+      "add": 8597,
+      "del": 2097,
+      "churn": 10694,
+      "fileCount": 42,
+      "score": 306.16
+    },
+    {
+      "subsystem": "internal/door/page",
+      "commits": 138,
+      "fixCommits": 28,
+      "add": 20755,
+      "del": 3536,
+      "churn": 24291,
+      "fileCount": 139,
+      "score": 282.74
+    },
+    {
+      "subsystem": "internal/voice",
+      "commits": 84,
+      "fixCommits": 29,
+      "add": 10181,
+      "del": 1204,
+      "churn": 11385,
+      "fileCount": 53,
+      "score": 270.86
+    },
+    {
+      "subsystem": "internal/watch",
+      "commits": 69,
+      "fixCommits": 22,
+      "add": 9801,
+      "del": 1462,
+      "churn": 11263,
+      "fileCount": 41,
+      "score": 205.25
+    },
+    {
+      "subsystem": "internal/hands",
+      "commits": 78,
+      "fixCommits": 18,
+      "add": 12146,
+      "del": 2320,
+      "churn": 14466,
+      "fileCount": 41,
+      "score": 172.43
+    },
+    {
+      "subsystem": "cmd/overmind",
+      "commits": 78,
+      "fixCommits": 20,
+      "add": 3514,
+      "del": 715,
+      "churn": 4229,
+      "fileCount": 26,
+      "score": 167
+    },
+    {
+      "subsystem": "internal/parts/knows",
+      "commits": 54,
+      "fixCommits": 16,
+      "add": 2950,
+      "del": 505,
+      "churn": 3455,
+      "fileCount": 11,
+      "score": 130.37
+    },
+    {
+      "subsystem": "internal/runner",
+      "commits": 30,
+      "fixCommits": 13,
+      "add": 6953,
+      "del": 520,
+      "churn": 7473,
+      "fileCount": 19,
+      "score": 115.95
+    },
+    {
+      "subsystem": "internal/setup",
+      "commits": 29,
+      "fixCommits": 13,
+      "add": 2822,
+      "del": 485,
+      "churn": 3307,
+      "fileCount": 11,
+      "score": 105.35
+    },
+    {
+      "subsystem": "internal/parts/talk",
+      "commits": 37,
+      "fixCommits": 13,
+      "add": 1490,
+      "del": 245,
+      "churn": 1735,
+      "fileCount": 6,
+      "score": 96.97
+    }
+  ],
+  "top_cochange_pairs": [
+    {
+      "a": "internal/door/page/static/talk.js",
+      "b": "internal/door/page/talk.html",
+      "count": 14
+    },
+    {
+      "a": "internal/hands/begin.go",
+      "b": "internal/hands/work.go",
+      "count": 11
+    },
+    {
+      "a": "internal/door/page/static/page.js",
+      "b": "internal/door/page/talk.html",
+      "count": 11
+    },
+    {
+      "a": "internal/door/page/static/page.css",
+      "b": "internal/door/page/static/talk.js",
+      "count": 11
+    },
+    {
+      "a": "internal/hands/attend.go",
+      "b": "internal/hands/work.go",
+      "count": 10
+    },
+    {
+      "a": "internal/door/page/static/page.css",
+      "b": "internal/door/page/talk.html",
+      "count": 10
+    },
+    {
+      "a": "internal/hands/attend.go",
+      "b": "internal/hands/begin.go",
+      "count": 9
+    },
+    {
+      "a": "internal/hands/tell.go",
+      "b": "internal/hands/work.go",
+      "count": 9
+    },
+    {
+      "a": "internal/door/page/layout.html",
+      "b": "internal/door/page/talk.html",
+      "count": 9
+    },
+    {
+      "a": "internal/door/page/static/page.js",
+      "b": "internal/door/page/static/talk.js",
+      "count": 9
+    },
+    {
+      "a": "internal/door/page/static/page.css",
+      "b": "internal/door/page/static/page.js",
+      "count": 9
+    },
+    {
+      "a": "internal/voice/here.go",
+      "b": "internal/voice/thread.go",
+      "count": 9
+    }
+  ]
+}

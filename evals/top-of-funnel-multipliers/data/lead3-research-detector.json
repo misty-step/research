@@ -1,0 +1,780 @@
+{
+  "repo": "research",
+  "window_days": 30,
+  "total_commits": 72,
+  "fix_commits": 29,
+  "date_min": "2026-12-20T00:58:41+00:00",
+  "date_max": "2026-12-22T12:49:07+00:00",
+  "top_files": [
+    {
+      "path": "scripts/browser-check.mjs",
+      "subsystem": "scripts",
+      "commits": 26,
+      "fixCommits": 12,
+      "add": 1056,
+      "del": 497,
+      "fixes": [
+        {
+          "hash": "1f0595a",
+          "date": "2026-12-21",
+          "add": 2,
+          "del": 2,
+          "subject": "fix(eval): exact token-status table, rewrite provenance, plain setup names"
+        },
+        {
+          "hash": "f66fc71",
+          "date": "2026-12-21",
+          "add": 5,
+          "del": 0,
+          "subject": "fix(telemetry): beacons report the page's canonical path"
+        },
+        {
+          "hash": "380cfec",
+          "date": "2026-12-21",
+          "add": 20,
+          "del": 0,
+          "subject": "fix(telemetry): browser error beacons carry no error text"
+        },
+        {
+          "hash": "f0b7b51",
+          "date": "2026-12-21",
+          "add": 16,
+          "del": 5,
+          "subject": "fix(telemetry): no Referer on beacons; scrub error text in the browser"
+        },
+        {
+          "hash": "32410ea",
+          "date": "2026-12-20",
+          "add": 8,
+          "del": 0,
+          "subject": "fix(experiments): wrap Raw Ledger artifact links and sharpen HOLD synthesis copy"
+        },
+        {
+          "hash": "b0cd853",
+          "date": "2026-12-20",
+          "add": 2,
+          "del": 0,
+          "subject": "polish(experiments): quiet active chart chrome and plain-language readouts"
+        },
+        {
+          "hash": "975b757",
+          "date": "2026-12-20",
+          "add": 7,
+          "del": 0,
+          "subject": "fix(radar): keep the toolbar on one row while searching"
+        },
+        {
+          "hash": "4249131",
+          "date": "2026-12-20",
+          "add": 39,
+          "del": 0,
+          "subject": "fix(radar): models-only toggle, full-value phone menus, readable phone chart labels"
+        },
+        {
+          "hash": "4f3c76e",
+          "date": "2026-12-20",
+          "add": 8,
+          "del": 1,
+          "subject": "fix(radar): add SVG blip hit targets and prevent readout layout shift on hover"
+        },
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 58,
+          "del": 6,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 83,
+          "del": 13,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 40,
+          "del": 9,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 560,
+      "churn": 1553,
+      "delRatio": 0.32,
+      "fixDensity": 0.462,
+      "score": 116.4
+    },
+    {
+      "path": "src/styles/research.css",
+      "subsystem": "src",
+      "commits": 17,
+      "fixCommits": 8,
+      "add": 2937,
+      "del": 263,
+      "fixes": [
+        {
+          "hash": "ab83c28",
+          "date": "2026-12-22",
+          "add": 1,
+          "del": 1,
+          "subject": "fix: explain rounds and log-loss, and keep the chart still on phones"
+        },
+        {
+          "hash": "4ba782f",
+          "date": "2026-12-22",
+          "add": 1,
+          "del": 0,
+          "subject": "fix: keep verdicts right-aligned when a slug wraps on phones"
+        },
+        {
+          "hash": "ebf29a0",
+          "date": "2026-12-22",
+          "add": 1,
+          "del": 0,
+          "subject": "fix: wrap API example commands on phones"
+        },
+        {
+          "hash": "32410ea",
+          "date": "2026-12-20",
+          "add": 17,
+          "del": 0,
+          "subject": "fix(experiments): wrap Raw Ledger artifact links and sharpen HOLD synthesis copy"
+        },
+        {
+          "hash": "b0cd853",
+          "date": "2026-12-20",
+          "add": 6,
+          "del": 6,
+          "subject": "polish(experiments): quiet active chart chrome and plain-language readouts"
+        },
+        {
+          "hash": "975b757",
+          "date": "2026-12-20",
+          "add": 10,
+          "del": 2,
+          "subject": "fix(radar): keep the toolbar on one row while searching"
+        },
+        {
+          "hash": "4249131",
+          "date": "2026-12-20",
+          "add": 21,
+          "del": 9,
+          "subject": "fix(radar): models-only toggle, full-value phone menus, readable phone chart labels"
+        },
+        {
+          "hash": "4f3c76e",
+          "date": "2026-12-20",
+          "add": 19,
+          "del": 8,
+          "subject": "fix(radar): add SVG blip hit targets and prevent readout layout shift on hover"
+        }
+      ],
+      "loc": 2675,
+      "churn": 3200,
+      "delRatio": 0.082,
+      "fixDensity": 0.471,
+      "score": 69.88
+    },
+    {
+      "path": "src/templates/radar.mjs",
+      "subsystem": "src",
+      "commits": 9,
+      "fixCommits": 5,
+      "add": 723,
+      "del": 269,
+      "fixes": [
+        {
+          "hash": "975b757",
+          "date": "2026-12-20",
+          "add": 1,
+          "del": 1,
+          "subject": "fix(radar): keep the toolbar on one row while searching"
+        },
+        {
+          "hash": "4249131",
+          "date": "2026-12-20",
+          "add": 9,
+          "del": 7,
+          "subject": "fix(radar): models-only toggle, full-value phone menus, readable phone chart labels"
+        },
+        {
+          "hash": "4f3c76e",
+          "date": "2026-12-20",
+          "add": 1,
+          "del": 0,
+          "subject": "fix(radar): add SVG blip hit targets and prevent readout layout shift on hover"
+        },
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 4,
+          "del": 4,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 22,
+          "del": 6,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        }
+      ],
+      "loc": 455,
+      "churn": 992,
+      "delRatio": 0.271,
+      "fixDensity": 0.556,
+      "score": 43.86
+    },
+    {
+      "path": "src/client/charts.mjs",
+      "subsystem": "src",
+      "commits": 5,
+      "fixCommits": 3,
+      "add": 2045,
+      "del": 2045,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 722,
+          "del": 375,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 7,
+          "del": 5,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 174,
+          "del": 30,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 0,
+      "churn": 4090,
+      "delRatio": 0.5,
+      "fixDensity": 0.6,
+      "score": 37.42
+    },
+    {
+      "path": "src/styles/journal.css",
+      "subsystem": "src",
+      "commits": 5,
+      "fixCommits": 3,
+      "add": 1678,
+      "del": 1678,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 114,
+          "del": 9,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 98,
+          "del": 9,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 41,
+          "del": 1,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 0,
+      "churn": 3356,
+      "delRatio": 0.5,
+      "fixDensity": 0.6,
+      "score": 36.53
+    },
+    {
+      "path": "src/templates/paper.mjs",
+      "subsystem": "src",
+      "commits": 5,
+      "fixCommits": 3,
+      "add": 834,
+      "del": 834,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 16,
+          "del": 24,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 8,
+          "del": 0,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 81,
+          "del": 42,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 0,
+      "churn": 1668,
+      "delRatio": 0.5,
+      "fixDensity": 0.6,
+      "score": 33.39
+    },
+    {
+      "path": "scripts/build.mjs",
+      "subsystem": "scripts",
+      "commits": 13,
+      "fixCommits": 5,
+      "add": 201,
+      "del": 41,
+      "fixes": [
+        {
+          "hash": "055b217",
+          "date": "2026-12-22",
+          "add": 3,
+          "del": 0,
+          "subject": "fix: count leftover old names, score every session, publish release notes"
+        },
+        {
+          "hash": "1c340d5",
+          "date": "2026-12-22",
+          "add": 4,
+          "del": 1,
+          "subject": "fix(eval): both price bases, every unplanted finding judged, inputs and outputs published"
+        },
+        {
+          "hash": "1f0595a",
+          "date": "2026-12-21",
+          "add": 1,
+          "del": 0,
+          "subject": "fix(eval): exact token-status table, rewrite provenance, plain setup names"
+        },
+        {
+          "hash": "fdc0c88",
+          "date": "2026-12-21",
+          "add": 3,
+          "del": 1,
+          "subject": "fix(eval): publish 24 canonical WAV clips, per-call receiptSha256 digests, and 4-turn diarization wo"
+        },
+        {
+          "hash": "e2e3a9e",
+          "date": "2026-12-21",
+          "add": 14,
+          "del": 0,
+          "subject": "fix(eval): serve self-contained proof bundle and clarify per-clip arm shuffling"
+        }
+      ],
+      "loc": 161,
+      "churn": 242,
+      "delRatio": 0.169,
+      "fixDensity": 0.385,
+      "score": 32.12
+    },
+    {
+      "path": "src/templates/home.mjs",
+      "subsystem": "src",
+      "commits": 5,
+      "fixCommits": 3,
+      "add": 260,
+      "del": 260,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 30,
+          "del": 29,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 2,
+          "del": 2,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 6,
+          "del": 6,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 0,
+      "churn": 520,
+      "delRatio": 0.5,
+      "fixDensity": 0.6,
+      "score": 28.15
+    },
+    {
+      "path": "src/data/radar.mjs",
+      "subsystem": "src",
+      "commits": 7,
+      "fixCommits": 3,
+      "add": 1244,
+      "del": 415,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 38,
+          "del": 38,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 51,
+          "del": 25,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 5,
+          "del": 5,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 830,
+      "churn": 1659,
+      "delRatio": 0.25,
+      "fixDensity": 0.429,
+      "score": 27.81
+    },
+    {
+      "path": "src/client/radar-app.mjs",
+      "subsystem": "src",
+      "commits": 7,
+      "fixCommits": 3,
+      "add": 581,
+      "del": 173,
+      "fixes": [
+        {
+          "hash": "4249131",
+          "date": "2026-12-20",
+          "add": 7,
+          "del": 0,
+          "subject": "fix(radar): models-only toggle, full-value phone menus, readable phone chart labels"
+        },
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 16,
+          "del": 10,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "823a271",
+          "date": "2026-12-20",
+          "add": 92,
+          "del": 20,
+          "subject": "fix: align RADAR paper provenance, mobile chart legibility, and RADAR filter UX"
+        }
+      ],
+      "loc": 409,
+      "churn": 754,
+      "delRatio": 0.229,
+      "fixDensity": 0.429,
+      "score": 24.44
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "subsystem": "scripts",
+      "commits": 9,
+      "fixCommits": 4,
+      "add": 178,
+      "del": 15,
+      "fixes": [
+        {
+          "hash": "647c054",
+          "date": "2026-12-22",
+          "add": 3,
+          "del": 1,
+          "subject": "fix: say which critic versions were tuned, and accept beacons on HTTPS previews"
+        },
+        {
+          "hash": "fdc0c88",
+          "date": "2026-12-21",
+          "add": 1,
+          "del": 0,
+          "subject": "fix(eval): publish 24 canonical WAV clips, per-call receiptSha256 digests, and 4-turn diarization wo"
+        },
+        {
+          "hash": "e2e3a9e",
+          "date": "2026-12-21",
+          "add": 4,
+          "del": 3,
+          "subject": "fix(eval): serve self-contained proof bundle and clarify per-clip arm shuffling"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 11,
+          "del": 0,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 164,
+      "churn": 193,
+      "delRatio": 0.078,
+      "fixDensity": 0.444,
+      "score": 22.71
+    },
+    {
+      "path": "src/templates/experiments.mjs",
+      "subsystem": "src",
+      "commits": 14,
+      "fixCommits": 3,
+      "add": 515,
+      "del": 100,
+      "fixes": [
+        {
+          "hash": "e2e3a9e",
+          "date": "2026-12-21",
+          "add": 3,
+          "del": 0,
+          "subject": "fix(eval): serve self-contained proof bundle and clarify per-clip arm shuffling"
+        },
+        {
+          "hash": "32410ea",
+          "date": "2026-12-20",
+          "add": 22,
+          "del": 4,
+          "subject": "fix(experiments): wrap Raw Ledger artifact links and sharpen HOLD synthesis copy"
+        },
+        {
+          "hash": "b0cd853",
+          "date": "2026-12-20",
+          "add": 1,
+          "del": 3,
+          "subject": "polish(experiments): quiet active chart chrome and plain-language readouts"
+        }
+      ],
+      "loc": 416,
+      "churn": 615,
+      "delRatio": 0.163,
+      "fixDensity": 0.214,
+      "score": 22.4
+    },
+    {
+      "path": "src/worker.mjs",
+      "subsystem": "src",
+      "commits": 8,
+      "fixCommits": 3,
+      "add": 272,
+      "del": 62,
+      "fixes": [
+        {
+          "hash": "fdc0c88",
+          "date": "2026-12-21",
+          "add": 7,
+          "del": 0,
+          "subject": "fix(eval): publish 24 canonical WAV clips, per-call receiptSha256 digests, and 4-turn diarization wo"
+        },
+        {
+          "hash": "e2e3a9e",
+          "date": "2026-12-21",
+          "add": 7,
+          "del": 0,
+          "subject": "fix(eval): serve self-contained proof bundle and clarify per-clip arm shuffling"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 19,
+          "del": 0,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 211,
+      "churn": 334,
+      "delRatio": 0.186,
+      "fixDensity": 0.375,
+      "score": 20.68
+    },
+    {
+      "path": "evals/audio-transcription/export-ledger.mjs",
+      "subsystem": "evals",
+      "commits": 5,
+      "fixCommits": 3,
+      "add": 409,
+      "del": 49,
+      "fixes": [
+        {
+          "hash": "1f0595a",
+          "date": "2026-12-21",
+          "add": 8,
+          "del": 4,
+          "subject": "fix(eval): exact token-status table, rewrite provenance, plain setup names"
+        },
+        {
+          "hash": "fdc0c88",
+          "date": "2026-12-21",
+          "add": 18,
+          "del": 17,
+          "subject": "fix(eval): publish 24 canonical WAV clips, per-call receiptSha256 digests, and 4-turn diarization wo"
+        },
+        {
+          "hash": "e2e3a9e",
+          "date": "2026-12-21",
+          "add": 49,
+          "del": 26,
+          "subject": "fix(eval): serve self-contained proof bundle and clarify per-clip arm shuffling"
+        }
+      ],
+      "loc": 361,
+      "churn": 458,
+      "delRatio": 0.107,
+      "fixDensity": 0.6,
+      "score": 20.35
+    },
+    {
+      "path": "src/data/papers.mjs",
+      "subsystem": "src",
+      "commits": 4,
+      "fixCommits": 2,
+      "add": 401,
+      "del": 401,
+      "fixes": [
+        {
+          "hash": "d872488",
+          "date": "2026-12-20",
+          "add": 31,
+          "del": 31,
+          "subject": "fix: native 390px charts, plain-English copy, calibrated claims, and measured RADAR sort"
+        },
+        {
+          "hash": "57e2571",
+          "date": "2026-12-20",
+          "add": 40,
+          "del": 31,
+          "subject": "fix: resolve all 7 blind-review findings (CTAs, FPR toggle, matrix, 4-arm P3, P4 tally, RADAR table,"
+        }
+      ],
+      "loc": 0,
+      "churn": 802,
+      "delRatio": 0.5,
+      "fixDensity": 0.5,
+      "score": 20.07
+    }
+  ],
+  "top_subsystems": [
+    {
+      "subsystem": "src",
+      "commits": 48,
+      "fixCommits": 27,
+      "add": 16302,
+      "del": 7055,
+      "churn": 23357,
+      "fileCount": 38,
+      "score": 271.58
+    },
+    {
+      "subsystem": "scripts",
+      "commits": 31,
+      "fixCommits": 17,
+      "add": 1485,
+      "del": 553,
+      "churn": 2038,
+      "fileCount": 5,
+      "score": 129.54
+    },
+    {
+      "subsystem": "evals",
+      "commits": 11,
+      "fixCommits": 7,
+      "add": 3859,
+      "del": 79,
+      "churn": 3938,
+      "fileCount": 27,
+      "score": 57.95
+    },
+    {
+      "subsystem": "sources",
+      "commits": 5,
+      "fixCommits": 2,
+      "add": 455,
+      "del": 8,
+      "churn": 463,
+      "fileCount": 2,
+      "score": 12.28
+    }
+  ],
+  "top_cochange_pairs": [
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/styles/research.css",
+      "count": 12
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/client/chrome.mjs",
+      "count": 8
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/templates/experiments.mjs",
+      "count": 8
+    },
+    {
+      "a": "src/styles/research.css",
+      "b": "src/templates/experiments.mjs",
+      "count": 7
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/templates/radar.mjs",
+      "count": 7
+    },
+    {
+      "a": "scripts/serve.mjs",
+      "b": "src/worker.mjs",
+      "count": 6
+    },
+    {
+      "a": "src/data/api.mjs",
+      "b": "src/data/findings.mjs",
+      "count": 5
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "scripts/build.mjs",
+      "count": 5
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/routes.mjs",
+      "count": 5
+    },
+    {
+      "a": "src/styles/research.css",
+      "b": "src/templates/radar.mjs",
+      "count": 5
+    },
+    {
+      "a": "scripts/browser-check.mjs",
+      "b": "src/client/radar-app.mjs",
+      "count": 5
+    },
+    {
+      "a": "src/client/radar-app.mjs",
+      "b": "src/templates/radar.mjs",
+      "count": 5
+    }
+  ]
+}
