@@ -486,6 +486,18 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
       assert.equal(r.status, 200, `expected 200 on ${path}, got ${r.status}`)
     }
 
+    const home = await (await fetch(base)).text()
+    const theme = base + home.match(/rel="modulepreload" href="([^"]+)"/)[1]
+    const asset = await fetch(theme)
+    assert.equal(asset.status, 200)
+    assert.equal(asset.headers.get('cache-control'), 'public, max-age=31536000, immutable')
+    const tag = asset.headers.get('etag')
+    assert.ok(tag)
+    assert.equal((await fetch(theme, { headers: { 'If-None-Match': tag } })).status, 304)
+    const legacy = await fetch(base + '/assets/manaburn/theme.mjs')
+    assert.equal(await legacy.text(), await asset.text())
+    assert.doesNotMatch(legacy.headers.get('cache-control') || '', /immutable/)
+
     const fav = await fetch(`${base}/favicon.svg`)
     assert.equal(fav.status, 200, 'expected 200 on /favicon.svg')
     assert.ok(fav.headers.get('content-type')?.includes('image/svg+xml'), 'expected image/svg+xml for /favicon.svg')
@@ -511,4 +523,22 @@ test('local HTTP server serves true HTTP 200 for all routes and HTTP 404 for unk
   } finally {
     await new Promise((resolve) => srv.close(resolve))
   }
+})
+
+test('pages preload the shared theme and use a single immutable snapshot of the original assets', () => {
+  build()
+  const html = readFileSync(join(DIST, 'radar.html'), 'utf8')
+  const prefix = html.match(/<link rel="modulepreload" href="(\/static\/[a-f0-9]{20})\/manaburn\/theme\.mjs">/)[1]
+  const headers = readFileSync(join(DIST, '_headers'), 'utf8')
+  assert.ok(headers.includes(`${prefix}/*\n  Cache-Control: public, max-age=31536000, immutable`))
+  for (const page of ['index.html', 'radar.html', 'experiments/audio-transcription-model-eval.html', '404.html']) {
+    const head = readFileSync(join(DIST, page), 'utf8').split('</head>')[0]
+    assert.ok(head.includes(`${prefix}/js/chrome.mjs`))
+    assert.ok(!head.includes('/assets/'))
+    for (const [, path] of head.matchAll(/(?:href|src)="(\/static\/[^"]+)"/g)) {
+      assert.ok(path.startsWith(prefix + '/'), path)
+      assert.deepEqual(readFileSync(join(DIST, path)), readFileSync(join(DIST, path.replace(prefix, '/assets'))))
+    }
+  }
+  assert.ok(readFileSync(join(DIST, prefix, 'js/chrome.mjs'), 'utf8').includes("from '../manaburn/theme.mjs'"))
 })

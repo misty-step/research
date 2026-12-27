@@ -397,7 +397,7 @@ export function renderRadarPage() {
           </select>
         </label>
 
-        <button type="button" class="rj-filter-tab rj-models-toggle" id="radar-models-toggle" aria-pressed="false" title="Hide studio standards and show evaluated models only"><i class="rj-legend-dot" aria-hidden="true"></i>Models only</button>
+        <button type="button" class="rj-filter-tab rj-models-toggle" id="radar-models-toggle" data-live-feel aria-pressed="false" title="Hide studio standards and show evaluated models only"><i class="rj-legend-dot" aria-hidden="true"></i>Models only</button>
       </section>
 
       <section class="rj-radar-overview" aria-label="Radar chart and ring legend">

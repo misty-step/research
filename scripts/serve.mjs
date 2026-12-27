@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
@@ -129,8 +130,19 @@ export function startServer({ port = PORT, host = HOST } = {}) {
       ) {
         headers['Access-Control-Allow-Origin'] = '*'
       }
+      const body = readFileSync(filePath)
+      // Mirror the Worker's immutable snapshot, never the editable /assets aliases.
+      if (/^\/static\/[a-f0-9]{20}\//.test(pathname)) {
+        headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+        headers.ETag = '"' + createHash('sha256').update(body).digest('hex') + '"'
+        if (req.headers['if-none-match'] === headers.ETag) {
+          res.writeHead(304, headers)
+          res.end()
+          return
+        }
+      }
       res.writeHead(200, headers)
-      res.end(readFileSync(filePath))
+      res.end(body)
       return
     }
 

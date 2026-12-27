@@ -225,6 +225,11 @@ footer a:first-child {
 #rj-theme-toggle:hover {
   background: var(--mb-surface);
 }
+/* Make an explicit override visible even when it matches the OS. */
+#rj-theme-toggle:is([data-theme-mode="light"], [data-theme-mode="dark"]) {
+  color: var(--blue);
+  border-color: currentColor;
+}
 main.wrap {
   min-height: calc(100dvh - 68px);
   padding: 24px 0 40px;

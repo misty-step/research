@@ -1,4 +1,4 @@
-import { createTheme, THEME_MODES } from '/assets/manaburn/theme.mjs'
+import { createTheme, THEME_MODES } from '../manaburn/theme.mjs'
 
 const THEME_ICONS = {
   system:

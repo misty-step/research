@@ -1,4 +1,5 @@
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderAdaptiveFaviconSvg } from '../src/brand.mjs'
@@ -25,6 +26,22 @@ function writeOut(relPath, content) {
   writeFileSync(full, content, 'utf8')
 }
 
+// Keep the original /assets URLs for bookmarks and cached HTML. Relative
+// module imports and CSS font URLs stay inside the same immutable snapshot.
+function snapshotAssets() {
+  const root = join(DIST, 'assets')
+  const hash = createHash('sha256')
+  for (const path of readdirSync(root, { recursive: true }).sort()) {
+    const file = join(root, path)
+    if (!statSync(file).isFile()) continue
+    const bytes = readFileSync(file)
+    hash.update(JSON.stringify([path, bytes.length])).update(bytes)
+  }
+  const prefix = 'static/' + hash.digest('hex').slice(0, 20)
+  cpSync(root, join(DIST, prefix), { recursive: true })
+  return '/' + prefix
+}
+
 export function build() {
   rmSync(DIST, { recursive: true, force: true })
   mkdirSync(DIST, { recursive: true })
@@ -48,24 +65,31 @@ export function build() {
   for (const css of ['audio-report.css', 'effort-report.css', 'council.css', 'ergonomics-report.css', 'gpu-reports.css']) cpSync(join(ROOT, 'src', 'styles', css), join(DIST, 'assets', css))
   writeOut('favicon.svg', renderAdaptiveFaviconSvg())
 
-  // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
-  writeOut('index.html', renderHomePage())
-  for (const e of experiments) {
-    writeOut(`experiments/${e.slug}.html`, renderExperiment(e))
-    if (hasFullPage(e)) writeOut(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
+  const assets = snapshotAssets()
+  function writePage(path, html) {
+    const end = html.indexOf('</head>')
+    const head = html.slice(0, end).replaceAll('="/assets/', `="${assets}/`)
+    writeOut(path, head + html.slice(end))
   }
-  writeOut(`experiments/${COUNCIL_SLUG}.html`, renderCouncilPage())
+
+  // 3. Render all HTML pages (true HTTP 200 standalone routes + bespoke 404)
+  writePage('index.html', renderHomePage())
+  for (const e of experiments) {
+    writePage(`experiments/${e.slug}.html`, renderExperiment(e))
+    if (hasFullPage(e)) writePage(`experiments/${e.slug}/full.html`, renderExperiment(e, { full: true }))
+  }
+  writePage(`experiments/${COUNCIL_SLUG}.html`, renderCouncilPage())
   for (const d of documents) {
-    writeOut(`experiments/${d.slug}.html`, renderDocumentPage(d))
+    writePage(`experiments/${d.slug}.html`, renderDocumentPage(d))
     writeOut(`artifacts/${COUNCIL_SLUG}/${d.file}`, d.markdown)
   }
-  writeOut('radar.html', renderRadarPage())
-  writeOut('api.html', renderApiPage())
-  writeOut('releases.html', renderReleasesPage())
+  writePage('radar.html', renderRadarPage())
+  writePage('api.html', renderApiPage())
+  writePage('releases.html', renderReleasesPage())
   cpSync(join(ROOT, 'CHANGELOG.md'), join(DIST, 'CHANGELOG.md'))
-  writeOut('privacy.html', renderPrivacyPage())
-  writeOut('terms.html', renderTermsPage())
-  writeOut('404.html', render404Page())
+  writePage('privacy.html', renderPrivacyPage())
+  writePage('terms.html', renderTermsPage())
+  writePage('404.html', render404Page())
 
   // 4. Generate route-driven agent discovery & machine-queryable JSON APIs
   writeOut('llms.txt', generateLlmsTxt())
@@ -124,7 +148,7 @@ export function build() {
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
 
-/assets/*.mjs
+/assets/js/*.mjs
   Content-Type: text/javascript; charset=utf-8
   Cache-Control: public, max-age=300
 
@@ -133,6 +157,9 @@ export function build() {
   Cache-Control: public, max-age=3600
 
 /assets/manaburn/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+${assets}/*
   Cache-Control: public, max-age=31536000, immutable
 
 /llms.txt

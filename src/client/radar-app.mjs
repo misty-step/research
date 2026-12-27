@@ -291,7 +291,8 @@ function initRadar() {
     const blip = event.target.closest('[data-blip-id]')
     if (blip) {
       const id = blip.getAttribute('data-blip-id')
-      const card = document.getElementById(`entry-${id}`)
+      // Sorting detaches filtered cards from the DOM until resetAll restores them.
+      const card = entries.find((entry) => entry.dataset.id === id)
       if (card) {
         if (card.hidden) resetAll()
         card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
