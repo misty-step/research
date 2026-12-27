@@ -1,5 +1,7 @@
 # Moku KataGo Puzzles v5 Science Update
 
+1. A Go teacher can follow the bank through all three reports and distinguish the 1,044 verified puzzles from the larger combined collection.
+
 Update `research.mistystep.io` with the completed **Moku KataGo Puzzles v5** dataset stats committed at `sources/moku-katago-puzzles-v5/moku_stats_v5.json`.
 
 ## Verified facts (source of truth: `sources/moku-katago-puzzles-v5/moku_stats_v5.json`)

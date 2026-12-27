@@ -1,5 +1,7 @@
 # Agent-Ergonomic `research.mistystep.io` JSON API (`/api/experiments`) & Structured Findings
 
+1. An agent can query every experiment in one read-only request and check any finding against its report, detailed record and public schema.
+
 ## Why
 So Overmind's System 1 Dispatcher, Kaylee, and research agents can query past Misty Step science in **one call** and propose the next experiment automatically (queued cleanly behind `BLITZ-5` `9aecc0f6` on `misty-step/research`!).
 

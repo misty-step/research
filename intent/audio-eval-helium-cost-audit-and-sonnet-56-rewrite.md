@@ -1,5 +1,7 @@
 # Audio Transcription Eval: Helium Cost-Outlier Forensic Audit & Sonnet 5.6 Visual-First Rewrite
 
+1. A reader can trace Helium’s surprising hourly price through billed tokens, reasoning costs and individual clips in the visual report and its full audit.
+
 ## Why
 Two goals paired in one high-value shipping task (`5.6-BLITZ-4`, strictly `$0`-marginal **`claude-sonnet-5-6`** on Boat — zero OpenRouter spend for Claude 5.6!):
 1. **Forensic Honesty Audit:** On live `https://research.mistystep.io/experiments/audio-transcription-model-eval`, **`Helium Default`** appeared wildly more expensive than expected. Find out whether that's real provider billing or a measurement/pricing math bug, and fix any bug honestly with full receipts.

@@ -1,0 +1,4 @@
+trigger = "release"
+action = "Confirm /api/health matches the released commit. Run node scripts/parity-check.mjs against the deployed Research origin. Compare the published list with src/data/ledgers, inspect changed report downloads, and follow changed Radar evidence links to the studies that support them."
+fence = "Use public reads with MistyStep-QA only. Leave source data and live resources untouched. Keep missing, sealed, invalid and inconclusive results distinct. Join existing incidents for this revision."
+proof = "Record the release, experiment count, missing or extra slugs, and the first divergent value with its report and ledger URLs. Mark inaccessible evidence unverified."

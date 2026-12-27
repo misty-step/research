@@ -1,5 +1,7 @@
 # Misty Step Science Journal (`research.mistystep.io`)
 
+1. A reader or agent can inspect the methods, limitations, data and interactive comparisons behind Misty Step’s published experiments.
+
 Build and deploy a publication-grade scientific journal and research portal for Misty Step's controlled AI, software-factory, and product experiments — designed to make legacy academic journals look like amateur hour, while being effortlessly queryable by both humans and AI agents.
 
 ## Outcomes

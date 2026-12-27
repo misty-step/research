@@ -1,5 +1,7 @@
 # Publish Taste Critic Stage 1 (Colab GPU) & KataGo Adversarial Go Puzzles
 
+1. A reader can verify the first design critic comparison and the first 221 KataGo puzzles against their GPU run records, including negative results.
+
 ## Why
 Overmind's overnight Colab GPU experiments produced two verified, reproducible quantitative artifacts that belong in `misty-step/research` as visual-first, agent-readable research reports (plus `/api/experiments` JSON parity):
 1. **Taste Critic Stage 1 (GPU Vision Embeddings + Multimodal Fusion)** — raw metrics committed to `sources/taste-critic-stage1/stage1_metrics.json`.
