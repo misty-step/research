@@ -18,9 +18,10 @@ const errors = []
 const beacons = []
 
 async function check(width, colorScheme) {
+  const height = width === 390 ? 844 : width === 1440 ? 900 : 920
   const page = await browser.newPage({
     baseURL,
-    viewport: { width, height: width === 390 ? 844 : 920 },
+    viewport: { width, height },
     colorScheme,
     permissions: ['clipboard-read', 'clipboard-write'],
   })
@@ -47,6 +48,16 @@ async function check(width, colorScheme) {
     if (new URL(r.url()).pathname === '/api/t' && r.status() !== 202) errors.push(`beacon ${r.status()}`)
   })
   const loc = (selector) => page.locator(selector)
+
+  async function clickInPlace(selector) {
+    const control = loc(selector)
+    await control.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const position = () => page.evaluate(() => [performance.timeOrigin, scrollX, scrollY])
+    const before = await position()
+    await control.click()
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.deepEqual(await position(), before, `${selector} navigated or moved the viewport`)
+  }
 
   async function capture(label, opts = {}) {
     await page.evaluate(() => document.fonts.ready)
@@ -163,7 +174,7 @@ async function check(width, colorScheme) {
       await loc('#maelstrom-system1-bot-eval-win_rate [data-inspect-row]').nth(1).click()
       assert.ok((await loc('#maelstrom-system1-bot-eval-win_rate [data-chart-readout]').textContent()).includes('52.8%'))
 
-      await loc('.switch button[aria-controls="maelstrom-system1-bot-eval-latency_p95"]').click()
+      await clickInPlace('.switch button[aria-controls="maelstrom-system1-bot-eval-latency_p95"]')
       await page.evaluate(() => window.scrollTo(0, 0))
       await capture('maelstrom-latency')
       await loc('#maelstrom-system1-bot-eval-latency_p95 [data-inspect-row]').nth(1).click()
@@ -297,7 +308,7 @@ async function check(width, colorScheme) {
     await page.setViewportSize({ width: 1440, height: 900 })
     const svgBottom = await loc('.rj-radar-svg').evaluate((el) => el.getBoundingClientRect().bottom)
     assert.ok(svgBottom <= 900, `radar chart must be fully above the fold at 1440x900 (bottom ${svgBottom})`)
-    await page.setViewportSize({ width, height: 920 })
+    await page.setViewportSize({ width, height })
   }
 
   // 1. Live filters & visual overview immediately visible (zero collapsed <details> hiding filters)
@@ -505,12 +516,12 @@ async function check(width, colorScheme) {
 
   // 6b. Models-only toggle hides studio standards and dims their blips
   await loc('#radar-domain-select').selectOption('all')
-  await loc('#radar-models-toggle').click()
+  await clickInPlace('#radar-models-toggle')
   assert.equal(await loc('#radar-models-toggle').getAttribute('aria-pressed'), 'true')
   assert.equal(await loc('[data-radar-entry][data-tier="studio"]:not([hidden])').count(), 0)
   assert.ok((await loc('[data-radar-entry][data-tier="eval"]:not([hidden])').count()) > 0)
   assert.equal(await loc('[data-blip-id][data-tier="studio"]:not(.is-dimmed)').count(), 0)
-  await loc('#radar-models-toggle').click()
+  await clickInPlace('#radar-models-toggle')
 
   // 6c. Closed selects show their full value; chart labels stay readable
   await loc('#radar-domain-select').selectOption('infrastructure-auth')
@@ -561,6 +572,15 @@ async function check(width, colorScheme) {
   assert.equal(await firstVisibleId(), 'cloudflare-clef-2')
   await loc('#radar-sort-select').selectOption('default')
 
+  // Filtering after sorting detaches cards. A dimmed point must still find its card.
+  await loc('#radar-sort-select').selectOption('cost')
+  await loc('#radar-domain-select').selectOption('speech-audio')
+  assert.equal(await loc('#entry-typesafe-jev-1-16').isVisible(), false)
+  await loc('[data-blip-id="typesafe-jev-1-16"]').press('Enter')
+  assert.ok(await loc('#entry-typesafe-jev-1-16').isVisible())
+  assert.equal(await loc('#radar-sort-select').inputValue(), 'default')
+  assert.equal(await loc('#radar-domain-select').inputValue(), 'all')
+
   // 9. URL query persistence across reload + direct link to Experiment ledger
   await loc('#radar-domain-select').selectOption('reasoning-coding')
   await page.reload()
@@ -605,10 +625,10 @@ async function check(width, colorScheme) {
 }
 
 try {
-  // CHECK_ONLY=390-dark runs one combination, so the four can run side by side on separate displays.
+  // CHECK_ONLY=390-dark runs one combination, so the combinations can run side by side on separate displays.
   const only = process.env.CHECK_ONLY
-  assert.ok(!only || /^(1280|390)-(light|dark)$/.test(only), `Unknown CHECK_ONLY ${only}`)
-  for (const width of [1280, 390])
+  assert.ok(!only || /^(1280|1440|390)-(light|dark)$/.test(only), `Unknown CHECK_ONLY ${only}`)
+  for (const width of [1280, 1440, 390])
     for (const scheme of ['light', 'dark']) if (!only || only === `${width}-${scheme}`) await check(width, scheme)
   assert.deepEqual(errors, [])
   // First-party telemetry: every page sends only event, path and a random visit code to /api/t (202 above).

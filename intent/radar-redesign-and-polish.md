@@ -1,5 +1,7 @@
 # Research `/radar` Visual Redesign & Experiment Detail Polish
 
+1. A reader can filter the interactive Radar by task and adoption ring, weigh model tradeoffs and follow a recommendation to its evidence.
+
 ## Why
 Phaedrus reviewed `https://research.mistystep.io` after Research v2 shipped: the `Experiments` index and charts look much better, **but `/radar` still feels like a cramped, flat HTML table** with filters buried inside a collapsed `<details>` tag, model IDs wrapping awkwardly mid-token (`google/gemini-transcribe-live-1` splitting `-1` onto a second line), and zero visual radar/tier hierarchy. On experiment detail pages, the `"Supported"` verdict badge on the right also sits unbordered unlike the chips on the left.
 

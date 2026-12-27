@@ -28,10 +28,16 @@ The two design-critic and three Go puzzle ledgers are built from the files in `s
 
 The site is pre-1.0 and stays on `v0.x.y` until the owner graduates it. Tags `v1.0.0` to `v2.9.0` predate this rule.
 
+## Overmind
+
+Each top-level [intent](intent/) file has a stable numbered promise followed by its full requirements and evidence. Keep its file name and number when editing. The [design contract](intent/design/DESIGN.md) can change independently. [Scheduled walks](automations/simulacra/) refer to promises by `filename/number`. Only the observer sees the checks below the visitor story.
+
+From a committed checkout run `hands inspect . "$SUPERCORTEX"` against the pinned studio catalog. Compare promise IDs with the previous inventory and check that `unwalked` is empty. A change to intent on master triggers [Research reconciliation](automations/reconcile-research.toml). The shared packs supply the Live Feel check. In the Supercortex checkout run `node scripts/live-feel-probe.mjs "$PREVIEW_URL/radar" --selector '#radar-models-toggle'` against a deployed HTTPS revision confirmed by `/api/health`. Repeat on the index with `#rj-theme-toggle` and the Maelstrom report with `.switch button[aria-controls="maelstrom-system1-bot-eval-latency_p95"]`. Check for cold and warm timings, concurrent requests, immutable versioned assets, feedback under 100 ms and zero reloads or scroll displacement.
+
 ## Local development
 
 Use Node 24, npm and Chrome. Run `npm ci`, `npm run build`, `npm test` and `npm run check:browser`. Start the static preview with `npm run preview`. Deploy the verified revision with `npm run deploy` and compare `/api/health` with that revision.
 
 ## Telemetry
 
-Pages send anonymous, cookie-free beacons to `POST /api/t` (`$pageview`, `experiment_viewed`, `radar_viewed`, `browser_error`). The Worker forwards them to PostHog and Sentry only in production on `research.mistystep.io` with `POSTHOG_API_KEY` and `SENTRY_DSN` set; local, preview and `*.workers.dev` requests are accepted and never forwarded. Visits from `MistyStep-Simulacra` or `MistyStep-QA` user agents are tagged with `traffic_source`. See `src/telemetry.mjs` and [Privacy](https://research.mistystep.io/privacy). See [DESIGN.md](DESIGN.md) and [LICENSE](LICENSE).
+Pages send anonymous, cookie-free beacons to `POST /api/t` (`$pageview`, `experiment_viewed`, `radar_viewed`, `browser_error`). The Worker forwards them to PostHog and Sentry only in production on `research.mistystep.io` with `POSTHOG_API_KEY` and `SENTRY_DSN` set; local, preview and `*.workers.dev` requests are accepted and never forwarded. Visits from `MistyStep-Simulacra` or `MistyStep-QA` user agents are tagged with `traffic_source`. See `src/telemetry.mjs` and [Privacy](https://research.mistystep.io/privacy). See [the design contract](intent/design/DESIGN.md) and [LICENSE](LICENSE).

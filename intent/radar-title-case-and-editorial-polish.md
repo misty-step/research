@@ -1,5 +1,7 @@
 # Radar Title-Case, Single-Row Toolbar & Above-the-Fold Polish
 
+1. A reader can see the entire Radar and legend above the desktop fold and copy an exact model ID without losing their place on desktop or phone.
+
 ## Why
 `https://research.mistystep.io/radar` is getting much closer, but Phaedrus noted two concrete issues: `RADAR` should not be capslocked, and the page still needs serious layout and polish work — right now three stacked filter rows push the circular radar chart down, the `Copy` button detaches awkwardly on multi-model cards, and blip/label density needs crisp visual hierarchy.
 

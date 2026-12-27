@@ -1,5 +1,7 @@
 # Audio Transcription Model Eval (`gemini-transcribe-1` vs `scribe-v2` vs `gemini-helium`)
 
+1. A reader can compare transcription errors, jargon, latency and cost on the same real recordings and reproduce the scores from public clips and transcripts.
+
 ## Critical Execution Rule (Real Eval — Zero Mock/Illustrative Data!)
 Run a **real, reproducible audio transcription evaluation** on Boat (zero `design-playground` mockups, zero fabricated scores!) comparing:
 1. **`google/gemini-transcribe-1`**

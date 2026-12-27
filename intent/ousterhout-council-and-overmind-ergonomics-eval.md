@@ -1,5 +1,7 @@
 # Ousterhout Council RFCs & Overmind Intent Ergonomics Eval
 
+1. A reader can distinguish the five council texts from measured agent behavior, inspect disagreements and verify the ergonomics results against the trials.
+
 ## Why
 The studio just ran a four-voice clean-room architecture council (`opus-5-6`, `gpt-6.3-astra`, `gemini-4-neon`, `claude-sonnet-5-6`) plus a synthesis of `@therealphil` and `vercel/board` on shared leased SQL coordination. Before building against those ideas, future agents and the owner need them published as queryable, visual-first research — and we want empirical evidence on how well fresh agents write pure non-technical Intents and use Overmind's primitives.
 

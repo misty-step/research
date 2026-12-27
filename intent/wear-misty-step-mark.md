@@ -1,5 +1,7 @@
 # Wear the Standard Misty Step Mark on Misty Step Research
 
+1. Readers recognize the same Misty Step mark in the header and browser tab across devices and themes.
+
 ## Why
 Misty Step Research (`research.mistystep.io`) is a core pillar of Misty Step alongside Studio, Work with us, and Arcade — not a separate product with its own standalone emblem. It should wear the standard Misty Step three-slash mark naturally and unmistakably across its Light and Dark header lockup and browser favicon, matching `https://mistystep.io` cleanly.
 

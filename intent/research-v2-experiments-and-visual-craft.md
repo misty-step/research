@@ -1,5 +1,7 @@
 # Research v2: Visual-First Experiments, Canonical JSON Ledgers & Live RADAR Sync
 
+1. Readers can scan real results on the index, inspect evidence in a workbench and retrieve the same numbers as JSON alongside current Radar recommendations.
+
 ## Why
 Phaedrus reviewed `research.mistystep.io` and our 5-way design playground (`806d3454`) and set a clear, opinionated direction:
 1. Drop fake journal cadence (`"Vol. 1, Issue 1"`): Misty Step publishes whenever we run an experiment. The core primitive is an **`Experiment`** adhering to the scientific method, readable visually by humans and ergonomically by agents (`/llms.txt` + `/experiments/<slug>.json`).

@@ -2,6 +2,12 @@
 
 Misty Step Research is pre-1.0. Pages, fields and links can still change, so versions stay at `v0` until the owner graduates it. The releases below that were tagged `v1.0.0` to `v2.9.0` were never a promise of stability. Their tags stay so old links keep working; `v0.10.0` follows `v2.9.0`.
 
+## v0.13.1 · 2026-12-27
+
+Selecting a dimmed Radar point now takes you to its card even after sorting and filtering. Returning readers can reuse fonts, styles and scripts across reports. The theme button now has a blue outline when you choose Light or Dark, even when your choice matches the system setting.
+
+Technical: The build fingerprints the static asset directory and preloads the shared theme module. Original asset URLs remain available.
+
 ## v0.13.0 · 2026-12-22
 
 The Go puzzle bank grew to 1,044 puzzles that passed KataGo's strict checks, up from 475, with 244 on full-size boards and 17 at expert grade. With 17 easier beginner puzzles that makes 1,061. The live Moku app had not moved to the new bank when this was published.

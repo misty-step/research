@@ -1,5 +1,7 @@
 # Misty Step Research PostHog & Sentry Telemetry
 
+1. Research counts visits and reports errors through a private, cookie-free first-party channel with production-only forwarding and separate QA traffic.
+
 ## Why
 `research.mistystep.io` currently has zero PostHog or Sentry wiring, so Overmind Vitals shows 0 PostHog events and unlinked Sentry. The `research` Sentry project is now created and `POSTHOG_API_KEY` + `SENTRY_DSN` are already bound as production secrets on Cloudflare Worker `research`.
 

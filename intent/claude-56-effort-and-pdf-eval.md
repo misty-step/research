@@ -1,5 +1,7 @@
 # Claude 5.6 Engineering (`Go`/`TS`/`Rust`), Effort Sweep (`low`/`medium`/`high`) & Dense Proviso Renewal PDF Benchmark
 
+1. An engineer can choose model and effort from measured coding and insurance PDF outcomes, including individual failures, provenance and limits.
+
 ## Why
 Before permanently locking our factory routing policies for **`opus-5-6`** and **`claude-sonnet-5-6`**, run a real, reproducible, work-as-science benchmark on Boat (`5.6-BLITZ-5`, strictly **`$0`-marginal Claude Max subscription** — zero OpenRouter spend for Claude 5.6!) answering three concrete Misty Step questions:
 1. **`opus-5-6` vs `claude-sonnet-5-6`:** Where does Sonnet 5.6 match Opus 5.6 (saving massive quota), and where does Opus 5.6 earn its keep?

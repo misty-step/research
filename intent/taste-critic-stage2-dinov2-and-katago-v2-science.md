@@ -1,5 +1,7 @@
 # Publish Taste-Critic Stage 2 (DINOv2-Large Triple-Vision) & KataGo v2 (475-Puzzle) Science Reports
 
+1. A reader can audit the second GPU results, separating invalid critic scores from measured gains and the new Go puzzles from the original bank.
+
 ## Outcome
 Publish two grounded, honest, visually crisp research reports on `https://research.mistystep.io` using the verbatim source artifacts committed in `sources/taste-critic-stage2/stage2_metrics.json` and `sources/moku-katago-puzzles-v2/moku_stats_v2.json`. Link both from the research index, preserve Light/Dark OS theme parity, readable mobile/desktop layout, and true HTTP 404s.
 

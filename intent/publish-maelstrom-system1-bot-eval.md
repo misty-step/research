@@ -1,5 +1,7 @@
 # Publish Maelstrom System-1 Macro-Bot 36-Game Benchmark on Research
 
+1. A player can inspect the 36-game bot comparison by outcome, latency and blunder type and trace it to the original Maelstrom run.
+
 ## Why
 Misty Step's Science Journal (`https://research.mistystep.io`) exists to publish honest, reproducible, negative-and-positive controlled experiments backed by real raw telemetry. We just completed a clean 36-game mirrored benchmark (`misty-step/maelstrom@1f714584`, `evals/bot-bench/results/summary.json`) comparing deterministic `stepBellBot` against real live OpenRouter Decision Models (`liquid/d1.3-ultra` and `google/gemini-decision-2`, 1,111 live calls, `$0.09242` total spend, `0` fallbacks, `0%` illegal moves), resulting in an explicit **`HOLD`** verdict. Publishing this study proves our lab publishes disciplined negative/hold findings alongside wins.
 

@@ -1,0 +1,6 @@
+id = "error"
+trigger = "error"
+keys = ["sentry"]
+action = "Trace each new Research error to the affected revision and route. Reproduce in preview and repair the cause with a regression test."
+fence = "Read only scrubbed diagnostics. Keep the existing first-party beacon and production-only delivery rules. Never replay a real visitor payload or send a synthetic production error."
+proof = "Show the affected route, release and failing then passing check. Confirm QA tagging and preview suppression with test/telemetry.test.mjs."
